@@ -71,8 +71,6 @@ module.exports = {
                 await menureply(global.menuaudio);
             } else if (sub === 'channel' || sub === 'saluran' || sub === 'ch') {
                 await menureply(global.menuchannel);
-            } else if (sub === 'roleplay' || sub === 'rp') {
-                await menureply(global.menuroleplay);
             } else if (sub === 'all' || sub === 'allmenu' || sub === 'semua') {
                 await menureply(global.allmenu, { isAllMenu: true });
                 await sendMenuAudio();

@@ -39,10 +39,10 @@
 
 ## Dispatch/command yang dipertahankan apa adanya
 
-Ditahan tanpa perubahan perilaku; tidak ada alias baru yang dibuat untuk berkas-berkas berikut:
+Perilaku dispatch tidak diubah; catatan transparansi untuk berkas non-literal:
 
-- Berkas tanpa deklarasi command statis (4): src/bot/plugins/downloader/setytcookies.js, src/bot/plugins/downloader/ytdlp.js, src/bot/plugins/downloader/ytdlpsetup.js, src/bot/plugins/downloader/ytmp4.js
-- Berkas dengan deklarasi dinamis (3): src/bot/plugins/audio/audio-fx-extra.js (object-keys), src/bot/plugins/maker/elsyaa-canvas-suite.js (computed-list), src/bot/plugins/richgame/elsyaa-richgames.js (object-keys)
+- Berkas tanpa deklarasi command statis (4): src/bot/plugins/downloader/setytcookies.js, src/bot/plugins/downloader/ytdlp.js, src/bot/plugins/downloader/ytdlpsetup.js, src/bot/plugins/downloader/ytmp4.js — tidak dibuatkan alias baru; dispatch tetap seperti semula.
+- Berkas dengan deklarasi dinamis (3): src/bot/plugins/audio/audio-fx-extra.js (object-keys), src/bot/plugins/maker/elsyaa-canvas-suite.js (computed-list), src/bot/plugins/richgame/elsyaa-richgames.js (object-keys) — alias hanya diturunkan dari key yang berhasil diekstrak; sisa key dinamis dibiarkan apa adanya.
 - Nama command asli (legacy) seluruh plugin tetap terdaftar sebagai nama kompatibilitas dan men-dispatch ke handler yang sama persis.
 - Plugin dengan banyak aksi berbeda (mis. suite group/clan/channel/roleplay/richgame) tetap dipisah per aksi; tidak dipaksa menjadi satu kelompok tiga alias.
 

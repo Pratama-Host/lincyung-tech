@@ -463,10 +463,10 @@ function pruneOldBackups(keep = 3) {
     } catch (_) {}
 }
 
-const REMOVED_PLUGIN_CATEGORIES = new Set(['anime', 'cpanel', 'jadibot', 'obfuscator', 'rpg', 'store', 'vercel']);
+const REMOVED_PLUGIN_CATEGORIES = new Set(['anime', 'cpanel', 'jadibot', 'obfuscator', 'rpg', 'store', 'vercel', 'cloner']);
 const REMOVED_MENU_PLUGIN_FILES = new Set([
     'menu-anime.js', 'menu-cpanel.js', 'menu-cpanel-v1.js', 'menu-cpanel-v2.js', 'menu-cpanel-v3.js',
-    'menu-enc.js', 'menu-jadibot.js', 'menu-list.js', 'menu-rpg.js', 'menu-vercel.js'
+    'menu-enc.js', 'menu-jadibot.js', 'menu-list.js', 'menu-rpg.js', 'menu-vercel.js', 'menu-cloner.js'
 ]);
 const REMOVED_FEATURE_PLUGIN_PATHS = new Set([
     'src/plugins/search/anime.js',
@@ -493,6 +493,7 @@ const LOCAL_LAYOUT_FILES = new Set([
 
 function mapUpstreamPath(relPath) {
     const norm = normalizeRelPath(relPath);
+    if (norm.startsWith('assets/richgames/')) return `src/games/richgames/${norm.slice('assets/richgames/'.length)}`;
     if (LOCAL_LAYOUT_FILES.has(norm)) return null;
     if (REMOVED_FEATURE_PLUGIN_PATHS.has(norm) || REMOVED_SERVICE_FILES.has(norm)) return null;
     if (norm === 'src/services/cpanel.js' || norm === 'src/services/qris-store.js') return null;

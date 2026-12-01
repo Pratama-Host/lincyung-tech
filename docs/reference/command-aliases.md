@@ -13,11 +13,11 @@
 ## Ringkasan
 
 - Berkas plugin: 570
-- Aksi logis: 762
-- Alias terdaftar: 2286
+- Aksi logis: 810
+- Alias terdaftar: 2430
 - Deklarasi dinamis yang berhasil diekstrak: 3
 - Berkas tanpa deklarasi command: 4
-- Implementation commit: 65a27a0233aece77df373ca37f4e4b31380efd9c
+- Implementation commit: ae7a30cfc4d6c78ee773e35842798c47d4af43eb
 
 ## Pemetaan lengkap
 
@@ -295,6 +295,14 @@
 | fun | src/bot/plugins/fun/terima.js | terima | main-terima | terima | fn-terima |
 | fun | src/bot/plugins/fun/tolak.js | tolak | tolak | main-tolak | fn-tolak |
 | game | src/bot/plugins/game/asahotak.js | asahotak | main-asahotak | asahotak | gm-asaotak |
+| game | src/bot/plugins/game/blackjack.js | bj | main-bj | bj | gm-bj |
+| game | src/bot/plugins/game/blackjack.js | bj-double | main-bj-double | bj-double | gm-bjduble |
+| game | src/bot/plugins/game/blackjack.js | bj-help | main-bj-help | bj-help | gm-bjhelp |
+| game | src/bot/plugins/game/blackjack.js | bj-hit | main-bj-hit | bj-hit | gm-bjhit |
+| game | src/bot/plugins/game/blackjack.js | bj-join | main-bj-join | bj-join | gm-bjjoin |
+| game | src/bot/plugins/game/blackjack.js | bj-stand | main-bj-stand | bj-stand | gm-bjstand |
+| game | src/bot/plugins/game/blackjack.js | bj-start | main-bj-start | bj-start | gm-bjstart |
+| game | src/bot/plugins/game/blackjack.js | bj-stop | main-bj-stop | bj-stop | gm-bjstop |
 | game | src/bot/plugins/game/blackjack.js | blackjack | main-blackjack | blackjack | gm-blakack |
 | game | src/bot/plugins/game/caklontong.js | caklontong | main-caklontong | caklontong | gm-caknong |
 | game | src/bot/plugins/game/dungeon.js | dungeon | main-dungeon | dungeon | gm-dungeon |
@@ -334,6 +342,9 @@
 | game | src/bot/plugins/game/tictactoe.js | tictactoe | main-tictactoe | tictactoe | gm-ticatoe |
 | game | src/bot/plugins/game/ulartangga.js | ulartangga | main-ulartangga | ulartangga | gm-ulaagga |
 | game | src/bot/plugins/game/werewolf-action.js | wwkill | main-wwkill | wwkill | gm-wwkill |
+| game | src/bot/plugins/game/werewolf-action.js | wwprotect | main-wwprotect | wwprotect | gm-wwpoect |
+| game | src/bot/plugins/game/werewolf-action.js | wwsee | main-wwsee | wwsee | gm-wwsee |
+| game | src/bot/plugins/game/werewolf-action.js | wwsorcerer | main-wwsorcerer | wwsorcerer | gm-wwscrer |
 | game | src/bot/plugins/game/werewolf.js | werewolf | main-werewolf | werewolf | gm-werwolf |
 | group | src/bot/plugins/group/absen.js | absen | kelolagrup-absen | absen | gr-absen |
 | group | src/bot/plugins/group/add.js | add | tambah | add | gr-add |
@@ -373,8 +384,28 @@
 | group | src/bot/plugins/group/hapusabsen.js | hapusabsen | hapusabsen | stopabsen | gr-hapasen |
 | group | src/bot/plugins/group/ht.js | ht | kelolagrup-ht | ht | gr-ht |
 | group | src/bot/plugins/group/intro.js | intro | kelolagrup-intro | intro | gr-intro |
+| group | src/bot/plugins/group/jagagrup.js | antibadword | kelolagrup-antibadword | antibadword | gr-antaord |
+| group | src/bot/plugins/group/jagagrup.js | antidocument | kelolagrup-antidocument | antidocument | gr-antcent |
+| group | src/bot/plugins/group/jagagrup.js | antihidetag | kelolagrup-antihidetag | antihidetag | gr-antitag |
+| group | src/bot/plugins/group/jagagrup.js | antijudol | kelolagrup-antijudol | antijudol | gr-antjdol |
 | group | src/bot/plugins/group/jagagrup.js | antilink | kelolagrup-antilink | antilink | gr-antlink |
+| group | src/bot/plugins/group/jagagrup.js | antilink2 | kelolagrup-antilink2 | antilink2 | gr-antlnk2 |
+| group | src/bot/plugins/group/jagagrup.js | antilinkall | kelolagrup-antilinkall | antilinkall | gr-antiall |
+| group | src/bot/plugins/group/jagagrup.js | antilinkwa | kelolagrup-antilinkwa | antilinkwa | gr-antikwa |
+| group | src/bot/plugins/group/jagagrup.js | antiphising | kelolagrup-antiphising | antiphising | gr-anthing |
+| group | src/bot/plugins/group/jagagrup.js | antispam | kelolagrup-antispam | antispam | gr-antspam |
+| group | src/bot/plugins/group/jagagrup.js | antisticker | kelolagrup-antisticker | antisticker | gr-anttker |
+| group | src/bot/plugins/group/jagagrup.js | antiswgc | kelolagrup-antiswgc | antiswgc | gr-antswgc |
+| group | src/bot/plugins/group/jagagrup.js | antiswgckick | kelolagrup-antiswgckick | antiswgckick | gr-antgick |
+| group | src/bot/plugins/group/jagagrup.js | antitagsw | kelolagrup-antitagsw | antitagsw | gr-anttgsw |
+| group | src/bot/plugins/group/jagagrup.js | antitagswkick | kelolagrup-antitagswkick | antitagswkick | cmd-antitagswkick-rptv |
+| group | src/bot/plugins/group/jagagrup.js | antitoxic | kelolagrup-antitoxic | antitoxic | gr-anttxic |
+| group | src/bot/plugins/group/jagagrup.js | antivirtex | kelolagrup-antivirtex | antivirtex | gr-antitex |
 | group | src/bot/plugins/group/jagagrup.js | jagagrup | kelolagrup-jagagrup | jagagrup | gr-jaggrup |
+| group | src/bot/plugins/group/jagagrup.js | left | kelolagrup-left | left | gr-left |
+| group | src/bot/plugins/group/jagagrup.js | levelupgrup | kelolagrup-levelupgrup | levelupgrup | gr-levurup |
+| group | src/bot/plugins/group/jagagrup.js | mutegrup | kelolagrup-mutegrup | mutegrup | gr-mutgrup |
+| group | src/bot/plugins/group/jagagrup.js | welcome | kelolagrup-welcome | welcome | gr-welcome |
 | group | src/bot/plugins/group/kick.js | kick | keluarkan | kick | gr-kick |
 | group | src/bot/plugins/group/linkgc.js | linkgc | kelolagrup-linkgc | linkgc | gr-linkgc |
 | group | src/bot/plugins/group/listadmin.js | listadmin | kelolagrup-listadmin | listadmin | gr-lisamin |
@@ -460,7 +491,9 @@
 | maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | nokia | buat-nokia | nokia | mk-nokia |
 | maker | src/bot/plugins/maker/elsyaa-makers.js | darkness | buat-darkness | darkness | mk-darness |
 | maker | src/bot/plugins/maker/elsyaa-makers.js | fakefbkomen | buat-fakefbkomen | fakefbkomen | mk-fakbmen |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | fakespotify | buat-fakespotify | fakespotify | mk-fakpify |
 | maker | src/bot/plugins/maker/elsyaa-makers.js | kalender | buat-kalender | kalender | mk-kalnder |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | mcard | buat-mcard | mcard | mk-mcard |
 | maker | src/bot/plugins/maker/elsyaa-makers.js | musiccard | buat-musiccard | musiccard | mk-muscard |
 | maker | src/bot/plugins/maker/elsyaa-makers.js | topixel | buat-topixel | topixel | mk-topixel |
 | maker | src/bot/plugins/maker/fakeff.js | fakeff | buat-fakeff | fakeff | mk-fakeff |
@@ -527,6 +560,9 @@
 | owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | unban | kelola-unban | unban | ow-unban |
 | owner | src/bot/plugins/owner/autobackup.js | autobackup | kelola-autobackup | autobackup | ow-autakup |
 | owner | src/bot/plugins/owner/autoread.js | autoread | kelola-autoread | autoread | ow-autread |
+| owner | src/bot/plugins/owner/autoread.js | autoreadsw | kelola-autoreadsw | autoreadsw | ow-autedsw |
+| owner | src/bot/plugins/owner/autoread.js | autotyping | kelola-autotyping | autotyping | ow-autying |
+| owner | src/bot/plugins/owner/autoread.js | readsw | kelola-readsw | readsw | ow-readsw |
 | owner | src/bot/plugins/owner/backup.js | backup | kelola-cadangkan | backup | ow-backup |
 | owner | src/bot/plugins/owner/cekapi.js | cekapi | cekapi | healthcheck | ow-cekapi |
 | owner | src/bot/plugins/owner/cekonoff.js | cekonoff | cekonoff | statusonoff | ow-ceknoff |
@@ -578,6 +614,9 @@
 | owner | src/bot/plugins/owner/setrestart.js | setrestart | setrestart | restart | ow-setsart |
 | owner | src/bot/plugins/owner/settimezone.js | settimezone | settimezone | timezone | ow-setmone |
 | owner | src/bot/plugins/owner/systemstatus.js | systemstatus | kelola-systemstatus | systemstatus | ow-sysstus |
+| owner | src/bot/plugins/owner/togglefitur.js | listoff | kelola-listoff | listoff | ow-listoff |
+| owner | src/bot/plugins/owner/togglefitur.js | offfitur | kelola-offfitur | offfitur | ow-offitur |
+| owner | src/bot/plugins/owner/togglefitur.js | onfitur | kelola-onfitur | onfitur | ow-onfitur |
 | owner | src/bot/plugins/owner/togglefitur.js | togglefitur | kelola-togglefitur | togglefitur | ow-togetur |
 | owner | src/bot/plugins/owner/updatesc.js | cekupdate | cekupdate | updatecek | ow-cekpate |
 | owner | src/bot/plugins/owner/updatesc.js | notifupdate | kelola-notifupdate | notifupdate | ow-notuate |
@@ -739,6 +778,15 @@
 | tools | src/bot/plugins/tools/elsyaa-tools.js | toptv | olah-toptv | toptv | tl-toptv |
 | tools | src/bot/plugins/tools/esmtocjs.js | esmtocjs | olah-esmtocjs | esmtocjs | tl-esmocjs |
 | tools | src/bot/plugins/tools/font-style.js | font1 | olah-font1 | font1 | tl-font1 |
+| tools | src/bot/plugins/tools/font-style.js | font10 | olah-font10 | font10 | tl-font10 |
+| tools | src/bot/plugins/tools/font-style.js | font2 | olah-font2 | font2 | tl-font2 |
+| tools | src/bot/plugins/tools/font-style.js | font3 | olah-font3 | font3 | tl-font3 |
+| tools | src/bot/plugins/tools/font-style.js | font4 | olah-font4 | font4 | tl-font4 |
+| tools | src/bot/plugins/tools/font-style.js | font5 | olah-font5 | font5 | tl-font5 |
+| tools | src/bot/plugins/tools/font-style.js | font6 | olah-font6 | font6 | tl-font6 |
+| tools | src/bot/plugins/tools/font-style.js | font7 | olah-font7 | font7 | tl-font7 |
+| tools | src/bot/plugins/tools/font-style.js | font8 | olah-font8 | font8 | tl-font8 |
+| tools | src/bot/plugins/tools/font-style.js | font9 | olah-font9 | font9 | tl-font9 |
 | tools | src/bot/plugins/tools/font.js | font | olah-huruf | font | tl-font |
 | tools | src/bot/plugins/tools/gempa.js | gempa | olah-gempa | gempa | tl-gempa |
 | tools | src/bot/plugins/tools/getsw.js | getsw | olah-getsw | getsw | tl-getsw |

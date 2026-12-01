@@ -4,7 +4,6 @@ module.exports = {
     name: 'warn',
     category: 'group',
     commands: ['warn', 'kelolagrup-warn', 'gr-warn'],
-    commandAliases: { 'kelolagrup-warn': 'warn', 'gr-warn': 'warn' },
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply, usedPrefix } = ctx;

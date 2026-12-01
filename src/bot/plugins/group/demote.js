@@ -4,7 +4,6 @@ module.exports = {
     name: 'demote',
     category: 'group',
     commands: ['demote', 'turunkan', 'gr-demote'],
-    commandAliases: { 'turunkan': 'demote', 'gr-demote': 'demote' },
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply } = ctx;

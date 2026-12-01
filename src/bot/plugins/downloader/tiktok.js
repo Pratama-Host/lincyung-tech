@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tiktok',
     category: 'downloader',
-    commands: ['tiktok', 'tt', 'ttdl', 'tiktokdl', 'tiktokmp3', 'ttmp3', 'tiktokaudio', 'dl-tiktok', 'unduh-tiktokmp3', 'dl-tikomp3'],
-    commandAliases: { 'dl-tiktok': 'tiktok', 'unduh-tiktokmp3': 'tiktokmp3', 'dl-tikomp3': 'tiktokmp3' },
+    commands: ['tiktok', 'tt', 'dl-tiktok', 'tiktokmp3', 'unduh-tiktokmp3', 'dl-tikomp3'],
 
     async execute(ctx) {
         const {

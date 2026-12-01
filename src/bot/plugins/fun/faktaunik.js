@@ -4,7 +4,6 @@ module.exports = {
     name: 'faktaunik',
     category: 'fun',
     commands: ['faktaunik', 'main-faktaunik', 'fn-fakanik'],
-    commandAliases: { 'main-faktaunik': 'faktaunik', 'fn-fakanik': 'faktaunik' },
 
     async execute(ctx) {
         const { Reply } = ctx;

@@ -2,7 +2,6 @@ module.exports = {
     name: 'grok',
     category: 'ai',
     commands: ['grok', 'info-grok', 'ai-grok'],
-    commandAliases: { 'info-grok': 'grok', 'ai-grok': 'grok' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

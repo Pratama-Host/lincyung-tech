@@ -3,8 +3,7 @@ const { handleSuitPvpCmd } = require('../../../services/games-extra');
 module.exports = {
     name: 'suitpvp',
     category: 'game',
-    commands: ['suitpvp', 'suit', 'janken', 'main-suitpvp', 'gm-suitpvp'],
-    commandAliases: { 'main-suitpvp': 'suitpvp', 'gm-suitpvp': 'suitpvp' },
+    commands: ['suitpvp', 'main-suitpvp', 'gm-suitpvp'],
 
     async execute(ctx) {
         const { Dinz, m, usedPrefix } = ctx;

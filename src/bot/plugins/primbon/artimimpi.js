@@ -1,8 +1,7 @@
 module.exports = {
     name: 'artimimpi',
     category: 'primbon',
-    commands: ['artimimpi', 'tafsirmimpi', 'ramal-artimimpi', 'pr-artmmpi'],
-    commandAliases: { 'ramal-artimimpi': 'artimimpi', 'pr-artmmpi': 'artimimpi' },
+    commands: ['artimimpi', 'ramal-artimimpi', 'pr-artmmpi'],
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit, primbon } = ctx;

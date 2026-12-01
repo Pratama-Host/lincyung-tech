@@ -4,8 +4,7 @@ const presenceSvc = require('../../../services/presence');
 module.exports = {
     name: 'cekonline',
     category: 'group',
-    commands: ['cekonline', 'listonline', 'online', 'gr-ceknine'],
-    commandAliases: { 'gr-ceknine': 'cekonline' },
+    commands: ['cekonline', 'listonline', 'gr-ceknine'],
 
     async execute(ctx) {
         const { Dinz, m, Reply } = ctx;

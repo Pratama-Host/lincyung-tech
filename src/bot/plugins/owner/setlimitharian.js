@@ -2,7 +2,6 @@ module.exports = {
     name: 'setlimitharian',
     category: 'owner',
     commands: ['setlimitharian', 'setlimitdefault', 'ow-settian'],
-    commandAliases: { 'ow-settian': 'setlimitharian' },
 
     async execute(ctx) {
         const { text, isCreator, Reply, setDefaultDailyLimit, getLimitConfig } = ctx;

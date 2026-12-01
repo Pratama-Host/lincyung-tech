@@ -4,7 +4,6 @@ module.exports = {
     name: 'cekabsen',
     category: 'group',
     commands: ['cekabsen', 'absencek', 'gr-cekbsen'],
-    commandAliases: { 'absencek': 'cekabsen', 'gr-cekbsen': 'cekabsen' },
 
     async execute(ctx) {
         const { m, body, Reply } = ctx;

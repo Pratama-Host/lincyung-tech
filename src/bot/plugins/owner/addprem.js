@@ -2,7 +2,6 @@ module.exports = {
     name: 'addprem',
     category: 'owner',
     commands: ['addprem', 'tambahprem', 'ow-addprem'],
-    commandAliases: { 'ow-addprem': 'addprem' },
 
     async execute(ctx) {
         const {

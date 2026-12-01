@@ -1,8 +1,7 @@
 module.exports = {
     name: 'iqc',
     category: 'maker',
-    commands: ['iqc', 'iphonequoted', 'qciphone', 'fakeiphone', 'buat-iqc', 'mk-iqc'],
-    commandAliases: { 'buat-iqc': 'iqc', 'mk-iqc': 'iqc' },
+    commands: ['iqc', 'buat-iqc', 'mk-iqc'],
 
     async execute(ctx) {
         const {

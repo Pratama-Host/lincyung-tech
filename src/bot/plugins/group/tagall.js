@@ -4,7 +4,6 @@ module.exports = {
     name: 'tagall',
     category: 'group',
     commands: ['tagall', 'kelolagrup-tagall', 'gr-tagall'],
-    commandAliases: { 'kelolagrup-tagall': 'tagall', 'gr-tagall': 'tagall' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, isCreator, Reply } = ctx;

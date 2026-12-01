@@ -2,7 +2,6 @@ module.exports = {
     name: 'addbadword',
     category: 'group',
     commands: ['addbadword', 'tambahbadword', 'gr-adddord'],
-    commandAliases: { 'tambahbadword': 'addbadword', 'gr-adddord': 'addbadword' },
 
     async execute(ctx) {
         const { text, isCreator, Reply, example, loadBadwords, saveBadwords } = ctx;

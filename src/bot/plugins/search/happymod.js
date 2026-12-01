@@ -2,7 +2,6 @@ module.exports = {
     name: 'happymod',
     category: 'search',
     commands: ['happymod', 'cari-happymod', 'sr-hapymod'],
-    commandAliases: { 'cari-happymod': 'happymod', 'sr-hapymod': 'happymod' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

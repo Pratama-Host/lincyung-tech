@@ -13,8 +13,7 @@ function describeItem(item, idx) {
 module.exports = {
     name: 'customreact',
     category: 'owner',
-    commands: ['customreact', 'creact', 'autoreactcmd', 'addreact', 'setreact', 'delreact', 'listreact', 'clearreact', 'reactcount', 'setreactcount', 'savereact', 'delreactsticker', 'listreactsticker', 'kelola-customreact', 'ow-cusmact', 'tambahreact', 'ow-addeact', 'aturreact', 'ow-seteact', 'hapusreact', 'ow-deleact', 'kelola-listreact', 'ow-lisract', 'kelola-clearreact', 'ow-cleract', 'kelola-reactcount', 'ow-reacunt', 'kelola-savereact', 'ow-savract', 'hapusreactsticker', 'ow-deltker', 'kelola-listreactsticker', 'ow-listker'],
-    commandAliases: { 'kelola-customreact': 'customreact', 'ow-cusmact': 'customreact', 'tambahreact': 'addreact', 'ow-addeact': 'addreact', 'aturreact': 'setreact', 'ow-seteact': 'setreact', 'hapusreact': 'delreact', 'ow-deleact': 'delreact', 'kelola-listreact': 'listreact', 'ow-lisract': 'listreact', 'kelola-clearreact': 'clearreact', 'ow-cleract': 'clearreact', 'kelola-reactcount': 'reactcount', 'ow-reacunt': 'reactcount', 'kelola-savereact': 'savereact', 'ow-savract': 'savereact', 'hapusreactsticker': 'delreactsticker', 'ow-deltker': 'delreactsticker', 'kelola-listreactsticker': 'listreactsticker', 'ow-listker': 'listreactsticker' },
+    commands: ['customreact', 'kelola-customreact', 'ow-cusmact', 'addreact', 'tambahreact', 'ow-addeact', 'setreact', 'aturreact', 'ow-seteact', 'delreact', 'hapusreact', 'ow-deleact', 'listreact', 'kelola-listreact', 'ow-lisract', 'clearreact', 'kelola-clearreact', 'ow-cleract', 'reactcount', 'kelola-reactcount', 'ow-reacunt', 'savereact', 'kelola-savereact', 'ow-savract', 'delreactsticker', 'hapusreactsticker', 'ow-deltker', 'listreactsticker', 'kelola-listreactsticker', 'ow-listker'],
 
     async execute(ctx) {
         const { Dinz, m, command, args, isCreator, Reply, usedPrefix } = ctx;

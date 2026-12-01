@@ -1,8 +1,7 @@
 module.exports = {
     name: 'githubstalk',
     category: 'stalk',
-    commands: ['githubstalk', 'stalkgithub', 'lacak-githubstalk', 'lk-gitbalk'],
-    commandAliases: { 'lacak-githubstalk': 'githubstalk', 'lk-gitbalk': 'githubstalk' },
+    commands: ['githubstalk', 'lacak-githubstalk', 'lk-gitbalk'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

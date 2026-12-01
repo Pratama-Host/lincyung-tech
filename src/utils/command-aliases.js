@@ -1,5 +1,12 @@
 'use strict';
 const COMMAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+// `commands` in every feature file holds exactly three names per logical action:
+//   1. the canonical command (the handler's own dispatch name),
+//   2. the Indonesian alias,
+//   3. a short abbreviation.
+// Names outside those three are not registered at all: the standardized layer replaces the old
+// authoring freedom (a handful of ad-hoc synonyms) with one canonical + two derived names.
+const NAMES_PER_ACTION = 3;
 const EXACT_ID = {
   cuaca:'cuaca',ringkas:'ringkas',terjemah:'terjemah',buka:'buka',tutup:'tutup',grup:'grup',weton:'weton',jodoh:'jodoh',apakah:'apakah',bisakah:'bisakah',haruskah:'haruskah',akankah:'akankah',menfess:'pesanrahasia',balasmenfess:'balaspesanrahasia',menfessku:'pesanrahasiaaku',cekmenfess:'cekpesanrahasia',tarikmenfess:'tarikpesanrahasia',tolakmenfess:'tolakpesanrahasia',blokmenfess:'blokirpesanrahasia',unblokmenfess:'bukablokirpesanrahasia',lapormenfess:'laporkanpesanrahasia',samaranmenfess:'anonimkanpesanrahasia',banmenfess:'larangpesanrahasia',apulsator:'pulsasi',blown:'pecah',chorus:'paduansuara',distortion:'distorsi',earrape:'audioekstrem',echo:'gema',fast:'cepat',fat:'suaraberat',flanger:'efekflanger',pitch:'tinggikanpitch',slow:'lambat',smooth:'halus',tremolo:'getaran',tupai:'tupai',allmenu:'semuamenu',weather:'cuaca',news:'berita',lyrics:'lirik',summarize:'ringkas',summary:'ringkas',
   download:'unduh',search:'cari',find:'cari',play:'putar',music:'musik',song:'lagu',sticker:'stiker',
@@ -30,12 +37,6 @@ const CATEGORY_VERB = {
   group:'kelolagrup',clan:'kelolaklan',channel:'kelolasaluran',menu:'menu',
   broadcast:'siarkan',am:'kelolaam',call:'panggil'
 };
-const CATEGORY_CODE = {
-  downloader:'und',search:'car',stalk:'lac',maker:'bua',owner:'own',setup:'atu',
-  inspector:'cek',primbon:'ram',richgame:'gam',game:'mai',fun:'fun',islami:'isl',
-  sticker:'stk',tools:'alt',extras:'inf',ephoto:'pho',audio:'aud',group:'grp',
-  clan:'cln',channel:'chn',menu:'men',broadcast:'brc',am:'am',call:'cal'
-};
 function normalize(value) {
   const s=String(value||'').trim().toLowerCase();
   return COMMAND_RE.test(s)?s:'';
@@ -55,19 +56,6 @@ function blockAfter(source,index) {
     else if(source[i]==='}'&&--depth===0)return source.slice(open+1,i);
   }
   return source.slice(open+1);
-}
-// Feature files declare their standardized aliases directly via `commandAliases: { alias: canonical }`.
-// This helper recovers that declaration so readers can tell a real command apart from an alias that
-// was written into the same `commands` array.
-function parseCommandAliases(source) {
-  const block=String(source||'').match(/\bcommandAliases\s*:\s*\{([\s\S]*?)\}/);
-  if(!block)return {};
-  const aliases={};
-  for(const pair of block[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g)){
-    const alias=normalize(pair[1]),canonical=normalize(pair[2]);
-    if(alias&&canonical)aliases[alias]=canonical;
-  }
-  return aliases;
 }
 function extractDeclaredCommands(source) {
   const code=String(source||'');
@@ -90,16 +78,6 @@ function extractDeclaredCommands(source) {
   }
   return {kind:'none',commands:[]};
 }
-// `commands` returns the plugin's own commands (aliases stripped out) so callers keep feeding only the
-// real command names to the planner; `aliases` exposes the file's declared alias -> canonical mapping.
-function extractCommandList(source) {
-  const declared=extractDeclaredCommands(source);
-  if(declared.kind==='none')return {kind:'none',commands:[],aliases:{}};
-  const aliases=parseCommandAliases(source);
-  const aliasKeys=new Set(Object.keys(aliases));
-  const commands=declared.commands.filter(command=>!aliasKeys.has(command));
-  return {...declared,commands,aliases,declaredCommands:declared.commands};
-}
 const IDENT='[A-Za-z_$][\\w$]*';
 // Remove comments and string/template literals so that occurrences of the word `command` inside
 // user-facing message strings cannot be mistaken for real dispatch on the invoked command name.
@@ -119,6 +97,8 @@ function stripLiterals(code) {
   }
   return out;
 }
+// Group the declared names of one plugin into logical actions: names that reach the same handler
+// become a single action (canonical + aliases); names that dispatch to different handlers stay apart.
 function commandGroups(source,commands) {
   const dynamicObject=String(source||'').match(/\bcommands\s*:\s*Object\.keys\(\s*([A-Za-z_$][\w$]*)\s*\)/);
   if(dynamicObject){
@@ -146,7 +126,14 @@ function commandGroups(source,commands) {
     const tokens=[...match[0].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
     for(const token of tokens)handled.add(token);
     const body=blockAfter(code,match.index+match[0].length);
-    const branchSpecific=tokens.some(token=>new RegExp('[=!]==?\\s*[\'"]'+token+'[\'"]').test(body));
+    // Names that share one `||` branch are only synonyms when the branch never tells them apart.
+    // A branch that re-checks a name (`=== 'x'`) or indexes a per-command map (`{ x: ... }[cmd]`,
+    // `MAP['x']`) treats each name as its own operation, so they must stay separate actions.
+    const differentiates=token=>{
+      const esc=token.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      return new RegExp('[=!]==?\\s*[\'"]'+esc+'[\'"]|(?:^|[\\s{,(])'+esc+'\\s*:|\\[\\s*[\'"]?'+esc+'[\'"]?\\s*\\]').test(body);
+    };
+    const branchSpecific=tokens.some(differentiates);
     if(tokens.length>1&&!branchSpecific)for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
   }
   const singlePattern=new RegExp(IDENT+'\\s*={2,3}\\s*([\'"])([a-z0-9_-]+)\\1','g');
@@ -211,6 +198,8 @@ function translatedPrimary(command,category) {
   const verb=CATEGORY_VERB[cat]||'info';
   return (verb+'-'+command).replace(/[^a-z0-9_-]/g,'').slice(0,64);
 }
+// When the canonical command already *is* the Indonesian word (e.g. `cuaca`), the translated primary
+// would equal the canonical and carry no information; fall back to a recognised synonym instead.
 function synonymFor(command,primary,category,originals) {
   if(primary!==command)return command;
   const existing=originals.find(v=>v!==command);
@@ -222,80 +211,112 @@ function synonymFor(command,primary,category,originals) {
   if(command.startsWith('list')&&command.length>4)return 'daftar'+command.slice(4);
   if(command.startsWith('menu')&&command.length>4)return command.slice(4)+'menu';
   const alternatives={cuaca:'weather',berita:'news',lirik:'lyrics',ringkas:'summary',unduh:'download',cari:'search',putar:'play',stiker:'sticker',grup:'group',saluran:'channel',bantuan:'help',hitung:'calc',daftar:'list',tambah:'add',hapus:'delete',atur:'configure',ambil:'get',buka:'open',tutup:'close',mulai:'start',pengingat:'reminder',ingatkan:'remind',lacak:'stalk',periksa:'inspect',kelola:'manage',buat:'create',unggah:'upload'};
-  if(alternatives[command])return alternatives[command];
-  return (CATEGORY_VERB[category]||'info')+'-'+command;
+  // The canonical already *is* the Indonesian word, so fall back to a category-verb alias so the
+  // action still ships a distinct Indonesian secondary name (deterministic, no hash suffix).
+  return alternatives[command]||((CATEGORY_VERB[String(category||'').toLowerCase()]||'info')+'-'+command);
+}
+function primaryAlias(command,category,originals) {
+  const translated=translatedPrimary(command,category);
+  if(translated&&translated!==command)return translated;
+  return synonymFor(command,translated,category,originals)||translated||command;
 }
 function shortHash(value) {
   let hash=2166136261;
   for(const ch of String(value)){hash^=ch.charCodeAt(0);hash=Math.imul(hash,16777619);}
   return (hash>>>0).toString(36).padStart(7,'0').slice(-4);
 }
-function abbreviationFor(primary,command,category,originals,fileName) {
+function abbreviationFor(command,category) {
   const codes={downloader:'dl',search:'sr',stalk:'lk',maker:'mk',owner:'ow',setup:'st',inspector:'in',primbon:'pr',richgame:'rg',game:'gm',fun:'fn',islami:'is',sticker:'sk',tools:'tl',extras:'ex',ephoto:'ep',audio:'au',group:'gr',clan:'cl',channel:'ch',menu:'mn',broadcast:'bc',am:'am',call:'ca'};
   const stem=String(command||'').replace(/[-_]/g,'').replace(/[^a-z0-9]/g,'');
   const middle=stem.length>6?stem[Math.floor(stem.length/2)]:'';
-  let short=stem.length<=6?stem:stem.slice(0,3)+middle+stem.slice(-3);
+  const short=stem.length<=6?stem:stem.slice(0,3)+middle+stem.slice(-3);
   return (codes[category]||String(category||'cm').slice(0,2))+'-'+short;
 }
-function aliasRejected(value,result,options,ownOriginals) {
-  if(!value)return true;
-  if(result.includes(value))return true;
-  if(options&&options.taken&&options.taken.has(value))return true;
-  // A generated alias must never be equal to another logical action's original command name,
-  // otherwise dispatching that real command would be hijacked by the standardized layer.
-  if(options&&options.reserved&&options.reserved.has(value)&&!(ownOriginals&&ownOriginals.has(value)))return true;
-  return false;
-}
-function uniqueTriple(primary,synonym,abbreviation,command,category,fileName,options) {
-  const ownOriginals=options&&options.ownOriginals;
-  const values=[primary,synonym,abbreviation].map(normalize),result=[];
-  const rejected=value=>aliasRejected(value,result,options,ownOriginals);
-  for(let i=0;i<3;i++){
+// Returns the exact three names of one logical action, with the canonical pinned first. The two
+// derived names are only replaced by a deterministic hash-suffixed fallback when they would collide
+// with an existing alias or with another action's canonical command (anti-shadow).
+function uniqueTriple(canonical,primary,abbreviation,fileName,options) {
+  const values=[normalize(canonical),normalize(primary),normalize(abbreviation)];
+  const result=[];
+  const rejected=value=>{
+    if(!value)return true;
+    if(result.includes(value))return true;
+    if(options&&options.taken&&options.taken.has(value))return true;
+    if(options&&options.reserved&&options.reserved.has(value))return true;
+    return false;
+  };
+  result.push(values[0]);
+  for(let i=1;i<NAMES_PER_ACTION;i++){
     let value=values[i];
     if(rejected(value)){
-      const suffix=shortHash(String(fileName||'')+'#'+command+'#'+i);
-      value=normalize((i===1?'info-':'cmd-')+String(command||'cmd').slice(0,42)+'-'+suffix);
+      const suffix=shortHash(String(fileName||'')+'#'+values[0]+'#'+i);
+      value=normalize((i===1?'info-':'cmd-')+String(values[0]||'cmd').slice(0,42)+'-'+suffix);
     }
-    let n=2,base=value||('cmd-'+String(command||'cmd'));
+    let n=2,base=value||('cmd-'+String(values[0]||'cmd'));
     while(rejected(value))value=normalize(String(base).slice(0,58)+n++);
     result.push(value);
   }
   return result;
 }
+// Derives the standardized `names` (canonical + alias + abbreviation) for each logical action of a
+// single plugin from its canonical command names. Used when authoring/regenerating the triples; the
+// runtime only reads the already-written triples back (see `chunkCommands`).
 function buildPluginAliasActions(fileName,category,source,commands,options) {
-  // Aliases handed out for earlier actions (in this file and, when a global plan supplies one, in
-  // previously processed files) must be visible to later actions or two logical actions could be
-  // assigned the same short alias. Seed a local set from the shared one and write back as we go.
   const sharedTaken=options&&options.taken instanceof Set?options.taken:null;
   const taken=new Set(sharedTaken||[]);
+  const cat=String(category||'').toLowerCase();
   return commandGroups(source,commands).map(originals=>{
-    const canonical=originals[0],cat=String(category||'').toLowerCase();
-    const primary=translatedPrimary(canonical,cat);
-    const synonym=synonymFor(canonical,primary,cat,originals);
-    const abbreviation=abbreviationFor(primary,canonical,cat,originals,fileName);
-    const actionOptions={...(options||{}),taken,ownOriginals:new Set(originals)};
-    const aliases=uniqueTriple(primary,synonym,abbreviation,canonical,cat,fileName,actionOptions);
-    for(const alias of aliases){taken.add(alias);if(sharedTaken)sharedTaken.add(alias);}
-    return {file:String(fileName||''),category:cat,canonical,originals,aliases};
+    const canonical=originals[0];
+    const primary=primaryAlias(canonical,cat,originals);
+    const abbreviation=abbreviationFor(canonical,cat);
+    const actionOptions={...(options||{}),taken};
+    const names=uniqueTriple(canonical,primary,abbreviation,fileName,actionOptions);
+    for(const name of names){taken.add(name);if(sharedTaken)sharedTaken.add(name);}
+    return {file:String(fileName||''),category:cat,canonical,originals,aliases:names.slice(1),names};
   });
 }
-// Global planner: knowledge of every original command name is required to guarantee that a
-// generated alias never shadows a real command and never collides with another action's alias.
+// Global planner: every action's canonical is known up front (phase 1) and becomes the reserved set,
+// so a derived alias can never collide with an alias already handed out nor shadow any canonical.
 function buildAliasPlan(entries) {
   const list=Array.isArray(entries)?entries:[];
+  const groupsByFile=new Map();
+  for(const entry of list)groupsByFile.set(entry.fileName,commandGroups(entry.source,entry.commands));
   const reserved=new Set();
-  for(const entry of list)for(const command of (entry&&entry.commands)||[]){const n=normalize(command);if(n)reserved.add(n);}
+  for(const groups of groupsByFile.values())for(const group of groups){const canonical=normalize(group[0]);if(canonical)reserved.add(canonical);}
   const taken=new Set();
   const plan=new Map();
   const ordered=[...list].sort((a,b)=>String(a.fileName).localeCompare(String(b.fileName)));
   for(const entry of ordered){
     const actions=buildPluginAliasActions(entry.fileName,entry.category,entry.source,entry.commands,{reserved,taken});
-    for(const action of actions)for(const alias of action.aliases)taken.add(alias);
+    for(const action of actions)for(const name of action.names)taken.add(name);
     plan.set(entry.fileName,actions);
   }
   return plan;
 }
-function expandCommands(actions) {
-  return [...new Set((Array.isArray(actions)?actions:[]).flatMap(action=>action.aliases||[]))];
+function expandNames(actions) {
+  return [...new Set((Array.isArray(actions)?actions:[]).flatMap(action=>action.names||[]))];
 }
-module.exports={normalize,parseCommandAliases,extractCommandList,commandGroups,buildPluginAliasActions,buildAliasPlan,expandCommands};
+// Runtime reader: a feature file's `commands` array is already the flat list of triples, in order.
+// Each consecutive group of three is one logical action: [canonical, alias, abbreviation].
+function chunkCommands(commands) {
+  const list=(Array.isArray(commands)?commands:[]).map(normalize).filter(Boolean);
+  const actions=[];
+  for(let i=0;i<list.length;i+=NAMES_PER_ACTION){
+    const names=list.slice(i,i+NAMES_PER_ACTION);
+    actions.push({canonical:names[0],aliases:names.slice(1),names});
+  }
+  return actions;
+}
+module.exports={
+  NAMES_PER_ACTION,
+  normalize,
+  extractDeclaredCommands,
+  commandGroups,
+  translatedPrimary,
+  abbreviationFor,
+  shortHash,
+  buildPluginAliasActions,
+  buildAliasPlan,
+  expandNames,
+  chunkCommands
+};

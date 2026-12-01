@@ -2,7 +2,6 @@ module.exports = {
     name: 'self',
     category: 'owner',
     commands: ['self', 'kelola-self', 'ow-self'],
-    commandAliases: { 'kelola-self': 'self', 'ow-self': 'self' },
 
     async execute(ctx) {
         const { Dinz, isCreator, Reply } = ctx;

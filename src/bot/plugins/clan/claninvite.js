@@ -4,7 +4,6 @@ module.exports = {
     name: 'claninvite',
     category: 'clan',
     commands: ['claninvite', 'kelolaklan-claninvite', 'cl-clanite'],
-    commandAliases: { 'kelolaklan-claninvite': 'claninvite', 'cl-clanite': 'claninvite' },
 
     async execute(ctx) {
         const { Dinz, m, Reply, botCtx, usedPrefix } = ctx;

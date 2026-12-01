@@ -3,8 +3,7 @@ const stickerly = require('../../../services/stickerly');
 module.exports = {
     name: 'stikerlydl',
     category: 'sticker',
-    commands: ['stikerlydl', 'stickerlydl', 'slydl', 'dlstikerly', 'buatstiker-stikerlydl', 'sk-stirydl'],
-    commandAliases: { 'buatstiker-stikerlydl': 'stikerlydl', 'sk-stirydl': 'stikerlydl' },
+    commands: ['stikerlydl', 'buatstiker-stikerlydl', 'sk-stirydl'],
 
     async execute(ctx) {
         const { Dinz, m, args, text, isCreator, Reply, example, checkLimit, addLimit, usedPrefix } = ctx;

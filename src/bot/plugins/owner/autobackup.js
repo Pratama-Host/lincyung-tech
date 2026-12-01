@@ -4,8 +4,7 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'autobackup',
     category: 'owner',
-    commands: ['autobackup', 'setbackup', 'setautobackup', 'kelola-autobackup', 'ow-autakup'],
-    commandAliases: { 'kelola-autobackup': 'autobackup', 'ow-autakup': 'autobackup' },
+    commands: ['autobackup', 'kelola-autobackup', 'ow-autakup'],
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, isMainOwner, Reply, moment, usedPrefix } = ctx;

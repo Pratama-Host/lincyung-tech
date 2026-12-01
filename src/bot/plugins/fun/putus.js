@@ -4,7 +4,6 @@ module.exports = {
     name: 'putus',
     category: 'fun',
     commands: ['putus', 'main-putus', 'fn-putus'],
-    commandAliases: { 'main-putus': 'putus', 'fn-putus': 'putus' },
 
     async execute(ctx) {
         const { Dinz, m, Reply, botCtx } = ctx;

@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tobotak',
     category: 'maker',
-    commands: ['tobotak', 'botak', 'buat-tobotak', 'mk-tobotak'],
-    commandAliases: { 'buat-tobotak': 'tobotak', 'mk-tobotak': 'tobotak' },
+    commands: ['tobotak', 'buat-tobotak', 'mk-tobotak'],
 
     async execute(ctx) {
         const {

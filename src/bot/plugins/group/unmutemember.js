@@ -4,7 +4,6 @@ module.exports = {
     name: 'unmutemember',
     category: 'group',
     commands: ['unmutemember', 'kelolagrup-unmutemember', 'gr-unmmber'],
-    commandAliases: { 'kelolagrup-unmutemember': 'unmutemember', 'gr-unmmber': 'unmutemember' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply } = ctx;

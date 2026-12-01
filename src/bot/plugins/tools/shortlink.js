@@ -1,8 +1,7 @@
 module.exports = {
     name: 'shortlink',
     category: 'tools',
-    commands: ['shortlink', 'shorturl', 'tinyurl', 'isgd', 'olah-shortlink', 'tl-shotink', 'olah-tinyurl', 'tl-tinyurl', 'olah-isgd', 'tl-isgd'],
-    commandAliases: { 'olah-shortlink': 'shortlink', 'tl-shotink': 'shortlink', 'olah-tinyurl': 'tinyurl', 'tl-tinyurl': 'tinyurl', 'olah-isgd': 'isgd', 'tl-isgd': 'isgd' },
+    commands: ['shortlink', 'olah-shortlink', 'tl-shotink', 'tinyurl', 'olah-tinyurl', 'tl-tinyurl', 'isgd', 'olah-isgd', 'tl-isgd'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

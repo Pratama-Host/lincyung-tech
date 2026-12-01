@@ -2,7 +2,6 @@ module.exports = {
     name: 'fakeff',
     category: 'maker',
     commands: ['fakeff', 'buat-fakeff', 'mk-fakeff'],
-    commandAliases: { 'buat-fakeff': 'fakeff', 'mk-fakeff': 'fakeff' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

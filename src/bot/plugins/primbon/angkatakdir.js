@@ -1,8 +1,7 @@
 module.exports = {
     name: 'angkatakdir',
     category: 'primbon',
-    commands: ['angkatakdir', 'lifenumber', 'nomortakdir', 'ramal-angkatakdir', 'pr-angtdir'],
-    commandAliases: { 'ramal-angkatakdir': 'angkatakdir', 'pr-angtdir': 'angkatakdir' },
+    commands: ['angkatakdir', 'ramal-angkatakdir', 'pr-angtdir'],
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit, primbon } = ctx;

@@ -1,8 +1,7 @@
 module.exports = {
     name: 'facebook',
     category: 'downloader',
-    commands: ['facebook', 'fb', 'fbdl', 'unduh-facebook', 'dl-facbook'],
-    commandAliases: { 'unduh-facebook': 'facebook', 'dl-facbook': 'facebook' },
+    commands: ['facebook', 'unduh-facebook', 'dl-facbook'],
 
     async execute(ctx) {
         const {

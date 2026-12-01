@@ -3,8 +3,7 @@ const youtubeGist = require('../../../services/youtube');
 module.exports = {
     name: 'ytmlirik',
     category: 'downloader',
-    commands: ['ytmlirik', 'ytmlyrics', 'unduh-ytmlirik', 'dl-ytmirik'],
-    commandAliases: { 'unduh-ytmlirik': 'ytmlirik', 'dl-ytmirik': 'ytmlirik' },
+    commands: ['ytmlirik', 'unduh-ytmlirik', 'dl-ytmirik'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example, checkLimit, addLimit } = ctx;

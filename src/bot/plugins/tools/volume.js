@@ -1,8 +1,7 @@
 module.exports = {
     name: 'volume',
     category: 'tools',
-    commands: ['volume', 'vol', 'volumeboost', 'boostvol', 'tl-volume'],
-    commandAliases: { 'tl-volume': 'volume' },
+    commands: ['volume', 'vol', 'tl-volume'],
 
     async execute(ctx) {
         const {

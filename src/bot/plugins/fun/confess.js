@@ -4,7 +4,6 @@ module.exports = {
     name: 'confess',
     category: 'fun',
     commands: ['confess', 'main-confess', 'fn-confess'],
-    commandAliases: { 'main-confess': 'confess', 'fn-confess': 'confess' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, botCtx, usedPrefix } = ctx;

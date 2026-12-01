@@ -4,7 +4,6 @@ module.exports = {
     name: 'hapusabsen',
     category: 'group',
     commands: ['hapusabsen', 'stopabsen', 'gr-hapasen'],
-    commandAliases: { 'gr-hapasen': 'hapusabsen' },
 
     async execute(ctx) {
         const { m, isCreator, Reply } = ctx;

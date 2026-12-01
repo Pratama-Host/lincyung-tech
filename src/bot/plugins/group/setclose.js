@@ -2,7 +2,6 @@ module.exports = {
     name: 'setclose',
     category: 'group',
     commands: ['setclose', 'settutup', 'gr-setlose'],
-    commandAliases: { 'gr-setlose': 'setclose' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply } = ctx;

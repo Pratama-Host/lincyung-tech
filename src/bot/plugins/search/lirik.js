@@ -2,7 +2,6 @@ module.exports = {
     name: 'lirik',
     category: 'search',
     commands: ['lirik', 'lyrics', 'sr-lirik'],
-    commandAliases: { 'sr-lirik': 'lirik' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

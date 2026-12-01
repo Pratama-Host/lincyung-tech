@@ -3,8 +3,7 @@ const { trimText, formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'bing',
     category: 'extras',
-    commands: ['bing', 'bingsearch', 'info-bing', 'ex-bing'],
-    commandAliases: { 'info-bing': 'bing', 'ex-bing': 'bing' },
+    commands: ['bing', 'info-bing', 'ex-bing'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, example } = ctx;

@@ -3,8 +3,7 @@ const { callEngine, youtubeService, formatCard, toMono, toSmallCaps, normalizeDi
 module.exports = {
     name: 'playcall',
     category: 'call',
-    commands: ['playcall', 'callmusic', 'vcplay', 'playvc', 'callgrup', 'callgroup', 'vcgrup', 'groupcall', 'panggil-playcall', 'ca-placall', 'panggil-vcplay', 'ca-vcplay'],
-    commandAliases: { 'panggil-playcall': 'playcall', 'ca-placall': 'playcall', 'panggil-vcplay': 'vcplay', 'ca-vcplay': 'vcplay' },
+    commands: ['playcall', 'panggil-playcall', 'ca-placall', 'vcplay', 'panggil-vcplay', 'ca-vcplay'],
 
     async execute(ctx) {
         const {

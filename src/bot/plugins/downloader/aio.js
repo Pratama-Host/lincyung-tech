@@ -1,8 +1,7 @@
 module.exports = {
     name: 'aio',
     category: 'downloader',
-    commands: ['aio', 'allinone', 'aiodl', 'unduh-aio', 'dl-aio'],
-    commandAliases: { 'unduh-aio': 'aio', 'dl-aio': 'aio' },
+    commands: ['aio', 'unduh-aio', 'dl-aio'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

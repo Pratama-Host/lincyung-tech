@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tahlil',
     category: 'islami',
-    commands: ['tahlil', 'doatahlil', 'baca-tahlil', 'is-tahlil'],
-    commandAliases: { 'baca-tahlil': 'tahlil', 'is-tahlil': 'tahlil' },
+    commands: ['tahlil', 'baca-tahlil', 'is-tahlil'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

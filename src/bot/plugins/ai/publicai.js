@@ -2,7 +2,6 @@ module.exports = {
     name: 'publicai',
     category: 'ai',
     commands: ['publicai', 'info-publicai', 'ai-pubicai'],
-    commandAliases: { 'info-publicai': 'publicai', 'ai-pubicai': 'publicai' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

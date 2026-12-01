@@ -1,8 +1,7 @@
 module.exports = {
     name: 'ssweb',
     category: 'tools',
-    commands: ['ssweb', 'screenshotweb', 'ss', 'olah-ssweb', 'tl-ssweb'],
-    commandAliases: { 'olah-ssweb': 'ssweb', 'tl-ssweb': 'ssweb' },
+    commands: ['ssweb', 'olah-ssweb', 'tl-ssweb'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

@@ -3,8 +3,7 @@ const { processAudioFilter } = require('./_helper');
 module.exports = {
     name: 'slowed',
     category: 'audio',
-    commands: ['slowed', 'slowreverb', 'reverb', 'olahaudio-slowed', 'au-slowed', 'olahaudio-reverb', 'au-reverb'],
-    commandAliases: { 'olahaudio-slowed': 'slowed', 'au-slowed': 'slowed', 'olahaudio-reverb': 'reverb', 'au-reverb': 'reverb' },
+    commands: ['slowed', 'olahaudio-slowed', 'au-slowed', 'reverb', 'olahaudio-reverb', 'au-reverb'],
 
     async execute(ctx) {
         const cmd = String(ctx.command || '').toLowerCase();

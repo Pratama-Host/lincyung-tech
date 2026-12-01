@@ -2,7 +2,6 @@ module.exports = {
     name: 'jpmto',
     category: 'broadcast',
     commands: ['jpmto', 'siarkan-jpmto', 'bc-jpmto'],
-    commandAliases: { 'siarkan-jpmto': 'jpmto', 'bc-jpmto': 'jpmto' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, mime, isCreator, Reply } = ctx;

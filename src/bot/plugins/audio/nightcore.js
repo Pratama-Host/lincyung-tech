@@ -3,8 +3,7 @@ const { processAudioFilter } = require('./_helper');
 module.exports = {
     name: 'nightcore',
     category: 'audio',
-    commands: ['nightcore', 'speedup', 'olahaudio-nightcore', 'au-nigtore'],
-    commandAliases: { 'olahaudio-nightcore': 'nightcore', 'au-nigtore': 'nightcore' },
+    commands: ['nightcore', 'olahaudio-nightcore', 'au-nigtore'],
 
     async execute(ctx) {
         const parsed = parseFloat(String(ctx.text || '').replace(',', '.'));

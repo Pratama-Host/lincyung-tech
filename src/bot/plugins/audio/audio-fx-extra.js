@@ -23,8 +23,7 @@ EXTRA_EFFECTS.smooth.filter = 'lowpass=f=3200,acompressor=threshold=-18dB:ratio=
 module.exports = {
     name: 'audio-fx-extra',
     category: 'audio',
-    commands: Object.keys(EXTRA_EFFECTS),
-    commandAliases: { 'gema': 'echo', 'au-echo': 'echo', 'audioekstrem': 'earrape', 'au-earrape': 'earrape', 'cepat': 'fast', 'au-fast': 'fast', 'lambat': 'slow', 'au-slow': 'slow', 'suaraberat': 'fat', 'au-fat': 'fat', 'pecah': 'blown', 'au-blown': 'blown', 'halus': 'smooth', 'au-smooth': 'smooth', 'olahaudio-tupai': 'tupai', 'au-tupai': 'tupai', 'tinggikanpitch': 'pitch', 'au-pitch': 'pitch', 'olahaudio-efekflanger': 'flanger', 'au-flanger': 'flanger', 'paduansuara': 'chorus', 'au-chorus': 'chorus', 'getaran': 'tremolo', 'au-tremolo': 'tremolo', 'distorsi': 'distortion', 'au-disrion': 'distortion', 'pulsasi': 'apulsator', 'au-apustor': 'apulsator' },
+    commands: ['echo', 'gema', 'au-echo', 'earrape', 'audioekstrem', 'au-earrape', 'fast', 'cepat', 'au-fast', 'slow', 'lambat', 'au-slow', 'fat', 'suaraberat', 'au-fat', 'blown', 'pecah', 'au-blown', 'smooth', 'halus', 'au-smooth', 'tupai', 'olahaudio-tupai', 'au-tupai', 'pitch', 'tinggikanpitch', 'au-pitch', 'flanger', 'olahaudio-efekflanger', 'au-flanger', 'chorus', 'paduansuara', 'au-chorus', 'tremolo', 'getaran', 'au-tremolo', 'distortion', 'distorsi', 'au-disrion', 'apulsator', 'pulsasi', 'au-apustor'],
 
     async execute(ctx) {
         const cmd = String(ctx.command || '').toLowerCase();

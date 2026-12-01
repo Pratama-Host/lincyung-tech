@@ -4,8 +4,7 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'amprem',
     category: 'am',
-    commands: ['amprem', 'amverify', 'kelolaam-amprem', 'am-amprem'],
-    commandAliases: { 'kelolaam-amprem': 'amprem', 'am-amprem': 'amprem' },
+    commands: ['amprem', 'kelolaam-amprem', 'am-amprem'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, isPrem, Reply, getSenderNumber, amRoles, usedPrefix } = ctx;

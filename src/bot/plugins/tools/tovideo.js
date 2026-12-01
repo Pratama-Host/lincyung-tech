@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tovideo',
     category: 'tools',
-    commands: ['tovideo', 'tovid', 'tomp4', 'olah-tovideo', 'tl-tovideo'],
-    commandAliases: { 'olah-tovideo': 'tovideo', 'tl-tovideo': 'tovideo' },
+    commands: ['tovideo', 'olah-tovideo', 'tl-tovideo'],
 
     async execute(ctx) {
         const {

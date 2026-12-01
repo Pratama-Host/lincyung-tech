@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tanggallahir',
     category: 'primbon',
-    commands: ['tanggallahir', 'karaktertanggal', 'ramal-tanggallahir', 'pr-tanlhir'],
-    commandAliases: { 'ramal-tanggallahir': 'tanggallahir', 'pr-tanlhir': 'tanggallahir' },
+    commands: ['tanggallahir', 'ramal-tanggallahir', 'pr-tanlhir'],
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, checkLimit, addLimit, primbon } = ctx;

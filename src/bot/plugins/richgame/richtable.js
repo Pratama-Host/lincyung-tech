@@ -3,8 +3,7 @@ const { formatCard, sendRichTable } = require('./_helper');
 module.exports = {
     name: 'richtable',
     category: 'richgame',
-    commands: ['richtable', 'tabelrich', 'main-richtable', 'rg-rictble'],
-    commandAliases: { 'main-richtable': 'richtable', 'rg-rictble': 'richtable' },
+    commands: ['richtable', 'main-richtable', 'rg-rictble'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, botCtx, usedPrefix } = ctx;

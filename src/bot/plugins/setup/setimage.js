@@ -10,8 +10,7 @@ const {
 module.exports = {
     name: 'setimage',
     category: 'setup',
-    commands: ['setimage', 'setglobalimage', 'setimg', 'st-setmage'],
-    commandAliases: { 'st-setmage': 'setimage' },
+    commands: ['setimage', 'setglobalimage', 'st-setmage'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

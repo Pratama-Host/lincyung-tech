@@ -37,8 +37,7 @@ function renderPlugin(plugin) {
 module.exports = {
     name: 'pluginhealth',
     category: 'owner',
-    commands: ['pluginhealth', 'featureaudit', 'fiturcheck', 'kelola-pluginhealth', 'ow-pluhlth'],
-    commandAliases: { 'kelola-pluginhealth': 'pluginhealth', 'ow-pluhlth': 'pluginhealth' },
+    commands: ['pluginhealth', 'kelola-pluginhealth', 'ow-pluhlth'],
 
     async execute(ctx) {
         const { Dinz, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;

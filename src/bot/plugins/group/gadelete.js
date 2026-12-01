@@ -1,8 +1,7 @@
 module.exports = {
     name: 'gadelete',
     category: 'group',
-    commands: ['gadelete', 'hapusgiveaway', 'giveawaydelete', 'kelolagrup-gadelete', 'gr-gadlete'],
-    commandAliases: { 'kelolagrup-gadelete': 'gadelete', 'gr-gadlete': 'gadelete' },
+    commands: ['gadelete', 'kelolagrup-gadelete', 'gr-gadlete'],
 
     async execute(ctx) {
         const { Dinz, m, command, args, isCreator, Reply, botCtx, usedPrefix } = ctx;

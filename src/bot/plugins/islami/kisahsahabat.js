@@ -1,8 +1,7 @@
 module.exports = {
     name: 'kisahsahabat',
     category: 'islami',
-    commands: ['kisahsahabat', 'sahabatnabi', 'baca-kisahsahabat', 'is-kisabat'],
-    commandAliases: { 'baca-kisahsahabat': 'kisahsahabat', 'is-kisabat': 'kisahsahabat' },
+    commands: ['kisahsahabat', 'baca-kisahsahabat', 'is-kisabat'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

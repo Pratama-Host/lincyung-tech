@@ -2,7 +2,6 @@ module.exports = {
     name: 'addlimit',
     category: 'owner',
     commands: ['addlimit', 'tambahlimit', 'ow-addimit'],
-    commandAliases: { 'tambahlimit': 'addlimit', 'ow-addimit': 'addlimit' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply, getTargetNumber, getSenderNumber, addBonusLimit } = ctx;

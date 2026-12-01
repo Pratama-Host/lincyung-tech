@@ -1,8 +1,7 @@
 module.exports = {
     name: 'menu-rich',
     category: 'menu',
-    commands: ['menu-rich', 'menurich', 'richgamemenu', 'mn-menrich'],
-    commandAliases: { 'mn-menrich': 'menu-rich' },
+    commands: ['menu-rich', 'menurich', 'mn-menrich'],
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, menureply, formatWithPrefix } = ctx;

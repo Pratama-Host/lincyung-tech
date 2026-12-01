@@ -4,7 +4,6 @@ module.exports = {
     name: 'promote',
     category: 'group',
     commands: ['promote', 'naikkan', 'gr-promote'],
-    commandAliases: { 'naikkan': 'promote', 'gr-promote': 'promote' },
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply } = ctx;

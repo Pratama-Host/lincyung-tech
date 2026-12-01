@@ -2,7 +2,6 @@ module.exports = {
     name: 'powerbrain',
     category: 'ai',
     commands: ['powerbrain', 'info-powerbrain', 'ai-powbain'],
-    commandAliases: { 'info-powerbrain': 'powerbrain', 'ai-powbain': 'powerbrain' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

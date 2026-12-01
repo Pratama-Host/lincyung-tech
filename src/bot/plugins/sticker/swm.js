@@ -3,8 +3,7 @@ const stickerAudio = require('../../../services/sticker-audio');
 module.exports = {
     name: 'swm',
     category: 'sticker',
-    commands: ['swm', 'wm', 'take', 'colong', 'buatstiker-swm', 'sk-swm'],
-    commandAliases: { 'buatstiker-swm': 'swm', 'sk-swm': 'swm' },
+    commands: ['swm', 'buatstiker-swm', 'sk-swm'],
 
     async execute(ctx) {
         const { Dinz, m, store, botCtx, command, text, quoted, mime, qmsg, isCreator, Reply, checkLimit, addLimit } = ctx;

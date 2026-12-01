@@ -1,8 +1,7 @@
 module.exports = {
     name: 'group',
     category: 'group',
-    commands: ['group', 'grup', 'kelolagrup-grup', 'gr-group'],
-    commandAliases: { 'kelolagrup-grup': 'group', 'gr-group': 'group' },
+    commands: ['group', 'kelolagrup-grup', 'gr-group'],
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply, example } = ctx;

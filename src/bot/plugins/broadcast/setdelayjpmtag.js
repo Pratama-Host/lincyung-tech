@@ -2,7 +2,6 @@ module.exports = {
     name: 'setdelayjpmtag',
     category: 'broadcast',
     commands: ['setdelayjpmtag', 'aturdelayjpmtag', 'bc-setytag'],
-    commandAliases: { 'aturdelayjpmtag': 'setdelayjpmtag', 'bc-setytag': 'setdelayjpmtag' },
 
     async execute(ctx) {
         const { text, isCreator, Reply, example } = ctx;

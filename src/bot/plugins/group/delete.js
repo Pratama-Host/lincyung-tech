@@ -1,8 +1,7 @@
 module.exports = {
     name: 'delete',
     category: 'group',
-    commands: ['delete', 'del', 'hapus', 'gr-delete'],
-    commandAliases: { 'hapus': 'delete', 'gr-delete': 'delete' },
+    commands: ['delete', 'hapus', 'gr-delete'],
 
     async execute(ctx) {
         const { Dinz, m, isCreator, Reply } = ctx;

@@ -4,7 +4,6 @@ module.exports = {
     name: 'tembak',
     category: 'fun',
     commands: ['tembak', 'main-tembak', 'fn-tembak'],
-    commandAliases: { 'main-tembak': 'tembak', 'fn-tembak': 'tembak' },
 
     async execute(ctx) {
         const { Dinz, m, body, Reply, botCtx, usedPrefix } = ctx;

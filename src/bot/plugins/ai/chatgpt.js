@@ -1,8 +1,7 @@
 module.exports = {
     name: 'chatgpt',
     category: 'ai',
-    commands: ['chatgpt', 'gpt', 'info-chatgpt', 'ai-chatgpt'],
-    commandAliases: { 'info-chatgpt': 'chatgpt', 'ai-chatgpt': 'chatgpt' },
+    commands: ['chatgpt', 'info-chatgpt', 'ai-chatgpt'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

@@ -3,8 +3,7 @@ const { toBoldSans, trimText, formatCard, loadScraper, getQuotedText } = require
 module.exports = {
     name: 'bingai',
     category: 'extras',
-    commands: ['bingai', 'askbing', 'info-bingai', 'ex-bingai'],
-    commandAliases: { 'info-bingai': 'bingai', 'ex-bingai': 'bingai' },
+    commands: ['bingai', 'info-bingai', 'ex-bingai'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, example } = ctx;

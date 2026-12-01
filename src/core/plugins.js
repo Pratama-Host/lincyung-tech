@@ -4,7 +4,7 @@ const vm = require('vm');
 const Module = require('module');
 const chalk = require('chalk');
 const { buildPluginRegistry } = require('../utils/plugin-registry');
-const { expandCommands, buildAliasPlan } = require('../utils/command-aliases');
+const { chunkCommands } = require('../utils/command-aliases');
 const { inspectPluginDefinition, validatePluginSet, shouldCommitPluginSnapshot } = require('../utils/plugin-inspector');
 
 const PLUGINS_DIR = path.join(__dirname, '..', 'bot', 'plugins');
@@ -142,7 +142,6 @@ function loadAllPlugins(silent = false) {
 
     const files = getPluginFiles();
     const nextPlugins = [];
-    const plannerInputs = [];
     const nextMap = new Map();
     const nextAliasMap = new Map();
     const nextResolveMap = new Map();
@@ -180,9 +179,8 @@ function loadAllPlugins(silent = false) {
                 folder: folderCat,
                 fileName: relName,
                 filePath,
-                commands: [],
-                aliasActions: [],
-                legacyCommands: analysis.commands || [],
+                commands: analysis.commands || [],
+                aliasActions: chunkCommands(analysis.commands),
                 commandSource: analysis.commandSource,
                 registrationStatus: analysis.registrationStatus,
                 features: analysis.features,
@@ -192,42 +190,27 @@ function loadAllPlugins(silent = false) {
                 execute: plugin.execute
             };
 
-            // The standardized aliases are derived later from one global plan (see below) so a
-            // generated alias can never collide with another action's alias nor shadow any plugin's
-            // original command name. Here we only collect the per-file inputs and keep the original
-            // command names as compatibility dispatch names (zero semantic drift).
-            plannerInputs.push({ fileName: relName, category: folderCat, source, commands: analysis.commands });
+            // Feature files already carry their standardized triples (canonical + Indonesian alias +
+            // abbreviation, three names per logical action). The loader therefore registers exactly
+            // what each file declares: every name is dispatchable, and each alias resolves back to
+            // its action's canonical command. Nothing is re-derived here — the file is the source of
+            // truth (`chunkCommands` only regroups the declared names into actions).
             nextPlugins.push(entry);
             categorySet.add(folderCat);
-            for (const command of analysis.commands) {
+            for (const command of entry.commands) {
                 nextCmdSet.add(command);
                 if (!nextMap.has(command)) nextMap.set(command, []);
                 nextMap.get(command).push(entry);
             }
+            for (const action of entry.aliasActions) {
+                for (const alias of action.aliases) {
+                    nextAliasMap.set(`${relName}:${alias}`, action.canonical);
+                    nextResolveMap.set(alias, action.canonical);
+                }
+            }
             for (const warning of analysis.warnings) warnings.push({ file: relName, warning });
         } catch (error) {
             loadErrors.push({ file: relName, error: error?.message || String(error) });
-        }
-    }
-
-    // Derive every standardized alias from a single global plan. Because the plan knows all original
-    // command names and every alias already handed out, each generated alias is guaranteed unique and
-    // can never shadow a real command of another action.
-    const aliasPlan = buildAliasPlan(plannerInputs);
-    for (const entry of nextPlugins) {
-        const actions = aliasPlan.get(entry.fileName) || [];
-        entry.aliasActions = actions;
-        entry.commands = expandCommands(actions);
-        for (const action of actions) {
-            for (const alias of action.aliases) {
-                nextAliasMap.set(`${entry.fileName}:${alias}`, action.canonical);
-                nextResolveMap.set(alias, action.canonical);
-                // Register the standardized alias as a dispatchable command that resolves to the
-                // action's canonical (original) command.
-                nextCmdSet.add(alias);
-                if (!nextMap.has(alias)) nextMap.set(alias, []);
-                nextMap.get(alias).push(entry);
-            }
         }
     }
 
@@ -314,7 +297,7 @@ function validatePluginCandidate(plugin, options = {}) {
         if (RESERVED_COMMANDS.has(command)) errors.push(`Command inti .${command} tidak boleh ditimpa plugin baru.`);
         const owners = loadedPlugins.filter((entry) => {
             if (String(entry.fileName || '').toLowerCase() === targetFile) return false;
-            const owned = [...(Array.isArray(entry.commands) ? entry.commands : []), ...(Array.isArray(entry.legacyCommands) ? entry.legacyCommands : [])];
+            const owned = Array.isArray(entry.commands) ? entry.commands : [];
             return owned.includes(command);
         });
         if (owners.length) errors.push(`Command .${command} sudah dimiliki ${owners.map((entry) => entry.fileName).join(', ')}.`);

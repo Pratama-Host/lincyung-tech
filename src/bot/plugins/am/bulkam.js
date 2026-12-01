@@ -3,8 +3,7 @@ const amEngine = require('../../../services/am-engine');
 module.exports = {
     name: 'bulkam',
     category: 'am',
-    commands: ['bulkam', 'bulk-am', 'kelolaam-bulkam', 'am-bulkam'],
-    commandAliases: { 'kelolaam-bulkam': 'bulkam', 'am-bulkam': 'bulkam' },
+    commands: ['bulkam', 'kelolaam-bulkam', 'am-bulkam'],
 
     async execute(ctx) {
         const { Dinz, m, command, args, isCreator, isPrem, Reply, getSenderNumber, amRoles, usedPrefix } = ctx;

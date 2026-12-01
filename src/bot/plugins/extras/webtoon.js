@@ -3,8 +3,7 @@ const { formatNumber, trimText, formatCard, loadScraper, fetchImageBufferSafe } 
 module.exports = {
     name: 'webtoon',
     category: 'extras',
-    commands: ['webtoon', 'wtsearch', 'info-webtoon', 'ex-webtoon'],
-    commandAliases: { 'info-webtoon': 'webtoon', 'ex-webtoon': 'webtoon' },
+    commands: ['webtoon', 'info-webtoon', 'ex-webtoon'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, quoted, Reply, example, usedPrefix } = ctx;

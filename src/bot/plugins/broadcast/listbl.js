@@ -2,7 +2,6 @@ module.exports = {
     name: 'listbl',
     category: 'broadcast',
     commands: ['listbl', 'siarkan-listbl', 'bc-listbl'],
-    commandAliases: { 'siarkan-listbl': 'listbl', 'bc-listbl': 'listbl' },
 
     async execute(ctx) {
         const { Dinz, isCreator, Reply } = ctx;

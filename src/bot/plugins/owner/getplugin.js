@@ -1,8 +1,7 @@
 module.exports = {
     name: 'getplugin',
     category: 'owner',
-    commands: ['getplugin', 'getfitur', 'getcase', 'kelola-getplugin', 'ow-getlgin'],
-    commandAliases: { 'kelola-getplugin': 'getplugin', 'ow-getlgin': 'getplugin' },
+    commands: ['getplugin', 'kelola-getplugin', 'ow-getlgin'],
 
     async execute(ctx) {
         const { Dinz, text, isCreator, isMainOwner, Reply, example, fs, path, pluginLoader } = ctx;

@@ -2,7 +2,6 @@ module.exports = {
     name: 'listbadword',
     category: 'group',
     commands: ['listbadword', 'kelolagrup-listbadword', 'gr-lisaord'],
-    commandAliases: { 'kelolagrup-listbadword': 'listbadword', 'gr-lisaord': 'listbadword' },
 
     async execute(ctx) {
         const { Reply, loadBadwords } = ctx;

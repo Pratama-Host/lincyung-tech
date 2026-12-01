@@ -1,8 +1,7 @@
 module.exports = {
     name: 'quran',
     category: 'islami',
-    commands: ['quran', 'alquran', 'baca-alquran', 'is-quran'],
-    commandAliases: { 'baca-alquran': 'quran', 'is-quran': 'quran' },
+    commands: ['quran', 'baca-alquran', 'is-quran'],
 
     async execute(ctx) {
         const {

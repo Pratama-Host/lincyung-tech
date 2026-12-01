@@ -1,8 +1,7 @@
 module.exports = {
     name: 'spotify',
     category: 'downloader',
-    commands: ['spotify', 'spotdl', 'spotifydl', 'dl-spotify'],
-    commandAliases: { 'dl-spotify': 'spotify' },
+    commands: ['spotify', 'spotdl', 'dl-spotify'],
 
     async execute(ctx) {
         const {

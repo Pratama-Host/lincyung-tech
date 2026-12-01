@@ -4,7 +4,6 @@ module.exports = {
     name: 'rate',
     category: 'fun',
     commands: ['rate', 'main-rate', 'fn-rate'],
-    commandAliases: { 'main-rate': 'rate', 'fn-rate': 'rate' },
 
     async execute(ctx) {
         const { text, Reply, usedPrefix } = ctx;

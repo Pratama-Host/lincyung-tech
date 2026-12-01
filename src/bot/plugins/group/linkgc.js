@@ -3,8 +3,7 @@ const { formatCard } = require('./_helper');
 module.exports = {
     name: 'linkgc',
     category: 'group',
-    commands: ['linkgc', 'linkgrup', 'kelolagrup-linkgc', 'gr-linkgc'],
-    commandAliases: { 'kelolagrup-linkgc': 'linkgc', 'gr-linkgc': 'linkgc' },
+    commands: ['linkgc', 'kelolagrup-linkgc', 'gr-linkgc'],
 
     async execute(ctx) {
         const { Dinz, m, Reply } = ctx;

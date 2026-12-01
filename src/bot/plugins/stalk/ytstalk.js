@@ -3,8 +3,7 @@ const yts = require('yt-search');
 module.exports = {
     name: 'ytstalk',
     category: 'stalk',
-    commands: ['ytstalk', 'stalkyt', 'youtubestalk', 'lacak-ytstalk', 'lk-ytstalk'],
-    commandAliases: { 'lacak-ytstalk': 'ytstalk', 'lk-ytstalk': 'ytstalk' },
+    commands: ['ytstalk', 'lacak-ytstalk', 'lk-ytstalk'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;

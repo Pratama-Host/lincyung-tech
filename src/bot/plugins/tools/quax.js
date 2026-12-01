@@ -3,8 +3,7 @@ const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
 module.exports = {
     name: 'quax',
     category: 'tools',
-    commands: ['qu', 'quax', 'olah-qu', 'tl-qu'],
-    commandAliases: { 'olah-qu': 'qu', 'tl-qu': 'qu' },
+    commands: ['qu', 'olah-qu', 'tl-qu'],
 
     async execute(ctx) {
         const {

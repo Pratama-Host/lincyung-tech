@@ -2,7 +2,6 @@ module.exports = {
     name: 'webpilot',
     category: 'ai',
     commands: ['webpilot', 'info-webpilot', 'ai-webilot'],
-    commandAliases: { 'info-webpilot': 'webpilot', 'ai-webilot': 'webpilot' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

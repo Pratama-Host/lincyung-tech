@@ -2,7 +2,6 @@ module.exports = {
     name: 'togif',
     category: 'tools',
     commands: ['togif', 'olah-togif', 'tl-togif'],
-    commandAliases: { 'olah-togif': 'togif', 'tl-togif': 'togif' },
 
     async execute(ctx) {
         const {

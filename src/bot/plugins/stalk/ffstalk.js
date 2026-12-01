@@ -1,8 +1,7 @@
 module.exports = {
     name: 'ffstalk',
     category: 'stalk',
-    commands: ['ffstalk', 'stalkff', 'lacak-ffstalk', 'lk-ffstalk'],
-    commandAliases: { 'lacak-ffstalk': 'ffstalk', 'lk-ffstalk': 'ffstalk' },
+    commands: ['ffstalk', 'lacak-ffstalk', 'lk-ffstalk'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

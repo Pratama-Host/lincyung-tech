@@ -4,8 +4,7 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'infotourney',
     category: 'tools',
-    commands: ['infotourney', 'tourney', 'mltourney', 'olah-infotourney', 'tl-infoney'],
-    commandAliases: { 'olah-infotourney': 'infotourney', 'tl-infoney': 'infotourney' },
+    commands: ['infotourney', 'olah-infotourney', 'tl-infoney'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, moment, axios } = ctx;

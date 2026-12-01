@@ -2,7 +2,6 @@ module.exports = {
     name: 'backup',
     category: 'owner',
     commands: ['backup', 'kelola-cadangkan', 'ow-backup'],
-    commandAliases: { 'kelola-cadangkan': 'backup', 'ow-backup': 'backup' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, quoted, isCreator, Reply, example, fs, path, exec } = ctx;

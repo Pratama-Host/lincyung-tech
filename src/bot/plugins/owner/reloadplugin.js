@@ -3,8 +3,7 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'reloadplugin',
     category: 'owner',
-    commands: ['reloadplugin', 'reloadfitur', 'reloadplugins', 'kelola-reloadplugin', 'ow-relpgin'],
-    commandAliases: { 'kelola-reloadplugin': 'reloadplugin', 'ow-relpgin': 'reloadplugin' },
+    commands: ['reloadplugin', 'kelola-reloadplugin', 'ow-relpgin'],
 
     async execute(ctx) {
         const { Dinz, m, isCreator, isMainOwner, Reply, pluginLoader } = ctx;

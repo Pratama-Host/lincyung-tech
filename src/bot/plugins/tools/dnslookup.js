@@ -4,8 +4,7 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'dnslookup',
     category: 'tools',
-    commands: ['dnslookup', 'lookup', 'olah-dnslookup', 'tl-dnsokup'],
-    commandAliases: { 'olah-dnslookup': 'dnslookup', 'tl-dnsokup': 'dnslookup' },
+    commands: ['dnslookup', 'olah-dnslookup', 'tl-dnsokup'],
 
     async execute(ctx) {
         const { Dinz, m, args, text, body, Reply, axios, usedPrefix } = ctx;

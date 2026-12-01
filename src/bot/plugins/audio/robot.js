@@ -3,8 +3,7 @@ const { processAudioFilter } = require('./_helper');
 module.exports = {
     name: 'robot',
     category: 'audio',
-    commands: ['robot', 'chipmunk', 'deepvoice', 'olahaudio-robot', 'au-robot', 'olahaudio-chipmunk', 'au-chimunk', 'olahaudio-deepvoice', 'au-deevice'],
-    commandAliases: { 'olahaudio-robot': 'robot', 'au-robot': 'robot', 'olahaudio-chipmunk': 'chipmunk', 'au-chimunk': 'chipmunk', 'olahaudio-deepvoice': 'deepvoice', 'au-deevice': 'deepvoice' },
+    commands: ['robot', 'olahaudio-robot', 'au-robot', 'chipmunk', 'olahaudio-chipmunk', 'au-chimunk', 'deepvoice', 'olahaudio-deepvoice', 'au-deevice'],
 
     async execute(ctx) {
         const cmd = String(ctx.command || '').toLowerCase();

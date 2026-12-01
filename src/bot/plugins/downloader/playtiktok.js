@@ -1,8 +1,7 @@
 module.exports = {
     name: 'playtiktok',
     category: 'downloader',
-    commands: ['playtiktok', 'tiktokplay', 'playtt', 'ttplay', 'ptv', 'ptvtiktok', 'tiktokptv', 'unduh-playtiktok', 'dl-plaitok', 'unduh-ptv', 'dl-ptv'],
-    commandAliases: { 'unduh-playtiktok': 'playtiktok', 'dl-plaitok': 'playtiktok', 'unduh-ptv': 'ptv', 'dl-ptv': 'ptv' },
+    commands: ['playtiktok', 'unduh-playtiktok', 'dl-plaitok', 'ptv', 'unduh-ptv', 'dl-ptv'],
 
     async execute(ctx) {
         const {

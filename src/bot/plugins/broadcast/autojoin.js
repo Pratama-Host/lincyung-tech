@@ -2,7 +2,6 @@ module.exports = {
     name: 'autojoin',
     category: 'broadcast',
     commands: ['autojoin', 'siarkan-autojoin', 'bc-autjoin'],
-    commandAliases: { 'siarkan-autojoin': 'autojoin', 'bc-autjoin': 'autojoin' },
 
     async execute(ctx) {
         const { args, isCreator, Reply, example } = ctx;

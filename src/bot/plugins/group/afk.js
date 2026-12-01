@@ -2,7 +2,6 @@ module.exports = {
     name: 'afk',
     category: 'group',
     commands: ['afk', 'kelolagrup-afk', 'gr-afk'],
-    commandAliases: { 'kelolagrup-afk': 'afk', 'gr-afk': 'afk' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, moment, checkLimit, addLimit, setAfk } = ctx;

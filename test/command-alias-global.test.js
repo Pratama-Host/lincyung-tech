@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { buildAliasPlan, extractCommandList } = require('../src/utils/command-aliases');
+const { extractDeclaredCommands, chunkCommands, NAMES_PER_ACTION } = require('../src/utils/command-aliases');
 
 const ROOT = path.resolve(__dirname, '..');
 const PLUGINS = path.join(ROOT, 'src', 'bot', 'plugins');
@@ -20,71 +20,69 @@ function walk(dir, out = []) {
     return out;
 }
 
-function collectActions() {
-    const entries = [];
-    for (const file of walk(PLUGINS)) {
+function readDeclarations() {
+    return walk(PLUGINS).map((file) => {
         const source = fs.readFileSync(file, 'utf8');
-        const decl = extractCommandList(source);
+        return {
+            rel: path.relative(PLUGINS, file).split(path.sep).join('/'),
+            source,
+            decl: extractDeclaredCommands(source)
+        };
+    });
+}
+
+// The feature files ARE the source of truth: the standardized triples are declared in `commands`
+// itself, so the tests read them back verbatim instead of re-deriving them from a planner.
+function collectActions() {
+    const actions = [];
+    for (const { rel, decl } of readDeclarations()) {
         if (decl.kind === 'none') continue;
-        // Mirror the runtime loader's `toRelativeName` (relative to the plugins dir) so the
-        // deterministic hash-suffix fallback alias matches the one that ships at runtime.
-        const rel = path.relative(PLUGINS, file).split(path.sep).join('/');
-        const category = rel.split('/')[0] || '';
-        entries.push({ fileName: rel, category, source, commands: decl.commands });
+        for (const action of chunkCommands(decl.commands)) actions.push({ file: rel, ...action });
     }
-    // The runtime loader derives aliases from one global plan; the tests must inspect that same plan.
-    return [...buildAliasPlan(entries).values()].flat();
+    return actions;
 }
 
 function actionKey(action) {
     return action.file + '#' + action.canonical;
 }
 
-test('every logical action exposes exactly three unique, well-formed aliases', () => {
+test('every feature file declares whole triples (a multiple of three names)', () => {
+    for (const { rel, decl } of readDeclarations()) {
+        if (decl.kind === 'none') continue;
+        assert.equal(decl.commands.length % NAMES_PER_ACTION, 0, `${rel} must declare whole ${NAMES_PER_ACTION}-name triples`);
+    }
+});
+
+test('no feature file keeps a legacy commandAliases block', () => {
+    for (const { rel, source } of readDeclarations()) {
+        assert.ok(!/\bcommandAliases\s*:/.test(source), `${rel} must not keep a legacy commandAliases block`);
+    }
+});
+
+test('every logical action declares exactly three unique, well-formed names', () => {
     const actions = collectActions();
     assert.ok(actions.length > 0, 'expected at least one logical action');
     for (const action of actions) {
-        assert.equal(action.aliases.length, 3, `action ${actionKey(action)} must expose three aliases`);
-        assert.equal(new Set(action.aliases).size, 3, `action ${actionKey(action)} aliases must be unique`);
-        for (const alias of action.aliases) {
-            assert.match(alias, /^[a-z0-9][a-z0-9_-]{0,63}$/, `alias ${alias} must be lowercase and space-free`);
+        assert.equal(action.names.length, NAMES_PER_ACTION, `action ${actionKey(action)} must declare three names`);
+        assert.equal(new Set(action.names).size, NAMES_PER_ACTION, `action ${actionKey(action)} names must be unique`);
+        assert.equal(action.names[0], action.canonical, `action ${actionKey(action)} must list the canonical first`);
+        for (const name of action.names) {
+            assert.match(name, /^[a-z0-9][a-z0-9_-]{0,63}$/, `name ${name} must be lowercase and space-free`);
         }
     }
 });
 
-test('generated aliases are globally unique across all logical actions', () => {
+test('registered names are globally unique across all logical actions', () => {
     const actions = collectActions();
     const owners = new Map();
     for (const action of actions) {
-        for (const alias of action.aliases) {
-            if (!owners.has(alias)) owners.set(alias, new Set());
-            owners.get(alias).add(actionKey(action));
+        for (const name of action.names) {
+            if (!owners.has(name)) owners.set(name, new Set());
+            owners.get(name).add(actionKey(action));
         }
     }
     const collisions = [...owners]
         .filter(([, set]) => set.size > 1)
-        .map(([alias, set]) => `${alias} -> ${[...set].join(', ')}`);
-    assert.deepEqual(collisions, [], 'aliases must not collide across logical actions');
-});
-
-test('no generated alias shadows another action original command', () => {
-    const actions = collectActions();
-    const originalOwners = new Map();
-    for (const action of actions) {
-        for (const original of action.originals || []) {
-            if (!originalOwners.has(original)) originalOwners.set(original, new Set());
-            originalOwners.get(original).add(actionKey(action));
-        }
-    }
-    const shadows = [];
-    for (const action of actions) {
-        const key = actionKey(action);
-        for (const alias of action.aliases) {
-            const owners = originalOwners.get(alias);
-            if (!owners) continue;
-            const foreign = [...owners].filter((owner) => owner !== key);
-            if (foreign.length) shadows.push(`${alias} (${key}) shadows original of ${foreign.join(', ')}`);
-        }
-    }
-    assert.deepEqual(shadows, [], 'aliases must not shadow a foreign action original');
+        .map(([name, set]) => `${name} -> ${[...set].join(', ')}`);
+    assert.deepEqual(collisions, [], 'a name must not be shared by two logical actions');
 });

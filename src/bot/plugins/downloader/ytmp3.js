@@ -5,8 +5,7 @@ const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
 module.exports = {
     name: 'ytmp3',
     category: 'downloader',
-    commands: ['ytmp3', 'ytaudio', 'unduh-ytmp3', 'dl-ytmp3'],
-    commandAliases: { 'unduh-ytmp3': 'ytmp3', 'dl-ytmp3': 'ytmp3' },
+    commands: ['ytmp3', 'unduh-ytmp3', 'dl-ytmp3'],
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

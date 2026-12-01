@@ -2,7 +2,6 @@ module.exports = {
     name: 'autojpmtag',
     category: 'broadcast',
     commands: ['autojpmtag', 'siarkan-autojpmtag', 'bc-autptag'],
-    commandAliases: { 'siarkan-autojpmtag': 'autojpmtag', 'bc-autptag': 'autojpmtag' },
 
     async execute(ctx) {
         const { Dinz, args, text, mime, qmsg, isCreator, Reply, example } = ctx;

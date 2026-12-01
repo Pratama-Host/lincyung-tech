@@ -1,8 +1,7 @@
 module.exports = {
     name: 'listplugin',
     category: 'owner',
-    commands: ['listplugin', 'listfitur', 'listcase', 'kelola-listplugin', 'ow-lislgin'],
-    commandAliases: { 'kelola-listplugin': 'listplugin', 'ow-lislgin': 'listplugin' },
+    commands: ['listplugin', 'kelola-listplugin', 'ow-lislgin'],
 
     async execute(ctx) {
         const { Dinz, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;

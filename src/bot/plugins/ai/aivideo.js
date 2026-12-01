@@ -1,8 +1,7 @@
 module.exports = {
     name: 'aivideo',
     category: 'ai',
-    commands: ['aivideo', 'videogen', 'info-aivideo', 'ai-aivideo'],
-    commandAliases: { 'info-aivideo': 'aivideo', 'ai-aivideo': 'aivideo' },
+    commands: ['aivideo', 'info-aivideo', 'ai-aivideo'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

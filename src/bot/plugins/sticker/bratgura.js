@@ -2,7 +2,6 @@ module.exports = {
     name: 'bratgura',
     category: 'sticker',
     commands: ['bratgura', 'buatstiker-bratgura', 'sk-bragura'],
-    commandAliases: { 'buatstiker-bratgura': 'bratgura', 'sk-bragura': 'bratgura' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example, renderBratGura, checkLimit, addLimit } = ctx;

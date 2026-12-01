@@ -3,8 +3,7 @@ const { formatDurationSec, formatCard, loadScraper, fetchImageBufferSafe } = req
 module.exports = {
     name: 'joox',
     category: 'extras',
-    commands: ['joox', 'jooxplay', 'info-joox', 'ex-joox'],
-    commandAliases: { 'info-joox': 'joox', 'ex-joox': 'joox' },
+    commands: ['joox', 'info-joox', 'ex-joox'],
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, Reply, example, usedPrefix } = ctx;

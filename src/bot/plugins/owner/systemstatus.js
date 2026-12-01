@@ -12,8 +12,7 @@ const formatBytes = (bytes) => {
 module.exports = {
     name: 'systemstatus',
     category: 'owner',
-    commands: ['systemstatus', 'statussistem', 'kelola-systemstatus', 'ow-sysstus'],
-    commandAliases: { 'kelola-systemstatus': 'systemstatus', 'ow-sysstus': 'systemstatus' },
+    commands: ['systemstatus', 'kelola-systemstatus', 'ow-sysstus'],
 
     async execute(ctx) {
         const { isCreator, Reply, pluginLoader } = ctx;

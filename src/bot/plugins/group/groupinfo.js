@@ -3,8 +3,7 @@ const { formatCard, cleanNum, getGroupObj } = require('./_helper');
 module.exports = {
     name: 'groupinfo',
     category: 'group',
-    commands: ['groupinfo', 'infogrup', 'kelolagrup-groupinfo', 'gr-gropnfo'],
-    commandAliases: { 'kelolagrup-groupinfo': 'groupinfo', 'gr-gropnfo': 'groupinfo' },
+    commands: ['groupinfo', 'kelolagrup-groupinfo', 'gr-gropnfo'],
 
     async execute(ctx) {
         const { Dinz, m, body, Reply, moment } = ctx;

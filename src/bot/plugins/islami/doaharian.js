@@ -2,7 +2,6 @@ module.exports = {
     name: 'doaharian',
     category: 'islami',
     commands: ['doaharian', 'doa', 'is-doaaian'],
-    commandAliases: { 'is-doaaian': 'doaharian' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

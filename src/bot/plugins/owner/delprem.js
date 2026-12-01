@@ -2,7 +2,6 @@ module.exports = {
     name: 'delprem',
     category: 'owner',
     commands: ['delprem', 'hapusprem', 'ow-delprem'],
-    commandAliases: { 'ow-delprem': 'delprem' },
 
     async execute(ctx) {
         const { m, command, text, isCreator, Reply, getTargetNumber, delPremiumUser } = ctx;

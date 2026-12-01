@@ -3,8 +3,7 @@ const { formatCard, formatNumber, MAX_MEMBERS, cleanNum, getUser, calcClanPower 
 module.exports = {
     name: 'claninfo',
     category: 'clan',
-    commands: ['claninfo', 'myclan', 'infoclan', 'kelolaklan-claninfo', 'cl-clainfo'],
-    commandAliases: { 'kelolaklan-claninfo': 'claninfo', 'cl-clainfo': 'claninfo' },
+    commands: ['claninfo', 'kelolaklan-claninfo', 'cl-clainfo'],
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, botCtx, usedPrefix } = ctx;

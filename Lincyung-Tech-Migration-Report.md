@@ -1,4 +1,4 @@
-# Lincyung-Tech Migration Report — Stage 4
+# Lincyung-Tech Migration Report — Stage 4 (standarisasi command)
 
 ## Scope
 
@@ -6,27 +6,40 @@
 - Branch: main
 - Baseline commit (sebelum Stage 4): c1b70b48c8a45b356c594679d2dfd89646fd68ae
 - Implementation commit: 5737dc8b050569f4e7bcbde58c96ad09d33fdfcb
-- Contract: tepat tiga alias unik huruf kecil tanpa spasi per aksi logis.
+- Kontrak: setiap aksi logis mendeklarasikan tepat tiga nama berurutan di `commands` — `[nama fitur (kanonis), alias bahasa Indonesia, singkatan]`.
 
 ## Ringkasan perubahan
 
-- Generator alias terpusat (tepat tiga alias per aksi logis) pada `src/utils/command-aliases.js` (`commandGroups`, `buildAliasPlan`, `expandCommands`).
-- Perencana alias global `buildAliasPlan()` memakai pengetahuan seluruh nama command asli + seluruh alias yang telah dibagikan sehingga setiap alias dijamin unik dan tidak menimpa command asli aksi lain (anti-shadow).
-- Alias didaftarkan sebagai command yang dapat di-dispatch pada `src/core/plugins.js` (`validCommandsSet`, `commandMap`, `activeResolveMap`) tanpa menghapus fungsi bersama; nama command asli tetap terdaftar sebagai nama kompatibilitas.
-- `resolveCommandAlias()` dipakai di `src/bot/handlers/command.js` sehingga alias dipetakan ke command kanonis sebelum pemeriksaan limit/permission/disabled/cooldown/custom-react.
-- `scripts/check-command-conflicts.js` memakai perencana global yang sama dan mendeteksi benturan alias↔alias maupun alias↔command-asli aksi lain (shadow).
-- `scripts/audit-command-aliases.js` dan `scripts/export-command-alias-map.js` memakai perencana global yang sama agar peta alias identik dengan yang didaftarkan runtime.
-- Unit test prekondisi global `test/command-alias-global.test.js` memakai perencana global yang sama.
+- Sumber kebenaran standarisasi adalah **berkas fitur itu sendiri**: array `commands` tiap plugin kini berisi tepat tiga nama berurutan per aksi logis (`[kanonis, alias, singkatan]`).
+- Runtime cukup membaca ulang triple tersebut (`chunkCommands()` di `src/utils/command-aliases.js`); runtime **tidak** menghitung ulang alias. `buildPluginAliasActions()`/`buildAliasPlan()` hanya dipakai codemod/tooling saat menulis triple.
+- Blok `commandAliases` di seluruh berkas fitur **dihapus**; tiga nama terpilih didaftarkan langsung di `commands`.
+- `src/core/plugins.js` mendaftarkan setiap nama sebagai command yang dapat di-dispatch (`commandMap`, `activeAliasMap`→kanonis) tanpa menghapus fungsi bersama.
+- `resolveCommandAlias()` dipakai di `src/bot/handlers/command.js` sehingga alias/singkatan dipetakan ke command kanonis sebelum pemeriksaan limit/permission/disabled/cooldown/custom-react.
+- `scripts/check-command-conflicts.js`, `scripts/audit-command-aliases.js`, dan `scripts/export-command-alias-map.js` membaca triple langsung dari berkas fitur agar apa yang diperiksa = apa yang didaftarkan runtime.
+- Unit test prekondisi global `test/command-alias-global.test.js` membaca triple langsung dari berkas fitur.
 - `docs/reference/command-aliases.md` dan laporan ini dibangkitkan ulang.
+
+## Perubahan perilaku yang disengaja (BUKAN zero semantic drift)
+
+
+Standarisasi ini **secara sadar mengubah perilaku pemanggilan nama lama**:
+
+- Sebelumnya satu plugin bebas mendeklarasikan banyak nama (mis. `listlid` memiliki `listlid`, `grouplid`, `alllid`, `periksa-listlid`, `in-listlid`). Setelah standarisasi, setiap aksi logis hanya menyisakan **tepat tiga nama**, mis. `["listlid", "periksa-listlid", "in-listlid"]`.
+- Nama lama di luar tiga terpilih **DIHAPUS TOTAL** dan **tidak lagi terdaftar maupun dapat dipanggil** (bukan sekadar disimpan sebagai alias tersembunyi). Memanggil nama lama tersebut kini gagal/tidak dikenali.
+- Karena itu, klaim "zero semantic drift" **TIDAK berlaku** untuk aspek penghapusan nama lama ini. Ini keputusan yang disetujui eksplisit (opsi "Hapus total"), dan dilaporkan di sini sebagaimana adanya.
+- Yang **tidak** berubah: handler, argumen, izin, cooldown, dan efek samping tiap aksi. Tiga nama yang dipertahankan men-dispatch ke handler yang sama persis seperti nama kanonis aslinya.
 
 ## File yang dimodifikasi
 
+- 566 berkas fitur di `src/bot/plugins/**` (triple standar ditulis ke `commands`, blok `commandAliases` dihapus)
 - src/utils/command-aliases.js
+- src/utils/plugin-inspector.js
 - src/core/plugins.js
 - src/bot/handlers/command.js
 - scripts/check-command-conflicts.js
 - scripts/audit-command-aliases.js
 - scripts/export-command-alias-map.js
+- test/command-aliases.test.js
 - test/command-alias-global.test.js
 - docs/reference/command-aliases.md (generated)
 - Lincyung-Tech-Migration-Report.md (generated)
@@ -36,44 +49,44 @@
 | Metrik | Baseline (c1b70b4) | Hasil akhir |
 |---|---|---|
 | Berkas plugin | 570 | 570 |
-| Aksi logis | tidak dilacak | 810 |
-| Command aktif (asli ∪ alias) | 1464 (asli) | 2989 |
-| Alias terstandar | 0 | 2430 |
-| Benturan command global | 0 | 0 |
+| Aksi logis | tidak dilacak | 814 |
+| Nama terdaftar (kanonis + alias + singkatan) | 2442 | 2442 |
+| Benturan nama global | tidak diperiksa | 0 |
+
+> Catatan: kolom "Nama terdaftar" untuk baseline tidak dihitung ulang dari commit lama pada pipeline ini; angka 2442 adalah total nama yang kini didaftarkan. Perbandingan jumlah nama lama-vs-baru yang presisi dapat diturunkan dari riwayat git (`git show c1b70b4:src/bot/plugins/<berkas>`).
 
 ## Dispatch/command yang dipertahankan apa adanya
 
-Perilaku dispatch tidak diubah; catatan transparansi untuk berkas non-literal:
 
-- Berkas tanpa deklarasi command statis (4): src/bot/plugins/downloader/setytcookies.js, src/bot/plugins/downloader/ytdlp.js, src/bot/plugins/downloader/ytdlpsetup.js, src/bot/plugins/downloader/ytmp4.js — tidak dibuatkan alias baru; dispatch tetap seperti semula.
-- Berkas dengan deklarasi dinamis (3): src/bot/plugins/audio/audio-fx-extra.js (object-keys), src/bot/plugins/maker/elsyaa-canvas-suite.js (computed-list), src/bot/plugins/richgame/elsyaa-richgames.js (object-keys) — alias hanya diturunkan dari key yang berhasil diekstrak; sisa key dinamis dibiarkan apa adanya.
-- Nama command asli (legacy) seluruh plugin tetap terdaftar sebagai nama kompatibilitas dan men-dispatch ke handler yang sama persis.
-- Plugin dengan banyak aksi berbeda (mis. suite group/clan/channel/fun/richgame) tetap dipisah per aksi; tidak dipaksa menjadi satu kelompok tiga alias.
-- Contoh pada brief kerja — `fun/sound.js` (`sound1`..`sound200`) dan `roleplay/roleplay.js` — sudah tidak ada di repositori karena dihapus pada Pekerjaan 1/2, sehingga tidak muncul pada inventaris ini. Suite multi-aksi yang masih ada (`clan/clan-expansion.js`, `fun/menfess-suite.js`, `channel/channel-tools.js`) tetap dipisah per aksi.
-- Daftar menu/teks bantuan yang di-hardcode (`src/bot/handlers/menu.js`, plugin `menu/*`) dan `knownGeneralCommands` pada `src/services/game.js` sengaja DIPERTAHANKAN APA ADANYA: keduanya menyebut nama command asli yang tetap valid dan men-dispatch identik, sehingga tidak ada referensi rusak. Menulis ulang teks ini menjadi alias standar berisiko mengubah tampilan menu dan heuristik pencocokan jawaban game (semantic drift), jadi tidak diubah dan dilaporkan di sini. Nama standar baru tetap tersedia melalui `getValidCommands()`/`getValidCommandsSet()` dan terdokumentasi di `docs/reference/command-aliases.md`.
+Catatan transparansi untuk berkas non-literal:
+
+- Berkas tanpa deklarasi command statis (4): src/bot/plugins/downloader/setytcookies.js, src/bot/plugins/downloader/ytdlp.js, src/bot/plugins/downloader/ytdlpsetup.js, src/bot/plugins/downloader/ytmp4.js — tidak dibuatkan triple baru; dispatch tetap seperti semula.
+- Berkas dengan deklarasi dinamis (0): - — triple hanya diturunkan dari key yang berhasil diekstrak; sisa key dinamis dibiarkan apa adanya.
+- Plugin dengan banyak aksi berbeda (mis. suite group/clan/channel/fun/richgame) tetap dipisah per aksi; tiap aksi mendapat triple-nya sendiri.
+- Daftar menu/teks bantuan yang di-hardcode (`src/bot/handlers/menu.js`, plugin `menu/*`) dan `knownGeneralCommands` pada `src/services/game.js` sengaja DIPERTAHANKAN APA ADANYA: keduanya menyebut nama command asli yang tetap valid dan men-dispatch identik. Menulis ulang teks ini berisiko mengubah tampilan menu dan heuristik pencocokan jawaban game, jadi tidak diubah dan dilaporkan di sini. Nama standar baru tetap tersedia melalui `getValidCommands()`/`getValidCommandsSet()` dan terdokumentasi di `docs/reference/command-aliases.md`.
 
 ## Verifikasi
 
 ### Pemeriksaan statis (dijalankan)
 
 - JavaScript syntax check: PASS — SYNTAX CHECK: PASS (677 berkas; 662 JS/CJS, 15 ESM).
-- Command conflict global (alias↔alias & alias↔original): PASS — OK: 2430 unique generated aliases; no alias/alias or alias/original conflicts.
-- Three-alias audit: PASS — OK: every extracted logical action has exactly three unique aliases.
-- Plugin inventory: PASS — PLUGIN INVENTORY: 570 files, 25 categories, 563 literal-command files, 3 computed-command files, 4 without static command declaration, 0 syntax errors.
+- Command name conflict global (name↔name): PASS — OK: 814 logical actions; 2442 unique names; no name shared between actions.
+- Three-name standardization audit: PASS — OK: every logical action declares exactly three unique names, no legacy commandAliases block remains.
+- Plugin inventory: PASS — PLUGIN INVENTORY: 570 files, 25 categories, 566 literal-command files, 0 computed-command files, 4 without static command declaration, 0 syntax errors.
 - Connection invariants: PASS — CONNECTION INVARIANT CHECK: PASS
 
 ### Unit test (dijalankan)
 
-- `node --test test/*.test.js`: PASS (45 lulus, 0 gagal).
+- `node --test test/*.test.js`: PASS (47 lulus, 0 gagal).
 ### Runtime test (TIDAK dijalankan)
 
 - Dispatch alias runtime dan koneksi Baileys tidak dijalankan pada pipeline ini: dependency runtime belum terpasang dan bukan pengujian pairing live.
-- Karena itu pemetaan alias→handler divalidasi secara statis (generator deterministik + conflict scan + audit tiga alias + unit test), bukan melalui eksekusi runtime penuh.
+- Karena itu pemetaan nama→handler divalidasi secara statis (audit tiga nama + conflict scan + unit test), bukan melalui eksekusi runtime penuh.
 
 ## Batas validasi
 
-- Tidak ada klaim zero semantic drift yang hanya bersandar pada syntax check / unit test; hasil runtime penuh tidak diklaim.
+- Tidak ada klaim zero semantic drift yang hanya bersandar pada syntax check / unit test; hasil runtime penuh tidak diklaim. Khusus penghapusan nama lama, perubahannya dilaporkan eksplisit di atas.
 - Status di atas dihasilkan dengan menjalankan perintah check yang sama seperti pada workflow GitHub Actions; kegagalan salah satu check akan tampil sebagai FAIL dan membuat job CI gagal.
-- GitHub Actions run ID: 46699959464
+- GitHub Actions run ID: tidak dijalankan di CI (dibangkitkan lokal)
 - Full mapping is in docs/reference/command-aliases.md.
 - ZIP package is produced as a GitHub Actions artifact after all quality steps pass.

@@ -3,8 +3,7 @@ const { formatCard, toMono, toBoldSans, toSmallCaps } = require('../../../utils/
 module.exports = {
     name: 'viewonce-spoiler',
     category: 'tools',
-    commands: ['viewonce', 'vo', 'lihatsekali', 'viewoncev2', 'vov2', 'viewoncev2ext', 'vov2ext', 'viewoncev2extension', 'blur', 'mediaspoiler', 'olah-viewonce', 'tl-vieonce', 'olah-viewoncev2', 'tl-vienev2', 'olah-viewoncev2ext', 'tl-viecext', 'olah-blur', 'tl-blur'],
-    commandAliases: { 'olah-viewonce': 'viewonce', 'tl-vieonce': 'viewonce', 'olah-viewoncev2': 'viewoncev2', 'tl-vienev2': 'viewoncev2', 'olah-viewoncev2ext': 'viewoncev2ext', 'tl-viecext': 'viewoncev2ext', 'olah-blur': 'blur', 'tl-blur': 'blur' },
+    commands: ['viewonce', 'olah-viewonce', 'tl-vieonce', 'viewoncev2', 'olah-viewoncev2', 'tl-vienev2', 'viewoncev2ext', 'olah-viewoncev2ext', 'tl-viecext', 'blur', 'olah-blur', 'tl-blur'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, qmsg, mime, isCreator, Reply, prefixMgr, usedPrefix, checkLimit, addLimit } = ctx;

@@ -4,7 +4,6 @@ module.exports = {
     name: 'resetwarn',
     category: 'group',
     commands: ['resetwarn', 'kelolagrup-resetwarn', 'gr-restarn'],
-    commandAliases: { 'kelolagrup-resetwarn': 'resetwarn', 'gr-restarn': 'resetwarn' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply } = ctx;

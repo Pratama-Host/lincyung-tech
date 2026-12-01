@@ -147,8 +147,7 @@ const COMMAND_LIST = [
 module.exports = {
     name: 'elsyaa-canvas-suite',
     category: 'maker',
-    commands: COMMAND_LIST,
-    commandAliases: { 'buat-ektp': 'ektp', 'mk-ektp': 'ektp', 'buat-fakedana': 'fakedana', 'mk-fakdana': 'fakedana', 'buat-fakebankjago': 'fakebankjago', 'mk-faknago': 'fakebankjago', 'buat-fakeatm': 'fakeatm', 'mk-fakeatm': 'fakeatm', 'buat-boardingpass': 'boardingpass', 'mk-boanass': 'boardingpass', 'buat-fakecall': 'fakecall', 'mk-fakcall': 'fakecall', 'buat-fakestory': 'fakestory', 'mk-faksory': 'fakestory', 'buat-faketweet': 'faketweet', 'mk-fakteet': 'faketweet', 'buat-fakesertifikat': 'fakesertifikat', 'mk-faktkat': 'fakesertifikat', 'buat-iqcpink': 'iqcpink', 'mk-iqcpink': 'iqcpink', 'mk-buautes': 'buatquotes', 'buat-codesnap': 'codesnap', 'mk-codsnap': 'codesnap', 'buat-kwitansi': 'kwitansi', 'mk-kwiansi': 'kwitansi', 'buat-nokia': 'nokia', 'mk-nokia': 'nokia' },
+    commands: ['ektp', 'buat-ektp', 'mk-ektp', 'fakedana', 'buat-fakedana', 'mk-fakdana', 'fakebankjago', 'buat-fakebankjago', 'mk-faknago', 'fakeatm', 'buat-fakeatm', 'mk-fakeatm', 'boardingpass', 'buat-boardingpass', 'mk-boanass', 'fakecall', 'buat-fakecall', 'mk-fakcall', 'fakestory', 'buat-fakestory', 'mk-faksory', 'faketweet', 'buat-faketweet', 'mk-fakteet', 'fakesertifikat', 'buat-fakesertifikat', 'mk-faktkat', 'iqcpink', 'buat-iqcpink', 'mk-iqcpink', 'iqcmerah', 'buat-iqcmerah', 'mk-iqcerah', 'iqcwindows', 'buat-iqcwindows', 'mk-iqcnows', 'buatquotes', 'buat-buatquotes', 'mk-buautes', 'commentquote', 'buat-commentquote', 'mk-comtote', 'codesnap', 'buat-codesnap', 'mk-codsnap', 'kwitansi', 'buat-kwitansi', 'mk-kwiansi', 'nokia', 'buat-nokia', 'mk-nokia', 'pakustad', 'buat-pakustad', 'mk-pakstad'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, usedPrefix, checkLimit, addLimit } = ctx;

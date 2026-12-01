@@ -2,7 +2,6 @@ module.exports = {
     name: 'cekganteng',
     category: 'fun',
     commands: ['cekganteng', 'gantengcek', 'fn-cekneng'],
-    commandAliases: { 'fn-cekneng': 'cekganteng' },
 
     async execute(ctx) {
         const { m, text, isCreator, Reply, checkLimit, addLimit } = ctx;

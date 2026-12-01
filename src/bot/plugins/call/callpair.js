@@ -3,8 +3,7 @@ const { callEngine, formatCard, toMono, toBoldSans, normalizeDigits } = require(
 module.exports = {
     name: 'callpair',
     category: 'call',
-    commands: ['callpair', 'paircall', 'panggil-callpair', 'ca-calpair'],
-    commandAliases: { 'panggil-callpair': 'callpair', 'ca-calpair': 'callpair' },
+    commands: ['callpair', 'panggil-callpair', 'ca-calpair'],
 
     async execute(ctx) {
         const { Dinz, m, args, text, body, isCreator, Reply, example, prefixMgr, usedPrefix } = ctx;

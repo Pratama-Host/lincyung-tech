@@ -3,8 +3,7 @@ const { callEngine, formatCard, toMono, toSmallCaps } = require('./_helper');
 module.exports = {
     name: 'callsetup',
     category: 'call',
-    commands: ['callsetup', 'buildcaller', 'panggil-callsetup', 'ca-calstup'],
-    commandAliases: { 'panggil-callsetup': 'callsetup', 'ca-calstup': 'callsetup' },
+    commands: ['callsetup', 'panggil-callsetup', 'ca-calstup'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, prefixMgr, usedPrefix } = ctx;

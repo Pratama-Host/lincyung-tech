@@ -3,8 +3,7 @@ const { os, sendRichTable, formatBytes, formatUptime } = require('./_helper');
 module.exports = {
     name: 'richstats',
     category: 'richgame',
-    commands: ['richstats', 'stats', 'botstats', 'stat', 'main-richstats', 'rg-ricsats'],
-    commandAliases: { 'main-richstats': 'richstats', 'rg-ricsats': 'richstats' },
+    commands: ['richstats', 'main-richstats', 'rg-ricsats'],
 
     async execute(ctx) {
         const { Dinz, m, text, validCommandsList, moment, botCtx } = ctx;

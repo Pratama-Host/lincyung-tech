@@ -1,8 +1,7 @@
 module.exports = {
     name: 'emojigif',
     category: 'sticker',
-    commands: ['emojigif', 'emojitogif', 'egif', 'buatstiker-emojigif', 'sk-emoigif'],
-    commandAliases: { 'buatstiker-emojigif': 'emojigif', 'sk-emoigif': 'emojigif' },
+    commands: ['emojigif', 'buatstiker-emojigif', 'sk-emoigif'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

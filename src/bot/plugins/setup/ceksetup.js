@@ -3,8 +3,7 @@ const { formatCard, toMono, requireMainSetupAccess } = require('./_helper');
 module.exports = {
     name: 'ceksetup',
     category: 'setup',
-    commands: ['ceksetup', 'infobot', 'setuplist', 'cekconfig', 'st-ceketup'],
-    commandAliases: { 'st-ceketup': 'ceksetup' },
+    commands: ['ceksetup', 'infobot', 'st-ceketup'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

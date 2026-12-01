@@ -2,7 +2,6 @@ module.exports = {
     name: 'bltoggle',
     category: 'broadcast',
     commands: ['bltoggle', 'siarkan-bltoggle', 'bc-bltggle'],
-    commandAliases: { 'siarkan-bltoggle': 'bltoggle', 'bc-bltggle': 'bltoggle' },
 
     async execute(ctx) {
         const { Dinz, args, isCreator, Reply } = ctx;

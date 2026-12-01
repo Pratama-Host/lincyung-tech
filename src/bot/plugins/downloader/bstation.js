@@ -1,8 +1,7 @@
 module.exports = {
     name: 'bstation',
     category: 'downloader',
-    commands: ['bstation', 'bilibili', 'unduh-bstation', 'dl-bsttion'],
-    commandAliases: { 'unduh-bstation': 'bstation', 'dl-bsttion': 'bstation' },
+    commands: ['bstation', 'unduh-bstation', 'dl-bsttion'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

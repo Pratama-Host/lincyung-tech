@@ -4,7 +4,6 @@ module.exports = {
     name: 'siapa',
     category: 'fun',
     commands: ['siapa', 'main-siapa', 'fn-siapa'],
-    commandAliases: { 'main-siapa': 'siapa', 'fn-siapa': 'siapa' },
 
     async execute(ctx) {
         const { m, text, Reply } = ctx;

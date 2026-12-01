@@ -3,8 +3,7 @@ const { callEngine } = require('./_helper');
 module.exports = {
     name: 'clearqueue',
     category: 'call',
-    commands: ['clearqueue', 'hapusantrean', 'clearcallqueue', 'panggil-clearqueue', 'ca-cleqeue'],
-    commandAliases: { 'panggil-clearqueue': 'clearqueue', 'ca-cleqeue': 'clearqueue' },
+    commands: ['clearqueue', 'panggil-clearqueue', 'ca-cleqeue'],
 
     async execute(ctx) {
         const { Reply } = ctx;

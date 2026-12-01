@@ -3,8 +3,7 @@ const { trimText, formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'vtubernews',
     category: 'extras',
-    commands: ['vtubernews', 'beritavtuber', 'info-vtubernews', 'ex-vturews'],
-    commandAliases: { 'info-vtubernews': 'vtubernews', 'ex-vturews': 'vtubernews' },
+    commands: ['vtubernews', 'info-vtubernews', 'ex-vturews'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply } = ctx;

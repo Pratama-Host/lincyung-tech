@@ -1,8 +1,7 @@
 module.exports = {
     name: 'murottal',
     category: 'islami',
-    commands: ['murottal', 'murrotal', 'audioquran', 'baca-murottal', 'is-murttal'],
-    commandAliases: { 'baca-murottal': 'murottal', 'is-murttal': 'murottal' },
+    commands: ['murottal', 'baca-murottal', 'is-murttal'],
 
     async execute(ctx) {
         const {

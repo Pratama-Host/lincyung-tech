@@ -3,8 +3,7 @@ const { trimText, formatCard, loadScraper, getQuotedText } = require('./_helper'
 module.exports = {
     name: 'deepchat',
     category: 'extras',
-    commands: ['deepchat', 'dchat', 'info-deepchat', 'ex-deechat'],
-    commandAliases: { 'info-deepchat': 'deepchat', 'ex-deechat': 'deepchat' },
+    commands: ['deepchat', 'info-deepchat', 'ex-deechat'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, example } = ctx;

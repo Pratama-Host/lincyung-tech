@@ -2,7 +2,6 @@ module.exports = {
     name: 'hyperai',
     category: 'ai',
     commands: ['hyperai', 'info-hyperai', 'ai-hyperai'],
-    commandAliases: { 'info-hyperai': 'hyperai', 'ai-hyperai': 'hyperai' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

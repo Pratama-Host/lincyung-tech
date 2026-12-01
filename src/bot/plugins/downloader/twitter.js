@@ -1,8 +1,7 @@
 module.exports = {
     name: 'twitter',
     category: 'downloader',
-    commands: ['twitter', 'twdl', 'x', 'xdl', 'dl-twitter'],
-    commandAliases: { 'dl-twitter': 'twitter' },
+    commands: ['twitter', 'twdl', 'dl-twitter'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

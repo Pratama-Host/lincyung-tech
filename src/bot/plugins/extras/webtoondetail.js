@@ -3,8 +3,7 @@ const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_
 module.exports = {
     name: 'webtoondetail',
     category: 'extras',
-    commands: ['webtoondetail', 'wtdetail', 'info-webtoondetail', 'ex-webnail'],
-    commandAliases: { 'info-webtoondetail': 'webtoondetail', 'ex-webnail': 'webtoondetail' },
+    commands: ['webtoondetail', 'info-webtoondetail', 'ex-webnail'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, quoted, Reply, example } = ctx;

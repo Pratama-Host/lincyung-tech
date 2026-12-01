@@ -1,8 +1,7 @@
 module.exports = {
     name: 'autoread',
     category: 'owner',
-    commands: ['autoread', 'autotyping', 'readsw', 'autoreadsw', 'kelola-autoread', 'ow-autread', 'kelola-autotyping', 'ow-autying', 'kelola-readsw', 'ow-readsw', 'kelola-autoreadsw', 'ow-autedsw'],
-    commandAliases: { 'kelola-autoread': 'autoread', 'ow-autread': 'autoread', 'kelola-autotyping': 'autotyping', 'ow-autying': 'autotyping', 'kelola-readsw': 'readsw', 'ow-readsw': 'readsw', 'kelola-autoreadsw': 'autoreadsw', 'ow-autedsw': 'autoreadsw' },
+    commands: ['autoread', 'kelola-autoread', 'ow-autread', 'autotyping', 'kelola-autotyping', 'ow-autying', 'readsw', 'kelola-readsw', 'ow-readsw', 'autoreadsw', 'kelola-autoreadsw', 'ow-autedsw'],
 
     async execute(ctx) {
         const { command, args, isCreator, Reply, example, usedPrefix } = ctx;

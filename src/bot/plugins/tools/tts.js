@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tts',
     category: 'tools',
-    commands: ['tts', 'text2sound', 'texttospeech', 'gtts', 'olah-tts', 'tl-tts'],
-    commandAliases: { 'olah-tts': 'tts', 'tl-tts': 'tts' },
+    commands: ['tts', 'olah-tts', 'tl-tts'],
 
     async execute(ctx) {
         const {

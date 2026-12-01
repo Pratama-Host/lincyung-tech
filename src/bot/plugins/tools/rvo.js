@@ -3,8 +3,7 @@ const viewonceStore = require('../../../services/viewonce-store');
 module.exports = {
     name: 'rvo',
     category: 'tools',
-    commands: ['rvo', 'readviewonce', 'readvo', 'reveal', 'olah-rvo', 'tl-rvo'],
-    commandAliases: { 'olah-rvo': 'rvo', 'tl-rvo': 'rvo' },
+    commands: ['rvo', 'olah-rvo', 'tl-rvo'],
 
     async execute(ctx) {
         const { Dinz, m, store, command, isCreator, Reply, checkLimit, addLimit } = ctx;

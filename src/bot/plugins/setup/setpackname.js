@@ -3,8 +3,7 @@ const { formatCard, requireMainSetupAccess, updateSettingsScalar } = require('./
 module.exports = {
     name: 'setpackname',
     category: 'setup',
-    commands: ['setpackname', 'setpack', 'setwm', 'st-setcame'],
-    commandAliases: { 'st-setcame': 'setpackname' },
+    commands: ['setpackname', 'setpack', 'st-setcame'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

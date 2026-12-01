@@ -3,8 +3,7 @@ const { cleanNum } = require('./_helper');
 module.exports = {
     name: 'gajoin',
     category: 'group',
-    commands: ['gajoin', 'ikutgiveaway', 'joingiveaway', 'kelolagrup-gajoin', 'gr-gajoin'],
-    commandAliases: { 'kelolagrup-gajoin': 'gajoin', 'gr-gajoin': 'gajoin' },
+    commands: ['gajoin', 'kelolagrup-gajoin', 'gr-gajoin'],
 
     async execute(ctx) {
         const { Dinz, m, args, Reply, botCtx, usedPrefix } = ctx;

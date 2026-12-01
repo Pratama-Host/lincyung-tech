@@ -2,7 +2,6 @@ module.exports = {
     name: 'bananagen',
     category: 'maker',
     commands: ['bananagen', 'buat-bananagen', 'mk-banngen'],
-    commandAliases: { 'buat-bananagen': 'bananagen', 'mk-banngen': 'bananagen' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

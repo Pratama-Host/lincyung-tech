@@ -1,8 +1,7 @@
 module.exports = {
     name: 'fengshui',
     category: 'primbon',
-    commands: ['fengshui', 'energirumah', 'ramal-fengshui', 'pr-fenshui'],
-    commandAliases: { 'ramal-fengshui': 'fengshui', 'pr-fenshui': 'fengshui' },
+    commands: ['fengshui', 'ramal-fengshui', 'pr-fenshui'],
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, checkLimit, addLimit, primbon } = ctx;

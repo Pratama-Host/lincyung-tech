@@ -3,8 +3,7 @@ const { formatCard, formatNumber, cleanNum, getGroupObj } = require('./_helper')
 module.exports = {
     name: 'topchat',
     category: 'group',
-    commands: ['topchat', 'chatstats', 'totalchat', 'kelolagrup-topchat', 'gr-topchat'],
-    commandAliases: { 'kelolagrup-topchat': 'topchat', 'gr-topchat': 'topchat' },
+    commands: ['topchat', 'kelolagrup-topchat', 'gr-topchat'],
 
     async execute(ctx) {
         const { m, Reply } = ctx;

@@ -69,7 +69,6 @@ module.exports = {
     name: 'cek-radar-suite',
     category: 'fun',
     commands: [],
-    commandAliases: {},
 
     async execute(ctx) {
         const { Dinz, m, command, text, Reply, usedPrefix } = ctx;

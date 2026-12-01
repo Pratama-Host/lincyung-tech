@@ -2,7 +2,6 @@ module.exports = {
     name: 'stopjoin',
     category: 'broadcast',
     commands: ['stopjoin', 'siarkan-stopjoin', 'bc-stojoin'],
-    commandAliases: { 'siarkan-stopjoin': 'stopjoin', 'bc-stojoin': 'stopjoin' },
 
     async execute(ctx) {
         const { isCreator, Reply } = ctx;

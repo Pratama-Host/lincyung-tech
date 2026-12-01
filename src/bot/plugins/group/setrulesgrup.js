@@ -4,7 +4,6 @@ module.exports = {
     name: 'setrulesgrup',
     category: 'group',
     commands: ['setrulesgrup', 'setrulesgc', 'gr-seterup'],
-    commandAliases: { 'gr-seterup': 'setrulesgrup' },
 
     async execute(ctx) {
         const { m, text, isCreator, Reply, usedPrefix } = ctx;

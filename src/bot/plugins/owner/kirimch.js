@@ -93,8 +93,7 @@ async function sendAudioModePrompt({ Dinz, m, pfx, chInfo, botname, Reply }) {
 module.exports = {
     name: 'kirimch',
     category: 'owner',
-    commands: ['kirimch', 'sendch', 'postch', 'chsend', 'upch', 'fwdch', 'kelola-kirimch', 'ow-kirimch', 'kelola-fwdch', 'ow-fwdch'],
-    commandAliases: { 'kelola-kirimch': 'kirimch', 'ow-kirimch': 'kirimch', 'kelola-fwdch': 'fwdch', 'ow-fwdch': 'fwdch' },
+    commands: ['kirimch', 'kelola-kirimch', 'ow-kirimch', 'fwdch', 'kelola-fwdch', 'ow-fwdch'],
 
     async execute(ctx) {
         const { Dinz, m, command, args, text, quoted, mime, isCreator, Reply, usedPrefix, botCtx, getSenderNumber } = ctx;

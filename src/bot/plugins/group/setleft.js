@@ -2,7 +2,6 @@ module.exports = {
     name: 'setleft',
     category: 'group',
     commands: ['setleft', 'aturleft', 'gr-setleft'],
-    commandAliases: { 'aturleft': 'setleft', 'gr-setleft': 'setleft' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, uploadToCDN, moment, botCtx } = ctx;

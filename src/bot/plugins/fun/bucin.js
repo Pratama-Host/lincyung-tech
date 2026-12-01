@@ -4,7 +4,6 @@ module.exports = {
     name: 'bucin',
     category: 'fun',
     commands: ['bucin', 'main-bucin', 'fn-bucin'],
-    commandAliases: { 'main-bucin': 'bucin', 'fn-bucin': 'bucin' },
 
     async execute(ctx) {
         const { Reply } = ctx;

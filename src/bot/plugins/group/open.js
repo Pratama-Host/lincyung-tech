@@ -2,7 +2,6 @@ module.exports = {
     name: 'open',
     category: 'group',
     commands: ['open', 'buka', 'gr-open'],
-    commandAliases: { 'gr-open': 'open' },
 
     async execute(ctx) {
         const { Dinz, m, isCreator, Reply } = ctx;

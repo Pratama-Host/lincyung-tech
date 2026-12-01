@@ -1,8 +1,7 @@
 module.exports = {
     name: 'soundcloud',
     category: 'downloader',
-    commands: ['soundcloud', 'scplay', 'unduh-soundcloud', 'dl-soucoud'],
-    commandAliases: { 'unduh-soundcloud': 'soundcloud', 'dl-soucoud': 'soundcloud' },
+    commands: ['soundcloud', 'unduh-soundcloud', 'dl-soucoud'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

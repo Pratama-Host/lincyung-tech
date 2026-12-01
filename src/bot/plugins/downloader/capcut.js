@@ -1,8 +1,7 @@
 module.exports = {
     name: 'capcut',
     category: 'downloader',
-    commands: ['capcut', 'cc', 'capcutdl', 'unduh-capcut', 'dl-capcut'],
-    commandAliases: { 'unduh-capcut': 'capcut', 'dl-capcut': 'capcut' },
+    commands: ['capcut', 'unduh-capcut', 'dl-capcut'],
 
     async execute(ctx) {
         const {

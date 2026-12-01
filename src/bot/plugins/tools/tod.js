@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tod',
     category: 'tools',
-    commands: ['tod', 'truth', 'dare', 'olah-tod', 'tl-tod', 'olah-jujur', 'tl-truth', 'olah-tantangan', 'tl-dare'],
-    commandAliases: { 'olah-tod': 'tod', 'tl-tod': 'tod', 'olah-jujur': 'truth', 'tl-truth': 'truth', 'olah-tantangan': 'dare', 'tl-dare': 'dare' },
+    commands: ['tod', 'olah-tod', 'tl-tod', 'truth', 'olah-jujur', 'tl-truth', 'dare', 'olah-tantangan', 'tl-dare'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

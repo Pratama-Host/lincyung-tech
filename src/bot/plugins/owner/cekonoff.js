@@ -7,8 +7,7 @@ const customReactSvc = require('../../../services/custom-react');
 module.exports = {
     name: 'cekonoff',
     category: 'owner',
-    commands: ['cekonoff', 'statusonoff', 'cekon', 'cekoff', 'statusfitur', 'ceksetting', 'ow-ceknoff'],
-    commandAliases: { 'ow-ceknoff': 'cekonoff' },
+    commands: ['cekonoff', 'statusonoff', 'ow-ceknoff'],
 
     async execute(ctx) {
         const { Dinz, m, isCreator, Reply, botCtx, usedPrefix } = ctx;

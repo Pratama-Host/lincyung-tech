@@ -4,7 +4,6 @@ module.exports = {
     name: 'senja',
     category: 'fun',
     commands: ['senja', 'main-senja', 'fn-senja'],
-    commandAliases: { 'main-senja': 'senja', 'fn-senja': 'senja' },
 
     async execute(ctx) {
         const { Reply } = ctx;

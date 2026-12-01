@@ -2,7 +2,6 @@ module.exports = {
     name: 'pushkontak',
     category: 'broadcast',
     commands: ['pushkontak', 'siarkan-pushkontak', 'bc-pusotak'],
-    commandAliases: { 'siarkan-pushkontak': 'pushkontak', 'bc-pusotak': 'pushkontak' },
 
     async execute(ctx) {
         const { Dinz, text, quoted, mime, qmsg, isCreator, Reply, example } = ctx;

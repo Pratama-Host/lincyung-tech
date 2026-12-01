@@ -1,8 +1,7 @@
 module.exports = {
     name: 'simbolmimpi',
     category: 'primbon',
-    commands: ['simbolmimpi', 'kodealam', 'ramal-simbolmimpi', 'pr-simlmpi'],
-    commandAliases: { 'ramal-simbolmimpi': 'simbolmimpi', 'pr-simlmpi': 'simbolmimpi' },
+    commands: ['simbolmimpi', 'ramal-simbolmimpi', 'pr-simlmpi'],
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit, primbon } = ctx;

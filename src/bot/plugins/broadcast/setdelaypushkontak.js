@@ -2,7 +2,6 @@ module.exports = {
     name: 'setdelaypushkontak',
     category: 'broadcast',
     commands: ['setdelaypushkontak', 'aturdelaypushkontak', 'bc-setutak'],
-    commandAliases: { 'aturdelaypushkontak': 'setdelaypushkontak', 'bc-setutak': 'setdelaypushkontak' },
 
     async execute(ctx) {
         const { text, isCreator, Reply, example } = ctx;

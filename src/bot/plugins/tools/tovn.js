@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tovn',
     category: 'tools',
-    commands: ['tovn', 'toptt', 'olah-tovn', 'tl-tovn'],
-    commandAliases: { 'olah-tovn': 'tovn', 'tl-tovn': 'tovn' },
+    commands: ['tovn', 'olah-tovn', 'tl-tovn'],
 
     async execute(ctx) {
         const {

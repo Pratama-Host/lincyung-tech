@@ -11,8 +11,7 @@ const {
 module.exports = {
     name: 'resetsetup',
     category: 'setup',
-    commands: ['resetsetup', 'resetbotconfig', 'atur-resetsetup', 'st-resstup'],
-    commandAliases: { 'atur-resetsetup': 'resetsetup', 'st-resstup': 'resetsetup' },
+    commands: ['resetsetup', 'atur-resetsetup', 'st-resstup'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

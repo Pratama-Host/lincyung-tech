@@ -1,8 +1,7 @@
 module.exports = {
     name: 'fluxai',
     category: 'ai',
-    commands: ['fluxai', 'flux', 'txt2img', 'aiimage', 'generateimage', 'info-fluxai', 'ai-fluxai'],
-    commandAliases: { 'info-fluxai': 'fluxai', 'ai-fluxai': 'fluxai' },
+    commands: ['fluxai', 'info-fluxai', 'ai-fluxai'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

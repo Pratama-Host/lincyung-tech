@@ -1,8 +1,7 @@
 module.exports = {
     name: 'ocr',
     category: 'tools',
-    commands: ['ocr', 'imagetotext', 'itt', 'olah-ocr', 'tl-ocr'],
-    commandAliases: { 'olah-ocr': 'ocr', 'tl-ocr': 'ocr' },
+    commands: ['ocr', 'olah-ocr', 'tl-ocr'],
 
     async execute(ctx) {
         const {

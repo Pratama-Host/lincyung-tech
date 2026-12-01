@@ -1,8 +1,7 @@
 module.exports = {
     name: 'menu-primbon',
     category: 'menu',
-    commands: ['menu-primbon', 'menuprimbon', 'primbonmenu', 'mn-menrbon'],
-    commandAliases: { 'mn-menrbon': 'menu-primbon' },
+    commands: ['menu-primbon', 'menuprimbon', 'mn-menrbon'],
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, menureply, formatWithPrefix } = ctx;

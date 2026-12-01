@@ -3,8 +3,7 @@ const { os, formatCard, sendRichPingDashboard, formatBytes, formatUptime } = req
 module.exports = {
     name: 'richping',
     category: 'richgame',
-    commands: ['richping', 'pingrich', 'serverstats', 'monitor', 'main-richping', 'rg-ricping'],
-    commandAliases: { 'main-richping': 'richping', 'rg-ricping': 'richping' },
+    commands: ['richping', 'main-richping', 'rg-ricping'],
 
     async execute(ctx) {
         const { Dinz, m, text, Reply } = ctx;

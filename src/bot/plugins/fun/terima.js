@@ -4,7 +4,6 @@ module.exports = {
     name: 'terima',
     category: 'fun',
     commands: ['terima', 'main-terima', 'fn-terima'],
-    commandAliases: { 'main-terima': 'terima', 'fn-terima': 'terima' },
 
     async execute(ctx) {
         const { Dinz, m, body, Reply, botCtx } = ctx;

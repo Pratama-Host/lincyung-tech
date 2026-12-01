@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tempo',
     category: 'tools',
-    commands: ['tempo', 'speed', 'setspeed', 'olah-tempo', 'tl-tempo'],
-    commandAliases: { 'olah-tempo': 'tempo', 'tl-tempo': 'tempo' },
+    commands: ['tempo', 'olah-tempo', 'tl-tempo'],
 
     async execute(ctx) {
         const {

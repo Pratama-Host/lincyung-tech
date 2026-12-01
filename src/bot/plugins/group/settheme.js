@@ -4,8 +4,7 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'settheme',
     category: 'group',
-    commands: ['settheme', 'chattheme', 'settema', 'tema', 'theme', 'setbgchat', 'themecolor', 'gr-setheme'],
-    commandAliases: { 'gr-setheme': 'settheme' },
+    commands: ['settheme', 'chattheme', 'gr-setheme'],
 
     async execute(ctx) {
         const { Dinz, m, args, text, isCreator, Reply, usedPrefix, sendSelectList } = ctx;

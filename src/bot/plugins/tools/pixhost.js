@@ -4,7 +4,6 @@ module.exports = {
     name: 'pixhost',
     category: 'tools',
     commands: ['pixhost', 'olah-pixhost', 'tl-pixhost'],
-    commandAliases: { 'olah-pixhost': 'pixhost', 'tl-pixhost': 'pixhost' },
 
     async execute(ctx) {
         const {

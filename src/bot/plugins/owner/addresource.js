@@ -94,8 +94,7 @@ function isPhoneToken(tok) {
 module.exports = {
     name: 'addresource',
     category: 'owner',
-    commands: ['additem', 'delitem', 'setitem', 'tambahitem', 'ow-additem', 'hapusitem', 'ow-delitem', 'aturitem', 'ow-setitem'],
-    commandAliases: { 'tambahitem': 'additem', 'ow-additem': 'additem', 'hapusitem': 'delitem', 'ow-delitem': 'delitem', 'aturitem': 'setitem', 'ow-setitem': 'setitem' },
+    commands: ['additem', 'tambahitem', 'ow-additem', 'delitem', 'hapusitem', 'ow-delitem', 'setitem', 'aturitem', 'ow-setitem'],
 
     async execute(ctx) {
         const {

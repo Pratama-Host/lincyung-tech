@@ -3,8 +3,7 @@ const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
 module.exports = {
     name: 'catbox',
     category: 'tools',
-    commands: ['catbox', 'litterbox', 'olah-catbox', 'tl-catbox'],
-    commandAliases: { 'olah-catbox': 'catbox', 'tl-catbox': 'catbox' },
+    commands: ['catbox', 'olah-catbox', 'tl-catbox'],
 
     async execute(ctx) {
         const {

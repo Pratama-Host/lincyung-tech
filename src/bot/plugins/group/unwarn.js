@@ -3,8 +3,7 @@ const { cleanNum, getGroupObj, resolveTargetJid: _resolveTargetJid } = require('
 module.exports = {
     name: 'unwarn',
     category: 'group',
-    commands: ['unwarn', 'delwarn', 'kelolagrup-unwarn', 'gr-unwarn'],
-    commandAliases: { 'kelolagrup-unwarn': 'unwarn', 'gr-unwarn': 'unwarn' },
+    commands: ['unwarn', 'kelolagrup-unwarn', 'gr-unwarn'],
 
     async execute(ctx) {
         const { m, args, isCreator, Reply, usedPrefix } = ctx;

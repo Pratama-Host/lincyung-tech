@@ -4,7 +4,6 @@ module.exports = {
     name: 'cjstoesm',
     category: 'tools',
     commands: ['cjstoesm', 'olah-cjstoesm', 'tl-cjsoesm'],
-    commandAliases: { 'olah-cjstoesm': 'cjstoesm', 'tl-cjsoesm': 'cjstoesm' },
 
     async execute(ctx) {
         const { m, text, Reply, usedPrefix } = ctx;

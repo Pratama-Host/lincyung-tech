@@ -1,8 +1,7 @@
 module.exports = {
     name: 'ephoto',
     category: 'ephoto',
-    commands: ['ephoto', 'ephoto360', 'buatfoto-ephoto', 'ep-ephoto'],
-    commandAliases: { 'buatfoto-ephoto': 'ephoto', 'ep-ephoto': 'ephoto' },
+    commands: ['ephoto', 'buatfoto-ephoto', 'ep-ephoto'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, checkLimit, addLimit } = ctx;

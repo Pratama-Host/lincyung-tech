@@ -21,8 +21,7 @@ const CRYPTO_ALIASES = {
 module.exports = {
     name: 'elsyaa-search',
     category: 'search',
-    commands: ['wiki', 'wikipedia', 'kripto', 'crypto', 'nasa', 'detik', 'cookpad', 'mcpedl', 'hokchar', 'cari-wiki', 'sr-wiki', 'cari-kripto', 'sr-kripto', 'cari-nasa', 'sr-nasa', 'cari-detik', 'sr-detik', 'cari-cookpad', 'sr-cookpad', 'cari-mcpedl', 'sr-mcpedl', 'cari-hokchar', 'sr-hokchar'],
-    commandAliases: { 'cari-wiki': 'wiki', 'sr-wiki': 'wiki', 'cari-kripto': 'kripto', 'sr-kripto': 'kripto', 'cari-nasa': 'nasa', 'sr-nasa': 'nasa', 'cari-detik': 'detik', 'sr-detik': 'detik', 'cari-cookpad': 'cookpad', 'sr-cookpad': 'cookpad', 'cari-mcpedl': 'mcpedl', 'sr-mcpedl': 'mcpedl', 'cari-hokchar': 'hokchar', 'sr-hokchar': 'hokchar' },
+    commands: ['wiki', 'cari-wiki', 'sr-wiki', 'kripto', 'cari-kripto', 'sr-kripto', 'nasa', 'cari-nasa', 'sr-nasa', 'detik', 'cari-detik', 'sr-detik', 'cookpad', 'cari-cookpad', 'sr-cookpad', 'mcpedl', 'cari-mcpedl', 'sr-mcpedl', 'hokchar', 'cari-hokchar', 'sr-hokchar'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, args, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;

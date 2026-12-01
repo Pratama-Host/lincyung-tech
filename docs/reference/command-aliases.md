@@ -1,844 +1,846 @@
-# Peta Alias Command Lincyung Tech
+# Peta Command Lincyung Tech
 
 > Dibangkitkan otomatis dari seluruh deklarasi command plugin aktif. Jangan mengedit tabel ini secara manual.
 
 ## Kontrak
 
-- Tepat tiga alias unik per aksi logis: alias utama bahasa Indonesia, sinonim yang dikenali, dan singkatan pendek.
-- Semua alias huruf kecil tanpa spasi.
-- Alias diarahkan ke handler kanonis yang sama; argumen, izin, cooldown, dan efek samping handler tidak diubah.
-- Operasi berbeda dalam satu plugin suite tetap dipisahkan.
-- Command yang dipetakan ke game/effect yang sama dikelompokkan sebagai alias; target berbeda tetap menjadi aksi berbeda.
+- Setiap aksi logis mendeklarasikan TEPAT TIGA nama berurutan di array `commands`: `[nama fitur (kanonis), alias bahasa Indonesia, singkatan]`.
+- Nama ke-1 adalah nama fitur/kanonis yang men-dispatch ke handler; nama ke-2 dan ke-3 adalah alias dan singkatan yang men-dispatch ke handler kanonis yang sama.
+- Semua nama huruf kecil tanpa spasi; argumen, izin, cooldown, dan efek samping handler tidak diubah.
+- Operasi berbeda dalam satu plugin suite tetap dipisahkan (satu aksi per triple).
+- Blok `commandAliases` lama sudah dihapus dari seluruh berkas fitur; nama di luar tiga nama terpilih tidak lagi terdaftar maupun dapat dipanggil.
 
 ## Ringkasan
 
 - Berkas plugin: 570
-- Aksi logis: 810
-- Alias terdaftar: 2430
-- Deklarasi dinamis yang berhasil diekstrak: 3
+- Aksi logis: 814
+- Nama terdaftar (kanonis + alias + singkatan): 2442 (3 per aksi)
+- Deklarasi dinamis yang berhasil diekstrak: 0
 - Berkas tanpa deklarasi command: 4
 - Implementation commit: 5737dc8b050569f4e7bcbde58c96ad09d33fdfcb
 
 ## Pemetaan lengkap
 
-| Kategori | Plugin | Aksi kanonis | Alias utama | Sinonim | Singkatan |
-|---|---|---|---|---|---|
-| ai | src/bot/plugins/ai/ai.js | ai | info-ai | ai | ai-ai |
-| ai | src/bot/plugins/ai/aivideo.js | aivideo | info-aivideo | aivideo | ai-aivideo |
-| ai | src/bot/plugins/ai/bananaai.js | bananaai | info-bananaai | bananaai | ai-bannaai |
-| ai | src/bot/plugins/ai/chatgpt.js | chatgpt | info-chatgpt | chatgpt | ai-chatgpt |
-| ai | src/bot/plugins/ai/deepseek.js | deepseek | info-deepseek | deepseek | ai-deeseek |
-| ai | src/bot/plugins/ai/fluxai.js | fluxai | info-fluxai | fluxai | ai-fluxai |
-| ai | src/bot/plugins/ai/grok.js | grok | info-grok | grok | ai-grok |
-| ai | src/bot/plugins/ai/hyperai.js | hyperai | info-hyperai | hyperai | ai-hyperai |
-| ai | src/bot/plugins/ai/nsfwcheck.js | nsfwcheck | info-nsfwcheck | nsfwcheck | ai-nsfceck |
-| ai | src/bot/plugins/ai/powerbrain.js | powerbrain | info-powerbrain | powerbrain | ai-powbain |
-| ai | src/bot/plugins/ai/publicai.js | publicai | info-publicai | publicai | ai-pubicai |
-| ai | src/bot/plugins/ai/sunora.js | sunora | info-sunora | sunora | ai-sunora |
-| ai | src/bot/plugins/ai/translate.js | translate | terjemahkan | translate | ai-trasate |
-| ai | src/bot/plugins/ai/venice.js | venice | info-venice | venice | ai-venice |
-| ai | src/bot/plugins/ai/webpilot.js | webpilot | info-webpilot | webpilot | ai-webilot |
-| am | src/bot/plugins/am/addptam.js | addptam | addptam | tambahptam | am-addptam |
-| am | src/bot/plugins/am/addreselleram.js | addreselleram | addreselleram | tambahreselleram | am-adderam |
-| am | src/bot/plugins/am/amprem.js | amprem | kelolaam-amprem | amprem | am-amprem |
-| am | src/bot/plugins/am/bulkam.js | bulkam | kelolaam-bulkam | bulkam | am-bulkam |
-| am | src/bot/plugins/am/delptam.js | delptam | delptam | hapusptam | am-delptam |
-| am | src/bot/plugins/am/delreselleram.js | delreselleram | delreselleram | hapusreselleram | am-deleram |
-| am | src/bot/plugins/am/listptam.js | listptam | kelolaam-listptam | listptam | am-lisptam |
-| am | src/bot/plugins/am/listreselleram.js | listreselleram | kelolaam-listreselleram | listreselleram | am-liseram |
-| am | src/bot/plugins/am/setam.js | setam | setam | setammode | am-setam |
-| am | src/bot/plugins/am/statusbulkam.js | statusbulkam | kelolaam-statusbulkam | statusbulkam | am-stabkam |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | apulsator | pulsasi | apulsator | au-apustor |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | blown | pecah | blown | au-blown |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | chorus | paduansuara | chorus | au-chorus |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | distortion | distorsi | distortion | au-disrion |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | earrape | audioekstrem | earrape | au-earrape |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | echo | gema | echo | au-echo |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | fast | cepat | fast | au-fast |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | fat | suaraberat | fat | au-fat |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | flanger | olahaudio-efekflanger | flanger | au-flanger |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | pitch | tinggikanpitch | pitch | au-pitch |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | slow | lambat | slow | au-slow |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | smooth | halus | smooth | au-smooth |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | tremolo | getaran | tremolo | au-tremolo |
-| audio | src/bot/plugins/audio/audio-fx-extra.js | tupai | tupai | olahaudio-tupai | au-tupai |
-| audio | src/bot/plugins/audio/audio8d.js | 8d | olahaudio-8d | 8d | au-8d |
-| audio | src/bot/plugins/audio/bassboost.js | bassboost | olahaudio-bassboost | bassboost | au-basbost |
-| audio | src/bot/plugins/audio/cutaudio.js | cutaudio | olahaudio-cutaudio | cutaudio | au-cutudio |
-| audio | src/bot/plugins/audio/nightcore.js | nightcore | olahaudio-nightcore | nightcore | au-nigtore |
-| audio | src/bot/plugins/audio/reverse.js | reverse | olahaudio-reverse | reverse | au-reverse |
-| audio | src/bot/plugins/audio/robot.js | chipmunk | olahaudio-chipmunk | chipmunk | au-chimunk |
-| audio | src/bot/plugins/audio/robot.js | deepvoice | olahaudio-deepvoice | deepvoice | au-deevice |
-| audio | src/bot/plugins/audio/robot.js | robot | olahaudio-robot | robot | au-robot |
-| audio | src/bot/plugins/audio/slowed.js | reverb | olahaudio-reverb | reverb | au-reverb |
-| audio | src/bot/plugins/audio/slowed.js | slowed | olahaudio-slowed | slowed | au-slowed |
-| broadcast | src/bot/plugins/broadcast/addbl.js | addbl | addbl | tambahbl | bc-addbl |
-| broadcast | src/bot/plugins/broadcast/autojoin.js | autojoin | siarkan-autojoin | autojoin | bc-autjoin |
-| broadcast | src/bot/plugins/broadcast/autojpm.js | autojpm | siarkan-autojpm | autojpm | bc-autojpm |
-| broadcast | src/bot/plugins/broadcast/autojpmtag.js | autojpmtag | siarkan-autojpmtag | autojpmtag | bc-autptag |
-| broadcast | src/bot/plugins/broadcast/autoswgc.js | autoswgc | siarkan-autoswgc | autoswgc | bc-autswgc |
-| broadcast | src/bot/plugins/broadcast/blpilih.js | blpilih | siarkan-blpilih | blpilih | bc-blpilih |
-| broadcast | src/bot/plugins/broadcast/bltoggle.js | bltoggle | siarkan-bltoggle | bltoggle | bc-bltggle |
-| broadcast | src/bot/plugins/broadcast/cekjoin.js | cekjoin | cekjoin | joincek | bc-cekjoin |
-| broadcast | src/bot/plugins/broadcast/delbl_action.js | delbl_action | delbl_action | hapusbl_action | bc-delaion |
-| broadcast | src/bot/plugins/broadcast/delbl.js | delbl | delbl | hapusbl | bc-delbl |
-| broadcast | src/bot/plugins/broadcast/join.js | join | siarkan-gabung | join | bc-join |
-| broadcast | src/bot/plugins/broadcast/jpm.js | jpm | siarkan-jpm | jpm | bc-jpm |
-| broadcast | src/bot/plugins/broadcast/jpmpilih.js | jpmpilih | siarkan-jpmpilih | jpmpilih | bc-jpmilih |
-| broadcast | src/bot/plugins/broadcast/jpmstatus.js | jpmstatus | siarkan-jpmstatus | jpmstatus | bc-jpmttus |
-| broadcast | src/bot/plugins/broadcast/jpmtag.js | jpmtag | siarkan-jpmtag | jpmtag | bc-jpmtag |
-| broadcast | src/bot/plugins/broadcast/jpmto.js | jpmto | siarkan-jpmto | jpmto | bc-jpmto |
-| broadcast | src/bot/plugins/broadcast/listbl.js | listbl | siarkan-listbl | listbl | bc-listbl |
-| broadcast | src/bot/plugins/broadcast/listgrub.js | listgrub | siarkan-listgrub | listgrub | bc-lisgrub |
-| broadcast | src/bot/plugins/broadcast/listgrubclose.js | listgrubclose | siarkan-listgrubclose | listgrubclose | bc-lisuose |
-| broadcast | src/bot/plugins/broadcast/listgrubopen.js | listgrubopen | siarkan-listgrubopen | listgrubopen | bc-lisupen |
-| broadcast | src/bot/plugins/broadcast/outallgc.js | outallgc | siarkan-outallgc | outallgc | bc-outllgc |
-| broadcast | src/bot/plugins/broadcast/outclosegc.js | outclosegc | siarkan-outclosegc | outclosegc | bc-outoegc |
-| broadcast | src/bot/plugins/broadcast/outgc.js | outgc | siarkan-outgc | outgc | bc-outgc |
-| broadcast | src/bot/plugins/broadcast/outopengc.js | outopengc | siarkan-outopengc | outopengc | bc-outpngc |
-| broadcast | src/bot/plugins/broadcast/outpilih.js | outpilih | siarkan-outpilih | outpilih | bc-outilih |
-| broadcast | src/bot/plugins/broadcast/pushkontak.js | pushkontak | siarkan-pushkontak | pushkontak | bc-pusotak |
-| broadcast | src/bot/plugins/broadcast/setdelayjpm.js | setdelayjpm | setdelayjpm | aturdelayjpm | bc-setljpm |
-| broadcast | src/bot/plugins/broadcast/setdelayjpmtag.js | setdelayjpmtag | setdelayjpmtag | aturdelayjpmtag | bc-setytag |
-| broadcast | src/bot/plugins/broadcast/setdelaypushkontak.js | setdelaypushkontak | setdelaypushkontak | aturdelaypushkontak | bc-setutak |
-| broadcast | src/bot/plugins/broadcast/setdelayswgc.js | setdelayswgc | setdelayswgc | setdelayautoswgc | bc-setawgc |
-| broadcast | src/bot/plugins/broadcast/stopautojpm.js | stopautojpm | siarkan-stopautojpm | stopautojpm | bc-stoujpm |
-| broadcast | src/bot/plugins/broadcast/stopautojpmtag.js | stopautojpmtag | siarkan-stopautojpmtag | stopautojpmtag | bc-stootag |
-| broadcast | src/bot/plugins/broadcast/stopjoin.js | stopjoin | siarkan-stopjoin | stopjoin | bc-stojoin |
-| broadcast | src/bot/plugins/broadcast/stoppush.js | stoppush | siarkan-stoppush | stoppush | bc-stopush |
-| broadcast | src/bot/plugins/broadcast/stopswgc.js | stopswgc | siarkan-stopswgc | stopswgc | bc-stoswgc |
-| broadcast | src/bot/plugins/broadcast/swgc.js | swgc | siarkan-swgc | swgc | bc-swgc |
-| call | src/bot/plugins/call/callinvite.js | callinvite | panggil-callinvite | callinvite | ca-calnite |
-| call | src/bot/plugins/call/calllink.js | calllink | panggil-calllink | calllink | ca-callink |
-| call | src/bot/plugins/call/calllogout.js | calllogout | panggil-calllogout | calllogout | ca-caloout |
-| call | src/bot/plugins/call/callpair.js | callpair | panggil-callpair | callpair | ca-calpair |
-| call | src/bot/plugins/call/callquality.js | callaudioquality | panggil-callaudioquality | callaudioquality | ca-caloity |
-| call | src/bot/plugins/call/callquality.js | callquality | panggil-callquality | callquality | ca-caluity |
-| call | src/bot/plugins/call/callqueue.js | callqueue | panggil-callqueue | callqueue | ca-calqeue |
-| call | src/bot/plugins/call/callsetup.js | callsetup | panggil-callsetup | callsetup | ca-calstup |
-| call | src/bot/plugins/call/callstatus.js | callstatus | panggil-callstatus | callstatus | ca-calttus |
-| call | src/bot/plugins/call/callvideo.js | callaudio | panggil-callaudio | callaudio | ca-caladio |
-| call | src/bot/plugins/call/callvideo.js | callvideo | panggil-callvideo | callvideo | ca-calvdeo |
-| call | src/bot/plugins/call/clearqueue.js | clearqueue | panggil-clearqueue | clearqueue | ca-cleqeue |
-| call | src/bot/plugins/call/playcall.js | playcall | panggil-playcall | playcall | ca-placall |
-| call | src/bot/plugins/call/playcall.js | vcplay | panggil-vcplay | vcplay | ca-vcplay |
-| call | src/bot/plugins/call/skipcall.js | skipcall | panggil-skipcall | skipcall | ca-skicall |
-| call | src/bot/plugins/call/stopcall.js | stopcall | panggil-stopcall | stopcall | ca-stocall |
-| channel | src/bot/plugins/channel/channel-tools.js | chcreate | kelolasaluran-chcreate | chcreate | ch-chceate |
-| channel | src/bot/plugins/channel/channel-tools.js | chdesc | kelolasaluran-chdesc | chdesc | ch-chdesc |
-| channel | src/bot/plugins/channel/channel-tools.js | chfollow | kelolasaluran-chfollow | chfollow | ch-chfllow |
-| channel | src/bot/plugins/channel/channel-tools.js | chmute | kelolasaluran-chmute | chmute | ch-chmute |
-| channel | src/bot/plugins/channel/channel-tools.js | chname | kelolasaluran-chname | chname | ch-chname |
-| channel | src/bot/plugins/channel/channel-tools.js | chpp | kelolasaluran-chpp | chpp | ch-chpp |
-| channel | src/bot/plugins/channel/channel-tools.js | chptv | kelolasaluran-chptv | chptv | ch-chptv |
-| channel | src/bot/plugins/channel/channel-tools.js | chunfollow | kelolasaluran-chunfollow | chunfollow | ch-chuolow |
-| channel | src/bot/plugins/channel/channel-tools.js | chunmute | kelolasaluran-chunmute | chunmute | ch-chumute |
-| channel | src/bot/plugins/channel/channel-tools.js | chvn | kelolasaluran-chvn | chvn | ch-chvn |
-| channel | src/bot/plugins/channel/channel-tools.js | idch | kelolasaluran-idch | idch | ch-idch |
-| channel | src/bot/plugins/channel/channel-tools.js | setch | setch | aturch | ch-setch |
-| channel | src/bot/plugins/channel/channel-tools.js | stalkch | kelolasaluran-stalkch | stalkch | ch-stalkch |
-| channel | src/bot/plugins/channel/official.js | channel | kelolasaluran-saluran | channel | ch-channel |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanannounce | kelolaklan-clanannounce | clanannounce | cl-clannce |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanbank | kelolaklan-clanbank | clanbank | cl-clabank |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanboss | kelolaklan-clanboss | clanboss | cl-claboss |
-| clan | src/bot/plugins/clan/clan-expansion.js | clancheckin | kelolaklan-clancheckin | clancheckin | cl-clahkin |
-| clan | src/bot/plugins/clan/clan-expansion.js | clandemote | kelolaklan-clandemote | clandemote | cl-claeote |
-| clan | src/bot/plugins/clan/clan-expansion.js | clandesc | kelolaklan-clandesc | clandesc | cl-cladesc |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanjoinraid | kelolaklan-clanjoinraid | clanjoinraid | cl-claiaid |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanlevel | kelolaklan-clanlevel | clanlevel | cl-clalvel |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanpromote | kelolaklan-clanpromote | clanpromote | cl-clarote |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanraid | kelolaklan-clanraid | clanraid | cl-claraid |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanrank | kelolaklan-clanrank | clanrank | cl-clarank |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanraport | kelolaklan-clanraport | clanraport | cl-claaort |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanrename | kelolaklan-clanrename | clanrename | cl-claeame |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanupgrade | kelolaklan-clanupgrade | clanupgrade | cl-clapade |
-| clan | src/bot/plugins/clan/clan-expansion.js | clanwaraccept | kelolaklan-clanwaraccept | clanwaraccept | cl-clarept |
-| clan | src/bot/plugins/clan/clan-expansion.js | logoclan | kelolaklan-logoclan | logoclan | cl-logclan |
-| clan | src/bot/plugins/clan/clancreate.js | clancreate | kelolaklan-clancreate | clancreate | cl-clarate |
-| clan | src/bot/plugins/clan/claninfo.js | claninfo | kelolaklan-claninfo | claninfo | cl-clainfo |
-| clan | src/bot/plugins/clan/claninvite.js | claninvite | kelolaklan-claninvite | claninvite | cl-clanite |
-| clan | src/bot/plugins/clan/clanjoin.js | clanjoin | kelolaklan-clanjoin | clanjoin | cl-clajoin |
-| clan | src/bot/plugins/clan/clankick.js | clankick | kelolaklan-clankick | clankick | cl-clakick |
-| clan | src/bot/plugins/clan/clanleaderboard.js | clanleaderboard | kelolaklan-clanleaderboard | clanleaderboard | cl-cladard |
-| clan | src/bot/plugins/clan/clanleave.js | clanleave | kelolaklan-clanleave | clanleave | cl-clalave |
-| clan | src/bot/plugins/clan/clanmembers.js | clanmembers | kelolaklan-clanmembers | clanmembers | cl-claeers |
-| clan | src/bot/plugins/clan/clanwar.js | clanwar | kelolaklan-clanwar | clanwar | cl-clanwar |
-| downloader | src/bot/plugins/downloader/aio.js | aio | unduh-aio | aio | dl-aio |
-| downloader | src/bot/plugins/downloader/bstation.js | bstation | unduh-bstation | bstation | dl-bsttion |
-| downloader | src/bot/plugins/downloader/capcut.js | capcut | unduh-capcut | capcut | dl-capcut |
-| downloader | src/bot/plugins/downloader/facebook.js | facebook | unduh-facebook | facebook | dl-facbook |
-| downloader | src/bot/plugins/downloader/gdrive.js | gdrive | unduh-gdrive | gdrive | dl-gdrive |
-| downloader | src/bot/plugins/downloader/gitclone.js | gitclone | unduh-gitclone | gitclone | dl-gitlone |
-| downloader | src/bot/plugins/downloader/instagram.js | ig | unduh-ig | ig | dl-ig |
-| downloader | src/bot/plugins/downloader/mediafire.js | mediafire | unduh-mediafire | mediafire | dl-medaire |
-| downloader | src/bot/plugins/downloader/play.js | play | putar | play | dl-play |
-| downloader | src/bot/plugins/downloader/playch.js | playch | unduh-playch | playch | dl-playch |
-| downloader | src/bot/plugins/downloader/playtiktok.js | playtiktok | unduh-playtiktok | playtiktok | dl-plaitok |
-| downloader | src/bot/plugins/downloader/playtiktok.js | ptv | unduh-ptv | ptv | dl-ptv |
-| downloader | src/bot/plugins/downloader/snackvideo.js | snackvideo | unduh-snackvideo | snackvideo | dl-snavdeo |
-| downloader | src/bot/plugins/downloader/soundcloud.js | soundcloud | unduh-soundcloud | soundcloud | dl-soucoud |
-| downloader | src/bot/plugins/downloader/spotify.js | spotify | spotify | spotdl | dl-spotify |
-| downloader | src/bot/plugins/downloader/threads.js | threads | unduh-threads | threads | dl-threads |
-| downloader | src/bot/plugins/downloader/tiktok.js | tiktok | tiktok | tt | dl-tiktok |
-| downloader | src/bot/plugins/downloader/tiktok.js | tiktokmp3 | unduh-tiktokmp3 | tiktokmp3 | dl-tikomp3 |
-| downloader | src/bot/plugins/downloader/twitter.js | twitter | twitter | twdl | dl-twitter |
-| downloader | src/bot/plugins/downloader/videy.js | videy | unduh-videy | videy | dl-videy |
-| downloader | src/bot/plugins/downloader/ytmlirik.js | ytmlirik | unduh-ytmlirik | ytmlirik | dl-ytmirik |
-| downloader | src/bot/plugins/downloader/ytmp3.js | ytmp3 | unduh-ytmp3 | ytmp3 | dl-ytmp3 |
-| downloader | src/bot/plugins/downloader/ytmsearch.js | ytmsearch | unduh-ytmsearch | ytmsearch | dl-ytmerch |
-| downloader | src/bot/plugins/downloader/ytmusic.js | ytmusic | unduh-ytmusic | ytmusic | dl-ytmusic |
-| ephoto | src/bot/plugins/ephoto/1917style.js | 1917style | buatfoto-1917style | 1917style | ep-191syle |
-| ephoto | src/bot/plugins/ephoto/advancedglow.js | advancedglow | buatfoto-advancedglow | advancedglow | ep-advelow |
-| ephoto | src/bot/plugins/ephoto/blackpinklogo.js | blackpinklogo | buatfoto-blackpinklogo | blackpinklogo | ep-blaiogo |
-| ephoto | src/bot/plugins/ephoto/blackpinkstyle.js | blackpinkstyle | buatfoto-blackpinkstyle | blackpinkstyle | ep-blanyle |
-| ephoto | src/bot/plugins/ephoto/cartoonstyle.js | cartoonstyle | buatfoto-cartoonstyle | cartoonstyle | ep-carnyle |
-| ephoto | src/bot/plugins/ephoto/deletingtext.js | deletingtext | deletingtext | hapusetingtext | ep-delnext |
-| ephoto | src/bot/plugins/ephoto/effectclouds.js | effectclouds | buatfoto-effectclouds | effectclouds | ep-effcuds |
-| ephoto | src/bot/plugins/ephoto/ephoto.js | ephoto | buatfoto-ephoto | ephoto | ep-ephoto |
-| ephoto | src/bot/plugins/ephoto/flag3dtext.js | flag3dtext | buatfoto-flag3dtext | flag3dtext | ep-fladext |
-| ephoto | src/bot/plugins/ephoto/flagtext.js | flagtext | buatfoto-flagtext | flagtext | ep-flatext |
-| ephoto | src/bot/plugins/ephoto/freecreate.js | freecreate | buatfoto-freecreate | freecreate | ep-frerate |
-| ephoto | src/bot/plugins/ephoto/galaxystyle.js | galaxystyle | buatfoto-galaxystyle | galaxystyle | ep-galyyle |
-| ephoto | src/bot/plugins/ephoto/galaxywallpaper.js | galaxywallpaper | buatfoto-galaxywallpaper | galaxywallpaper | ep-galaper |
-| ephoto | src/bot/plugins/ephoto/glitchtext.js | glitchtext | buatfoto-glitchtext | glitchtext | ep-glihext |
-| ephoto | src/bot/plugins/ephoto/glowingtext.js | glowingtext | buatfoto-glowingtext | glowingtext | ep-glonext |
-| ephoto | src/bot/plugins/ephoto/gradienttext.js | gradienttext | buatfoto-gradienttext | gradienttext | ep-granext |
-| ephoto | src/bot/plugins/ephoto/lighteffects.js | lighteffects | buatfoto-lighteffects | lighteffects | ep-ligfcts |
-| ephoto | src/bot/plugins/ephoto/logomaker.js | logomaker | buatfoto-logomaker | logomaker | ep-logmker |
-| ephoto | src/bot/plugins/ephoto/luxurygold.js | luxurygold | buatfoto-luxurygold | luxurygold | ep-luxyold |
-| ephoto | src/bot/plugins/ephoto/makingneon.js | makingneon | buatfoto-makingneon | makingneon | ep-makgeon |
-| ephoto | src/bot/plugins/ephoto/multicoloredneon.js | multicoloredneon | buatfoto-multicoloredneon | multicoloredneon | ep-muloeon |
-| ephoto | src/bot/plugins/ephoto/neonglitch.js | neonglitch | buatfoto-neonglitch | neonglitch | ep-neoltch |
-| ephoto | src/bot/plugins/ephoto/papercutstyle.js | papercutstyle | buatfoto-papercutstyle | papercutstyle | ep-papuyle |
-| ephoto | src/bot/plugins/ephoto/pixelglitch.js | pixelglitch | buatfoto-pixelglitch | pixelglitch | ep-pixgtch |
-| ephoto | src/bot/plugins/ephoto/royaltext.js | royaltext | buatfoto-royaltext | royaltext | ep-roylext |
-| ephoto | src/bot/plugins/ephoto/sandsummer.js | sandsummer | buatfoto-sandsummer | sandsummer | ep-sanumer |
-| ephoto | src/bot/plugins/ephoto/summerbeach.js | summerbeach | buatfoto-summerbeach | summerbeach | ep-sumrach |
-| ephoto | src/bot/plugins/ephoto/typographytext.js | typographytext | buatfoto-typographytext | typographytext | ep-typpext |
-| ephoto | src/bot/plugins/ephoto/underwatertext.js | underwatertext | buatfoto-underwatertext | underwatertext | ep-undtext |
-| ephoto | src/bot/plugins/ephoto/watercolortext.js | watercolortext | buatfoto-watercolortext | watercolortext | ep-watlext |
-| ephoto | src/bot/plugins/ephoto/writetext.js | writetext | buatfoto-writetext | writetext | ep-wrieext |
-| extras | src/bot/plugins/extras/bacamail.js | bacamail | bacamail | info-bacamail | ex-bacmail |
-| extras | src/bot/plugins/extras/bing.js | bing | info-bing | bing | ex-bing |
-| extras | src/bot/plugins/extras/bingai.js | bingai | info-bingai | bingai | ex-bingai |
-| extras | src/bot/plugins/extras/bingimg.js | bingimg | info-bingimg | bingimg | ex-bingimg |
-| extras | src/bot/plugins/extras/cekmail.js | cekmail | cekmail | inboxmail | ex-cekmail |
-| extras | src/bot/plugins/extras/cuaca.js | cuaca | cuaca | weather | ex-cuaca |
-| extras | src/bot/plugins/extras/deepchat.js | deepchat | info-deepchat | deepchat | ex-deechat |
-| extras | src/bot/plugins/extras/deepl.js | deepl | info-deepl | deepl | ex-deepl |
-| extras | src/bot/plugins/extras/dramabox.js | dramabox | info-dramabox | dramabox | ex-draabox |
-| extras | src/bot/plugins/extras/dramaboxdetail.js | dramaboxdetail | info-dramaboxdetail | dramaboxdetail | ex-draxail |
-| extras | src/bot/plugins/extras/dramaboxtrend.js | dramaboxtrend | info-dramaboxtrend | dramaboxtrend | ex-draoend |
-| extras | src/bot/plugins/extras/humanize.js | humanize | info-humanize | humanize | ex-humnize |
-| extras | src/bot/plugins/extras/joox.js | joox | info-joox | joox | ex-joox |
-| extras | src/bot/plugins/extras/jooxlirik.js | jooxlirik | info-jooxlirik | jooxlirik | ex-joolrik |
-| extras | src/bot/plugins/extras/kahoot.js | kahoot | info-kahoot | kahoot | ex-kahoot |
-| extras | src/bot/plugins/extras/kahootans.js | kahootans | info-kahootans | kahootans | ex-kahoans |
-| extras | src/bot/plugins/extras/ringkas.js | ringkas | ringkas | summarize | ex-ringkas |
-| extras | src/bot/plugins/extras/tempmail.js | tempmail | info-tempmail | tempmail | ex-temmail |
-| extras | src/bot/plugins/extras/vtuber.js | vtuber | info-vtuber | vtuber | ex-vtuber |
-| extras | src/bot/plugins/extras/vtubernews.js | vtubernews | info-vtubernews | vtubernews | ex-vturews |
-| extras | src/bot/plugins/extras/webtoon.js | webtoon | info-webtoon | webtoon | ex-webtoon |
-| extras | src/bot/plugins/extras/webtoondetail.js | webtoondetail | info-webtoondetail | webtoondetail | ex-webnail |
-| extras | src/bot/plugins/extras/yttranscript.js | yttranscript | info-yttranscript | yttranscript | ex-yttsipt |
-| fun | src/bot/plugins/fun/apakah.js | apakah | apakah | bisakah | fn-apakah |
-| fun | src/bot/plugins/fun/balasconfess.js | balasconfess | balasconfess | main-balasconfess | fn-baloess |
-| fun | src/bot/plugins/fun/bucin.js | bucin | main-bucin | bucin | fn-bucin |
-| fun | src/bot/plugins/fun/cekbaper.js | cekbaper | cekbaper | bapercek | fn-cekaper |
-| fun | src/bot/plugins/fun/cekbirahi.js | cekbirahi | cekbirahi | birahicek | fn-cekiahi |
-| fun | src/bot/plugins/fun/cekbucin.js | cekbucin | cekbucin | bucincek | fn-cekucin |
-| fun | src/bot/plugins/fun/cekcantik.js | cekcantik | cekcantik | cantikcek | fn-cekatik |
-| fun | src/bot/plugins/fun/cekgabut.js | cekgabut | cekgabut | gabutcek | fn-cekabut |
-| fun | src/bot/plugins/fun/cekgamer.js | cekgamer | cekgamer | gamercek | fn-cekamer |
-| fun | src/bot/plugins/fun/cekganteng.js | cekganteng | cekganteng | gantengcek | fn-cekneng |
-| fun | src/bot/plugins/fun/cekhoki.js | cekhoki | cekhoki | hokicek | fn-cekhoki |
-| fun | src/bot/plugins/fun/cekimut.js | cekimut | cekimut | imutcek | fn-cekimut |
-| fun | src/bot/plugins/fun/cekjodoh.js | cekjodoh | cekjodoh | jodohcek | fn-cekodoh |
-| fun | src/bot/plugins/fun/cekjomblo.js | cekjomblo | cekjomblo | jomblocek | fn-cekoblo |
-| fun | src/bot/plugins/fun/cekkhodam.js | cekkhodam | cekkhodam | khodam | fn-cekhdam |
-| fun | src/bot/plugins/fun/ceknolep.js | ceknolep | ceknolep | nolepcek | fn-cekolep |
-| fun | src/bot/plugins/fun/cekpacar.js | cekpacar | cekpacar | pacarcek | fn-cekacar |
-| fun | src/bot/plugins/fun/cekpintar.js | cekpintar | cekpintar | pintarcek | fn-cekitar |
-| fun | src/bot/plugins/fun/ceksange.js | ceksange | ceksange | sangecek | fn-cekange |
-| fun | src/bot/plugins/fun/ceksetia.js | ceksetia | ceksetia | setiacek | fn-ceketia |
-| fun | src/bot/plugins/fun/ceksigma.js | ceksigma | ceksigma | sigmacek | fn-cekigma |
-| fun | src/bot/plugins/fun/cektolol.js | cektolol | cektolol | cekbego | fn-cekolol |
-| fun | src/bot/plugins/fun/confess.js | confess | main-confess | confess | fn-confess |
-| fun | src/bot/plugins/fun/dimana.js | dimana | main-dimana | dimana | fn-dimana |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | birthday | main-ulangtahun | birthday | fn-birhday |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | birthdaylist | main-birthdaylist | birthdaylist | fn-biraist |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | puisi | main-puisi | puisi | fn-puisi |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | renungan | main-renungan | renungan | fn-renngan |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | rules | main-aturan | rules | fn-rules |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | setbirthday | setbirthday | aturbirthday | fn-setrday |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | setrules | setrules | aturrules | fn-setules |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | top5 | main-top5 | top5 | fn-top5 |
-| fun | src/bot/plugins/fun/faktaunik.js | faktaunik | main-faktaunik | faktaunik | fn-fakanik |
-| fun | src/bot/plugins/fun/gombal.js | gombal | main-gombal | gombal | fn-gombal |
-| fun | src/bot/plugins/fun/kapan.js | kapan | main-kapan | kapan | fn-kapan |
-| fun | src/bot/plugins/fun/menfess-suite.js | balasmenfess | balaspesanrahasia | balasmenfess | fn-baleess |
-| fun | src/bot/plugins/fun/menfess-suite.js | banmenfess | larangpesanrahasia | banmenfess | fn-banness |
-| fun | src/bot/plugins/fun/menfess-suite.js | blokmenfess | blokirpesanrahasia | blokmenfess | fn-bloeess |
-| fun | src/bot/plugins/fun/menfess-suite.js | lapormenfess | laporkanpesanrahasia | lapormenfess | fn-lapeess |
-| fun | src/bot/plugins/fun/menfess-suite.js | menfess | pesanrahasia | menfess | fn-menfess |
-| fun | src/bot/plugins/fun/menfess-suite.js | menfessku | pesanrahasiaaku | menfessku | fn-menesku |
-| fun | src/bot/plugins/fun/menfess-suite.js | samaranmenfess | anonimkanpesanrahasia | samaranmenfess | fn-sammess |
-| fun | src/bot/plugins/fun/menfess-suite.js | tarikmenfess | tarikpesanrahasia | tarikmenfess | fn-tareess |
-| fun | src/bot/plugins/fun/menfess-suite.js | tolakmenfess | tolakpesanrahasia | tolakmenfess | fn-toleess |
-| fun | src/bot/plugins/fun/menfess-suite.js | unblokmenfess | bukablokirpesanrahasia | unblokmenfess | fn-unbmess |
-| fun | src/bot/plugins/fun/putus.js | putus | main-putus | putus | fn-putus |
-| fun | src/bot/plugins/fun/rate.js | rate | main-rate | rate | fn-rate |
-| fun | src/bot/plugins/fun/senja.js | senja | main-senja | senja | fn-senja |
-| fun | src/bot/plugins/fun/siapa.js | siapa | main-siapa | siapa | fn-siapa |
-| fun | src/bot/plugins/fun/soulmatch.js | soulmatch | main-soulmatch | soulmatch | fn-soumtch |
-| fun | src/bot/plugins/fun/tembak.js | tembak | main-tembak | tembak | fn-tembak |
-| fun | src/bot/plugins/fun/terima.js | terima | main-terima | terima | fn-terima |
-| fun | src/bot/plugins/fun/tolak.js | tolak | tolak | main-tolak | fn-tolak |
-| game | src/bot/plugins/game/asahotak.js | asahotak | main-asahotak | asahotak | gm-asaotak |
-| game | src/bot/plugins/game/blackjack.js | bj | main-bj | bj | gm-bj |
-| game | src/bot/plugins/game/blackjack.js | bj-double | main-bj-double | bj-double | gm-bjduble |
-| game | src/bot/plugins/game/blackjack.js | bj-help | main-bj-help | bj-help | gm-bjhelp |
-| game | src/bot/plugins/game/blackjack.js | bj-hit | main-bj-hit | bj-hit | gm-bjhit |
-| game | src/bot/plugins/game/blackjack.js | bj-join | main-bj-join | bj-join | gm-bjjoin |
-| game | src/bot/plugins/game/blackjack.js | bj-stand | main-bj-stand | bj-stand | gm-bjstand |
-| game | src/bot/plugins/game/blackjack.js | bj-start | main-bj-start | bj-start | gm-bjstart |
-| game | src/bot/plugins/game/blackjack.js | bj-stop | main-bj-stop | bj-stop | gm-bjstop |
-| game | src/bot/plugins/game/blackjack.js | blackjack | main-blackjack | blackjack | gm-blakack |
-| game | src/bot/plugins/game/caklontong.js | caklontong | main-caklontong | caklontong | gm-caknong |
-| game | src/bot/plugins/game/dungeon.js | dungeon | main-dungeon | dungeon | gm-dungeon |
-| game | src/bot/plugins/game/elsyaa-games.js | bomb | main-bomb | bomb | gm-bomb |
-| game | src/bot/plugins/game/elsyaa-games.js | hangman | main-hangman | hangman | gm-hangman |
-| game | src/bot/plugins/game/elsyaa-games.js | mathquiz | main-mathquiz | mathquiz | gm-matquiz |
-| game | src/bot/plugins/game/elsyaa-games.js | stopgame | main-stopgame | stopgame | gm-stogame |
-| game | src/bot/plugins/game/elsyaa-games.js | tebakangka | main-tebakangka | tebakangka | gm-tebagka |
-| game | src/bot/plugins/game/elsyaa-games.js | tebakemoji | main-tebakemoji | tebakemoji | gm-tebeoji |
-| game | src/bot/plugins/game/family100.js | family100 | main-family100 | family100 | gm-faml100 |
-| game | src/bot/plugins/game/kataacak.js | kataacak | main-kataacak | kataacak | gm-katacak |
-| game | src/bot/plugins/game/lengkapikalimat.js | lengkapikalimat | main-lengkapikalimat | lengkapikalimat | gm-lenimat |
-| game | src/bot/plugins/game/riddle.js | riddle | main-riddle | riddle | gm-riddle |
-| game | src/bot/plugins/game/sambungkata.js | sambungkata | main-sambungkata | sambungkata | gm-samnata |
-| game | src/bot/plugins/game/siapakahaku.js | siapakahaku | main-siapakahaku | siapakahaku | gm-siakaku |
-| game | src/bot/plugins/game/suitpvp.js | suitpvp | main-suitpvp | suitpvp | gm-suitpvp |
-| game | src/bot/plugins/game/susunkata.js | susunkata | main-susunkata | susunkata | gm-susnata |
-| game | src/bot/plugins/game/tebakbendera.js | tebakbendera | main-tebakbendera | tebakbendera | gm-tebeera |
-| game | src/bot/plugins/game/tebakgambar.js | tebakgambar | main-tebakgambar | tebakgambar | gm-tebgbar |
-| game | src/bot/plugins/game/tebakgame.js | tebakgame | main-tebakgame | tebakgame | gm-tebkame |
-| game | src/bot/plugins/game/tebakgenshin.js | tebakgenshin | main-tebakgenshin | tebakgenshin | gm-tebehin |
-| game | src/bot/plugins/game/tebakhero.js | tebakhero | main-tebakhero | tebakhero | gm-tebkero |
-| game | src/bot/plugins/game/tebakhewan.js | tebakhewan | main-tebakhewan | tebakhewan | gm-tebhwan |
-| game | src/bot/plugins/game/tebakinggris.js | tebakinggris | main-tebakinggris | tebakinggris | gm-tebnris |
-| game | src/bot/plugins/game/tebakjorok.js | tebakjorok | main-tebakjorok | tebakjorok | gm-tebjrok |
-| game | src/bot/plugins/game/tebakkalimat.js | tebakkalimat | main-tebakkalimat | tebakkalimat | gm-tebamat |
-| game | src/bot/plugins/game/tebakkata.js | tebakkata | main-tebakkata | tebakkata | gm-tebkata |
-| game | src/bot/plugins/game/tebakkimia.js | tebakkimia | main-tebakkimia | tebakkimia | gm-tebkmia |
-| game | src/bot/plugins/game/tebaklagu.js | tebaklagu | main-tebaklagu | tebaklagu | gm-tebkagu |
-| game | src/bot/plugins/game/tebaklirik.js | tebaklirik | main-tebaklirik | tebaklirik | gm-teblrik |
-| game | src/bot/plugins/game/tebaklogo.js | tebaklogo | main-tebaklogo | tebaklogo | gm-tebkogo |
-| game | src/bot/plugins/game/tebakmakanan.js | tebakmakanan | main-tebakmakanan | tebakmakanan | gm-tebanan |
-| game | src/bot/plugins/game/tebaknegara.js | tebaknegara | main-tebaknegara | tebaknegara | gm-tebnara |
-| game | src/bot/plugins/game/tebakprofesi.js | tebakprofesi | main-tebakprofesi | tebakprofesi | gm-tebresi |
-| game | src/bot/plugins/game/tebaktebakan.js | tebaktebakan | main-tebaktebakan | tebaktebakan | gm-tebekan |
-| game | src/bot/plugins/game/tekateki.js | tekateki | main-tekateki | tekateki | gm-tekteki |
-| game | src/bot/plugins/game/tictactoe.js | tictactoe | main-tictactoe | tictactoe | gm-ticatoe |
-| game | src/bot/plugins/game/ulartangga.js | ulartangga | main-ulartangga | ulartangga | gm-ulaagga |
-| game | src/bot/plugins/game/werewolf-action.js | wwkill | main-wwkill | wwkill | gm-wwkill |
-| game | src/bot/plugins/game/werewolf-action.js | wwprotect | main-wwprotect | wwprotect | gm-wwpoect |
-| game | src/bot/plugins/game/werewolf-action.js | wwsee | main-wwsee | wwsee | gm-wwsee |
-| game | src/bot/plugins/game/werewolf-action.js | wwsorcerer | main-wwsorcerer | wwsorcerer | gm-wwscrer |
-| game | src/bot/plugins/game/werewolf.js | werewolf | main-werewolf | werewolf | gm-werwolf |
-| group | src/bot/plugins/group/absen.js | absen | kelolagrup-absen | absen | gr-absen |
-| group | src/bot/plugins/group/add.js | add | tambah | add | gr-add |
-| group | src/bot/plugins/group/addbadword.js | addbadword | addbadword | tambahbadword | gr-adddord |
-| group | src/bot/plugins/group/addsewa.js | addsewa | addsewa | renewsewa | gr-addsewa |
-| group | src/bot/plugins/group/afk.js | afk | kelolagrup-afk | afk | gr-afk |
-| group | src/bot/plugins/group/announcement.js | announce | kelolagrup-announce | announce | gr-annunce |
-| group | src/bot/plugins/group/cekabsen.js | cekabsen | cekabsen | absencek | gr-cekbsen |
-| group | src/bot/plugins/group/cekonline.js | cekonline | cekonline | listonline | gr-ceknine |
-| group | src/bot/plugins/group/close.js | close | tutup | close | gr-close |
-| group | src/bot/plugins/group/delbadword.js | delbadword | delbadword | hapusbadword | gr-deldord |
-| group | src/bot/plugins/group/delete.js | delete | hapus | delete | gr-delete |
-| group | src/bot/plugins/group/delsewa.js | delsewa | delsewa | hapussewa | gr-delsewa |
-| group | src/bot/plugins/group/demote.js | demote | turunkan | demote | gr-demote |
-| group | src/bot/plugins/group/gacreate.js | gacreate | kelolagrup-gacreate | gacreate | gr-gaceate |
-| group | src/bot/plugins/group/gadelete.js | gadelete | kelolagrup-gadelete | gadelete | gr-gadlete |
-| group | src/bot/plugins/group/gaend.js | gaend | kelolagrup-gaend | gaend | gr-gaend |
-| group | src/bot/plugins/group/gajoin.js | gajoin | kelolagrup-gajoin | gajoin | gr-gajoin |
-| group | src/bot/plugins/group/galist.js | galist | kelolagrup-galist | galist | gr-galist |
-| group | src/bot/plugins/group/giveaway.js | giveaway | kelolagrup-giveaway | giveaway | gr-givaway |
-| group | src/bot/plugins/group/group-extra.js | acc | kelolagrup-acc | acc | gr-acc |
-| group | src/bot/plugins/group/group-extra.js | addcmdsticker | addcmdsticker | tambahcmdsticker | gr-addsker |
-| group | src/bot/plugins/group/group-extra.js | approve | setujui | approve | gr-approve |
-| group | src/bot/plugins/group/group-extra.js | autoreply | kelolagrup-autoreply | autoreply | gr-autrply |
-| group | src/bot/plugins/group/group-extra.js | cekidgc | cekidgc | idgccek | gr-cekidgc |
-| group | src/bot/plugins/group/group-extra.js | delcmdsticker | delcmdsticker | hapuscmdsticker | gr-delsker |
-| group | src/bot/plugins/group/group-extra.js | delppgc | delppgc | hapusppgc | gr-delppgc |
-| group | src/bot/plugins/group/group-extra.js | getppgc | kelolagrup-getppgc | getppgc | gr-getppgc |
-| group | src/bot/plugins/group/group-extra.js | listcmdsticker | kelolagrup-listcmdsticker | listcmdsticker | gr-lissker |
-| group | src/bot/plugins/group/group-extra.js | pinchat | kelolagrup-pinchat | pinchat | gr-pinchat |
-| group | src/bot/plugins/group/group-extra.js | publicthisgc | kelolagrup-publicthisgc | publicthisgc | gr-pubtsgc |
-| group | src/bot/plugins/group/group-extra.js | selfthisgc | kelolagrup-selfthisgc | selfthisgc | gr-selhsgc |
-| group | src/bot/plugins/group/group-extra.js | setppgc | setppgc | aturppgc | gr-setppgc |
-| group | src/bot/plugins/group/group-extra.js | unpinchat | kelolagrup-unpinchat | unpinchat | gr-unpnhat |
-| group | src/bot/plugins/group/group.js | group | kelolagrup-grup | group | gr-group |
-| group | src/bot/plugins/group/groupinfo.js | groupinfo | kelolagrup-groupinfo | groupinfo | gr-gropnfo |
-| group | src/bot/plugins/group/hapusabsen.js | hapusabsen | hapusabsen | stopabsen | gr-hapasen |
-| group | src/bot/plugins/group/ht.js | ht | kelolagrup-ht | ht | gr-ht |
-| group | src/bot/plugins/group/intro.js | intro | kelolagrup-intro | intro | gr-intro |
-| group | src/bot/plugins/group/jagagrup.js | antibadword | kelolagrup-antibadword | antibadword | gr-antaord |
-| group | src/bot/plugins/group/jagagrup.js | antidocument | kelolagrup-antidocument | antidocument | gr-antcent |
-| group | src/bot/plugins/group/jagagrup.js | antihidetag | kelolagrup-antihidetag | antihidetag | gr-antitag |
-| group | src/bot/plugins/group/jagagrup.js | antijudol | kelolagrup-antijudol | antijudol | gr-antjdol |
-| group | src/bot/plugins/group/jagagrup.js | antilink | kelolagrup-antilink | antilink | gr-antlink |
-| group | src/bot/plugins/group/jagagrup.js | antilink2 | kelolagrup-antilink2 | antilink2 | gr-antlnk2 |
-| group | src/bot/plugins/group/jagagrup.js | antilinkall | kelolagrup-antilinkall | antilinkall | gr-antiall |
-| group | src/bot/plugins/group/jagagrup.js | antilinkwa | kelolagrup-antilinkwa | antilinkwa | gr-antikwa |
-| group | src/bot/plugins/group/jagagrup.js | antiphising | kelolagrup-antiphising | antiphising | gr-anthing |
-| group | src/bot/plugins/group/jagagrup.js | antispam | kelolagrup-antispam | antispam | gr-antspam |
-| group | src/bot/plugins/group/jagagrup.js | antisticker | kelolagrup-antisticker | antisticker | gr-anttker |
-| group | src/bot/plugins/group/jagagrup.js | antiswgc | kelolagrup-antiswgc | antiswgc | gr-antswgc |
-| group | src/bot/plugins/group/jagagrup.js | antiswgckick | kelolagrup-antiswgckick | antiswgckick | gr-antgick |
-| group | src/bot/plugins/group/jagagrup.js | antitagsw | kelolagrup-antitagsw | antitagsw | gr-anttgsw |
-| group | src/bot/plugins/group/jagagrup.js | antitagswkick | kelolagrup-antitagswkick | antitagswkick | cmd-antitagswkick-8us7 |
-| group | src/bot/plugins/group/jagagrup.js | antitoxic | kelolagrup-antitoxic | antitoxic | gr-anttxic |
-| group | src/bot/plugins/group/jagagrup.js | antivirtex | kelolagrup-antivirtex | antivirtex | gr-antitex |
-| group | src/bot/plugins/group/jagagrup.js | jagagrup | kelolagrup-jagagrup | jagagrup | gr-jaggrup |
-| group | src/bot/plugins/group/jagagrup.js | left | kelolagrup-left | left | gr-left |
-| group | src/bot/plugins/group/jagagrup.js | levelupgrup | kelolagrup-levelupgrup | levelupgrup | gr-levurup |
-| group | src/bot/plugins/group/jagagrup.js | mutegrup | kelolagrup-mutegrup | mutegrup | gr-mutgrup |
-| group | src/bot/plugins/group/jagagrup.js | welcome | kelolagrup-welcome | welcome | gr-welcome |
-| group | src/bot/plugins/group/kick.js | kick | keluarkan | kick | gr-kick |
-| group | src/bot/plugins/group/linkgc.js | linkgc | kelolagrup-linkgc | linkgc | gr-linkgc |
-| group | src/bot/plugins/group/listadmin.js | listadmin | kelolagrup-listadmin | listadmin | gr-lisamin |
-| group | src/bot/plugins/group/listbadword.js | listbadword | kelolagrup-listbadword | listbadword | gr-lisaord |
-| group | src/bot/plugins/group/listsewa.js | listsewa | kelolagrup-listsewa | listsewa | gr-lissewa |
-| group | src/bot/plugins/group/listwarn.js | listwarn | kelolagrup-listwarn | listwarn | gr-liswarn |
-| group | src/bot/plugins/group/mulaiabsen.js | mulaiabsen | kelolagrup-mulaiabsen | mulaiabsen | gr-mulasen |
-| group | src/bot/plugins/group/mute.js | mute | kelolagrup-mute | mute | gr-mute |
-| group | src/bot/plugins/group/mutemember.js | mutemember | kelolagrup-mutemember | mutemember | gr-muteber |
-| group | src/bot/plugins/group/on.js | off | kelolagrup-nonaktif | off | gr-off |
-| group | src/bot/plugins/group/on.js | on | kelolagrup-aktif | on | gr-on |
-| group | src/bot/plugins/group/open.js | open | buka | open | gr-open |
-| group | src/bot/plugins/group/poll.js | poll | kelolagrup-poll | poll | gr-poll |
-| group | src/bot/plugins/group/promote.js | promote | naikkan | promote | gr-promote |
-| group | src/bot/plugins/group/resetchat.js | resetchat | kelolagrup-resetchat | resetchat | gr-resthat |
-| group | src/bot/plugins/group/resetintro.js | resetintro | kelolagrup-resetintro | resetintro | gr-resitro |
-| group | src/bot/plugins/group/resetlinkgc.js | resetlinkgc | kelolagrup-resetlinkgc | resetlinkgc | gr-reslkgc |
-| group | src/bot/plugins/group/resetrulesgrup.js | resetrulesgrup | kelolagrup-resetrulesgrup | resetrulesgrup | gr-reslrup |
-| group | src/bot/plugins/group/resetwarn.js | resetwarn | kelolagrup-resetwarn | resetwarn | gr-restarn |
-| group | src/bot/plugins/group/rulesgrup.js | rulesgrup | kelolagrup-rulesgrup | rulesgrup | gr-rulsrup |
-| group | src/bot/plugins/group/setclose.js | setclose | setclose | settutup | gr-setlose |
-| group | src/bot/plugins/group/setdeskgc.js | setdeskgc | setdeskgc | aturdeskgc | gr-setekgc |
-| group | src/bot/plugins/group/setintro.js | setintro | setintro | aturintro | gr-setntro |
-| group | src/bot/plugins/group/setleft.js | setleft | setleft | aturleft | gr-setleft |
-| group | src/bot/plugins/group/setnamegc.js | setnamegc | setnamegc | aturnamegc | gr-setaegc |
-| group | src/bot/plugins/group/setopen.js | setopen | setopen | setbuka | gr-setopen |
-| group | src/bot/plugins/group/setrulesgrup.js | setrulesgrup | setrulesgrup | setrulesgc | gr-seterup |
-| group | src/bot/plugins/group/settheme.js | settheme | settheme | chattheme | gr-setheme |
-| group | src/bot/plugins/group/setwelcome.js | setwelcome | setwelcome | aturwelcome | gr-setlome |
-| group | src/bot/plugins/group/sider.js | kicksider | kelolagrup-kicksider | kicksider | gr-kicsder |
-| group | src/bot/plugins/group/sider.js | sider | kelolagrup-sider | sider | gr-sider |
-| group | src/bot/plugins/group/sistemsewa.js | sistemsewa | kelolagrup-sistemsewa | sistemsewa | gr-sismewa |
-| group | src/bot/plugins/group/slowmode.js | slowmode | kelolagrup-slowmode | slowmode | gr-slomode |
-| group | src/bot/plugins/group/tagall.js | tagall | kelolagrup-tagall | tagall | gr-tagall |
-| group | src/bot/plugins/group/topchat.js | topchat | kelolagrup-topchat | topchat | gr-topchat |
-| group | src/bot/plugins/group/totag.js | totag | kelolagrup-totag | totag | gr-totag |
-| group | src/bot/plugins/group/unmutemember.js | unmutemember | kelolagrup-unmutemember | unmutemember | gr-unmmber |
-| group | src/bot/plugins/group/unwarn.js | unwarn | kelolagrup-unwarn | unwarn | gr-unwarn |
-| group | src/bot/plugins/group/warn.js | warn | kelolagrup-warn | warn | gr-warn |
-| inspector | src/bot/plugins/inspector/inspect.js | inspect | periksa-periksa | inspect | in-inspect |
-| inspector | src/bot/plugins/inspector/lid.js | lid | periksa-lid | lid | in-lid |
-| inspector | src/bot/plugins/inspector/listlid.js | listlid | periksa-listlid | listlid | in-listlid |
-| inspector | src/bot/plugins/inspector/wastalk.js | wastalk | periksa-wastalk | wastalk | in-wastalk |
-| islami | src/bot/plugins/islami/asmaulhusna.js | asmaulhusna | baca-asmaulhusna | asmaulhusna | is-asmlsna |
-| islami | src/bot/plugins/islami/ayat.js | ayat | baca-ayat | ayat | is-ayat |
-| islami | src/bot/plugins/islami/ayatkursi.js | ayatkursi | baca-ayatkursi | ayatkursi | is-ayakrsi |
-| islami | src/bot/plugins/islami/bacaanaswaja.js | bacaanaswaja | bacaanaswaja | qunut | is-bacaaja |
-| islami | src/bot/plugins/islami/bacaansholat.js | bacaansholat | bacaansholat | panduansholat | is-bacslat |
-| islami | src/bot/plugins/islami/doaharian.js | doaharian | doaharian | doa | is-doaaian |
-| islami | src/bot/plugins/islami/dzikirpagi.js | dzikirpagi | baca-dzikirpagi | dzikirpagi | is-dziragi |
-| islami | src/bot/plugins/islami/dzikirpetang.js | dzikirpetang | baca-dzikirpetang | dzikirpetang | is-dzipang |
-| islami | src/bot/plugins/islami/dzikirsebelumtidur.js | dzikirsebelumtidur | baca-dzikirsebelumtidur | dzikirsebelumtidur | is-dziedur |
-| islami | src/bot/plugins/islami/dzikirsetelahsholat.js | dzikirsetelahsholat | baca-dzikirsetelahsholat | dzikirsetelahsholat | is-dzielat |
-| islami | src/bot/plugins/islami/hadits.js | hadits | baca-hadits | hadits | is-hadits |
-| islami | src/bot/plugins/islami/haditsarbain.js | haditsarbain | baca-haditsarbain | haditsarbain | is-hadaain |
-| islami | src/bot/plugins/islami/jadwalsholat.js | jadwalsholat | baca-jadwalsholat | jadwalsholat | is-jadslat |
-| islami | src/bot/plugins/islami/kalenderhijriah.js | kalenderhijriah | baca-kalenderhijriah | kalenderhijriah | is-kalriah |
-| islami | src/bot/plugins/islami/kisahnabi.js | kisahnabi | baca-kisahnabi | kisahnabi | is-kishabi |
-| islami | src/bot/plugins/islami/kisahsahabat.js | kisahsahabat | baca-kisahsahabat | kisahsahabat | is-kisabat |
-| islami | src/bot/plugins/islami/murottal.js | murottal | baca-murottal | murottal | is-murttal |
-| islami | src/bot/plugins/islami/niatpuasa.js | niatpuasa | baca-niatpuasa | niatpuasa | is-niapasa |
-| islami | src/bot/plugins/islami/quran.js | quran | baca-alquran | quran | is-quran |
-| islami | src/bot/plugins/islami/sholatjenazah.js | sholatjenazah | baca-sholatjenazah | sholatjenazah | is-shojzah |
-| islami | src/bot/plugins/islami/sholatsunnah.js | sholatsunnah | baca-sholatsunnah | sholatsunnah | is-shosnah |
-| islami | src/bot/plugins/islami/surah.js | surah | surah | surat | is-surah |
-| islami | src/bot/plugins/islami/tafsir.js | tafsir | baca-tafsir | tafsir | is-tafsir |
-| islami | src/bot/plugins/islami/tahlil.js | tahlil | baca-tahlil | tahlil | is-tahlil |
-| islami | src/bot/plugins/islami/yasin.js | yasin | baca-yasin | yasin | is-yasin |
-| maker | src/bot/plugins/maker/bananagen.js | bananagen | buat-bananagen | bananagen | mk-banngen |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | boardingpass | buat-boardingpass | boardingpass | mk-boanass |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | buatquotes | buatquotes | commentquote | mk-buautes |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | codesnap | buat-codesnap | codesnap | mk-codsnap |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | ektp | buat-ektp | ektp | mk-ektp |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakeatm | buat-fakeatm | fakeatm | mk-fakeatm |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakebankjago | buat-fakebankjago | fakebankjago | mk-faknago |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakecall | buat-fakecall | fakecall | mk-fakcall |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakedana | buat-fakedana | fakedana | mk-fakdana |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakesertifikat | buat-fakesertifikat | fakesertifikat | mk-faktkat |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakestory | buat-fakestory | fakestory | mk-faksory |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | faketweet | buat-faketweet | faketweet | mk-fakteet |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | iqcpink | buat-iqcpink | iqcpink | mk-iqcpink |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | kwitansi | buat-kwitansi | kwitansi | mk-kwiansi |
-| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | nokia | buat-nokia | nokia | mk-nokia |
-| maker | src/bot/plugins/maker/elsyaa-makers.js | darkness | buat-darkness | darkness | mk-darness |
-| maker | src/bot/plugins/maker/elsyaa-makers.js | fakefbkomen | buat-fakefbkomen | fakefbkomen | mk-fakbmen |
-| maker | src/bot/plugins/maker/elsyaa-makers.js | fakespotify | buat-fakespotify | fakespotify | mk-fakpify |
-| maker | src/bot/plugins/maker/elsyaa-makers.js | kalender | buat-kalender | kalender | mk-kalnder |
-| maker | src/bot/plugins/maker/elsyaa-makers.js | mcard | buat-mcard | mcard | mk-mcard |
-| maker | src/bot/plugins/maker/elsyaa-makers.js | musiccard | buat-musiccard | musiccard | mk-muscard |
-| maker | src/bot/plugins/maker/elsyaa-makers.js | topixel | buat-topixel | topixel | mk-topixel |
-| maker | src/bot/plugins/maker/fakeff.js | fakeff | buat-fakeff | fakeff | mk-fakeff |
-| maker | src/bot/plugins/maker/fakeml.js | fakeml | buat-fakeml | fakeml | mk-fakeml |
-| maker | src/bot/plugins/maker/fakewa.js | fakewa | buat-fakewa | fakewa | mk-fakewa |
-| maker | src/bot/plugins/maker/hd.js | hd | buat-hd | hd | mk-hd |
-| maker | src/bot/plugins/maker/iqc.js | iqc | buat-iqc | iqc | mk-iqc |
-| maker | src/bot/plugins/maker/removebg.js | removebg | buat-removebg | removebg | mk-remvebg |
-| maker | src/bot/plugins/maker/tobotak.js | tobotak | buat-tobotak | tobotak | mk-tobotak |
-| maker | src/bot/plugins/maker/tofigure.js | tofigure | buat-tofigure | tofigure | mk-tofgure |
-| maker | src/bot/plugins/maker/tohitam.js | tohitam | buat-tohitam | tohitam | mk-tohitam |
-| menu | src/bot/plugins/menu/allmenu.js | allmenu | menu-semuamenu | allmenu | mn-allmenu |
-| menu | src/bot/plugins/menu/menu-ai.js | menu-ai | menu-ai | menuai | mn-menuai |
-| menu | src/bot/plugins/menu/menu-am.js | menu-am | menu-am | menuam | mn-menuam |
-| menu | src/bot/plugins/menu/menu-audio.js | menu-audio | menu-audio | menuaudio | mn-menadio |
-| menu | src/bot/plugins/menu/menu-call.js | menu-call | menu-call | menucall | mn-mencall |
-| menu | src/bot/plugins/menu/menu-channel.js | menu-channel | menu-channel | menuchannel | mn-menhnel |
-| menu | src/bot/plugins/menu/menu-clan.js | menu-clan | menu-clan | menuclan | mn-menclan |
-| menu | src/bot/plugins/menu/menu-download.js | menu-download | menu-download | menudownload | mn-menwoad |
-| menu | src/bot/plugins/menu/menu-ephoto.js | menu-ephoto | menu-ephoto | menuephoto | mn-menpoto |
-| menu | src/bot/plugins/menu/menu-extra.js | menu-extra | menu-extra | menuextra | mn-menetra |
-| menu | src/bot/plugins/menu/menu-fun.js | menu-fun | menu-fun | menufun | mn-menufun |
-| menu | src/bot/plugins/menu/menu-game.js | menu-game | menu-game | menugame | mn-mengame |
-| menu | src/bot/plugins/menu/menu-gc.js | menu-gc | menu-gc | menugc | mn-menugc |
-| menu | src/bot/plugins/menu/menu-group.js | menu-group | menu-group | menugroup | mn-mengoup |
-| menu | src/bot/plugins/menu/menu-islami.js | menu-islami | menu-islami | menuislami | mn-mensami |
-| menu | src/bot/plugins/menu/menu-jagagrup.js | menu-jagagrup | menu-jagagrup | menujagagrup | mn-mengrup |
-| menu | src/bot/plugins/menu/menu-join.js | menu-join | menu-join | menujoin | mn-menjoin |
-| menu | src/bot/plugins/menu/menu-jpm.js | menu-jpm | menu-jpm | menujpm | mn-menujpm |
-| menu | src/bot/plugins/menu/menu-lid.js | menu-lid | menu-lid | menulid | mn-menulid |
-| menu | src/bot/plugins/menu/menu-maker.js | menu-maker | menu-maker | menumaker | mn-menmker |
-| menu | src/bot/plugins/menu/menu-owner.js | menu-owner | menu-owner | menuowner | mn-menoner |
-| menu | src/bot/plugins/menu/menu-prem.js | menu-prem | menu-prem | menuprem | mn-menprem |
-| menu | src/bot/plugins/menu/menu-primbon.js | menu-primbon | menu-primbon | menuprimbon | mn-menrbon |
-| menu | src/bot/plugins/menu/menu-rich.js | menu-rich | menu-rich | menurich | mn-menrich |
-| menu | src/bot/plugins/menu/menu-search.js | menu-search | menu-search | menusearch | mn-menerch |
-| menu | src/bot/plugins/menu/menu-setup.js | menu-setup | menu-setup | menusetup | mn-menstup |
-| menu | src/bot/plugins/menu/menu-sewa.js | menu-sewa | menu-sewa | menusewa | mn-mensewa |
-| menu | src/bot/plugins/menu/menu-stalk.js | menu-stalk | menu-stalk | menustalk | mn-mensalk |
-| menu | src/bot/plugins/menu/menu-stiker.js | menu-stiker | menu-stiker | menustiker | mn-mentker |
-| menu | src/bot/plugins/menu/menu-tools.js | menu-tools | menu-tools | menutools | mn-mentols |
-| menu | src/bot/plugins/menu/menu.js | menu | menu | listmenu | mn-menu |
-| menu | src/bot/plugins/menu/setmenu.js | cekmenu | cekmenu | menucek | mn-cekmenu |
-| menu | src/bot/plugins/menu/setmenu.js | setmenu | setmenu | setmenutype | mn-setmenu |
-| menu | src/bot/plugins/menu/totalfitur.js | totalfitur | menu-totalfitur | totalfitur | mn-totftur |
-| owner | src/bot/plugins/owner/addlimit.js | addlimit | addlimit | tambahlimit | ow-addimit |
-| owner | src/bot/plugins/owner/addowner.js | addowner | addowner | tambahowner | ow-addwner |
-| owner | src/bot/plugins/owner/addplugin.js | contoh | kelola-contoh | contoh | ow-contoh |
-| owner | src/bot/plugins/owner/addprem.js | addprem | addprem | tambahprem | ow-addprem |
-| owner | src/bot/plugins/owner/addresource.js | additem | additem | tambahitem | ow-additem |
-| owner | src/bot/plugins/owner/addresource.js | delitem | delitem | hapusitem | ow-delitem |
-| owner | src/bot/plugins/owner/addresource.js | setitem | setitem | aturitem | ow-setitem |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | anticall | kelola-anticall | anticall | ow-antcall |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | antidelete | kelola-antidelete | antidelete | ow-anteete |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | autobio | kelola-autobio | autobio | ow-autobio |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | autoreactsw | kelola-autoreactsw | autoreactsw | ow-autetsw |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | ban | kelola-ban | ban | ow-ban |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | bcgc | kelola-bcgc | bcgc | ow-bcgc |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | bcpc | kelola-bcpc | bcpc | ow-bcpc |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | buatgrup | buatgrup | creategc | ow-buagrup |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | clearcache | kelola-clearcache | clearcache | ow-clecche |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | clearsessions | kelola-clearsessions | clearsessions | ow-cleeons |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | listban | kelola-listban | listban | ow-listban |
-| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | unban | kelola-unban | unban | ow-unban |
-| owner | src/bot/plugins/owner/autobackup.js | autobackup | kelola-autobackup | autobackup | ow-autakup |
-| owner | src/bot/plugins/owner/autoread.js | autoread | kelola-autoread | autoread | ow-autread |
-| owner | src/bot/plugins/owner/autoread.js | autoreadsw | kelola-autoreadsw | autoreadsw | ow-autedsw |
-| owner | src/bot/plugins/owner/autoread.js | autotyping | kelola-autotyping | autotyping | ow-autying |
-| owner | src/bot/plugins/owner/autoread.js | readsw | kelola-readsw | readsw | ow-readsw |
-| owner | src/bot/plugins/owner/backup.js | backup | kelola-cadangkan | backup | ow-backup |
-| owner | src/bot/plugins/owner/cekapi.js | cekapi | cekapi | healthcheck | ow-cekapi |
-| owner | src/bot/plugins/owner/cekonoff.js | cekonoff | cekonoff | statusonoff | ow-ceknoff |
-| owner | src/bot/plugins/owner/claim.js | claim | kelola-claim | claim | ow-claim |
-| owner | src/bot/plugins/owner/communication-center.js | campaign | kelola-campaign | campaign | ow-camaign |
-| owner | src/bot/plugins/owner/communication-center.js | commstatus | kelola-commstatus | commstatus | ow-comttus |
-| owner | src/bot/plugins/owner/communication-center.js | commsubscribe | kelola-commsubscribe | commsubscribe | ow-combibe |
-| owner | src/bot/plugins/owner/communication-center.js | commsunsubscribe | kelola-commsunsubscribe | commsunsubscribe | ow-comuibe |
-| owner | src/bot/plugins/owner/communication-center.js | comtemplate | kelola-comtemplate | comtemplate | ow-commate |
-| owner | src/bot/plugins/owner/customreact.js | addreact | addreact | tambahreact | ow-addeact |
-| owner | src/bot/plugins/owner/customreact.js | clearreact | kelola-clearreact | clearreact | ow-cleract |
-| owner | src/bot/plugins/owner/customreact.js | customreact | kelola-customreact | customreact | ow-cusmact |
-| owner | src/bot/plugins/owner/customreact.js | delreact | delreact | hapusreact | ow-deleact |
-| owner | src/bot/plugins/owner/customreact.js | delreactsticker | delreactsticker | hapusreactsticker | ow-deltker |
-| owner | src/bot/plugins/owner/customreact.js | listreact | kelola-listreact | listreact | ow-lisract |
-| owner | src/bot/plugins/owner/customreact.js | listreactsticker | kelola-listreactsticker | listreactsticker | ow-listker |
-| owner | src/bot/plugins/owner/customreact.js | reactcount | kelola-reactcount | reactcount | ow-reacunt |
-| owner | src/bot/plugins/owner/customreact.js | savereact | kelola-savereact | savereact | ow-savract |
-| owner | src/bot/plugins/owner/customreact.js | setreact | setreact | aturreact | ow-seteact |
-| owner | src/bot/plugins/owner/dbstatus.js | dbstatus | kelola-dbstatus | dbstatus | ow-dbsatus |
-| owner | src/bot/plugins/owner/dellimit.js | dellimit | dellimit | hapuslimit | ow-delimit |
-| owner | src/bot/plugins/owner/delowner.js | delowner | delowner | hapusowner | ow-delwner |
-| owner | src/bot/plugins/owner/delplugin.js | delplugin | delplugin | delfitur | ow-dellgin |
-| owner | src/bot/plugins/owner/delprem.js | delprem | delprem | hapusprem | ow-delprem |
-| owner | src/bot/plugins/owner/developer.js | developer | kelola-developer | developer | ow-devlper |
-| owner | src/bot/plugins/owner/getplugin.js | getplugin | kelola-getplugin | getplugin | ow-getlgin |
-| owner | src/bot/plugins/owner/getsc.js | getsc | kelola-getsc | getsc | ow-getsc |
-| owner | src/bot/plugins/owner/kirimch.js | fwdch | kelola-fwdch | fwdch | ow-fwdch |
-| owner | src/bot/plugins/owner/kirimch.js | kirimch | kelola-kirimch | kirimch | ow-kirimch |
-| owner | src/bot/plugins/owner/limit.js | limit | kelola-limit | limit | ow-limit |
-| owner | src/bot/plugins/owner/listowner.js | listowner | kelola-listowner | listowner | ow-lisoner |
-| owner | src/bot/plugins/owner/listplugin.js | listplugin | kelola-listplugin | listplugin | ow-lislgin |
-| owner | src/bot/plugins/owner/listprem.js | listprem | kelola-listprem | listprem | ow-lisprem |
-| owner | src/bot/plugins/owner/ping.js | ping | kelola-ping | ping | ow-ping |
-| owner | src/bot/plugins/owner/pluginhealth.js | pluginhealth | kelola-pluginhealth | pluginhealth | ow-pluhlth |
-| owner | src/bot/plugins/owner/plugininfo.js | plugininfo | kelola-plugininfo | plugininfo | ow-plunnfo |
-| owner | src/bot/plugins/owner/public.js | public | kelola-public | public | ow-public |
-| owner | src/bot/plugins/owner/reloadplugin.js | reloadplugin | kelola-reloadplugin | reloadplugin | ow-relpgin |
-| owner | src/bot/plugins/owner/resetlimitall.js | resetlimitall | kelola-resetlimitall | resetlimitall | ow-resiall |
-| owner | src/bot/plugins/owner/savedb.js | savedb | kelola-savedb | savedb | ow-savedb |
-| owner | src/bot/plugins/owner/self.js | self | kelola-self | self | ow-self |
-| owner | src/bot/plugins/owner/sessionsync.js | backupsesi | kelola-backupsesi | backupsesi | ow-bacpesi |
-| owner | src/bot/plugins/owner/sessionsync.js | restoresesi | kelola-restoresesi | restoresesi | ow-resresi |
-| owner | src/bot/plugins/owner/sessionsync.js | syncsesi | kelola-syncsesi | syncsesi | ow-synsesi |
-| owner | src/bot/plugins/owner/setblog.js | setblog | setblog | setownerbio | ow-setblog |
-| owner | src/bot/plugins/owner/setlimit.js | setlimit | setlimit | limitmode | ow-setimit |
-| owner | src/bot/plugins/owner/setlimitharian.js | setlimitharian | setlimitharian | setlimitdefault | ow-settian |
-| owner | src/bot/plugins/owner/setprefix.js | setprefix | setprefix | prefix | ow-setrfix |
-| owner | src/bot/plugins/owner/setrestart.js | setrestart | setrestart | restart | ow-setsart |
-| owner | src/bot/plugins/owner/settimezone.js | settimezone | settimezone | timezone | ow-setmone |
-| owner | src/bot/plugins/owner/systemstatus.js | systemstatus | kelola-systemstatus | systemstatus | ow-sysstus |
-| owner | src/bot/plugins/owner/togglefitur.js | listoff | kelola-listoff | listoff | ow-listoff |
-| owner | src/bot/plugins/owner/togglefitur.js | offfitur | kelola-offfitur | offfitur | ow-offitur |
-| owner | src/bot/plugins/owner/togglefitur.js | onfitur | kelola-onfitur | onfitur | ow-onfitur |
-| owner | src/bot/plugins/owner/togglefitur.js | togglefitur | kelola-togglefitur | togglefitur | ow-togetur |
-| owner | src/bot/plugins/owner/updatesc.js | cekupdate | cekupdate | updatecek | ow-cekpate |
-| owner | src/bot/plugins/owner/updatesc.js | notifupdate | kelola-notifupdate | notifupdate | ow-notuate |
-| owner | src/bot/plugins/owner/updatesc.js | updatesc | kelola-updatesc | updatesc | ow-updtesc |
-| primbon | src/bot/plugins/primbon/angkatakdir.js | angkatakdir | ramal-angkatakdir | angkatakdir | pr-angtdir |
-| primbon | src/bot/plugins/primbon/arahrejeki.js | arahrejeki | ramal-arahrejeki | arahrejeki | pr-araeeki |
-| primbon | src/bot/plugins/primbon/artimimpi.js | artimimpi | ramal-artimimpi | artimimpi | pr-artmmpi |
-| primbon | src/bot/plugins/primbon/artinama.js | artinama | ramal-artinama | artinama | pr-artnama |
-| primbon | src/bot/plugins/primbon/fengshui.js | fengshui | ramal-fengshui | fengshui | pr-fenshui |
-| primbon | src/bot/plugins/primbon/garistangan.js | garistangan | ramal-garistangan | garistangan | pr-gartgan |
-| primbon | src/bot/plugins/primbon/haribaik.js | haribaik | ramal-haribaik | haribaik | pr-harbaik |
-| primbon | src/bot/plugins/primbon/haripernikahan.js | haripernikahan | ramal-haripernikahan | haripernikahan | pr-harnhan |
-| primbon | src/bot/plugins/primbon/harisangar.js | harisangar | ramal-harisangar | harisangar | pr-haragar |
-| primbon | src/bot/plugins/primbon/jodohnama.js | jodohnama | jodohnama | kecocokannama | pr-jodhama |
-| primbon | src/bot/plugins/primbon/khodamweton.js | khodamweton | ramal-khodamweton | khodamweton | pr-khomton |
-| primbon | src/bot/plugins/primbon/nagasasra.js | nagasasra | ramal-nagasasra | nagasasra | pr-nagssra |
-| primbon | src/bot/plugins/primbon/peletweton.js | peletweton | ramal-peletweton | peletweton | pr-pelwton |
-| primbon | src/bot/plugins/primbon/potensipenyakit.js | potensipenyakit | ramal-potensipenyakit | potensipenyakit | pr-potpkit |
-| primbon | src/bot/plugins/primbon/primbonjawa.js | primbonjawa | ramal-primbonjawa | primbonjawa | pr-prioawa |
-| primbon | src/bot/plugins/primbon/ramalancinta.js | ramalancinta | ramal-ramalancinta | ramalancinta | pr-ramnnta |
-| primbon | src/bot/plugins/primbon/ramalanjodoh.js | ramalanjodoh | ramal-ramalanjodoh | ramalanjodoh | pr-ramndoh |
-| primbon | src/bot/plugins/primbon/rejeki.js | rejeki | ramal-rejeki | rejeki | pr-rejeki |
-| primbon | src/bot/plugins/primbon/shio.js | shio | ramal-shio | shio | pr-shio |
-| primbon | src/bot/plugins/primbon/sifatusaha.js | sifatusaha | ramal-sifatusaha | sifatusaha | pr-sifuaha |
-| primbon | src/bot/plugins/primbon/simbolmimpi.js | simbolmimpi | ramal-simbolmimpi | simbolmimpi | pr-simlmpi |
-| primbon | src/bot/plugins/primbon/tanggallahir.js | tanggallahir | ramal-tanggallahir | tanggallahir | pr-tanlhir |
-| primbon | src/bot/plugins/primbon/tarot.js | tarot | ramal-tarot | tarot | pr-tarot |
-| primbon | src/bot/plugins/primbon/weton.js | weton | weton | wetonjawa | pr-weton |
-| primbon | src/bot/plugins/primbon/zodiak.js | zodiak | zodiak | ramalanzodiak | pr-zodiak |
-| richgame | src/bot/plugins/richgame/2048.js | 2048 | main-2048 | 2048 | rg-2048 |
-| richgame | src/bot/plugins/richgame/breakout.js | breakout | main-breakout | breakout | rg-brekout |
-| richgame | src/bot/plugins/richgame/chess.js | chess | main-catur | chess | rg-chess |
-| richgame | src/bot/plugins/richgame/connect4.js | connect4 | main-connect4 | connect4 | rg-conect4 |
-| richgame | src/bot/plugins/richgame/dino.js | dino | main-dino | dino | rg-dino |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | bjrich | main-bjrich | bjrich | rg-bjrich |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | catchstar | main-catchstar | catchstar | rg-cathtar |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | ceme | main-ceme | ceme | rg-ceme |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | colortest | main-colortest | colortest | rg-colrest |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | dam | main-dam | dam | rg-dam |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | destroy | main-destroy | destroy | rg-destroy |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | gaple | main-gaple | gaple | rg-gaple |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | geodash | main-geodash | geodash | rg-geodash |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | ludo | main-ludo | ludo | rg-ludo |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | mafia | main-mafia | mafia | rg-mafia |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | mathrich | main-mathrich | mathrich | rg-matrich |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | othello | main-othello | othello | rg-othello |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | poker | main-poker | poker | rg-poker |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | pong | main-pong | pong | rg-pong |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | sudoku | main-sudoku | sudoku | rg-sudoku |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | typing | main-typing | typing | rg-typing |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | ulartanggarich | main-ulartanggarich | ulartanggarich | rg-ulagich |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | undercover | main-undercover | undercover | rg-undcver |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | uno | main-uno | uno | rg-uno |
-| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | whack | main-whack | whack | rg-whack |
-| richgame | src/bot/plugins/richgame/flappy.js | flappy | main-flappy | flappy | rg-flappy |
-| richgame | src/bot/plugins/richgame/mbim.js | mbim | main-mbim | mbim | rg-mbim |
-| richgame | src/bot/plugins/richgame/memory.js | memory | main-memory | memory | rg-memory |
-| richgame | src/bot/plugins/richgame/minesweeper.js | minesweeper | main-minesweeper | minesweeper | rg-minwper |
-| richgame | src/bot/plugins/richgame/plane.js | plane | main-plane | plane | rg-plane |
-| richgame | src/bot/plugins/richgame/richcard.js | richcard | main-richcard | richcard | rg-riccard |
-| richgame | src/bot/plugins/richgame/richcode.js | richcode | main-richcode | richcode | rg-riccode |
-| richgame | src/bot/plugins/richgame/richgame.js | richgame | main-richgame | richgame | rg-ricgame |
-| richgame | src/bot/plugins/richgame/richping.js | richping | main-richping | richping | rg-ricping |
-| richgame | src/bot/plugins/richgame/richstats.js | richstats | main-richstats | richstats | rg-ricsats |
-| richgame | src/bot/plugins/richgame/richtable.js | richtable | main-richtable | richtable | rg-rictble |
-| richgame | src/bot/plugins/richgame/simon.js | simon | main-simon | simon | rg-simon |
-| richgame | src/bot/plugins/richgame/snake.js | snake | main-snake | snake | rg-snake |
-| richgame | src/bot/plugins/richgame/stack.js | stack | main-stack | stack | rg-stack |
-| richgame | src/bot/plugins/richgame/tetris.js | tetris | main-tetris | tetris | rg-tetris |
-| richgame | src/bot/plugins/richgame/ttc.js | ttc | main-ttc | ttc | rg-ttc |
-| richgame | src/bot/plugins/richgame/wordle.js | wordle | main-wordle | wordle | rg-wordle |
-| search | src/bot/plugins/search/asupan.js | asupan | cari-asupan | asupan | sr-asupan |
-| search | src/bot/plugins/search/berita.js | berita | berita | news | sr-berita |
-| search | src/bot/plugins/search/chord.js | chord | cari-chord | chord | sr-chord |
-| search | src/bot/plugins/search/elsyaa-search.js | cookpad | cari-cookpad | cookpad | sr-cookpad |
-| search | src/bot/plugins/search/elsyaa-search.js | detik | cari-detik | detik | sr-detik |
-| search | src/bot/plugins/search/elsyaa-search.js | hokchar | cari-hokchar | hokchar | sr-hokchar |
-| search | src/bot/plugins/search/elsyaa-search.js | kripto | cari-kripto | kripto | sr-kripto |
-| search | src/bot/plugins/search/elsyaa-search.js | mcpedl | cari-mcpedl | mcpedl | sr-mcpedl |
-| search | src/bot/plugins/search/elsyaa-search.js | nasa | cari-nasa | nasa | sr-nasa |
-| search | src/bot/plugins/search/elsyaa-search.js | wiki | cari-wiki | wiki | sr-wiki |
-| search | src/bot/plugins/search/gimage.js | gimage | cari-gimage | gimage | sr-gimage |
-| search | src/bot/plugins/search/happymod.js | happymod | cari-happymod | happymod | sr-hapymod |
-| search | src/bot/plugins/search/lirik.js | lirik | lirik | lyrics | sr-lirik |
-| search | src/bot/plugins/search/pinterest.js | pinterest | cari-pinterest | pinterest | sr-pineest |
-| search | src/bot/plugins/search/playstore.js | playstore | cari-playstore | playstore | sr-plasore |
-| search | src/bot/plugins/search/sfile.js | sfile | cari-sfile | sfile | sr-sfile |
-| search | src/bot/plugins/search/tiktoksearch.js | tiktoksearch | cari-tiktoksearch | tiktoksearch | sr-tiksrch |
-| search | src/bot/plugins/search/yts.js | yts | cari-yts | yts | sr-yts |
-| setup | src/bot/plugins/setup/ceksetup.js | ceksetup | ceksetup | infobot | st-ceketup |
-| setup | src/bot/plugins/setup/resetsetup.js | resetsetup | atur-resetsetup | resetsetup | st-resstup |
-| setup | src/bot/plugins/setup/setascii.js | setascii | setascii | setasciiname | st-setscii |
-| setup | src/bot/plugins/setup/setaudiomenu.js | setaudiomenu | setaudiomenu | setaudio | st-setienu |
-| setup | src/bot/plugins/setup/setbotname.js | setbotname | setbotname | setnamabot | st-settame |
-| setup | src/bot/plugins/setup/setimage.js | setimage | setimage | setglobalimage | st-setmage |
-| setup | src/bot/plugins/setup/setnamaowner.js | setnamaowner | setnamaowner | setownername | st-setaner |
-| setup | src/bot/plugins/setup/setowner.js | setowner | setowner | setnoowner | st-setwner |
-| setup | src/bot/plugins/setup/setpackname.js | setpackname | setpackname | setpack | st-setcame |
-| setup | src/bot/plugins/setup/setpay.js | setpay | setpay | setpayment | st-setpay |
-| setup | src/bot/plugins/setup/setpay.js | setqris | setqris | aturqris | st-setqris |
-| setup | src/bot/plugins/setup/setthumb.js | setthumb | setthumb | setthumbnail | st-sethumb |
-| stalk | src/bot/plugins/stalk/ffstalk.js | ffstalk | lacak-ffstalk | ffstalk | lk-ffstalk |
-| stalk | src/bot/plugins/stalk/githubstalk.js | githubstalk | lacak-githubstalk | githubstalk | lk-gitbalk |
-| stalk | src/bot/plugins/stalk/igstalk.js | igstalk | lacak-igstalk | igstalk | lk-igstalk |
-| stalk | src/bot/plugins/stalk/mlbbstalk.js | mlbbstalk | lacak-mlbbstalk | mlbbstalk | lk-mlbsalk |
-| stalk | src/bot/plugins/stalk/npmstalk.js | npmstalk | lacak-npmstalk | npmstalk | lk-npmtalk |
-| stalk | src/bot/plugins/stalk/robloxstalk.js | robloxstalk | lacak-robloxstalk | robloxstalk | lk-robxalk |
-| stalk | src/bot/plugins/stalk/telegramstalk.js | telegramstalk | lacak-telegramstalk | telegramstalk | lk-telaalk |
-| stalk | src/bot/plugins/stalk/tiktokstalk.js | tiktokstalk | lacak-tiktokstalk | tiktokstalk | lk-tikkalk |
-| stalk | src/bot/plugins/stalk/ytstalk.js | ytstalk | lacak-ytstalk | ytstalk | lk-ytstalk |
-| sticker | src/bot/plugins/sticker/brat.js | brat | buatstiker-brat | brat | sk-brat |
-| sticker | src/bot/plugins/sticker/bratgambar.js | bratgambar | buatstiker-bratgambar | bratgambar | sk-braabar |
-| sticker | src/bot/plugins/sticker/bratgura.js | bratgura | buatstiker-bratgura | bratgura | sk-bragura |
-| sticker | src/bot/plugins/sticker/brathd.js | brathd | buatstiker-brathd | brathd | sk-brathd |
-| sticker | src/bot/plugins/sticker/bratpink.js | bratpink | buatstiker-bratpink | bratpink | sk-brapink |
-| sticker | src/bot/plugins/sticker/bratvid.js | bratvid | buatstiker-bratvid | bratvid | sk-bratvid |
-| sticker | src/bot/plugins/sticker/elsyaa-stickers.js | attp | buatstiker-attp | attp | sk-attp |
-| sticker | src/bot/plugins/sticker/elsyaa-stickers.js | bratgreen | buatstiker-bratgreen | bratgreen | sk-brageen |
-| sticker | src/bot/plugins/sticker/elsyaa-stickers.js | smeme | buatstiker-smeme | smeme | sk-smeme |
-| sticker | src/bot/plugins/sticker/elsyaa-stickers.js | ttp | buatstiker-ttp | ttp | sk-ttp |
-| sticker | src/bot/plugins/sticker/emojigif.js | emojigif | buatstiker-emojigif | emojigif | sk-emoigif |
-| sticker | src/bot/plugins/sticker/emojimix.js | emojimix | buatstiker-emojimix | emojimix | sk-emoimix |
-| sticker | src/bot/plugins/sticker/qc.js | qc | buatstiker-qc | qc | sk-qc |
-| sticker | src/bot/plugins/sticker/qc.js | qchitam | buatstiker-qchitam | qchitam | sk-qchitam |
-| sticker | src/bot/plugins/sticker/qc.js | qcpink | buatstiker-qcpink | qcpink | sk-qcpink |
-| sticker | src/bot/plugins/sticker/qc.js | qcputih | buatstiker-qcputih | qcputih | sk-qcputih |
-| sticker | src/bot/plugins/sticker/saudio.js | saudio | buatstiker-saudio | saudio | sk-saudio |
-| sticker | src/bot/plugins/sticker/sreact.js | sreact | buatstiker-sreact | sreact | sk-sreact |
-| sticker | src/bot/plugins/sticker/sticker.js | s | buatstiker-s | s | sk-s |
-| sticker | src/bot/plugins/sticker/stikerly.js | stikerly | buatstiker-stikerly | stikerly | sk-stierly |
-| sticker | src/bot/plugins/sticker/stikerlydl.js | stikerlydl | buatstiker-stikerlydl | stikerlydl | sk-stirydl |
-| sticker | src/bot/plugins/sticker/swm.js | swm | buatstiker-swm | swm | sk-swm |
-| tools | src/bot/plugins/tools/carifitur.js | carifitur | carifitur | searchfitur | tl-carftur |
-| tools | src/bot/plugins/tools/catbox.js | catbox | olah-catbox | catbox | tl-catbox |
-| tools | src/bot/plugins/tools/cekphising.js | cekphising | cekphising | phisingataubukan | tl-cekiing |
-| tools | src/bot/plugins/tools/cjstoesm.js | cjstoesm | olah-cjstoesm | cjstoesm | tl-cjsoesm |
-| tools | src/bot/plugins/tools/dnslookup.js | dnslookup | olah-dnslookup | dnslookup | tl-dnsokup |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | barcode | barcode | olah-barcode | tl-barcode |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | base64 | base64 | olah-base64 | tl-base64 |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | biner2text | olah-biner2text | biner2text | tl-bin2ext |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | calc | hitung | calc | tl-calc |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | cariloker | cariloker | olah-cariloker | tl-carlker |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | cekbio | cekbio | biocek | tl-cekbio |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | cekoperator | cekoperator | operatorcek | tl-ceketor |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | cekplat | cekplat | platcek | tl-cekplat |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | cekwa | cekwa | wacek | tl-cekwa |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | clonesite | olah-clonesite | clonesite | tl-cloeite |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | compress | olah-compress | compress | tl-comress |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | compressvid | olah-compressvid | compressvid | tl-comevid |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | getpp | olah-getpp | getpp | tl-getpp |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | img2pdf | olah-img2pdf | img2pdf | tl-img2pdf |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | jarak | olah-jarak | jarak | tl-jarak |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | kodebahasa | olah-kodebahasa | kodebahasa | tl-kodaasa |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | kodewilayah | olah-kodewilayah | kodewilayah | tl-kodiyah |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | kurs | olah-kurs | kurs | tl-kurs |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | speedtest | olah-speedtest | speedtest | tl-spedest |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | text2biner | olah-text2biner | text2biner | tl-texbner |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | tofile | olah-tofile | tofile | tl-tofile |
-| tools | src/bot/plugins/tools/elsyaa-tools.js | toptv | olah-toptv | toptv | tl-toptv |
-| tools | src/bot/plugins/tools/esmtocjs.js | esmtocjs | olah-esmtocjs | esmtocjs | tl-esmocjs |
-| tools | src/bot/plugins/tools/font-style.js | font1 | olah-font1 | font1 | tl-font1 |
-| tools | src/bot/plugins/tools/font-style.js | font10 | olah-font10 | font10 | tl-font10 |
-| tools | src/bot/plugins/tools/font-style.js | font2 | olah-font2 | font2 | tl-font2 |
-| tools | src/bot/plugins/tools/font-style.js | font3 | olah-font3 | font3 | tl-font3 |
-| tools | src/bot/plugins/tools/font-style.js | font4 | olah-font4 | font4 | tl-font4 |
-| tools | src/bot/plugins/tools/font-style.js | font5 | olah-font5 | font5 | tl-font5 |
-| tools | src/bot/plugins/tools/font-style.js | font6 | olah-font6 | font6 | tl-font6 |
-| tools | src/bot/plugins/tools/font-style.js | font7 | olah-font7 | font7 | tl-font7 |
-| tools | src/bot/plugins/tools/font-style.js | font8 | olah-font8 | font8 | tl-font8 |
-| tools | src/bot/plugins/tools/font-style.js | font9 | olah-font9 | font9 | tl-font9 |
-| tools | src/bot/plugins/tools/font.js | font | olah-huruf | font | tl-font |
-| tools | src/bot/plugins/tools/gempa.js | gempa | olah-gempa | gempa | tl-gempa |
-| tools | src/bot/plugins/tools/getsw.js | getsw | olah-getsw | getsw | tl-getsw |
-| tools | src/bot/plugins/tools/getsw.js | listsw | olah-listsw | listsw | tl-listsw |
-| tools | src/bot/plugins/tools/harilibur.js | harilibur | olah-harilibur | harilibur | tl-harlbur |
-| tools | src/bot/plugins/tools/infotourney.js | infotourney | olah-infotourney | infotourney | tl-infoney |
-| tools | src/bot/plugins/tools/ipwho.js | ipwho | olah-ipwho | ipwho | tl-ipwho |
-| tools | src/bot/plugins/tools/kbbi.js | kbbi | olah-kbbi | kbbi | tl-kbbi |
-| tools | src/bot/plugins/tools/livescore.js | livescore | olah-livescore | livescore | tl-livsore |
-| tools | src/bot/plugins/tools/nikparser.js | nikparser | olah-nikparser | nikparser | tl-nikaser |
-| tools | src/bot/plugins/tools/ocr.js | ocr | olah-ocr | ocr | tl-ocr |
-| tools | src/bot/plugins/tools/pixhost.js | pixhost | olah-pixhost | pixhost | tl-pixhost |
-| tools | src/bot/plugins/tools/pomodoro.js | pomodoro | olah-pomodoro | pomodoro | tl-pomdoro |
-| tools | src/bot/plugins/tools/qrcustom.js | qrcustom | olah-qrcustom | qrcustom | tl-qrcstom |
-| tools | src/bot/plugins/tools/quax.js | qu | olah-qu | qu | tl-qu |
-| tools | src/bot/plugins/tools/readmore.js | readmore | olah-readmore | readmore | tl-reamore |
-| tools | src/bot/plugins/tools/reminder.js | delingat | delingat | hapusingat | tl-delngat |
-| tools | src/bot/plugins/tools/reminder.js | ingatkan | ingatkan | remind | tl-ingtkan |
-| tools | src/bot/plugins/tools/reminder.js | listingat | olah-listingat | listingat | tl-lisigat |
-| tools | src/bot/plugins/tools/rvo.js | rvo | olah-rvo | rvo | tl-rvo |
-| tools | src/bot/plugins/tools/shortlink.js | isgd | olah-isgd | isgd | tl-isgd |
-| tools | src/bot/plugins/tools/shortlink.js | shortlink | olah-shortlink | shortlink | tl-shotink |
-| tools | src/bot/plugins/tools/shortlink.js | tinyurl | olah-tinyurl | tinyurl | tl-tinyurl |
-| tools | src/bot/plugins/tools/spamngl.js | spamngl | olah-spamngl | spamngl | tl-spamngl |
-| tools | src/bot/plugins/tools/ssweb.js | ssweb | olah-ssweb | ssweb | tl-ssweb |
-| tools | src/bot/plugins/tools/tempo.js | tempo | olah-tempo | tempo | tl-tempo |
-| tools | src/bot/plugins/tools/tod.js | dare | olah-tantangan | dare | tl-dare |
-| tools | src/bot/plugins/tools/tod.js | tod | olah-tod | tod | tl-tod |
-| tools | src/bot/plugins/tools/tod.js | truth | olah-jujur | truth | tl-truth |
-| tools | src/bot/plugins/tools/togif.js | togif | olah-togif | togif | tl-togif |
-| tools | src/bot/plugins/tools/toimg.js | toimg | olah-toimg | toimg | tl-toimg |
-| tools | src/bot/plugins/tools/tomp3.js | tomp3 | olah-tomp3 | tomp3 | tl-tomp3 |
-| tools | src/bot/plugins/tools/top4top.js | top4top | olah-top4top | top4top | tl-top4top |
-| tools | src/bot/plugins/tools/toprompt.js | toprompt | olah-toprompt | toprompt | tl-topompt |
-| tools | src/bot/plugins/tools/tourl.js | tourl | olah-tourl | tourl | tl-tourl |
-| tools | src/bot/plugins/tools/tovideo.js | tovideo | olah-tovideo | tovideo | tl-tovideo |
-| tools | src/bot/plugins/tools/tovn.js | tovn | olah-tovn | tovn | tl-tovn |
-| tools | src/bot/plugins/tools/tts.js | tts | olah-tts | tts | tl-tts |
-| tools | src/bot/plugins/tools/uguu.js | uguu | olah-uguu | uguu | tl-uguu |
-| tools | src/bot/plugins/tools/viewonce-spoiler.js | blur | olah-blur | blur | tl-blur |
-| tools | src/bot/plugins/tools/viewonce-spoiler.js | viewonce | olah-viewonce | viewonce | tl-vieonce |
-| tools | src/bot/plugins/tools/viewonce-spoiler.js | viewoncev2 | olah-viewoncev2 | viewoncev2 | tl-vienev2 |
-| tools | src/bot/plugins/tools/viewonce-spoiler.js | viewoncev2ext | olah-viewoncev2ext | viewoncev2ext | tl-viecext |
-| tools | src/bot/plugins/tools/volume.js | volume | volume | vol | tl-volume |
-| tools | src/bot/plugins/tools/whatmusic.js | whatmusic | olah-whatmusic | whatmusic | tl-whamsic |
-| tools | src/bot/plugins/tools/wrml.js | hitungwrmlbb | olah-hitungwrmlbb | hitungwrmlbb | tl-hitwlbb |
+| Kategori | Plugin | Fitur (kanonis) | Alias | Singkatan |
+|---|---|---|---|---|
+| ai | src/bot/plugins/ai/ai.js | ai | info-ai | ai-ai |
+| ai | src/bot/plugins/ai/aivideo.js | aivideo | info-aivideo | ai-aivideo |
+| ai | src/bot/plugins/ai/bananaai.js | bananaai | info-bananaai | ai-bannaai |
+| ai | src/bot/plugins/ai/chatgpt.js | chatgpt | info-chatgpt | ai-chatgpt |
+| ai | src/bot/plugins/ai/deepseek.js | deepseek | info-deepseek | ai-deeseek |
+| ai | src/bot/plugins/ai/fluxai.js | fluxai | info-fluxai | ai-fluxai |
+| ai | src/bot/plugins/ai/grok.js | grok | info-grok | ai-grok |
+| ai | src/bot/plugins/ai/hyperai.js | hyperai | info-hyperai | ai-hyperai |
+| ai | src/bot/plugins/ai/nsfwcheck.js | nsfwcheck | info-nsfwcheck | ai-nsfceck |
+| ai | src/bot/plugins/ai/powerbrain.js | powerbrain | info-powerbrain | ai-powbain |
+| ai | src/bot/plugins/ai/publicai.js | publicai | info-publicai | ai-pubicai |
+| ai | src/bot/plugins/ai/sunora.js | sunora | info-sunora | ai-sunora |
+| ai | src/bot/plugins/ai/translate.js | translate | terjemahkan | ai-trasate |
+| ai | src/bot/plugins/ai/venice.js | venice | info-venice | ai-venice |
+| ai | src/bot/plugins/ai/webpilot.js | webpilot | info-webpilot | ai-webilot |
+| am | src/bot/plugins/am/addptam.js | addptam | tambahptam | am-addptam |
+| am | src/bot/plugins/am/addreselleram.js | addreselleram | tambahreselleram | am-adderam |
+| am | src/bot/plugins/am/amprem.js | amprem | kelolaam-amprem | am-amprem |
+| am | src/bot/plugins/am/bulkam.js | bulkam | kelolaam-bulkam | am-bulkam |
+| am | src/bot/plugins/am/delptam.js | delptam | hapusptam | am-delptam |
+| am | src/bot/plugins/am/delreselleram.js | delreselleram | hapusreselleram | am-deleram |
+| am | src/bot/plugins/am/listptam.js | listptam | kelolaam-listptam | am-lisptam |
+| am | src/bot/plugins/am/listreselleram.js | listreselleram | kelolaam-listreselleram | am-liseram |
+| am | src/bot/plugins/am/setam.js | setam | setammode | am-setam |
+| am | src/bot/plugins/am/statusbulkam.js | statusbulkam | kelolaam-statusbulkam | am-stabkam |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | apulsator | pulsasi | au-apustor |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | blown | pecah | au-blown |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | chorus | paduansuara | au-chorus |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | distortion | distorsi | au-disrion |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | earrape | audioekstrem | au-earrape |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | echo | gema | au-echo |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | fast | cepat | au-fast |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | fat | suaraberat | au-fat |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | flanger | olahaudio-efekflanger | au-flanger |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | pitch | tinggikanpitch | au-pitch |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | slow | lambat | au-slow |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | smooth | halus | au-smooth |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | tremolo | getaran | au-tremolo |
+| audio | src/bot/plugins/audio/audio-fx-extra.js | tupai | olahaudio-tupai | au-tupai |
+| audio | src/bot/plugins/audio/audio8d.js | 8d | olahaudio-8d | au-8d |
+| audio | src/bot/plugins/audio/bassboost.js | bassboost | olahaudio-bassboost | au-basbost |
+| audio | src/bot/plugins/audio/cutaudio.js | cutaudio | olahaudio-cutaudio | au-cutudio |
+| audio | src/bot/plugins/audio/nightcore.js | nightcore | olahaudio-nightcore | au-nigtore |
+| audio | src/bot/plugins/audio/reverse.js | reverse | olahaudio-reverse | au-reverse |
+| audio | src/bot/plugins/audio/robot.js | chipmunk | olahaudio-chipmunk | au-chimunk |
+| audio | src/bot/plugins/audio/robot.js | deepvoice | olahaudio-deepvoice | au-deevice |
+| audio | src/bot/plugins/audio/robot.js | robot | olahaudio-robot | au-robot |
+| audio | src/bot/plugins/audio/slowed.js | reverb | olahaudio-reverb | au-reverb |
+| audio | src/bot/plugins/audio/slowed.js | slowed | olahaudio-slowed | au-slowed |
+| broadcast | src/bot/plugins/broadcast/addbl.js | addbl | tambahbl | bc-addbl |
+| broadcast | src/bot/plugins/broadcast/autojoin.js | autojoin | siarkan-autojoin | bc-autjoin |
+| broadcast | src/bot/plugins/broadcast/autojpm.js | autojpm | siarkan-autojpm | bc-autojpm |
+| broadcast | src/bot/plugins/broadcast/autojpmtag.js | autojpmtag | siarkan-autojpmtag | bc-autptag |
+| broadcast | src/bot/plugins/broadcast/autoswgc.js | autoswgc | siarkan-autoswgc | bc-autswgc |
+| broadcast | src/bot/plugins/broadcast/blpilih.js | blpilih | siarkan-blpilih | bc-blpilih |
+| broadcast | src/bot/plugins/broadcast/bltoggle.js | bltoggle | siarkan-bltoggle | bc-bltggle |
+| broadcast | src/bot/plugins/broadcast/cekjoin.js | cekjoin | joincek | bc-cekjoin |
+| broadcast | src/bot/plugins/broadcast/delbl_action.js | delbl_action | hapusbl_action | bc-delaion |
+| broadcast | src/bot/plugins/broadcast/delbl.js | delbl | hapusbl | bc-delbl |
+| broadcast | src/bot/plugins/broadcast/join.js | join | siarkan-gabung | bc-join |
+| broadcast | src/bot/plugins/broadcast/jpm.js | jpm | siarkan-jpm | bc-jpm |
+| broadcast | src/bot/plugins/broadcast/jpmpilih.js | jpmpilih | siarkan-jpmpilih | bc-jpmilih |
+| broadcast | src/bot/plugins/broadcast/jpmstatus.js | jpmstatus | siarkan-jpmstatus | bc-jpmttus |
+| broadcast | src/bot/plugins/broadcast/jpmtag.js | jpmtag | siarkan-jpmtag | bc-jpmtag |
+| broadcast | src/bot/plugins/broadcast/jpmto.js | jpmto | siarkan-jpmto | bc-jpmto |
+| broadcast | src/bot/plugins/broadcast/listbl.js | listbl | siarkan-listbl | bc-listbl |
+| broadcast | src/bot/plugins/broadcast/listgrub.js | listgrub | siarkan-listgrub | bc-lisgrub |
+| broadcast | src/bot/plugins/broadcast/listgrubclose.js | listgrubclose | siarkan-listgrubclose | bc-lisuose |
+| broadcast | src/bot/plugins/broadcast/listgrubopen.js | listgrubopen | siarkan-listgrubopen | bc-lisupen |
+| broadcast | src/bot/plugins/broadcast/outallgc.js | outallgc | siarkan-outallgc | bc-outllgc |
+| broadcast | src/bot/plugins/broadcast/outclosegc.js | outclosegc | siarkan-outclosegc | bc-outoegc |
+| broadcast | src/bot/plugins/broadcast/outgc.js | outgc | siarkan-outgc | bc-outgc |
+| broadcast | src/bot/plugins/broadcast/outopengc.js | outopengc | siarkan-outopengc | bc-outpngc |
+| broadcast | src/bot/plugins/broadcast/outpilih.js | outpilih | siarkan-outpilih | bc-outilih |
+| broadcast | src/bot/plugins/broadcast/pushkontak.js | pushkontak | siarkan-pushkontak | bc-pusotak |
+| broadcast | src/bot/plugins/broadcast/setdelayjpm.js | setdelayjpm | aturdelayjpm | bc-setljpm |
+| broadcast | src/bot/plugins/broadcast/setdelayjpmtag.js | setdelayjpmtag | aturdelayjpmtag | bc-setytag |
+| broadcast | src/bot/plugins/broadcast/setdelaypushkontak.js | setdelaypushkontak | aturdelaypushkontak | bc-setutak |
+| broadcast | src/bot/plugins/broadcast/setdelayswgc.js | setdelayswgc | setdelayautoswgc | bc-setawgc |
+| broadcast | src/bot/plugins/broadcast/stopautojpm.js | stopautojpm | siarkan-stopautojpm | bc-stoujpm |
+| broadcast | src/bot/plugins/broadcast/stopautojpmtag.js | stopautojpmtag | siarkan-stopautojpmtag | bc-stootag |
+| broadcast | src/bot/plugins/broadcast/stopjoin.js | stopjoin | siarkan-stopjoin | bc-stojoin |
+| broadcast | src/bot/plugins/broadcast/stoppush.js | stoppush | siarkan-stoppush | bc-stopush |
+| broadcast | src/bot/plugins/broadcast/stopswgc.js | stopswgc | siarkan-stopswgc | bc-stoswgc |
+| broadcast | src/bot/plugins/broadcast/swgc.js | swgc | siarkan-swgc | bc-swgc |
+| call | src/bot/plugins/call/callinvite.js | callinvite | panggil-callinvite | ca-calnite |
+| call | src/bot/plugins/call/calllink.js | calllink | panggil-calllink | ca-callink |
+| call | src/bot/plugins/call/calllogout.js | calllogout | panggil-calllogout | ca-caloout |
+| call | src/bot/plugins/call/callpair.js | callpair | panggil-callpair | ca-calpair |
+| call | src/bot/plugins/call/callquality.js | callaudioquality | panggil-callaudioquality | ca-caloity |
+| call | src/bot/plugins/call/callquality.js | callquality | panggil-callquality | ca-caluity |
+| call | src/bot/plugins/call/callqueue.js | callqueue | panggil-callqueue | ca-calqeue |
+| call | src/bot/plugins/call/callsetup.js | callsetup | panggil-callsetup | ca-calstup |
+| call | src/bot/plugins/call/callstatus.js | callstatus | panggil-callstatus | ca-calttus |
+| call | src/bot/plugins/call/callvideo.js | callaudio | panggil-callaudio | ca-caladio |
+| call | src/bot/plugins/call/callvideo.js | callvideo | panggil-callvideo | ca-calvdeo |
+| call | src/bot/plugins/call/clearqueue.js | clearqueue | panggil-clearqueue | ca-cleqeue |
+| call | src/bot/plugins/call/playcall.js | playcall | panggil-playcall | ca-placall |
+| call | src/bot/plugins/call/playcall.js | vcplay | panggil-vcplay | ca-vcplay |
+| call | src/bot/plugins/call/skipcall.js | skipcall | panggil-skipcall | ca-skicall |
+| call | src/bot/plugins/call/stopcall.js | stopcall | panggil-stopcall | ca-stocall |
+| channel | src/bot/plugins/channel/channel-tools.js | chcreate | kelolasaluran-chcreate | ch-chceate |
+| channel | src/bot/plugins/channel/channel-tools.js | chdesc | kelolasaluran-chdesc | ch-chdesc |
+| channel | src/bot/plugins/channel/channel-tools.js | chfollow | kelolasaluran-chfollow | ch-chfllow |
+| channel | src/bot/plugins/channel/channel-tools.js | chmute | kelolasaluran-chmute | ch-chmute |
+| channel | src/bot/plugins/channel/channel-tools.js | chname | kelolasaluran-chname | ch-chname |
+| channel | src/bot/plugins/channel/channel-tools.js | chpp | kelolasaluran-chpp | ch-chpp |
+| channel | src/bot/plugins/channel/channel-tools.js | chptv | kelolasaluran-chptv | ch-chptv |
+| channel | src/bot/plugins/channel/channel-tools.js | chunfollow | kelolasaluran-chunfollow | ch-chuolow |
+| channel | src/bot/plugins/channel/channel-tools.js | chunmute | kelolasaluran-chunmute | ch-chumute |
+| channel | src/bot/plugins/channel/channel-tools.js | chvn | kelolasaluran-chvn | ch-chvn |
+| channel | src/bot/plugins/channel/channel-tools.js | idch | kelolasaluran-idch | ch-idch |
+| channel | src/bot/plugins/channel/channel-tools.js | setch | aturch | ch-setch |
+| channel | src/bot/plugins/channel/channel-tools.js | stalkch | kelolasaluran-stalkch | ch-stalkch |
+| channel | src/bot/plugins/channel/official.js | channel | kelolasaluran-saluran | ch-channel |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanannounce | kelolaklan-clanannounce | cl-clannce |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanbank | kelolaklan-clanbank | cl-clabank |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanboss | kelolaklan-clanboss | cl-claboss |
+| clan | src/bot/plugins/clan/clan-expansion.js | clancheckin | kelolaklan-clancheckin | cl-clahkin |
+| clan | src/bot/plugins/clan/clan-expansion.js | clandemote | kelolaklan-clandemote | cl-claeote |
+| clan | src/bot/plugins/clan/clan-expansion.js | clandesc | kelolaklan-clandesc | cl-cladesc |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanjoinraid | kelolaklan-clanjoinraid | cl-claiaid |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanlevel | kelolaklan-clanlevel | cl-clalvel |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanpromote | kelolaklan-clanpromote | cl-clarote |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanraid | kelolaklan-clanraid | cl-claraid |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanrank | kelolaklan-clanrank | cl-clarank |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanraport | kelolaklan-clanraport | cl-claaort |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanrename | kelolaklan-clanrename | cl-claeame |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanupgrade | kelolaklan-clanupgrade | cl-clapade |
+| clan | src/bot/plugins/clan/clan-expansion.js | clanwaraccept | kelolaklan-clanwaraccept | cl-clarept |
+| clan | src/bot/plugins/clan/clan-expansion.js | logoclan | kelolaklan-logoclan | cl-logclan |
+| clan | src/bot/plugins/clan/clancreate.js | clancreate | kelolaklan-clancreate | cl-clarate |
+| clan | src/bot/plugins/clan/claninfo.js | claninfo | kelolaklan-claninfo | cl-clainfo |
+| clan | src/bot/plugins/clan/claninvite.js | claninvite | kelolaklan-claninvite | cl-clanite |
+| clan | src/bot/plugins/clan/clanjoin.js | clanjoin | kelolaklan-clanjoin | cl-clajoin |
+| clan | src/bot/plugins/clan/clankick.js | clankick | kelolaklan-clankick | cl-clakick |
+| clan | src/bot/plugins/clan/clanleaderboard.js | clanleaderboard | kelolaklan-clanleaderboard | cl-cladard |
+| clan | src/bot/plugins/clan/clanleave.js | clanleave | kelolaklan-clanleave | cl-clalave |
+| clan | src/bot/plugins/clan/clanmembers.js | clanmembers | kelolaklan-clanmembers | cl-claeers |
+| clan | src/bot/plugins/clan/clanwar.js | clanwar | kelolaklan-clanwar | cl-clanwar |
+| downloader | src/bot/plugins/downloader/aio.js | aio | unduh-aio | dl-aio |
+| downloader | src/bot/plugins/downloader/bstation.js | bstation | unduh-bstation | dl-bsttion |
+| downloader | src/bot/plugins/downloader/capcut.js | capcut | unduh-capcut | dl-capcut |
+| downloader | src/bot/plugins/downloader/facebook.js | facebook | unduh-facebook | dl-facbook |
+| downloader | src/bot/plugins/downloader/gdrive.js | gdrive | unduh-gdrive | dl-gdrive |
+| downloader | src/bot/plugins/downloader/gitclone.js | gitclone | unduh-gitclone | dl-gitlone |
+| downloader | src/bot/plugins/downloader/instagram.js | ig | unduh-ig | dl-ig |
+| downloader | src/bot/plugins/downloader/mediafire.js | mediafire | unduh-mediafire | dl-medaire |
+| downloader | src/bot/plugins/downloader/play.js | play | putar | dl-play |
+| downloader | src/bot/plugins/downloader/playch.js | playch | unduh-playch | dl-playch |
+| downloader | src/bot/plugins/downloader/playtiktok.js | playtiktok | unduh-playtiktok | dl-plaitok |
+| downloader | src/bot/plugins/downloader/playtiktok.js | ptv | unduh-ptv | dl-ptv |
+| downloader | src/bot/plugins/downloader/snackvideo.js | snackvideo | unduh-snackvideo | dl-snavdeo |
+| downloader | src/bot/plugins/downloader/soundcloud.js | soundcloud | unduh-soundcloud | dl-soucoud |
+| downloader | src/bot/plugins/downloader/spotify.js | spotify | spotdl | dl-spotify |
+| downloader | src/bot/plugins/downloader/threads.js | threads | unduh-threads | dl-threads |
+| downloader | src/bot/plugins/downloader/tiktok.js | tiktok | tt | dl-tiktok |
+| downloader | src/bot/plugins/downloader/tiktok.js | tiktokmp3 | unduh-tiktokmp3 | dl-tikomp3 |
+| downloader | src/bot/plugins/downloader/twitter.js | twitter | twdl | dl-twitter |
+| downloader | src/bot/plugins/downloader/videy.js | videy | unduh-videy | dl-videy |
+| downloader | src/bot/plugins/downloader/ytmlirik.js | ytmlirik | unduh-ytmlirik | dl-ytmirik |
+| downloader | src/bot/plugins/downloader/ytmp3.js | ytmp3 | unduh-ytmp3 | dl-ytmp3 |
+| downloader | src/bot/plugins/downloader/ytmsearch.js | ytmsearch | unduh-ytmsearch | dl-ytmerch |
+| downloader | src/bot/plugins/downloader/ytmusic.js | ytmusic | unduh-ytmusic | dl-ytmusic |
+| ephoto | src/bot/plugins/ephoto/1917style.js | 1917style | buatfoto-1917style | ep-191syle |
+| ephoto | src/bot/plugins/ephoto/advancedglow.js | advancedglow | buatfoto-advancedglow | ep-advelow |
+| ephoto | src/bot/plugins/ephoto/blackpinklogo.js | blackpinklogo | buatfoto-blackpinklogo | ep-blaiogo |
+| ephoto | src/bot/plugins/ephoto/blackpinkstyle.js | blackpinkstyle | buatfoto-blackpinkstyle | ep-blanyle |
+| ephoto | src/bot/plugins/ephoto/cartoonstyle.js | cartoonstyle | buatfoto-cartoonstyle | ep-carnyle |
+| ephoto | src/bot/plugins/ephoto/deletingtext.js | deletingtext | hapusetingtext | ep-delnext |
+| ephoto | src/bot/plugins/ephoto/effectclouds.js | effectclouds | buatfoto-effectclouds | ep-effcuds |
+| ephoto | src/bot/plugins/ephoto/ephoto.js | ephoto | buatfoto-ephoto | ep-ephoto |
+| ephoto | src/bot/plugins/ephoto/flag3dtext.js | flag3dtext | buatfoto-flag3dtext | ep-fladext |
+| ephoto | src/bot/plugins/ephoto/flagtext.js | flagtext | buatfoto-flagtext | ep-flatext |
+| ephoto | src/bot/plugins/ephoto/freecreate.js | freecreate | buatfoto-freecreate | ep-frerate |
+| ephoto | src/bot/plugins/ephoto/galaxystyle.js | galaxystyle | buatfoto-galaxystyle | ep-galyyle |
+| ephoto | src/bot/plugins/ephoto/galaxywallpaper.js | galaxywallpaper | buatfoto-galaxywallpaper | ep-galaper |
+| ephoto | src/bot/plugins/ephoto/glitchtext.js | glitchtext | buatfoto-glitchtext | ep-glihext |
+| ephoto | src/bot/plugins/ephoto/glowingtext.js | glowingtext | buatfoto-glowingtext | ep-glonext |
+| ephoto | src/bot/plugins/ephoto/gradienttext.js | gradienttext | buatfoto-gradienttext | ep-granext |
+| ephoto | src/bot/plugins/ephoto/lighteffects.js | lighteffects | buatfoto-lighteffects | ep-ligfcts |
+| ephoto | src/bot/plugins/ephoto/logomaker.js | logomaker | buatfoto-logomaker | ep-logmker |
+| ephoto | src/bot/plugins/ephoto/luxurygold.js | luxurygold | buatfoto-luxurygold | ep-luxyold |
+| ephoto | src/bot/plugins/ephoto/makingneon.js | makingneon | buatfoto-makingneon | ep-makgeon |
+| ephoto | src/bot/plugins/ephoto/multicoloredneon.js | multicoloredneon | buatfoto-multicoloredneon | ep-muloeon |
+| ephoto | src/bot/plugins/ephoto/neonglitch.js | neonglitch | buatfoto-neonglitch | ep-neoltch |
+| ephoto | src/bot/plugins/ephoto/papercutstyle.js | papercutstyle | buatfoto-papercutstyle | ep-papuyle |
+| ephoto | src/bot/plugins/ephoto/pixelglitch.js | pixelglitch | buatfoto-pixelglitch | ep-pixgtch |
+| ephoto | src/bot/plugins/ephoto/royaltext.js | royaltext | buatfoto-royaltext | ep-roylext |
+| ephoto | src/bot/plugins/ephoto/sandsummer.js | sandsummer | buatfoto-sandsummer | ep-sanumer |
+| ephoto | src/bot/plugins/ephoto/summerbeach.js | summerbeach | buatfoto-summerbeach | ep-sumrach |
+| ephoto | src/bot/plugins/ephoto/typographytext.js | typographytext | buatfoto-typographytext | ep-typpext |
+| ephoto | src/bot/plugins/ephoto/underwatertext.js | underwatertext | buatfoto-underwatertext | ep-undtext |
+| ephoto | src/bot/plugins/ephoto/watercolortext.js | watercolortext | buatfoto-watercolortext | ep-watlext |
+| ephoto | src/bot/plugins/ephoto/writetext.js | writetext | buatfoto-writetext | ep-wrieext |
+| extras | src/bot/plugins/extras/bacamail.js | bacamail | info-bacamail | ex-bacmail |
+| extras | src/bot/plugins/extras/bing.js | bing | info-bing | ex-bing |
+| extras | src/bot/plugins/extras/bingai.js | bingai | info-bingai | ex-bingai |
+| extras | src/bot/plugins/extras/bingimg.js | bingimg | info-bingimg | ex-bingimg |
+| extras | src/bot/plugins/extras/cekmail.js | cekmail | inboxmail | ex-cekmail |
+| extras | src/bot/plugins/extras/cuaca.js | cuaca | weather | ex-cuaca |
+| extras | src/bot/plugins/extras/deepchat.js | deepchat | info-deepchat | ex-deechat |
+| extras | src/bot/plugins/extras/deepl.js | deepl | info-deepl | ex-deepl |
+| extras | src/bot/plugins/extras/dramabox.js | dramabox | info-dramabox | ex-draabox |
+| extras | src/bot/plugins/extras/dramaboxdetail.js | dramaboxdetail | info-dramaboxdetail | ex-draxail |
+| extras | src/bot/plugins/extras/dramaboxtrend.js | dramaboxtrend | info-dramaboxtrend | ex-draoend |
+| extras | src/bot/plugins/extras/humanize.js | humanize | info-humanize | ex-humnize |
+| extras | src/bot/plugins/extras/joox.js | joox | info-joox | ex-joox |
+| extras | src/bot/plugins/extras/jooxlirik.js | jooxlirik | info-jooxlirik | ex-joolrik |
+| extras | src/bot/plugins/extras/kahoot.js | kahoot | info-kahoot | ex-kahoot |
+| extras | src/bot/plugins/extras/kahootans.js | kahootans | info-kahootans | ex-kahoans |
+| extras | src/bot/plugins/extras/ringkas.js | ringkas | summarize | ex-ringkas |
+| extras | src/bot/plugins/extras/tempmail.js | tempmail | info-tempmail | ex-temmail |
+| extras | src/bot/plugins/extras/vtuber.js | vtuber | info-vtuber | ex-vtuber |
+| extras | src/bot/plugins/extras/vtubernews.js | vtubernews | info-vtubernews | ex-vturews |
+| extras | src/bot/plugins/extras/webtoon.js | webtoon | info-webtoon | ex-webtoon |
+| extras | src/bot/plugins/extras/webtoondetail.js | webtoondetail | info-webtoondetail | ex-webnail |
+| extras | src/bot/plugins/extras/yttranscript.js | yttranscript | info-yttranscript | ex-yttsipt |
+| fun | src/bot/plugins/fun/apakah.js | apakah | bisakah | fn-apakah |
+| fun | src/bot/plugins/fun/balasconfess.js | balasconfess | main-balasconfess | fn-baloess |
+| fun | src/bot/plugins/fun/bucin.js | bucin | main-bucin | fn-bucin |
+| fun | src/bot/plugins/fun/cekbaper.js | cekbaper | bapercek | fn-cekaper |
+| fun | src/bot/plugins/fun/cekbirahi.js | cekbirahi | birahicek | fn-cekiahi |
+| fun | src/bot/plugins/fun/cekbucin.js | cekbucin | bucincek | fn-cekucin |
+| fun | src/bot/plugins/fun/cekcantik.js | cekcantik | cantikcek | fn-cekatik |
+| fun | src/bot/plugins/fun/cekgabut.js | cekgabut | gabutcek | fn-cekabut |
+| fun | src/bot/plugins/fun/cekgamer.js | cekgamer | gamercek | fn-cekamer |
+| fun | src/bot/plugins/fun/cekganteng.js | cekganteng | gantengcek | fn-cekneng |
+| fun | src/bot/plugins/fun/cekhoki.js | cekhoki | hokicek | fn-cekhoki |
+| fun | src/bot/plugins/fun/cekimut.js | cekimut | imutcek | fn-cekimut |
+| fun | src/bot/plugins/fun/cekjodoh.js | cekjodoh | jodohcek | fn-cekodoh |
+| fun | src/bot/plugins/fun/cekjomblo.js | cekjomblo | jomblocek | fn-cekoblo |
+| fun | src/bot/plugins/fun/cekkhodam.js | cekkhodam | khodam | fn-cekhdam |
+| fun | src/bot/plugins/fun/ceknolep.js | ceknolep | nolepcek | fn-cekolep |
+| fun | src/bot/plugins/fun/cekpacar.js | cekpacar | pacarcek | fn-cekacar |
+| fun | src/bot/plugins/fun/cekpintar.js | cekpintar | pintarcek | fn-cekitar |
+| fun | src/bot/plugins/fun/ceksange.js | ceksange | sangecek | fn-cekange |
+| fun | src/bot/plugins/fun/ceksetia.js | ceksetia | setiacek | fn-ceketia |
+| fun | src/bot/plugins/fun/ceksigma.js | ceksigma | sigmacek | fn-cekigma |
+| fun | src/bot/plugins/fun/cektolol.js | cektolol | cekbego | fn-cekolol |
+| fun | src/bot/plugins/fun/confess.js | confess | main-confess | fn-confess |
+| fun | src/bot/plugins/fun/dimana.js | dimana | main-dimana | fn-dimana |
+| fun | src/bot/plugins/fun/elsyaa-fun-user.js | birthday | main-ulangtahun | fn-birhday |
+| fun | src/bot/plugins/fun/elsyaa-fun-user.js | birthdaylist | main-birthdaylist | fn-biraist |
+| fun | src/bot/plugins/fun/elsyaa-fun-user.js | puisi | main-puisi | fn-puisi |
+| fun | src/bot/plugins/fun/elsyaa-fun-user.js | renungan | main-renungan | fn-renngan |
+| fun | src/bot/plugins/fun/elsyaa-fun-user.js | rules | main-aturan | fn-rules |
+| fun | src/bot/plugins/fun/elsyaa-fun-user.js | setbirthday | aturbirthday | fn-setrday |
+| fun | src/bot/plugins/fun/elsyaa-fun-user.js | setrules | aturrules | fn-setules |
+| fun | src/bot/plugins/fun/elsyaa-fun-user.js | top5 | main-top5 | fn-top5 |
+| fun | src/bot/plugins/fun/faktaunik.js | faktaunik | main-faktaunik | fn-fakanik |
+| fun | src/bot/plugins/fun/gombal.js | gombal | main-gombal | fn-gombal |
+| fun | src/bot/plugins/fun/kapan.js | kapan | main-kapan | fn-kapan |
+| fun | src/bot/plugins/fun/menfess-suite.js | balasmenfess | balaspesanrahasia | fn-baleess |
+| fun | src/bot/plugins/fun/menfess-suite.js | banmenfess | larangpesanrahasia | fn-banness |
+| fun | src/bot/plugins/fun/menfess-suite.js | blokmenfess | blokirpesanrahasia | fn-bloeess |
+| fun | src/bot/plugins/fun/menfess-suite.js | lapormenfess | laporkanpesanrahasia | fn-lapeess |
+| fun | src/bot/plugins/fun/menfess-suite.js | menfess | pesanrahasia | fn-menfess |
+| fun | src/bot/plugins/fun/menfess-suite.js | menfessku | pesanrahasiaaku | fn-menesku |
+| fun | src/bot/plugins/fun/menfess-suite.js | samaranmenfess | anonimkanpesanrahasia | fn-sammess |
+| fun | src/bot/plugins/fun/menfess-suite.js | tarikmenfess | tarikpesanrahasia | fn-tareess |
+| fun | src/bot/plugins/fun/menfess-suite.js | tolakmenfess | tolakpesanrahasia | fn-toleess |
+| fun | src/bot/plugins/fun/menfess-suite.js | unblokmenfess | bukablokirpesanrahasia | fn-unbmess |
+| fun | src/bot/plugins/fun/putus.js | putus | main-putus | fn-putus |
+| fun | src/bot/plugins/fun/rate.js | rate | main-rate | fn-rate |
+| fun | src/bot/plugins/fun/senja.js | senja | main-senja | fn-senja |
+| fun | src/bot/plugins/fun/siapa.js | siapa | main-siapa | fn-siapa |
+| fun | src/bot/plugins/fun/soulmatch.js | soulmatch | main-soulmatch | fn-soumtch |
+| fun | src/bot/plugins/fun/tembak.js | tembak | main-tembak | fn-tembak |
+| fun | src/bot/plugins/fun/terima.js | terima | main-terima | fn-terima |
+| fun | src/bot/plugins/fun/tolak.js | tolak | main-tolak | fn-tolak |
+| game | src/bot/plugins/game/asahotak.js | asahotak | main-asahotak | gm-asaotak |
+| game | src/bot/plugins/game/blackjack.js | bj | main-bj | gm-bj |
+| game | src/bot/plugins/game/blackjack.js | bj-double | main-bj-double | gm-bjduble |
+| game | src/bot/plugins/game/blackjack.js | bj-help | main-bj-help | gm-bjhelp |
+| game | src/bot/plugins/game/blackjack.js | bj-hit | main-bj-hit | gm-bjhit |
+| game | src/bot/plugins/game/blackjack.js | bj-join | main-bj-join | gm-bjjoin |
+| game | src/bot/plugins/game/blackjack.js | bj-stand | main-bj-stand | gm-bjstand |
+| game | src/bot/plugins/game/blackjack.js | bj-start | main-bj-start | gm-bjstart |
+| game | src/bot/plugins/game/blackjack.js | bj-stop | main-bj-stop | gm-bjstop |
+| game | src/bot/plugins/game/blackjack.js | blackjack | main-blackjack | gm-blakack |
+| game | src/bot/plugins/game/caklontong.js | caklontong | main-caklontong | gm-caknong |
+| game | src/bot/plugins/game/dungeon.js | dungeon | main-dungeon | gm-dungeon |
+| game | src/bot/plugins/game/elsyaa-games.js | bomb | main-bomb | gm-bomb |
+| game | src/bot/plugins/game/elsyaa-games.js | hangman | main-hangman | gm-hangman |
+| game | src/bot/plugins/game/elsyaa-games.js | mathquiz | main-mathquiz | gm-matquiz |
+| game | src/bot/plugins/game/elsyaa-games.js | stopgame | main-stopgame | gm-stogame |
+| game | src/bot/plugins/game/elsyaa-games.js | tebakangka | main-tebakangka | gm-tebagka |
+| game | src/bot/plugins/game/elsyaa-games.js | tebakemoji | main-tebakemoji | gm-tebeoji |
+| game | src/bot/plugins/game/family100.js | family100 | main-family100 | gm-faml100 |
+| game | src/bot/plugins/game/kataacak.js | kataacak | main-kataacak | gm-katacak |
+| game | src/bot/plugins/game/lengkapikalimat.js | lengkapikalimat | main-lengkapikalimat | gm-lenimat |
+| game | src/bot/plugins/game/riddle.js | riddle | main-riddle | gm-riddle |
+| game | src/bot/plugins/game/sambungkata.js | sambungkata | main-sambungkata | gm-samnata |
+| game | src/bot/plugins/game/siapakahaku.js | siapakahaku | main-siapakahaku | gm-siakaku |
+| game | src/bot/plugins/game/suitpvp.js | suitpvp | main-suitpvp | gm-suitpvp |
+| game | src/bot/plugins/game/susunkata.js | susunkata | main-susunkata | gm-susnata |
+| game | src/bot/plugins/game/tebakbendera.js | tebakbendera | main-tebakbendera | gm-tebeera |
+| game | src/bot/plugins/game/tebakgambar.js | tebakgambar | main-tebakgambar | gm-tebgbar |
+| game | src/bot/plugins/game/tebakgame.js | tebakgame | main-tebakgame | gm-tebkame |
+| game | src/bot/plugins/game/tebakgenshin.js | tebakgenshin | main-tebakgenshin | gm-tebehin |
+| game | src/bot/plugins/game/tebakhero.js | tebakhero | main-tebakhero | gm-tebkero |
+| game | src/bot/plugins/game/tebakhewan.js | tebakhewan | main-tebakhewan | gm-tebhwan |
+| game | src/bot/plugins/game/tebakinggris.js | tebakinggris | main-tebakinggris | gm-tebnris |
+| game | src/bot/plugins/game/tebakjorok.js | tebakjorok | main-tebakjorok | gm-tebjrok |
+| game | src/bot/plugins/game/tebakkalimat.js | tebakkalimat | main-tebakkalimat | gm-tebamat |
+| game | src/bot/plugins/game/tebakkata.js | tebakkata | main-tebakkata | gm-tebkata |
+| game | src/bot/plugins/game/tebakkimia.js | tebakkimia | main-tebakkimia | gm-tebkmia |
+| game | src/bot/plugins/game/tebaklagu.js | tebaklagu | main-tebaklagu | gm-tebkagu |
+| game | src/bot/plugins/game/tebaklirik.js | tebaklirik | main-tebaklirik | gm-teblrik |
+| game | src/bot/plugins/game/tebaklogo.js | tebaklogo | main-tebaklogo | gm-tebkogo |
+| game | src/bot/plugins/game/tebakmakanan.js | tebakmakanan | main-tebakmakanan | gm-tebanan |
+| game | src/bot/plugins/game/tebaknegara.js | tebaknegara | main-tebaknegara | gm-tebnara |
+| game | src/bot/plugins/game/tebakprofesi.js | tebakprofesi | main-tebakprofesi | gm-tebresi |
+| game | src/bot/plugins/game/tebaktebakan.js | tebaktebakan | main-tebaktebakan | gm-tebekan |
+| game | src/bot/plugins/game/tekateki.js | tekateki | main-tekateki | gm-tekteki |
+| game | src/bot/plugins/game/tictactoe.js | tictactoe | main-tictactoe | gm-ticatoe |
+| game | src/bot/plugins/game/ulartangga.js | ulartangga | main-ulartangga | gm-ulaagga |
+| game | src/bot/plugins/game/werewolf-action.js | wwkill | main-wwkill | gm-wwkill |
+| game | src/bot/plugins/game/werewolf-action.js | wwprotect | main-wwprotect | gm-wwpoect |
+| game | src/bot/plugins/game/werewolf-action.js | wwsee | main-wwsee | gm-wwsee |
+| game | src/bot/plugins/game/werewolf-action.js | wwsorcerer | main-wwsorcerer | gm-wwscrer |
+| game | src/bot/plugins/game/werewolf.js | werewolf | main-werewolf | gm-werwolf |
+| group | src/bot/plugins/group/absen.js | absen | kelolagrup-absen | gr-absen |
+| group | src/bot/plugins/group/add.js | add | tambah | gr-add |
+| group | src/bot/plugins/group/addbadword.js | addbadword | tambahbadword | gr-adddord |
+| group | src/bot/plugins/group/addsewa.js | addsewa | renewsewa | gr-addsewa |
+| group | src/bot/plugins/group/afk.js | afk | kelolagrup-afk | gr-afk |
+| group | src/bot/plugins/group/announcement.js | announce | kelolagrup-announce | gr-annunce |
+| group | src/bot/plugins/group/cekabsen.js | cekabsen | absencek | gr-cekbsen |
+| group | src/bot/plugins/group/cekonline.js | cekonline | listonline | gr-ceknine |
+| group | src/bot/plugins/group/close.js | close | tutup | gr-close |
+| group | src/bot/plugins/group/delbadword.js | delbadword | hapusbadword | gr-deldord |
+| group | src/bot/plugins/group/delete.js | delete | hapus | gr-delete |
+| group | src/bot/plugins/group/delsewa.js | delsewa | hapussewa | gr-delsewa |
+| group | src/bot/plugins/group/demote.js | demote | turunkan | gr-demote |
+| group | src/bot/plugins/group/gacreate.js | gacreate | kelolagrup-gacreate | gr-gaceate |
+| group | src/bot/plugins/group/gadelete.js | gadelete | kelolagrup-gadelete | gr-gadlete |
+| group | src/bot/plugins/group/gaend.js | gaend | kelolagrup-gaend | gr-gaend |
+| group | src/bot/plugins/group/gajoin.js | gajoin | kelolagrup-gajoin | gr-gajoin |
+| group | src/bot/plugins/group/galist.js | galist | kelolagrup-galist | gr-galist |
+| group | src/bot/plugins/group/giveaway.js | giveaway | kelolagrup-giveaway | gr-givaway |
+| group | src/bot/plugins/group/group-extra.js | acc | kelolagrup-acc | gr-acc |
+| group | src/bot/plugins/group/group-extra.js | addcmdsticker | tambahcmdsticker | gr-addsker |
+| group | src/bot/plugins/group/group-extra.js | approve | setujui | gr-approve |
+| group | src/bot/plugins/group/group-extra.js | autoreply | kelolagrup-autoreply | gr-autrply |
+| group | src/bot/plugins/group/group-extra.js | cekidgc | idgccek | gr-cekidgc |
+| group | src/bot/plugins/group/group-extra.js | delcmdsticker | hapuscmdsticker | gr-delsker |
+| group | src/bot/plugins/group/group-extra.js | delppgc | hapusppgc | gr-delppgc |
+| group | src/bot/plugins/group/group-extra.js | getppgc | kelolagrup-getppgc | gr-getppgc |
+| group | src/bot/plugins/group/group-extra.js | listcmdsticker | kelolagrup-listcmdsticker | gr-lissker |
+| group | src/bot/plugins/group/group-extra.js | pinchat | kelolagrup-pinchat | gr-pinchat |
+| group | src/bot/plugins/group/group-extra.js | publicthisgc | kelolagrup-publicthisgc | gr-pubtsgc |
+| group | src/bot/plugins/group/group-extra.js | selfthisgc | kelolagrup-selfthisgc | gr-selhsgc |
+| group | src/bot/plugins/group/group-extra.js | setppgc | aturppgc | gr-setppgc |
+| group | src/bot/plugins/group/group-extra.js | unpinchat | kelolagrup-unpinchat | gr-unpnhat |
+| group | src/bot/plugins/group/group.js | group | kelolagrup-grup | gr-group |
+| group | src/bot/plugins/group/groupinfo.js | groupinfo | kelolagrup-groupinfo | gr-gropnfo |
+| group | src/bot/plugins/group/hapusabsen.js | hapusabsen | stopabsen | gr-hapasen |
+| group | src/bot/plugins/group/ht.js | ht | kelolagrup-ht | gr-ht |
+| group | src/bot/plugins/group/intro.js | intro | kelolagrup-intro | gr-intro |
+| group | src/bot/plugins/group/jagagrup.js | antibadword | kelolagrup-antibadword | gr-antaord |
+| group | src/bot/plugins/group/jagagrup.js | antidocument | kelolagrup-antidocument | gr-antcent |
+| group | src/bot/plugins/group/jagagrup.js | antihidetag | kelolagrup-antihidetag | gr-antitag |
+| group | src/bot/plugins/group/jagagrup.js | antijudol | kelolagrup-antijudol | gr-antjdol |
+| group | src/bot/plugins/group/jagagrup.js | antilink | kelolagrup-antilink | gr-antlink |
+| group | src/bot/plugins/group/jagagrup.js | antilink2 | kelolagrup-antilink2 | gr-antlnk2 |
+| group | src/bot/plugins/group/jagagrup.js | antilinkall | kelolagrup-antilinkall | gr-antiall |
+| group | src/bot/plugins/group/jagagrup.js | antilinkwa | kelolagrup-antilinkwa | gr-antikwa |
+| group | src/bot/plugins/group/jagagrup.js | antiphising | kelolagrup-antiphising | gr-anthing |
+| group | src/bot/plugins/group/jagagrup.js | antispam | kelolagrup-antispam | gr-antspam |
+| group | src/bot/plugins/group/jagagrup.js | antisticker | kelolagrup-antisticker | gr-anttker |
+| group | src/bot/plugins/group/jagagrup.js | antiswgc | kelolagrup-antiswgc | gr-antswgc |
+| group | src/bot/plugins/group/jagagrup.js | antiswgckick | kelolagrup-antiswgckick | gr-antgick |
+| group | src/bot/plugins/group/jagagrup.js | antitagsw | kelolagrup-antitagsw | gr-anttgsw |
+| group | src/bot/plugins/group/jagagrup.js | antitagswkick | kelolagrup-antitagswkick | cmd-antitagswkick-8us7 |
+| group | src/bot/plugins/group/jagagrup.js | antitoxic | kelolagrup-antitoxic | gr-anttxic |
+| group | src/bot/plugins/group/jagagrup.js | antivirtex | kelolagrup-antivirtex | gr-antitex |
+| group | src/bot/plugins/group/jagagrup.js | jagagrup | kelolagrup-jagagrup | gr-jaggrup |
+| group | src/bot/plugins/group/jagagrup.js | left | kelolagrup-left | gr-left |
+| group | src/bot/plugins/group/jagagrup.js | levelupgrup | kelolagrup-levelupgrup | gr-levurup |
+| group | src/bot/plugins/group/jagagrup.js | mutegrup | kelolagrup-mutegrup | gr-mutgrup |
+| group | src/bot/plugins/group/jagagrup.js | welcome | kelolagrup-welcome | gr-welcome |
+| group | src/bot/plugins/group/kick.js | kick | keluarkan | gr-kick |
+| group | src/bot/plugins/group/linkgc.js | linkgc | kelolagrup-linkgc | gr-linkgc |
+| group | src/bot/plugins/group/listadmin.js | listadmin | kelolagrup-listadmin | gr-lisamin |
+| group | src/bot/plugins/group/listbadword.js | listbadword | kelolagrup-listbadword | gr-lisaord |
+| group | src/bot/plugins/group/listsewa.js | listsewa | kelolagrup-listsewa | gr-lissewa |
+| group | src/bot/plugins/group/listwarn.js | listwarn | kelolagrup-listwarn | gr-liswarn |
+| group | src/bot/plugins/group/mulaiabsen.js | mulaiabsen | kelolagrup-mulaiabsen | gr-mulasen |
+| group | src/bot/plugins/group/mute.js | mute | kelolagrup-mute | gr-mute |
+| group | src/bot/plugins/group/mutemember.js | mutemember | kelolagrup-mutemember | gr-muteber |
+| group | src/bot/plugins/group/on.js | off | kelolagrup-nonaktif | gr-off |
+| group | src/bot/plugins/group/on.js | on | kelolagrup-aktif | gr-on |
+| group | src/bot/plugins/group/open.js | open | buka | gr-open |
+| group | src/bot/plugins/group/poll.js | poll | kelolagrup-poll | gr-poll |
+| group | src/bot/plugins/group/promote.js | promote | naikkan | gr-promote |
+| group | src/bot/plugins/group/resetchat.js | resetchat | kelolagrup-resetchat | gr-resthat |
+| group | src/bot/plugins/group/resetintro.js | resetintro | kelolagrup-resetintro | gr-resitro |
+| group | src/bot/plugins/group/resetlinkgc.js | resetlinkgc | kelolagrup-resetlinkgc | gr-reslkgc |
+| group | src/bot/plugins/group/resetrulesgrup.js | resetrulesgrup | kelolagrup-resetrulesgrup | gr-reslrup |
+| group | src/bot/plugins/group/resetwarn.js | resetwarn | kelolagrup-resetwarn | gr-restarn |
+| group | src/bot/plugins/group/rulesgrup.js | rulesgrup | kelolagrup-rulesgrup | gr-rulsrup |
+| group | src/bot/plugins/group/setclose.js | setclose | settutup | gr-setlose |
+| group | src/bot/plugins/group/setdeskgc.js | setdeskgc | aturdeskgc | gr-setekgc |
+| group | src/bot/plugins/group/setintro.js | setintro | aturintro | gr-setntro |
+| group | src/bot/plugins/group/setleft.js | setleft | aturleft | gr-setleft |
+| group | src/bot/plugins/group/setnamegc.js | setnamegc | aturnamegc | gr-setaegc |
+| group | src/bot/plugins/group/setopen.js | setopen | setbuka | gr-setopen |
+| group | src/bot/plugins/group/setrulesgrup.js | setrulesgrup | setrulesgc | gr-seterup |
+| group | src/bot/plugins/group/settheme.js | settheme | chattheme | gr-setheme |
+| group | src/bot/plugins/group/setwelcome.js | setwelcome | aturwelcome | gr-setlome |
+| group | src/bot/plugins/group/sider.js | kicksider | kelolagrup-kicksider | gr-kicsder |
+| group | src/bot/plugins/group/sider.js | sider | kelolagrup-sider | gr-sider |
+| group | src/bot/plugins/group/sistemsewa.js | sistemsewa | kelolagrup-sistemsewa | gr-sismewa |
+| group | src/bot/plugins/group/slowmode.js | slowmode | kelolagrup-slowmode | gr-slomode |
+| group | src/bot/plugins/group/tagall.js | tagall | kelolagrup-tagall | gr-tagall |
+| group | src/bot/plugins/group/topchat.js | topchat | kelolagrup-topchat | gr-topchat |
+| group | src/bot/plugins/group/totag.js | totag | kelolagrup-totag | gr-totag |
+| group | src/bot/plugins/group/unmutemember.js | unmutemember | kelolagrup-unmutemember | gr-unmmber |
+| group | src/bot/plugins/group/unwarn.js | unwarn | kelolagrup-unwarn | gr-unwarn |
+| group | src/bot/plugins/group/warn.js | warn | kelolagrup-warn | gr-warn |
+| inspector | src/bot/plugins/inspector/inspect.js | inspect | periksa-periksa | in-inspect |
+| inspector | src/bot/plugins/inspector/lid.js | lid | periksa-lid | in-lid |
+| inspector | src/bot/plugins/inspector/listlid.js | listlid | periksa-listlid | in-listlid |
+| inspector | src/bot/plugins/inspector/wastalk.js | wastalk | periksa-wastalk | in-wastalk |
+| islami | src/bot/plugins/islami/asmaulhusna.js | asmaulhusna | baca-asmaulhusna | is-asmlsna |
+| islami | src/bot/plugins/islami/ayat.js | ayat | baca-ayat | is-ayat |
+| islami | src/bot/plugins/islami/ayatkursi.js | ayatkursi | baca-ayatkursi | is-ayakrsi |
+| islami | src/bot/plugins/islami/bacaanaswaja.js | bacaanaswaja | qunut | is-bacaaja |
+| islami | src/bot/plugins/islami/bacaansholat.js | bacaansholat | panduansholat | is-bacslat |
+| islami | src/bot/plugins/islami/doaharian.js | doaharian | doa | is-doaaian |
+| islami | src/bot/plugins/islami/dzikirpagi.js | dzikirpagi | baca-dzikirpagi | is-dziragi |
+| islami | src/bot/plugins/islami/dzikirpetang.js | dzikirpetang | baca-dzikirpetang | is-dzipang |
+| islami | src/bot/plugins/islami/dzikirsebelumtidur.js | dzikirsebelumtidur | baca-dzikirsebelumtidur | is-dziedur |
+| islami | src/bot/plugins/islami/dzikirsetelahsholat.js | dzikirsetelahsholat | baca-dzikirsetelahsholat | is-dzielat |
+| islami | src/bot/plugins/islami/hadits.js | hadits | baca-hadits | is-hadits |
+| islami | src/bot/plugins/islami/haditsarbain.js | haditsarbain | baca-haditsarbain | is-hadaain |
+| islami | src/bot/plugins/islami/jadwalsholat.js | jadwalsholat | baca-jadwalsholat | is-jadslat |
+| islami | src/bot/plugins/islami/kalenderhijriah.js | kalenderhijriah | baca-kalenderhijriah | is-kalriah |
+| islami | src/bot/plugins/islami/kisahnabi.js | kisahnabi | baca-kisahnabi | is-kishabi |
+| islami | src/bot/plugins/islami/kisahsahabat.js | kisahsahabat | baca-kisahsahabat | is-kisabat |
+| islami | src/bot/plugins/islami/murottal.js | murottal | baca-murottal | is-murttal |
+| islami | src/bot/plugins/islami/niatpuasa.js | niatpuasa | baca-niatpuasa | is-niapasa |
+| islami | src/bot/plugins/islami/quran.js | quran | baca-alquran | is-quran |
+| islami | src/bot/plugins/islami/sholatjenazah.js | sholatjenazah | baca-sholatjenazah | is-shojzah |
+| islami | src/bot/plugins/islami/sholatsunnah.js | sholatsunnah | baca-sholatsunnah | is-shosnah |
+| islami | src/bot/plugins/islami/surah.js | surah | surat | is-surah |
+| islami | src/bot/plugins/islami/tafsir.js | tafsir | baca-tafsir | is-tafsir |
+| islami | src/bot/plugins/islami/tahlil.js | tahlil | baca-tahlil | is-tahlil |
+| islami | src/bot/plugins/islami/yasin.js | yasin | baca-yasin | is-yasin |
+| maker | src/bot/plugins/maker/bananagen.js | bananagen | buat-bananagen | mk-banngen |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | boardingpass | buat-boardingpass | mk-boanass |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | buatquotes | buat-buatquotes | mk-buautes |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | codesnap | buat-codesnap | mk-codsnap |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | commentquote | buat-commentquote | mk-comtote |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | ektp | buat-ektp | mk-ektp |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakeatm | buat-fakeatm | mk-fakeatm |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakebankjago | buat-fakebankjago | mk-faknago |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakecall | buat-fakecall | mk-fakcall |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakedana | buat-fakedana | mk-fakdana |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakesertifikat | buat-fakesertifikat | mk-faktkat |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | fakestory | buat-fakestory | mk-faksory |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | faketweet | buat-faketweet | mk-fakteet |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | iqcmerah | buat-iqcmerah | mk-iqcerah |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | iqcpink | buat-iqcpink | mk-iqcpink |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | iqcwindows | buat-iqcwindows | mk-iqcnows |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | kwitansi | buat-kwitansi | mk-kwiansi |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | nokia | buat-nokia | mk-nokia |
+| maker | src/bot/plugins/maker/elsyaa-canvas-suite.js | pakustad | buat-pakustad | mk-pakstad |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | darkness | buat-darkness | mk-darness |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | fakefbkomen | buat-fakefbkomen | mk-fakbmen |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | fakespotify | buat-fakespotify | mk-fakpify |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | kalender | buat-kalender | mk-kalnder |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | mcard | buat-mcard | mk-mcard |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | musiccard | buat-musiccard | mk-muscard |
+| maker | src/bot/plugins/maker/elsyaa-makers.js | topixel | buat-topixel | mk-topixel |
+| maker | src/bot/plugins/maker/fakeff.js | fakeff | buat-fakeff | mk-fakeff |
+| maker | src/bot/plugins/maker/fakeml.js | fakeml | buat-fakeml | mk-fakeml |
+| maker | src/bot/plugins/maker/fakewa.js | fakewa | buat-fakewa | mk-fakewa |
+| maker | src/bot/plugins/maker/hd.js | hd | buat-hd | mk-hd |
+| maker | src/bot/plugins/maker/iqc.js | iqc | buat-iqc | mk-iqc |
+| maker | src/bot/plugins/maker/removebg.js | removebg | buat-removebg | mk-remvebg |
+| maker | src/bot/plugins/maker/tobotak.js | tobotak | buat-tobotak | mk-tobotak |
+| maker | src/bot/plugins/maker/tofigure.js | tofigure | buat-tofigure | mk-tofgure |
+| maker | src/bot/plugins/maker/tohitam.js | tohitam | buat-tohitam | mk-tohitam |
+| menu | src/bot/plugins/menu/allmenu.js | allmenu | menu-semuamenu | mn-allmenu |
+| menu | src/bot/plugins/menu/menu-ai.js | menu-ai | menuai | mn-menuai |
+| menu | src/bot/plugins/menu/menu-am.js | menu-am | menuam | mn-menuam |
+| menu | src/bot/plugins/menu/menu-audio.js | menu-audio | menuaudio | mn-menadio |
+| menu | src/bot/plugins/menu/menu-call.js | menu-call | menucall | mn-mencall |
+| menu | src/bot/plugins/menu/menu-channel.js | menu-channel | menuchannel | mn-menhnel |
+| menu | src/bot/plugins/menu/menu-clan.js | menu-clan | menuclan | mn-menclan |
+| menu | src/bot/plugins/menu/menu-download.js | menu-download | menudownload | mn-menwoad |
+| menu | src/bot/plugins/menu/menu-ephoto.js | menu-ephoto | menuephoto | mn-menpoto |
+| menu | src/bot/plugins/menu/menu-extra.js | menu-extra | menuextra | mn-menetra |
+| menu | src/bot/plugins/menu/menu-fun.js | menu-fun | menufun | mn-menufun |
+| menu | src/bot/plugins/menu/menu-game.js | menu-game | menugame | mn-mengame |
+| menu | src/bot/plugins/menu/menu-gc.js | menu-gc | menugc | mn-menugc |
+| menu | src/bot/plugins/menu/menu-group.js | menu-group | menugroup | mn-mengoup |
+| menu | src/bot/plugins/menu/menu-islami.js | menu-islami | menuislami | mn-mensami |
+| menu | src/bot/plugins/menu/menu-jagagrup.js | menu-jagagrup | menujagagrup | mn-mengrup |
+| menu | src/bot/plugins/menu/menu-join.js | menu-join | menujoin | mn-menjoin |
+| menu | src/bot/plugins/menu/menu-jpm.js | menu-jpm | menujpm | mn-menujpm |
+| menu | src/bot/plugins/menu/menu-lid.js | menu-lid | menulid | mn-menulid |
+| menu | src/bot/plugins/menu/menu-maker.js | menu-maker | menumaker | mn-menmker |
+| menu | src/bot/plugins/menu/menu-owner.js | menu-owner | menuowner | mn-menoner |
+| menu | src/bot/plugins/menu/menu-prem.js | menu-prem | menuprem | mn-menprem |
+| menu | src/bot/plugins/menu/menu-primbon.js | menu-primbon | menuprimbon | mn-menrbon |
+| menu | src/bot/plugins/menu/menu-rich.js | menu-rich | menurich | mn-menrich |
+| menu | src/bot/plugins/menu/menu-search.js | menu-search | menusearch | mn-menerch |
+| menu | src/bot/plugins/menu/menu-setup.js | menu-setup | menusetup | mn-menstup |
+| menu | src/bot/plugins/menu/menu-sewa.js | menu-sewa | menusewa | mn-mensewa |
+| menu | src/bot/plugins/menu/menu-stalk.js | menu-stalk | menustalk | mn-mensalk |
+| menu | src/bot/plugins/menu/menu-stiker.js | menu-stiker | menustiker | mn-mentker |
+| menu | src/bot/plugins/menu/menu-tools.js | menu-tools | menutools | mn-mentols |
+| menu | src/bot/plugins/menu/menu.js | menu | listmenu | mn-menu |
+| menu | src/bot/plugins/menu/setmenu.js | cekmenu | menucek | mn-cekmenu |
+| menu | src/bot/plugins/menu/setmenu.js | setmenu | setmenutype | mn-setmenu |
+| menu | src/bot/plugins/menu/totalfitur.js | totalfitur | menu-totalfitur | mn-totftur |
+| owner | src/bot/plugins/owner/addlimit.js | addlimit | tambahlimit | ow-addimit |
+| owner | src/bot/plugins/owner/addowner.js | addowner | tambahowner | ow-addwner |
+| owner | src/bot/plugins/owner/addplugin.js | contoh | kelola-contoh | ow-contoh |
+| owner | src/bot/plugins/owner/addprem.js | addprem | tambahprem | ow-addprem |
+| owner | src/bot/plugins/owner/addresource.js | additem | tambahitem | ow-additem |
+| owner | src/bot/plugins/owner/addresource.js | delitem | hapusitem | ow-delitem |
+| owner | src/bot/plugins/owner/addresource.js | setitem | aturitem | ow-setitem |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | anticall | kelola-anticall | ow-antcall |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | antidelete | kelola-antidelete | ow-anteete |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | autobio | kelola-autobio | ow-autobio |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | autoreactsw | kelola-autoreactsw | ow-autetsw |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | ban | kelola-ban | ow-ban |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | bcgc | kelola-bcgc | ow-bcgc |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | bcpc | kelola-bcpc | ow-bcpc |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | buatgrup | creategc | ow-buagrup |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | clearcache | kelola-clearcache | ow-clecche |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | clearsessions | kelola-clearsessions | ow-cleeons |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | listban | kelola-listban | ow-listban |
+| owner | src/bot/plugins/owner/antidelete-anticall-cmd.js | unban | kelola-unban | ow-unban |
+| owner | src/bot/plugins/owner/autobackup.js | autobackup | kelola-autobackup | ow-autakup |
+| owner | src/bot/plugins/owner/autoread.js | autoread | kelola-autoread | ow-autread |
+| owner | src/bot/plugins/owner/autoread.js | autoreadsw | kelola-autoreadsw | ow-autedsw |
+| owner | src/bot/plugins/owner/autoread.js | autotyping | kelola-autotyping | ow-autying |
+| owner | src/bot/plugins/owner/autoread.js | readsw | kelola-readsw | ow-readsw |
+| owner | src/bot/plugins/owner/backup.js | backup | kelola-cadangkan | ow-backup |
+| owner | src/bot/plugins/owner/cekapi.js | cekapi | healthcheck | ow-cekapi |
+| owner | src/bot/plugins/owner/cekonoff.js | cekonoff | statusonoff | ow-ceknoff |
+| owner | src/bot/plugins/owner/claim.js | claim | kelola-claim | ow-claim |
+| owner | src/bot/plugins/owner/communication-center.js | campaign | kelola-campaign | ow-camaign |
+| owner | src/bot/plugins/owner/communication-center.js | commstatus | kelola-commstatus | ow-comttus |
+| owner | src/bot/plugins/owner/communication-center.js | commsubscribe | kelola-commsubscribe | ow-combibe |
+| owner | src/bot/plugins/owner/communication-center.js | commsunsubscribe | kelola-commsunsubscribe | ow-comuibe |
+| owner | src/bot/plugins/owner/communication-center.js | comtemplate | kelola-comtemplate | ow-commate |
+| owner | src/bot/plugins/owner/customreact.js | addreact | tambahreact | ow-addeact |
+| owner | src/bot/plugins/owner/customreact.js | clearreact | kelola-clearreact | ow-cleract |
+| owner | src/bot/plugins/owner/customreact.js | customreact | kelola-customreact | ow-cusmact |
+| owner | src/bot/plugins/owner/customreact.js | delreact | hapusreact | ow-deleact |
+| owner | src/bot/plugins/owner/customreact.js | delreactsticker | hapusreactsticker | ow-deltker |
+| owner | src/bot/plugins/owner/customreact.js | listreact | kelola-listreact | ow-lisract |
+| owner | src/bot/plugins/owner/customreact.js | listreactsticker | kelola-listreactsticker | ow-listker |
+| owner | src/bot/plugins/owner/customreact.js | reactcount | kelola-reactcount | ow-reacunt |
+| owner | src/bot/plugins/owner/customreact.js | savereact | kelola-savereact | ow-savract |
+| owner | src/bot/plugins/owner/customreact.js | setreact | aturreact | ow-seteact |
+| owner | src/bot/plugins/owner/dbstatus.js | dbstatus | kelola-dbstatus | ow-dbsatus |
+| owner | src/bot/plugins/owner/dellimit.js | dellimit | hapuslimit | ow-delimit |
+| owner | src/bot/plugins/owner/delowner.js | delowner | hapusowner | ow-delwner |
+| owner | src/bot/plugins/owner/delplugin.js | delplugin | delfitur | ow-dellgin |
+| owner | src/bot/plugins/owner/delprem.js | delprem | hapusprem | ow-delprem |
+| owner | src/bot/plugins/owner/developer.js | developer | kelola-developer | ow-devlper |
+| owner | src/bot/plugins/owner/getplugin.js | getplugin | kelola-getplugin | ow-getlgin |
+| owner | src/bot/plugins/owner/getsc.js | getsc | kelola-getsc | ow-getsc |
+| owner | src/bot/plugins/owner/kirimch.js | fwdch | kelola-fwdch | ow-fwdch |
+| owner | src/bot/plugins/owner/kirimch.js | kirimch | kelola-kirimch | ow-kirimch |
+| owner | src/bot/plugins/owner/limit.js | limit | kelola-limit | ow-limit |
+| owner | src/bot/plugins/owner/listowner.js | listowner | kelola-listowner | ow-lisoner |
+| owner | src/bot/plugins/owner/listplugin.js | listplugin | kelola-listplugin | ow-lislgin |
+| owner | src/bot/plugins/owner/listprem.js | listprem | kelola-listprem | ow-lisprem |
+| owner | src/bot/plugins/owner/ping.js | ping | kelola-ping | ow-ping |
+| owner | src/bot/plugins/owner/pluginhealth.js | pluginhealth | kelola-pluginhealth | ow-pluhlth |
+| owner | src/bot/plugins/owner/plugininfo.js | plugininfo | kelola-plugininfo | ow-plunnfo |
+| owner | src/bot/plugins/owner/public.js | public | kelola-public | ow-public |
+| owner | src/bot/plugins/owner/reloadplugin.js | reloadplugin | kelola-reloadplugin | ow-relpgin |
+| owner | src/bot/plugins/owner/resetlimitall.js | resetlimitall | kelola-resetlimitall | ow-resiall |
+| owner | src/bot/plugins/owner/savedb.js | savedb | kelola-savedb | ow-savedb |
+| owner | src/bot/plugins/owner/self.js | self | kelola-self | ow-self |
+| owner | src/bot/plugins/owner/sessionsync.js | backupsesi | kelola-backupsesi | ow-bacpesi |
+| owner | src/bot/plugins/owner/sessionsync.js | restoresesi | kelola-restoresesi | ow-resresi |
+| owner | src/bot/plugins/owner/sessionsync.js | syncsesi | kelola-syncsesi | ow-synsesi |
+| owner | src/bot/plugins/owner/setblog.js | setblog | setownerbio | ow-setblog |
+| owner | src/bot/plugins/owner/setlimit.js | setlimit | limitmode | ow-setimit |
+| owner | src/bot/plugins/owner/setlimitharian.js | setlimitharian | setlimitdefault | ow-settian |
+| owner | src/bot/plugins/owner/setprefix.js | setprefix | prefix | ow-setrfix |
+| owner | src/bot/plugins/owner/setrestart.js | setrestart | restart | ow-setsart |
+| owner | src/bot/plugins/owner/settimezone.js | settimezone | timezone | ow-setmone |
+| owner | src/bot/plugins/owner/systemstatus.js | systemstatus | kelola-systemstatus | ow-sysstus |
+| owner | src/bot/plugins/owner/togglefitur.js | listoff | kelola-listoff | ow-listoff |
+| owner | src/bot/plugins/owner/togglefitur.js | offfitur | kelola-offfitur | ow-offitur |
+| owner | src/bot/plugins/owner/togglefitur.js | onfitur | kelola-onfitur | ow-onfitur |
+| owner | src/bot/plugins/owner/togglefitur.js | togglefitur | kelola-togglefitur | ow-togetur |
+| owner | src/bot/plugins/owner/updatesc.js | cekupdate | updatecek | ow-cekpate |
+| owner | src/bot/plugins/owner/updatesc.js | notifupdate | kelola-notifupdate | ow-notuate |
+| owner | src/bot/plugins/owner/updatesc.js | updatesc | kelola-updatesc | ow-updtesc |
+| primbon | src/bot/plugins/primbon/angkatakdir.js | angkatakdir | ramal-angkatakdir | pr-angtdir |
+| primbon | src/bot/plugins/primbon/arahrejeki.js | arahrejeki | ramal-arahrejeki | pr-araeeki |
+| primbon | src/bot/plugins/primbon/artimimpi.js | artimimpi | ramal-artimimpi | pr-artmmpi |
+| primbon | src/bot/plugins/primbon/artinama.js | artinama | ramal-artinama | pr-artnama |
+| primbon | src/bot/plugins/primbon/fengshui.js | fengshui | ramal-fengshui | pr-fenshui |
+| primbon | src/bot/plugins/primbon/garistangan.js | garistangan | ramal-garistangan | pr-gartgan |
+| primbon | src/bot/plugins/primbon/haribaik.js | haribaik | ramal-haribaik | pr-harbaik |
+| primbon | src/bot/plugins/primbon/haripernikahan.js | haripernikahan | ramal-haripernikahan | pr-harnhan |
+| primbon | src/bot/plugins/primbon/harisangar.js | harisangar | ramal-harisangar | pr-haragar |
+| primbon | src/bot/plugins/primbon/jodohnama.js | jodohnama | kecocokannama | pr-jodhama |
+| primbon | src/bot/plugins/primbon/khodamweton.js | khodamweton | ramal-khodamweton | pr-khomton |
+| primbon | src/bot/plugins/primbon/nagasasra.js | nagasasra | ramal-nagasasra | pr-nagssra |
+| primbon | src/bot/plugins/primbon/peletweton.js | peletweton | ramal-peletweton | pr-pelwton |
+| primbon | src/bot/plugins/primbon/potensipenyakit.js | potensipenyakit | ramal-potensipenyakit | pr-potpkit |
+| primbon | src/bot/plugins/primbon/primbonjawa.js | primbonjawa | ramal-primbonjawa | pr-prioawa |
+| primbon | src/bot/plugins/primbon/ramalancinta.js | ramalancinta | ramal-ramalancinta | pr-ramnnta |
+| primbon | src/bot/plugins/primbon/ramalanjodoh.js | ramalanjodoh | ramal-ramalanjodoh | pr-ramndoh |
+| primbon | src/bot/plugins/primbon/rejeki.js | rejeki | ramal-rejeki | pr-rejeki |
+| primbon | src/bot/plugins/primbon/shio.js | shio | ramal-shio | pr-shio |
+| primbon | src/bot/plugins/primbon/sifatusaha.js | sifatusaha | ramal-sifatusaha | pr-sifuaha |
+| primbon | src/bot/plugins/primbon/simbolmimpi.js | simbolmimpi | ramal-simbolmimpi | pr-simlmpi |
+| primbon | src/bot/plugins/primbon/tanggallahir.js | tanggallahir | ramal-tanggallahir | pr-tanlhir |
+| primbon | src/bot/plugins/primbon/tarot.js | tarot | ramal-tarot | pr-tarot |
+| primbon | src/bot/plugins/primbon/weton.js | weton | wetonjawa | pr-weton |
+| primbon | src/bot/plugins/primbon/zodiak.js | zodiak | ramalanzodiak | pr-zodiak |
+| richgame | src/bot/plugins/richgame/2048.js | 2048 | main-2048 | rg-2048 |
+| richgame | src/bot/plugins/richgame/breakout.js | breakout | main-breakout | rg-brekout |
+| richgame | src/bot/plugins/richgame/chess.js | chess | main-catur | rg-chess |
+| richgame | src/bot/plugins/richgame/connect4.js | connect4 | main-connect4 | rg-conect4 |
+| richgame | src/bot/plugins/richgame/dino.js | dino | main-dino | rg-dino |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | bjrich | main-bjrich | rg-bjrich |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | catchstar | main-catchstar | rg-cathtar |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | ceme | main-ceme | rg-ceme |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | colortest | main-colortest | rg-colrest |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | dam | main-dam | rg-dam |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | destroy | main-destroy | rg-destroy |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | gaple | main-gaple | rg-gaple |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | geodash | main-geodash | rg-geodash |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | ludo | main-ludo | rg-ludo |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | mafia | main-mafia | rg-mafia |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | mathrich | main-mathrich | rg-matrich |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | othello | main-othello | rg-othello |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | poker | main-poker | rg-poker |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | pong | main-pong | rg-pong |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | sudoku | main-sudoku | rg-sudoku |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | typing | main-typing | rg-typing |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | ulartanggarich | main-ulartanggarich | rg-ulagich |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | undercover | main-undercover | rg-undcver |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | uno | main-uno | rg-uno |
+| richgame | src/bot/plugins/richgame/elsyaa-richgames.js | whack | main-whack | rg-whack |
+| richgame | src/bot/plugins/richgame/flappy.js | flappy | main-flappy | rg-flappy |
+| richgame | src/bot/plugins/richgame/mbim.js | mbim | main-mbim | rg-mbim |
+| richgame | src/bot/plugins/richgame/memory.js | memory | main-memory | rg-memory |
+| richgame | src/bot/plugins/richgame/minesweeper.js | minesweeper | main-minesweeper | rg-minwper |
+| richgame | src/bot/plugins/richgame/plane.js | plane | main-plane | rg-plane |
+| richgame | src/bot/plugins/richgame/richcard.js | richcard | main-richcard | rg-riccard |
+| richgame | src/bot/plugins/richgame/richcode.js | richcode | main-richcode | rg-riccode |
+| richgame | src/bot/plugins/richgame/richgame.js | richgame | main-richgame | rg-ricgame |
+| richgame | src/bot/plugins/richgame/richping.js | richping | main-richping | rg-ricping |
+| richgame | src/bot/plugins/richgame/richstats.js | richstats | main-richstats | rg-ricsats |
+| richgame | src/bot/plugins/richgame/richtable.js | richtable | main-richtable | rg-rictble |
+| richgame | src/bot/plugins/richgame/simon.js | simon | main-simon | rg-simon |
+| richgame | src/bot/plugins/richgame/snake.js | snake | main-snake | rg-snake |
+| richgame | src/bot/plugins/richgame/stack.js | stack | main-stack | rg-stack |
+| richgame | src/bot/plugins/richgame/tetris.js | tetris | main-tetris | rg-tetris |
+| richgame | src/bot/plugins/richgame/ttc.js | ttc | main-ttc | rg-ttc |
+| richgame | src/bot/plugins/richgame/wordle.js | wordle | main-wordle | rg-wordle |
+| search | src/bot/plugins/search/asupan.js | asupan | cari-asupan | sr-asupan |
+| search | src/bot/plugins/search/berita.js | berita | news | sr-berita |
+| search | src/bot/plugins/search/chord.js | chord | cari-chord | sr-chord |
+| search | src/bot/plugins/search/elsyaa-search.js | cookpad | cari-cookpad | sr-cookpad |
+| search | src/bot/plugins/search/elsyaa-search.js | detik | cari-detik | sr-detik |
+| search | src/bot/plugins/search/elsyaa-search.js | hokchar | cari-hokchar | sr-hokchar |
+| search | src/bot/plugins/search/elsyaa-search.js | kripto | cari-kripto | sr-kripto |
+| search | src/bot/plugins/search/elsyaa-search.js | mcpedl | cari-mcpedl | sr-mcpedl |
+| search | src/bot/plugins/search/elsyaa-search.js | nasa | cari-nasa | sr-nasa |
+| search | src/bot/plugins/search/elsyaa-search.js | wiki | cari-wiki | sr-wiki |
+| search | src/bot/plugins/search/gimage.js | gimage | cari-gimage | sr-gimage |
+| search | src/bot/plugins/search/happymod.js | happymod | cari-happymod | sr-hapymod |
+| search | src/bot/plugins/search/lirik.js | lirik | lyrics | sr-lirik |
+| search | src/bot/plugins/search/pinterest.js | pinterest | cari-pinterest | sr-pineest |
+| search | src/bot/plugins/search/playstore.js | playstore | cari-playstore | sr-plasore |
+| search | src/bot/plugins/search/sfile.js | sfile | cari-sfile | sr-sfile |
+| search | src/bot/plugins/search/tiktoksearch.js | tiktoksearch | cari-tiktoksearch | sr-tiksrch |
+| search | src/bot/plugins/search/yts.js | yts | cari-yts | sr-yts |
+| setup | src/bot/plugins/setup/ceksetup.js | ceksetup | infobot | st-ceketup |
+| setup | src/bot/plugins/setup/resetsetup.js | resetsetup | atur-resetsetup | st-resstup |
+| setup | src/bot/plugins/setup/setascii.js | setascii | setasciiname | st-setscii |
+| setup | src/bot/plugins/setup/setaudiomenu.js | setaudiomenu | setaudio | st-setienu |
+| setup | src/bot/plugins/setup/setbotname.js | setbotname | setnamabot | st-settame |
+| setup | src/bot/plugins/setup/setimage.js | setimage | setglobalimage | st-setmage |
+| setup | src/bot/plugins/setup/setnamaowner.js | setnamaowner | setownername | st-setaner |
+| setup | src/bot/plugins/setup/setowner.js | setowner | setnoowner | st-setwner |
+| setup | src/bot/plugins/setup/setpackname.js | setpackname | setpack | st-setcame |
+| setup | src/bot/plugins/setup/setpay.js | setpay | setpayment | st-setpay |
+| setup | src/bot/plugins/setup/setpay.js | setqris | aturqris | st-setqris |
+| setup | src/bot/plugins/setup/setthumb.js | setthumb | setthumbnail | st-sethumb |
+| stalk | src/bot/plugins/stalk/ffstalk.js | ffstalk | lacak-ffstalk | lk-ffstalk |
+| stalk | src/bot/plugins/stalk/githubstalk.js | githubstalk | lacak-githubstalk | lk-gitbalk |
+| stalk | src/bot/plugins/stalk/igstalk.js | igstalk | lacak-igstalk | lk-igstalk |
+| stalk | src/bot/plugins/stalk/mlbbstalk.js | mlbbstalk | lacak-mlbbstalk | lk-mlbsalk |
+| stalk | src/bot/plugins/stalk/npmstalk.js | npmstalk | lacak-npmstalk | lk-npmtalk |
+| stalk | src/bot/plugins/stalk/robloxstalk.js | robloxstalk | lacak-robloxstalk | lk-robxalk |
+| stalk | src/bot/plugins/stalk/telegramstalk.js | telegramstalk | lacak-telegramstalk | lk-telaalk |
+| stalk | src/bot/plugins/stalk/tiktokstalk.js | tiktokstalk | lacak-tiktokstalk | lk-tikkalk |
+| stalk | src/bot/plugins/stalk/ytstalk.js | ytstalk | lacak-ytstalk | lk-ytstalk |
+| sticker | src/bot/plugins/sticker/brat.js | brat | buatstiker-brat | sk-brat |
+| sticker | src/bot/plugins/sticker/bratgambar.js | bratgambar | buatstiker-bratgambar | sk-braabar |
+| sticker | src/bot/plugins/sticker/bratgura.js | bratgura | buatstiker-bratgura | sk-bragura |
+| sticker | src/bot/plugins/sticker/brathd.js | brathd | buatstiker-brathd | sk-brathd |
+| sticker | src/bot/plugins/sticker/bratpink.js | bratpink | buatstiker-bratpink | sk-brapink |
+| sticker | src/bot/plugins/sticker/bratvid.js | bratvid | buatstiker-bratvid | sk-bratvid |
+| sticker | src/bot/plugins/sticker/elsyaa-stickers.js | attp | buatstiker-attp | sk-attp |
+| sticker | src/bot/plugins/sticker/elsyaa-stickers.js | bratgreen | buatstiker-bratgreen | sk-brageen |
+| sticker | src/bot/plugins/sticker/elsyaa-stickers.js | smeme | buatstiker-smeme | sk-smeme |
+| sticker | src/bot/plugins/sticker/elsyaa-stickers.js | ttp | buatstiker-ttp | sk-ttp |
+| sticker | src/bot/plugins/sticker/emojigif.js | emojigif | buatstiker-emojigif | sk-emoigif |
+| sticker | src/bot/plugins/sticker/emojimix.js | emojimix | buatstiker-emojimix | sk-emoimix |
+| sticker | src/bot/plugins/sticker/qc.js | qc | buatstiker-qc | sk-qc |
+| sticker | src/bot/plugins/sticker/qc.js | qchitam | buatstiker-qchitam | sk-qchitam |
+| sticker | src/bot/plugins/sticker/qc.js | qcpink | buatstiker-qcpink | sk-qcpink |
+| sticker | src/bot/plugins/sticker/qc.js | qcputih | buatstiker-qcputih | sk-qcputih |
+| sticker | src/bot/plugins/sticker/saudio.js | saudio | buatstiker-saudio | sk-saudio |
+| sticker | src/bot/plugins/sticker/sreact.js | sreact | buatstiker-sreact | sk-sreact |
+| sticker | src/bot/plugins/sticker/sticker.js | s | buatstiker-s | sk-s |
+| sticker | src/bot/plugins/sticker/stikerly.js | stikerly | buatstiker-stikerly | sk-stierly |
+| sticker | src/bot/plugins/sticker/stikerlydl.js | stikerlydl | buatstiker-stikerlydl | sk-stirydl |
+| sticker | src/bot/plugins/sticker/swm.js | swm | buatstiker-swm | sk-swm |
+| tools | src/bot/plugins/tools/carifitur.js | carifitur | searchfitur | tl-carftur |
+| tools | src/bot/plugins/tools/catbox.js | catbox | olah-catbox | tl-catbox |
+| tools | src/bot/plugins/tools/cekphising.js | cekphising | phisingataubukan | tl-cekiing |
+| tools | src/bot/plugins/tools/cjstoesm.js | cjstoesm | olah-cjstoesm | tl-cjsoesm |
+| tools | src/bot/plugins/tools/dnslookup.js | dnslookup | olah-dnslookup | tl-dnsokup |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | barcode | olah-barcode | tl-barcode |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | base64 | olah-base64 | tl-base64 |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | biner2text | olah-biner2text | tl-bin2ext |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | calc | hitung | tl-calc |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | cariloker | olah-cariloker | tl-carlker |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | cekbio | biocek | tl-cekbio |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | cekoperator | operatorcek | tl-ceketor |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | cekplat | platcek | tl-cekplat |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | cekwa | wacek | tl-cekwa |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | clonesite | olah-clonesite | tl-cloeite |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | compress | olah-compress | tl-comress |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | compressvid | olah-compressvid | tl-comevid |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | getpp | olah-getpp | tl-getpp |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | img2pdf | olah-img2pdf | tl-img2pdf |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | jarak | olah-jarak | tl-jarak |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | kodebahasa | olah-kodebahasa | tl-kodaasa |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | kodewilayah | olah-kodewilayah | tl-kodiyah |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | kurs | olah-kurs | tl-kurs |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | speedtest | olah-speedtest | tl-spedest |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | text2biner | olah-text2biner | tl-texbner |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | tofile | olah-tofile | tl-tofile |
+| tools | src/bot/plugins/tools/elsyaa-tools.js | toptv | olah-toptv | tl-toptv |
+| tools | src/bot/plugins/tools/esmtocjs.js | esmtocjs | olah-esmtocjs | tl-esmocjs |
+| tools | src/bot/plugins/tools/font-style.js | font1 | olah-font1 | tl-font1 |
+| tools | src/bot/plugins/tools/font-style.js | font10 | olah-font10 | tl-font10 |
+| tools | src/bot/plugins/tools/font-style.js | font2 | olah-font2 | tl-font2 |
+| tools | src/bot/plugins/tools/font-style.js | font3 | olah-font3 | tl-font3 |
+| tools | src/bot/plugins/tools/font-style.js | font4 | olah-font4 | tl-font4 |
+| tools | src/bot/plugins/tools/font-style.js | font5 | olah-font5 | tl-font5 |
+| tools | src/bot/plugins/tools/font-style.js | font6 | olah-font6 | tl-font6 |
+| tools | src/bot/plugins/tools/font-style.js | font7 | olah-font7 | tl-font7 |
+| tools | src/bot/plugins/tools/font-style.js | font8 | olah-font8 | tl-font8 |
+| tools | src/bot/plugins/tools/font-style.js | font9 | olah-font9 | tl-font9 |
+| tools | src/bot/plugins/tools/font.js | font | olah-huruf | tl-font |
+| tools | src/bot/plugins/tools/gempa.js | gempa | olah-gempa | tl-gempa |
+| tools | src/bot/plugins/tools/getsw.js | getsw | olah-getsw | tl-getsw |
+| tools | src/bot/plugins/tools/getsw.js | listsw | olah-listsw | tl-listsw |
+| tools | src/bot/plugins/tools/harilibur.js | harilibur | olah-harilibur | tl-harlbur |
+| tools | src/bot/plugins/tools/infotourney.js | infotourney | olah-infotourney | tl-infoney |
+| tools | src/bot/plugins/tools/ipwho.js | ipwho | olah-ipwho | tl-ipwho |
+| tools | src/bot/plugins/tools/kbbi.js | kbbi | olah-kbbi | tl-kbbi |
+| tools | src/bot/plugins/tools/livescore.js | livescore | olah-livescore | tl-livsore |
+| tools | src/bot/plugins/tools/nikparser.js | nikparser | olah-nikparser | tl-nikaser |
+| tools | src/bot/plugins/tools/ocr.js | ocr | olah-ocr | tl-ocr |
+| tools | src/bot/plugins/tools/pixhost.js | pixhost | olah-pixhost | tl-pixhost |
+| tools | src/bot/plugins/tools/pomodoro.js | pomodoro | olah-pomodoro | tl-pomdoro |
+| tools | src/bot/plugins/tools/qrcustom.js | qrcustom | olah-qrcustom | tl-qrcstom |
+| tools | src/bot/plugins/tools/quax.js | qu | olah-qu | tl-qu |
+| tools | src/bot/plugins/tools/readmore.js | readmore | olah-readmore | tl-reamore |
+| tools | src/bot/plugins/tools/reminder.js | delingat | hapusingat | tl-delngat |
+| tools | src/bot/plugins/tools/reminder.js | ingatkan | remind | tl-ingtkan |
+| tools | src/bot/plugins/tools/reminder.js | listingat | olah-listingat | tl-lisigat |
+| tools | src/bot/plugins/tools/rvo.js | rvo | olah-rvo | tl-rvo |
+| tools | src/bot/plugins/tools/shortlink.js | isgd | olah-isgd | tl-isgd |
+| tools | src/bot/plugins/tools/shortlink.js | shortlink | olah-shortlink | tl-shotink |
+| tools | src/bot/plugins/tools/shortlink.js | tinyurl | olah-tinyurl | tl-tinyurl |
+| tools | src/bot/plugins/tools/spamngl.js | spamngl | olah-spamngl | tl-spamngl |
+| tools | src/bot/plugins/tools/ssweb.js | ssweb | olah-ssweb | tl-ssweb |
+| tools | src/bot/plugins/tools/tempo.js | tempo | olah-tempo | tl-tempo |
+| tools | src/bot/plugins/tools/tod.js | dare | olah-tantangan | tl-dare |
+| tools | src/bot/plugins/tools/tod.js | tod | olah-tod | tl-tod |
+| tools | src/bot/plugins/tools/tod.js | truth | olah-jujur | tl-truth |
+| tools | src/bot/plugins/tools/togif.js | togif | olah-togif | tl-togif |
+| tools | src/bot/plugins/tools/toimg.js | toimg | olah-toimg | tl-toimg |
+| tools | src/bot/plugins/tools/tomp3.js | tomp3 | olah-tomp3 | tl-tomp3 |
+| tools | src/bot/plugins/tools/top4top.js | top4top | olah-top4top | tl-top4top |
+| tools | src/bot/plugins/tools/toprompt.js | toprompt | olah-toprompt | tl-topompt |
+| tools | src/bot/plugins/tools/tourl.js | tourl | olah-tourl | tl-tourl |
+| tools | src/bot/plugins/tools/tovideo.js | tovideo | olah-tovideo | tl-tovideo |
+| tools | src/bot/plugins/tools/tovn.js | tovn | olah-tovn | tl-tovn |
+| tools | src/bot/plugins/tools/tts.js | tts | olah-tts | tl-tts |
+| tools | src/bot/plugins/tools/uguu.js | uguu | olah-uguu | tl-uguu |
+| tools | src/bot/plugins/tools/viewonce-spoiler.js | blur | olah-blur | tl-blur |
+| tools | src/bot/plugins/tools/viewonce-spoiler.js | viewonce | olah-viewonce | tl-vieonce |
+| tools | src/bot/plugins/tools/viewonce-spoiler.js | viewoncev2 | olah-viewoncev2 | tl-vienev2 |
+| tools | src/bot/plugins/tools/viewonce-spoiler.js | viewoncev2ext | olah-viewoncev2ext | tl-viecext |
+| tools | src/bot/plugins/tools/volume.js | volume | vol | tl-volume |
+| tools | src/bot/plugins/tools/whatmusic.js | whatmusic | olah-whatmusic | tl-whamsic |
+| tools | src/bot/plugins/tools/wrml.js | hitungwrmlbb | olah-hitungwrmlbb | tl-hitwlbb |
 
 ## Deklarasi dinamis
 
-- src/bot/plugins/audio/audio-fx-extra.js (object-keys)
-- src/bot/plugins/maker/elsyaa-canvas-suite.js (computed-list)
-- src/bot/plugins/richgame/elsyaa-richgames.js (object-keys)
+- Tidak ada.
 
 ## Berkas tanpa command
 

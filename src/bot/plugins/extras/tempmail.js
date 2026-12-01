@@ -3,8 +3,7 @@ const { formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'tempmail',
     category: 'extras',
-    commands: ['tempmail', 'buatmail', 'info-tempmail', 'ex-temmail'],
-    commandAliases: { 'info-tempmail': 'tempmail', 'ex-temmail': 'tempmail' },
+    commands: ['tempmail', 'info-tempmail', 'ex-temmail'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, database, usedPrefix } = ctx;

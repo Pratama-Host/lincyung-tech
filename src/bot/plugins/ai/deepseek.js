@@ -2,7 +2,6 @@ module.exports = {
     name: 'deepseek',
     category: 'ai',
     commands: ['deepseek', 'info-deepseek', 'ai-deeseek'],
-    commandAliases: { 'info-deepseek': 'deepseek', 'ai-deeseek': 'deepseek' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

@@ -2,7 +2,6 @@ module.exports = {
     name: 'outgc',
     category: 'broadcast',
     commands: ['outgc', 'siarkan-outgc', 'bc-outgc'],
-    commandAliases: { 'siarkan-outgc': 'outgc', 'bc-outgc': 'outgc' },
 
     async execute(ctx) {
         const { Dinz, args, isCreator, Reply } = ctx;

@@ -3,8 +3,7 @@ const { callEngine, formatCard, toMono, getSavedDefaultQuality, getSavedDefaultA
 module.exports = {
     name: 'callstatus',
     category: 'call',
-    commands: ['callstatus', 'statuscall', 'panggil-callstatus', 'ca-calttus'],
-    commandAliases: { 'panggil-callstatus': 'callstatus', 'ca-calttus': 'callstatus' },
+    commands: ['callstatus', 'panggil-callstatus', 'ca-calttus'],
 
     async execute(ctx) {
         const { body, Reply, prefixMgr, usedPrefix } = ctx;

@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tiktokstalk',
     category: 'stalk',
-    commands: ['tiktokstalk', 'stalktiktok', 'stalktt', 'lacak-tiktokstalk', 'lk-tikkalk'],
-    commandAliases: { 'lacak-tiktokstalk': 'tiktokstalk', 'lk-tikkalk': 'tiktokstalk' },
+    commands: ['tiktokstalk', 'lacak-tiktokstalk', 'lk-tikkalk'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

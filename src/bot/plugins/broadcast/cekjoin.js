@@ -2,7 +2,6 @@ module.exports = {
     name: 'cekjoin',
     category: 'broadcast',
     commands: ['cekjoin', 'joincek', 'bc-cekjoin'],
-    commandAliases: { 'joincek': 'cekjoin', 'bc-cekjoin': 'cekjoin' },
 
     async execute(ctx) {
         const { isCreator, Reply } = ctx;

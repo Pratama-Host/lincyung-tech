@@ -1,8 +1,7 @@
 module.exports = {
     name: 'qrcustom',
     category: 'tools',
-    commands: ['qrcustom', 'qrcode', 'qr', 'olah-qrcustom', 'tl-qrcstom'],
-    commandAliases: { 'olah-qrcustom': 'qrcustom', 'tl-qrcstom': 'qrcustom' },
+    commands: ['qrcustom', 'olah-qrcustom', 'tl-qrcstom'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

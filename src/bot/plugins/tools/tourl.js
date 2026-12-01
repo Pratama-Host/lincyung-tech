@@ -3,8 +3,7 @@ const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
 module.exports = {
     name: 'tourl',
     category: 'tools',
-    commands: ['tourl', 'upload', 'tolink', 'olah-tourl', 'tl-tourl'],
-    commandAliases: { 'olah-tourl': 'tourl', 'tl-tourl': 'tourl' },
+    commands: ['tourl', 'olah-tourl', 'tl-tourl'],
 
     async execute(ctx) {
         const {

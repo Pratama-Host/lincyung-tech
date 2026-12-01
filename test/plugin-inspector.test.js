@@ -23,14 +23,14 @@ test('commands are normalized and constrained to safe command tokens', () => {
 });
 
 test('plugin contract accepts current runtime command metadata and builds stable ID', () => {
-    const result = inspectPluginDefinition({ name: 'Example', category: 'tools', commands: ['Ping', 'pong'], execute }, {
+    const result = inspectPluginDefinition({ name: 'Example', category: 'tools', commands: ['Ping', 'pong', 'pg'], execute }, {
         source: 'Dinz.sendMessage(m.chat, { text: "ok" });',
         fileName: 'tools/example.js',
         folder: 'tools'
     });
     assert.equal(result.ok, true);
     assert.equal(result.id, 'tools/example');
-    assert.deepEqual(result.commands, ['ping', 'pong']);
+    assert.deepEqual(result.commands, ['ping', 'pong', 'pg']);
     assert.equal(result.registrationStatus, 'registered');
     assert.ok(result.features.some((feature) => feature.id === 'message.send'));
 });

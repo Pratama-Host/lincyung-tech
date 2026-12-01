@@ -1,8 +1,7 @@
 module.exports = {
     name: 'qc',
     category: 'sticker',
-    commands: ['qc', 'quoted', 'qcpink', 'qchitam', 'qcputih', 'buatstiker-qc', 'sk-qc', 'buatstiker-qcpink', 'sk-qcpink', 'buatstiker-qchitam', 'sk-qchitam', 'buatstiker-qcputih', 'sk-qcputih'],
-    commandAliases: { 'buatstiker-qc': 'qc', 'sk-qc': 'qc', 'buatstiker-qcpink': 'qcpink', 'sk-qcpink': 'qcpink', 'buatstiker-qchitam': 'qchitam', 'sk-qchitam': 'qchitam', 'buatstiker-qcputih': 'qcputih', 'sk-qcputih': 'qcputih' },
+    commands: ['qc', 'buatstiker-qc', 'sk-qc', 'qcpink', 'buatstiker-qcpink', 'sk-qcpink', 'qchitam', 'buatstiker-qchitam', 'sk-qchitam', 'qcputih', 'buatstiker-qcputih', 'sk-qcputih'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

@@ -1,8 +1,7 @@
 module.exports = {
     name: 'menu-ephoto',
     category: 'menu',
-    commands: ['menu-ephoto', 'menuephoto', 'ephotomenu', 'mn-menpoto'],
-    commandAliases: { 'mn-menpoto': 'menu-ephoto' },
+    commands: ['menu-ephoto', 'menuephoto', 'mn-menpoto'],
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, menureply, formatWithPrefix } = ctx;

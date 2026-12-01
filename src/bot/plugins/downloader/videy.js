@@ -2,7 +2,6 @@ module.exports = {
     name: 'videy',
     category: 'downloader',
     commands: ['videy', 'unduh-videy', 'dl-videy'],
-    commandAliases: { 'unduh-videy': 'videy', 'dl-videy': 'videy' },
 
     async execute(ctx) {
         const {

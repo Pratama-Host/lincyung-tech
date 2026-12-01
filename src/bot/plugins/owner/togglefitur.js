@@ -26,8 +26,7 @@ function saveDisabledSet(botCtx, set) {
 module.exports = {
     name: 'togglefitur',
     category: 'owner',
-    commands: ['togglefitur', 'offfitur', 'onfitur', 'disablefitur', 'enablefitur', 'listoff', 'kelola-togglefitur', 'ow-togetur', 'kelola-offfitur', 'ow-offitur', 'kelola-onfitur', 'ow-onfitur', 'kelola-listoff', 'ow-listoff'],
-    commandAliases: { 'kelola-togglefitur': 'togglefitur', 'ow-togetur': 'togglefitur', 'kelola-offfitur': 'offfitur', 'ow-offitur': 'offfitur', 'kelola-onfitur': 'onfitur', 'ow-onfitur': 'onfitur', 'kelola-listoff': 'listoff', 'ow-listoff': 'listoff' },
+    commands: ['togglefitur', 'kelola-togglefitur', 'ow-togetur', 'offfitur', 'kelola-offfitur', 'ow-offitur', 'onfitur', 'kelola-onfitur', 'ow-onfitur', 'listoff', 'kelola-listoff', 'ow-listoff'],
 
     async execute(ctx) {
         const { Dinz, m, command, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;

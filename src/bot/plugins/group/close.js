@@ -2,7 +2,6 @@ module.exports = {
     name: 'close',
     category: 'group',
     commands: ['close', 'tutup', 'gr-close'],
-    commandAliases: { 'gr-close': 'close' },
 
     async execute(ctx) {
         const { Dinz, m, isCreator, Reply } = ctx;

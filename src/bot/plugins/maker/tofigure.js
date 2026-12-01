@@ -2,7 +2,6 @@ module.exports = {
     name: 'tofigure',
     category: 'maker',
     commands: ['tofigure', 'buat-tofigure', 'mk-tofgure'],
-    commandAliases: { 'buat-tofigure': 'tofigure', 'mk-tofgure': 'tofigure' },
 
     async execute(ctx) {
         const {

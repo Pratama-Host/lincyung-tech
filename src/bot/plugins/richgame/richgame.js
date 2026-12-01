@@ -3,8 +3,7 @@ const { formatCard, YOUHU_GAMES } = require('./_helper');
 module.exports = {
     name: 'richgame',
     category: 'richgame',
-    commands: ['richgame', 'gamenew', 'newgame', 'gamecenter', 'richmenu', 'main-richgame', 'rg-ricgame'],
-    commandAliases: { 'main-richgame': 'richgame', 'rg-ricgame': 'richgame' },
+    commands: ['richgame', 'main-richgame', 'rg-ricgame'],
 
     async execute(ctx) {
         const { Reply, sendSelectList, prefixMgr, usedPrefix } = ctx;

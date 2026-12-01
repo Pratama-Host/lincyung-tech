@@ -1,8 +1,7 @@
 module.exports = {
     name: 'npmstalk',
     category: 'stalk',
-    commands: ['npmstalk', 'stalknpm', 'lacak-npmstalk', 'lk-npmtalk'],
-    commandAliases: { 'lacak-npmstalk': 'npmstalk', 'lk-npmtalk': 'npmstalk' },
+    commands: ['npmstalk', 'lacak-npmstalk', 'lk-npmtalk'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

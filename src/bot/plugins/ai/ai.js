@@ -1,8 +1,7 @@
 module.exports = {
     name: 'ai',
     category: 'ai',
-    commands: ['ai', 'gemini', 'info-ai', 'ai-ai'],
-    commandAliases: { 'info-ai': 'ai', 'ai-ai': 'ai' },
+    commands: ['ai', 'info-ai', 'ai-ai'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

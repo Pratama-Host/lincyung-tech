@@ -4,8 +4,7 @@ const { formatCard, toMono, toBoldSans, toSmallCaps } = require('../../../utils/
 module.exports = {
     name: 'saudio',
     category: 'sticker',
-    commands: ['saudio', 'stickeraudio', 'stikeraudio', 'sa', 'buatstiker-saudio', 'sk-saudio'],
-    commandAliases: { 'buatstiker-saudio': 'saudio', 'sk-saudio': 'saudio' },
+    commands: ['saudio', 'buatstiker-saudio', 'sk-saudio'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, botCtx, prefixMgr, usedPrefix, checkLimit, addLimit } = ctx;

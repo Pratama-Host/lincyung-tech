@@ -4,8 +4,7 @@ const { parseNikOffline } = require('./_helper');
 module.exports = {
     name: 'nikparser',
     category: 'tools',
-    commands: ['nikparser', 'ceknik', 'parsenik', 'olah-nikparser', 'tl-nikaser'],
-    commandAliases: { 'olah-nikparser': 'nikparser', 'tl-nikaser': 'nikparser' },
+    commands: ['nikparser', 'olah-nikparser', 'tl-nikaser'],
 
     async execute(ctx) {
         const { args, Reply, usedPrefix } = ctx;

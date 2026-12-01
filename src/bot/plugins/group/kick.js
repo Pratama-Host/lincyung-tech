@@ -2,7 +2,6 @@ module.exports = {
     name: 'kick',
     category: 'group',
     commands: ['kick', 'keluarkan', 'gr-kick'],
-    commandAliases: { 'keluarkan': 'kick', 'gr-kick': 'kick' },
 
     async execute(ctx) {
         const {

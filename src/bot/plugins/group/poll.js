@@ -1,8 +1,7 @@
 module.exports = {
     name: 'poll',
     category: 'group',
-    commands: ['poll', 'polling', 'kelolagrup-poll', 'gr-poll'],
-    commandAliases: { 'kelolagrup-poll': 'poll', 'gr-poll': 'poll' },
+    commands: ['poll', 'kelolagrup-poll', 'gr-poll'],
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, usedPrefix } = ctx;

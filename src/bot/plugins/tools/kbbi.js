@@ -2,7 +2,6 @@ module.exports = {
     name: 'kbbi',
     category: 'tools',
     commands: ['kbbi', 'olah-kbbi', 'tl-kbbi'],
-    commandAliases: { 'olah-kbbi': 'kbbi', 'tl-kbbi': 'kbbi' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

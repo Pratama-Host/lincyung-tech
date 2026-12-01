@@ -3,8 +3,7 @@ const { callEngine, formatCard, toMono, toSmallCaps } = require('./_helper');
 module.exports = {
     name: 'callqueue',
     category: 'call',
-    commands: ['callqueue', 'antreancall', 'queuelist', 'calllist', 'panggil-callqueue', 'ca-calqeue'],
-    commandAliases: { 'panggil-callqueue': 'callqueue', 'ca-calqeue': 'callqueue' },
+    commands: ['callqueue', 'panggil-callqueue', 'ca-calqeue'],
 
     async execute(ctx) {
         const { body, Reply, prefixMgr, usedPrefix } = ctx;

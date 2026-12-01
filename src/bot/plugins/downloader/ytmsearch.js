@@ -3,8 +3,7 @@ const youtubeGist = require('../../../services/youtube');
 module.exports = {
     name: 'ytmsearch',
     category: 'downloader',
-    commands: ['ytmsearch', 'ytms', 'unduh-ytmsearch', 'dl-ytmerch'],
-    commandAliases: { 'unduh-ytmsearch': 'ytmsearch', 'dl-ytmerch': 'ytmsearch' },
+    commands: ['ytmsearch', 'unduh-ytmsearch', 'dl-ytmerch'],
 
     async execute(ctx) {
         const {

@@ -2,7 +2,6 @@ module.exports = {
     name: 'delsewa',
     category: 'group',
     commands: ['delsewa', 'hapussewa', 'gr-delsewa'],
-    commandAliases: { 'hapussewa': 'delsewa', 'gr-delsewa': 'delsewa' },
 
     async execute(ctx) {
         const { Dinz, text, isCreator, Reply, example, getSewaNotified, saveSewaNotified, botCtx } = ctx;

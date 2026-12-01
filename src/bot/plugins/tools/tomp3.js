@@ -1,8 +1,7 @@
 module.exports = {
     name: 'tomp3',
     category: 'tools',
-    commands: ['tomp3', 'toaudio', 'olah-tomp3', 'tl-tomp3'],
-    commandAliases: { 'olah-tomp3': 'tomp3', 'tl-tomp3': 'tomp3' },
+    commands: ['tomp3', 'olah-tomp3', 'tl-tomp3'],
 
     async execute(ctx) {
         const {

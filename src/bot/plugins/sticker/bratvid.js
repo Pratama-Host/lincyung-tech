@@ -1,8 +1,7 @@
 module.exports = {
     name: 'bratvid',
     category: 'sticker',
-    commands: ['bratvid', 'bratvideo', 'buatstiker-bratvid', 'sk-bratvid'],
-    commandAliases: { 'buatstiker-bratvid': 'bratvid', 'sk-bratvid': 'bratvid' },
+    commands: ['bratvid', 'buatstiker-bratvid', 'sk-bratvid'],
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example, getBratVidBuffer, checkLimit, addLimit } = ctx;

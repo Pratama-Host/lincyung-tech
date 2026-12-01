@@ -1,8 +1,7 @@
 module.exports = {
     name: 'stopswgc',
     category: 'broadcast',
-    commands: ['stopswgc', 'stopautoswgc', 'siarkan-stopswgc', 'bc-stoswgc'],
-    commandAliases: { 'siarkan-stopswgc': 'stopswgc', 'bc-stoswgc': 'stopswgc' },
+    commands: ['stopswgc', 'siarkan-stopswgc', 'bc-stoswgc'],
 
     async execute(ctx) {
         const { isCreator, Reply } = ctx;

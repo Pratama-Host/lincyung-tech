@@ -1,8 +1,7 @@
 module.exports = {
     name: 'robloxstalk',
     category: 'stalk',
-    commands: ['robloxstalk', 'stalkroblox', 'lacak-robloxstalk', 'lk-robxalk'],
-    commandAliases: { 'lacak-robloxstalk': 'robloxstalk', 'lk-robxalk': 'robloxstalk' },
+    commands: ['robloxstalk', 'lacak-robloxstalk', 'lk-robxalk'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

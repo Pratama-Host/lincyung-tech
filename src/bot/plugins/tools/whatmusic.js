@@ -1,8 +1,7 @@
 module.exports = {
     name: 'whatmusic',
     category: 'tools',
-    commands: ['whatmusic', 'shazam', 'olah-whatmusic', 'tl-whamsic'],
-    commandAliases: { 'olah-whatmusic': 'whatmusic', 'tl-whamsic': 'whatmusic' },
+    commands: ['whatmusic', 'olah-whatmusic', 'tl-whamsic'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, uploadToCDN, axios, checkLimit, addLimit } = ctx;

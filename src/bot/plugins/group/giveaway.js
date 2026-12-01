@@ -3,8 +3,7 @@ const { formatCard } = require('./_helper');
 module.exports = {
     name: 'giveaway',
     category: 'group',
-    commands: ['giveaway', 'ga', 'kelolagrup-giveaway', 'gr-givaway'],
-    commandAliases: { 'kelolagrup-giveaway': 'giveaway', 'gr-givaway': 'giveaway' },
+    commands: ['giveaway', 'kelolagrup-giveaway', 'gr-givaway'],
 
     async execute(ctx) {
         const { body, Reply, usedPrefix } = ctx;

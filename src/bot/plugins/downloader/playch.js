@@ -2,7 +2,6 @@ module.exports = {
     name: 'playch',
     category: 'downloader',
     commands: ['playch', 'unduh-playch', 'dl-playch'],
-    commandAliases: { 'unduh-playch': 'playch', 'dl-playch': 'playch' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, fs, path, axios } = ctx;

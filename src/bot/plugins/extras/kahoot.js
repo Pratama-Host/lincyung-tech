@@ -3,8 +3,7 @@ const { formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'kahoot',
     category: 'extras',
-    commands: ['kahoot', 'kahootsearch', 'info-kahoot', 'ex-kahoot'],
-    commandAliases: { 'info-kahoot': 'kahoot', 'ex-kahoot': 'kahoot' },
+    commands: ['kahoot', 'info-kahoot', 'ex-kahoot'],
 
     async execute(ctx) {
         const { Dinz, m, text, q, body, Reply, example, usedPrefix } = ctx;

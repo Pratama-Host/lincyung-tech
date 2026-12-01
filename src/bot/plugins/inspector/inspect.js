@@ -3,8 +3,7 @@ const { formatCard, cleanDigits } = require('./_helper');
 module.exports = {
     name: 'inspect',
     category: 'inspector',
-    commands: ['inspect', 'inspectgc', 'cekgrup', 'ceksaluran', 'channelinfo', 'periksa-periksa', 'in-inspect'],
-    commandAliases: { 'periksa-periksa': 'inspect', 'in-inspect': 'inspect' },
+    commands: ['inspect', 'periksa-periksa', 'in-inspect'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, quoted, Reply, moment, usedPrefix } = ctx;

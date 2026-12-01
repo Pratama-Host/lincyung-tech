@@ -3,8 +3,7 @@ const { formatCard, loadScraper, getQuotedText } = require('./_helper');
 module.exports = {
     name: 'ringkas',
     category: 'extras',
-    commands: ['ringkas', 'summarize', 'summary', 'ex-ringkas'],
-    commandAliases: { 'ex-ringkas': 'ringkas' },
+    commands: ['ringkas', 'summarize', 'ex-ringkas'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, example } = ctx;

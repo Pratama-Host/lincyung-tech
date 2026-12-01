@@ -1,8 +1,7 @@
 module.exports = {
     name: 'playstore',
     category: 'search',
-    commands: ['playstore', 'ps', 'cari-playstore', 'sr-plasore'],
-    commandAliases: { 'cari-playstore': 'playstore', 'sr-plasore': 'playstore' },
+    commands: ['playstore', 'cari-playstore', 'sr-plasore'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

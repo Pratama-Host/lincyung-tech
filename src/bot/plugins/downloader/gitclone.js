@@ -2,7 +2,6 @@ module.exports = {
     name: 'gitclone',
     category: 'downloader',
     commands: ['gitclone', 'unduh-gitclone', 'dl-gitlone'],
-    commandAliases: { 'unduh-gitclone': 'gitclone', 'dl-gitlone': 'gitclone' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

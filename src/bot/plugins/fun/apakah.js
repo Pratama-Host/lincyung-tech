@@ -1,8 +1,7 @@
 module.exports = {
     name: 'apakah',
     category: 'fun',
-    commands: ['apakah', 'bisakah', 'haruskah', 'akankah', 'fn-apakah'],
-    commandAliases: { 'fn-apakah': 'apakah' },
+    commands: ['apakah', 'bisakah', 'fn-apakah'],
 
     async execute(ctx) {
         const { command, text, Reply, usedPrefix } = ctx;

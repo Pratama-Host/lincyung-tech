@@ -3,8 +3,7 @@ const { finalizeGiveaway } = require('./_helper');
 module.exports = {
     name: 'gaend',
     category: 'group',
-    commands: ['gaend', 'selesaigiveaway', 'gareroll', 'ulangigiveaway', 'giveawayreroll', 'kelolagrup-gaend', 'gr-gaend'],
-    commandAliases: { 'kelolagrup-gaend': 'gaend', 'gr-gaend': 'gaend' },
+    commands: ['gaend', 'kelolagrup-gaend', 'gr-gaend'],
 
     async execute(ctx) {
         const { Dinz, m, command, args, isCreator, Reply, botCtx, usedPrefix } = ctx;

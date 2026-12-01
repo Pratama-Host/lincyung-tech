@@ -2,7 +2,6 @@ module.exports = {
     name: 'setrestart',
     category: 'owner',
     commands: ['setrestart', 'restart', 'ow-setsart'],
-    commandAliases: { 'ow-setsart': 'setrestart' },
 
     async execute(ctx) {
         const { isCreator, Reply, database } = ctx;

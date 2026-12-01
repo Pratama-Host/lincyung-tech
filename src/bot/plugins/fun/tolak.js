@@ -4,7 +4,6 @@ module.exports = {
     name: 'tolak',
     category: 'fun',
     commands: ['tolak', 'main-tolak', 'fn-tolak'],
-    commandAliases: { 'main-tolak': 'tolak', 'fn-tolak': 'tolak' },
 
     async execute(ctx) {
         const { Dinz, m, Reply, botCtx } = ctx;

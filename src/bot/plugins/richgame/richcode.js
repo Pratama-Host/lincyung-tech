@@ -3,8 +3,7 @@ const { formatCard, sendRichCode } = require('./_helper');
 module.exports = {
     name: 'richcode',
     category: 'richgame',
-    commands: ['richcode', 'koderich', 'main-richcode', 'rg-riccode'],
-    commandAliases: { 'main-richcode': 'richcode', 'rg-riccode': 'richcode' },
+    commands: ['richcode', 'main-richcode', 'rg-riccode'],
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, botCtx, usedPrefix } = ctx;

@@ -53,8 +53,7 @@ async function getAvatarBuffer(Dinz, jid) {
 module.exports = {
     name: 'elsyaa-makers',
     category: 'maker',
-    commands: ['musiccard', 'mcard', 'fakespotify', 'topixel', 'darkness', 'kalender', 'fakefbkomen', 'buat-musiccard', 'mk-muscard', 'buat-mcard', 'mk-mcard', 'buat-fakespotify', 'mk-fakpify', 'buat-topixel', 'mk-topixel', 'buat-darkness', 'mk-darness', 'buat-kalender', 'mk-kalnder', 'buat-fakefbkomen', 'mk-fakbmen'],
-    commandAliases: { 'buat-musiccard': 'musiccard', 'mk-muscard': 'musiccard', 'buat-mcard': 'mcard', 'mk-mcard': 'mcard', 'buat-fakespotify': 'fakespotify', 'mk-fakpify': 'fakespotify', 'buat-topixel': 'topixel', 'mk-topixel': 'topixel', 'buat-darkness': 'darkness', 'mk-darness': 'darkness', 'buat-kalender': 'kalender', 'mk-kalnder': 'kalender', 'buat-fakefbkomen': 'fakefbkomen', 'mk-fakbmen': 'fakefbkomen' },
+    commands: ['musiccard', 'buat-musiccard', 'mk-muscard', 'mcard', 'buat-mcard', 'mk-mcard', 'fakespotify', 'buat-fakespotify', 'mk-fakpify', 'topixel', 'buat-topixel', 'mk-topixel', 'darkness', 'buat-darkness', 'mk-darness', 'kalender', 'buat-kalender', 'mk-kalnder', 'fakefbkomen', 'buat-fakefbkomen', 'mk-fakbmen'],
 
     async execute(ctx) {
         const { Dinz, m, command, text, args, isCreator, Reply, checkLimit, addLimit, usedPrefix, uploadUniversalTourl } = ctx;

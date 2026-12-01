@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 
-// Static audit: each plugin is treated as one logical action only when it
-// exposes one literal commands array. Computed declarations are reported
-// separately and require runtime review.
+// File-level static inventory only. A plugin file may contain several distinct
+// logical actions, so this count is not proof of the three-alias contract.
+// Computed declarations and multi-action files require explicit manual grouping.
 const fs = require('fs');
 const path = require('path');
 
@@ -45,7 +45,7 @@ for (const file of walk(PLUGINS)) {
 
 const histogram = [...distribution.entries()].sort((a, b) => a[0] - b[0])
     .map(([count, total]) => `${count} aliases: ${total} plugin(s)`).join('; ');
-process.stdout.write(`COMMAND ALIAS AUDIT: ${exact.length} exactly-three; ${outliers.length} static outlier(s); ${computed.length} computed declaration(s).\n`);
+process.stdout.write(`FILE-LEVEL COMMAND ALIAS INVENTORY: ${exact.length} exactly-three; ${outliers.length} static outlier(s); ${computed.length} computed declaration(s).\n`);
 process.stdout.write(`DISTRIBUTION: ${histogram || 'no static arrays'}\n`);
 for (const item of outliers) {
     process.stdout.write(`[ALIAS_COUNT ${item.count}] ${item.file}${item.aliases ? ` => ${item.aliases.join(', ')}` : ''}\n`);

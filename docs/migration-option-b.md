@@ -15,7 +15,7 @@
 - GitHub Actions sebelumnya lulus pada Node.js 18, 20, dan 22 untuk migrasi game.
 - CI untuk commit ini harus selesai sebelum perubahan dianggap lolos.
 - Tidak ada koneksi WhatsApp produksi yang dibuka; runtime production belum diuji dari lingkungan ini.
-- Standardisasi tepat tiga alias untuk setiap aksi logis belum dinyatakan selesai; itu memerlukan inventarisasi dan pengujian command terpisah.
+- Audit statis tingkat berkas menemukan 122 deklarasi dengan tepat tiga command, 444 berkas yang jumlahnya berbeda, dan 3 deklarasi terhitung saat runtime. Angka ini bukan pelanggaran per-aksi: beberapa plugin menggabungkan banyak aksi berbeda dalam satu file (misalnya roleplay, clan, sound, dan utilitas). Standarisasi tepat tiga alias per aksi logis masih terbuka karena perlu memetakan dan memisahkan grup command satu per satu; pemotongan otomatis akan menghapus fitur.
 
 ## Batas perubahan
 

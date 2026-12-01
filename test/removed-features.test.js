@@ -1,0 +1,32 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const exists = (relative) => fs.existsSync(path.join(root, relative));
+
+test('Cloner/Jadibot facade is inert and never starts clone sockets', async () => {
+    const manager = require('../src/bot/handlers/jadibot');
+    assert.deepEqual(manager.getRunningJadibotSockets(), []);
+    assert.deepEqual(await manager.resumeAllJadibot(), { ok: true, disabled: true, resumed: 0 });
+    assert.equal(manager.getPendingJadibotPrompt('chat', 'user'), null);
+    assert.equal(manager.autoConfigureClone().ok, false);
+});
+
+test('Cloner command plugins and level-up notification plugin are absent', () => {
+    for (const relative of [
+        'src/bot/plugins/cloner',
+        'src/bot/plugins/menu/menu-cloner.js',
+        'src/bot/plugins/group/levelupnotif.js'
+    ]) assert.equal(exists(relative), false, relative);
+});
+
+test('command dispatcher no longer awards automatic XP or exposes clone manager', () => {
+    const source = fs.readFileSync(path.join(root, 'src/bot/handlers/command.js'), 'utf8');
+    for (const token of ['HITORI_RPG', 'grantCommandExp', 'initRpgUser', 'cekcloner']) {
+        assert.equal(source.includes(token), false, token);
+    }
+});

@@ -5,7 +5,7 @@
 - 31 game HTML dipindahkan ke `src/games/richgames/` dengan blob konten identik; resolver dan pemetaan auto-updater telah diperbarui.
 - Seluruh 16 plugin Cloner dihapus, bersama menu Cloner dan notifikasi level-up.
 - Handler Jadibot diganti facade kompatibilitas nonaktif karena bootstrap koneksi utama yang dibekukan masih mengimpor modul tersebut. Facade tidak membuat socket, pairing, atau sesi clone.
-- Jalur dispatcher XP otomatis dan tampilan EXP/level pada menu dihapus. Inisialisasi data pengguna lama tetap dipertahankan agar kompatibilitas data RPG tidak rusak.
+- Jalur dispatcher XP otomatis, tampilan EXP/level, notifikasi level-up, dan mesin reward progression dihapus. Import initializer lama tetap kompatibel untuk data ekonomi/inventaris RPG; initializer membersihkan field EXP/level/role lama tanpa menghapus saldo atau inventaris.
 - Scheduler dan bootstrap utama yang termasuk connection invariants tidak dimodifikasi.
 - Data database lama dan direktori session lama tidak dihapus secara fisik.
 

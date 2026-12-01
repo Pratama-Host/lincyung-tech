@@ -5,7 +5,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   static-and-unit:
@@ -33,3 +33,28 @@ jobs:
         run: node scripts/analyze-plugin-inventory.js
       - name: Connection invariants
         run: node scripts/verify-connection-invariants.js
+      - name: Generate complete alias map and migration report
+        if: matrix.node-version == 20
+        run: node scripts/export-command-alias-map.js --write
+      - name: Commit generated reference and report
+        if: matrix.node-version == 20
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/reference/command-aliases.md Lincyung-Tech-Migration-Report.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: publish generated Stage 4 alias map [skip ci]'
+            git push
+          fi
+      - name: Build final source ZIP
+        if: matrix.node-version == 20
+        run: |
+          mkdir -p artifacts
+          zip -qr artifacts/Lincyung-Tech-Stage4.zip . -x '.git/*' 'node_modules/*' 'artifacts/*'
+      - name: Upload migration deliverables
+        if: matrix.node-version == 20
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lincyung-Tech-Stage4-${{ github.sha }}
+          path: artifacts/Lincyung-Tech-Stage4.zip
+          if-no-files-found: error

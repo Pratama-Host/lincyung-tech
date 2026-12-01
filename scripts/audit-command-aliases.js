@@ -15,7 +15,7 @@ for(const file of walk(PLUGINS)){
  if(!declaration){if(/\bcommands\s*:/.test(source))computed.push(path.relative(ROOT,file));continue;}
  const commands=[...declaration[1].matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1]);
  const rel=path.relative(ROOT,file).split(path.sep).join('/');
- const category=rel.split('/')[2]||'';
+ const category=rel.split('/')[3]||'';
  const groups=buildPluginAliasActions(rel,category,source,commands);
  for(const action of groups){
   actions++;

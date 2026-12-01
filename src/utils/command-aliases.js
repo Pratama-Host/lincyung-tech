@@ -65,41 +65,41 @@ function translatedPrimary(command,category) {
   let rest=command,result='';
   const prefixes=Object.keys(EXACT_ID).filter(k=>k.length>=3).sort((a,b)=>b.length-a.length);
   while(rest){const key=prefixes.find(k=>rest.startsWith(k));if(!key)break;result+=EXACT_ID[key];rest=rest.slice(key.length);}
-  if(rest&&result)return \`\${result}\${rest}\`;
+  if(rest&&result)return `${result}${rest}`;
   if(result)return result;
   if(/^(cek|set|add|del|hapus|tambah|atur|buat|cari|daftar|menu|unduh|lacak|baca)/.test(command))return command;
-  return \`\${CATEGORY_VERB[category]||'gunakan'}\${command}\`.replace(/[^a-z0-9_-]/g,'').slice(0,64);
+  return `${CATEGORY_VERB[category]||'gunakan'}${command}`.replace(/[^a-z0-9_-]/g,'').slice(0,64);
 }
 function synonymFor(command,primary,category,originals) {
   const existing=originals.find(v=>v!==primary&&v!==command);
   if(existing)return existing;
   if(primary!==command)return command;
-  if(command.startsWith('cek')&&command.length>3)return \`\${command.slice(3)}cek\`;
-  if(command.startsWith('set')&&command.length>3)return \`atur\${command.slice(3)}\`;
-  if(command.startsWith('add')&&command.length>3)return \`tambah\${command.slice(3)}\`;
-  if(command.startsWith('del')&&command.length>3)return \`hapus\${command.slice(3)}\`;
-  if(command.startsWith('list')&&command.length>4)return \`daftar\${command.slice(4)}\`;
-  if(command.startsWith('menu')&&command.length>4)return \`\${command.slice(4)}menu\`;
+  if(command.startsWith('cek')&&command.length>3)return `${command.slice(3)}cek`;
+  if(command.startsWith('set')&&command.length>3)return `atur${command.slice(3)}`;
+  if(command.startsWith('add')&&command.length>3)return `tambah${command.slice(3)}`;
+  if(command.startsWith('del')&&command.length>3)return `hapus${command.slice(3)}`;
+  if(command.startsWith('list')&&command.length>4)return `daftar${command.slice(4)}`;
+  if(command.startsWith('menu')&&command.length>4)return `${command.slice(4)}menu`;
   const alternatives={cuaca:'weather',berita:'news',lirik:'lyrics',ringkas:'summary',unduh:'download',cari:'search',putar:'play',stiker:'sticker',grup:'group',saluran:'channel',bantuan:'help',hitung:'calc',daftar:'list',tambah:'add',hapus:'delete',atur:'configure',ambil:'get',buka:'open',tutup:'close',mulai:'start',pengingat:'reminder',ingatkan:'remind',lacak:'stalk',periksa:'inspect',kelola:'manage',buat:'create',unggah:'upload'};
   if(alternatives[primary])return alternatives[primary];
-  const candidate=\`\${CATEGORY_VERB[category]||'info'}\${command}\`;
-  return candidate===primary?\`info\${command}\`:candidate;
+  const candidate=`${CATEGORY_VERB[category]||'info'}${command}`;
+  return candidate===primary?`info${command}`:candidate;
 }
 function abbreviationFor(primary,command,category,originals) {
   const existing=originals.find(v=>v!==primary&&v!==command&&v.length<=5);
   if(existing)return existing;
-  return \`\${CATEGORY_CODE[category]||'cmd'}\${command.slice(0,2)}\${command.slice(-1)}\`.slice(0,8);
+  return `${CATEGORY_CODE[category]||'cmd'}${command.slice(0,2)}${command.slice(-1)}`.slice(0,8);
 }
 function uniqueTriple(primary,synonym,abbreviation,command,category) {
   const result=[];
   for(let i=0;i<3;i++){
     let value=normalize([primary,synonym,abbreviation][i]);
     if(!value||result.includes(value)){
-      const base=i===1?\`\${command}info\`:\`\${CATEGORY_CODE[category]||'cmd'}\${command.slice(0,4)}\`;
+      const base=i===1?`${command}info`:`${CATEGORY_CODE[category]||'cmd'}${command.slice(0,4)}`;
       value=normalize(base);
     }
     let suffix=2,original=value;
-    while(!value||result.includes(value))value=\`\${original.slice(0,60)}\${suffix++}\`;
+    while(!value||result.includes(value))value=`${original.slice(0,60)}${suffix++}`;
     result.push(value);
   }
   return result;

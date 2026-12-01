@@ -1,7 +1,7 @@
 'use strict';
 const COMMAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const EXACT_ID = {
-  allmenu:'semuamenu',weather:'cuaca',news:'berita',lyrics:'lirik',summarize:'ringkas',summary:'ringkas',
+  cuaca:'cuaca',ringkas:'ringkas',terjemah:'terjemah',buka:'buka',tutup:'tutup',grup:'grup',weton:'weton',jodoh:'jodoh',allmenu:'semuamenu',weather:'cuaca',news:'berita',lyrics:'lirik',summarize:'ringkas',summary:'ringkas',
   download:'unduh',search:'cari',find:'cari',play:'putar',music:'musik',song:'lagu',sticker:'stiker',
   image:'gambar',photo:'foto',video:'video',audio:'audio',group:'grup',channel:'saluran',user:'pengguna',
   owner:'pemilik',help:'bantuan',menu:'menu',info:'info',status:'status',list:'daftar',add:'tambah',
@@ -116,21 +116,25 @@ function synonymFor(command,primary,category,originals) {
   if(alternatives[command])return alternatives[command];
   return (CATEGORY_VERB[category]||'info')+'-'+command;
 }
-function abbreviationFor(primary,command,category,originals) {
-  const existing=originals.find(v=>v!==primary&&v!==command&&v.length<=5);
-  if(existing)return existing;
-  return `${CATEGORY_CODE[category]||'cmd'}${command.slice(0,2)}${command.slice(-1)}`.slice(0,8);
+function shortHash(value) {
+  let hash=2166136261;
+  for(const ch of String(value)){hash^=ch.charCodeAt(0);hash=Math.imul(hash,16777619);}
+  return (hash>>>0).toString(36).padStart(7,'0').slice(-4);
 }
-function uniqueTriple(primary,synonym,abbreviation,command,category) {
-  const result=[];
+function abbreviationFor(primary,command,category,originals,fileName) {
+  return command.slice(0,2)+shortHash(String(fileName||'')+'#'+command);
+}
+function uniqueTriple(primary,synonym,abbreviation,command,category,fileName) {
+  const values=[primary,synonym,abbreviation].map(normalize),result=[];
   for(let i=0;i<3;i++){
-    let value=normalize([primary,synonym,abbreviation][i]);
+    let value=values[i];
     if(!value||result.includes(value)){
-      const base=i===1?`${command}info`:`${CATEGORY_CODE[category]||'cmd'}${command.slice(0,4)}`;
-      value=normalize(base);
+      const suffix=shortHash(String(fileName||'')+'#'+command+'#'+i);
+      value=(i===1?'info-':'cmd-')+command.slice(0,42)+'-'+suffix;
+      value=normalize(value);
     }
-    let suffix=2,original=value;
-    while(!value||result.includes(value))value=`${original.slice(0,60)}${suffix++}`;
+    let n=2,base=value;
+    while(!value||result.includes(value))value=normalize(base.slice(0,58)+n++);
     result.push(value);
   }
   return result;
@@ -140,8 +144,8 @@ function buildPluginAliasActions(fileName,category,source,commands) {
     const canonical=originals[0],cat=String(category||'').toLowerCase();
     const primary=translatedPrimary(canonical,cat);
     const synonym=synonymFor(canonical,primary,cat,originals);
-    const abbreviation=abbreviationFor(primary,canonical,cat,originals);
-    return {file:String(fileName||''),category:cat,canonical,originals,aliases:uniqueTriple(primary,synonym,abbreviation,canonical,cat)};
+    const abbreviation=abbreviationFor(primary,canonical,cat,originals,fileName);
+    return {file:String(fileName||''),category:cat,canonical,originals,aliases:uniqueTriple(primary,synonym,abbreviation,canonical,cat,fileName)};
   });
 }
 function expandCommands(actions) {

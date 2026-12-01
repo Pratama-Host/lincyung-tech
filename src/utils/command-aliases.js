@@ -161,9 +161,11 @@ function shortHash(value) {
 }
 function abbreviationFor(primary,command,category,originals,fileName) {
   const codes={downloader:'dl',search:'sr',stalk:'lk',maker:'mk',owner:'ow',setup:'st',inspector:'in',primbon:'pr',richgame:'rg',game:'gm',fun:'fn',islami:'is',sticker:'sk',tools:'tl',extras:'ex',ephoto:'ep',audio:'au',group:'gr',clan:'cl',channel:'ch',menu:'mn',broadcast:'bc',am:'am',call:'ca'};
-  const stem=String(command||'').replace(/[-_]/g,'');
-  let short=stem.replace(/[^a-z0-9]/g,'').replace(/[aeiou]/g,'');
-  if(short.length<3)short=stem.slice(0,4);
+  const stem=String(command||'').replace(/[-_]/g,'').replace(/[^a-z0-9]/g,'');
+  const consonants=stem.replace(/[aeiou]/g,'');
+  const vowels=stem.replace(/[^aeiou]/g,'');
+  let short=consonants.slice(0,2)+vowels+consonants.slice(-2);
+  if(short.length<3)short=stem;
   return (codes[category]||String(category||'cm').slice(0,2))+'-'+short;
 }
 function uniqueTriple(primary,synonym,abbreviation,command,category,fileName) {

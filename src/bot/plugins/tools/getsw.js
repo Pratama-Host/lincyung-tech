@@ -4,7 +4,8 @@ const statusStore = require('../../../services/status-store');
 module.exports = {
     name: 'getsw',
     category: 'tools',
-    commands: ['getsw', 'ambilsw', 'listsw', 'ceksw', 'swlist'],
+    commands: ['getsw', 'ambilsw', 'listsw', 'ceksw', 'swlist', 'olah-getsw', 'tl-getsw', 'olah-listsw', 'tl-listsw'],
+    commandAliases: { 'olah-getsw': 'getsw', 'tl-getsw': 'getsw', 'olah-listsw': 'listsw', 'tl-listsw': 'listsw' },
 
     async execute(ctx) {
         const { Dinz, m, command, args, isCreator, Reply, usedPrefix, getTargetNumber } = ctx;

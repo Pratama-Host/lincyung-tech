@@ -222,7 +222,8 @@ installPersistentScheduler({
 module.exports = {
     name: 'communication-center',
     category: 'owner',
-    commands: ['commsubscribe', 'commsunsubscribe', 'commstatus', 'comtemplate', 'campaign'],
+    commands: ['commsubscribe', 'commsunsubscribe', 'commstatus', 'comtemplate', 'campaign', 'kelola-commsubscribe', 'ow-combibe', 'kelola-commsunsubscribe', 'ow-comuibe', 'kelola-commstatus', 'ow-comttus', 'kelola-comtemplate', 'ow-commate', 'kelola-campaign', 'ow-camaign'],
+    commandAliases: { 'kelola-commsubscribe': 'commsubscribe', 'ow-combibe': 'commsubscribe', 'kelola-commsunsubscribe': 'commsunsubscribe', 'ow-comuibe': 'commsunsubscribe', 'kelola-commstatus': 'commstatus', 'ow-comttus': 'commstatus', 'kelola-comtemplate': 'comtemplate', 'ow-commate': 'comtemplate', 'kelola-campaign': 'campaign', 'ow-camaign': 'campaign' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, isMainOwner, Reply, database, usedPrefix } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'stopautojpmtag',
     category: 'broadcast',
-    commands: ['stopautojpmtag'],
+    commands: ['stopautojpmtag', 'siarkan-stopautojpmtag', 'bc-stootag'],
+    commandAliases: { 'siarkan-stopautojpmtag': 'stopautojpmtag', 'bc-stootag': 'stopautojpmtag' },
 
     async execute(ctx) {
         const { isCreator, Reply } = ctx;

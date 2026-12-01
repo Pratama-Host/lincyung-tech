@@ -1,7 +1,8 @@
 module.exports = {
     name: 'menu-stiker',
     category: 'menu',
-    commands: ['menu-stiker', 'menustiker', 'menusticker', 'menu-sticker'],
+    commands: ['menu-stiker', 'menustiker', 'menusticker', 'menu-sticker', 'mn-mentker'],
+    commandAliases: { 'mn-mentker': 'menu-stiker' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, menureply, formatWithPrefix } = ctx;

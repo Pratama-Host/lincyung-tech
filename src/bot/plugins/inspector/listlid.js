@@ -3,7 +3,8 @@ const { formatCard, recordLidMapping, resolveLidToPhone, resolvePhoneToLid, isLi
 module.exports = {
     name: 'listlid',
     category: 'inspector',
-    commands: ['listlid', 'grouplid', 'alllid'],
+    commands: ['listlid', 'grouplid', 'alllid', 'periksa-listlid', 'in-listlid'],
+    commandAliases: { 'periksa-listlid': 'listlid', 'in-listlid': 'listlid' },
 
     async execute(ctx) {
         const { Dinz, m, store, args, text, body, quoted, Reply, usedPrefix } = ctx;

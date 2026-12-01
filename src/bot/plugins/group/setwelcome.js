@@ -1,7 +1,8 @@
 module.exports = {
     name: 'setwelcome',
     category: 'group',
-    commands: ['setwelcome'],
+    commands: ['setwelcome', 'aturwelcome', 'gr-setlome'],
+    commandAliases: { 'aturwelcome': 'setwelcome', 'gr-setlome': 'setwelcome' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, uploadToCDN, moment, botCtx } = ctx;

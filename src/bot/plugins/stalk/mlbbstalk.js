@@ -1,7 +1,8 @@
 module.exports = {
     name: 'mlbbstalk',
     category: 'stalk',
-    commands: ['mlbbstalk', 'stalkml', 'mlstalk'],
+    commands: ['mlbbstalk', 'stalkml', 'mlstalk', 'lacak-mlbbstalk', 'lk-mlbsalk'],
+    commandAliases: { 'lacak-mlbbstalk': 'mlbbstalk', 'lk-mlbsalk': 'mlbbstalk' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

@@ -3,7 +3,8 @@ const { formatCard, cleanNum } = require('./_helper');
 module.exports = {
     name: 'listadmin',
     category: 'group',
-    commands: ['listadmin', 'adminlist'],
+    commands: ['listadmin', 'adminlist', 'kelolagrup-listadmin', 'gr-lisamin'],
+    commandAliases: { 'kelolagrup-listadmin': 'listadmin', 'gr-lisamin': 'listadmin' },
 
     async execute(ctx) {
         const { Dinz, m, Reply } = ctx;

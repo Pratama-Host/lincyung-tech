@@ -4,7 +4,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'setlimit',
     category: 'owner',
-    commands: ['setlimit', 'limitmode', 'setlimitmode'],
+    commands: ['setlimit', 'limitmode', 'setlimitmode', 'ow-setimit'],
+    commandAliases: { 'ow-setimit': 'setlimit' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply, getTargetNumber, setUserCustomLimit, usedPrefix } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'fakeml',
     category: 'maker',
-    commands: ['fakeml', 'fakeffml'],
+    commands: ['fakeml', 'fakeffml', 'buat-fakeml', 'mk-fakeml'],
+    commandAliases: { 'buat-fakeml': 'fakeml', 'mk-fakeml': 'fakeml' },
 
     async execute(ctx) {
         const {

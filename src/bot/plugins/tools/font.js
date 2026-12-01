@@ -1,7 +1,8 @@
 module.exports = {
     name: 'font',
     category: 'tools',
-    commands: ['font', 'styletext', 'fancytext'],
+    commands: ['font', 'styletext', 'fancytext', 'olah-huruf', 'tl-font'],
+    commandAliases: { 'olah-huruf': 'font', 'tl-font': 'font' },
 
     async execute(ctx) {
         const { m, text, isCreator, Reply, example, checkLimit, addLimit, getAllFancyFonts } = ctx;

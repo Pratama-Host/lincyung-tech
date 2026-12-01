@@ -1,7 +1,8 @@
 module.exports = {
     name: 'dimana',
     category: 'fun',
-    commands: ['dimana'],
+    commands: ['dimana', 'main-dimana', 'fn-dimana'],
+    commandAliases: { 'main-dimana': 'dimana', 'fn-dimana': 'dimana' },
 
     async execute(ctx) {
         const { text, Reply, usedPrefix } = ctx;

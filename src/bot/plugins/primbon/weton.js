@@ -1,7 +1,8 @@
 module.exports = {
     name: 'weton',
     category: 'primbon',
-    commands: ['weton', 'wetonjawa'],
+    commands: ['weton', 'wetonjawa', 'pr-weton'],
+    commandAliases: { 'pr-weton': 'weton' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit, primbon } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'totag',
     category: 'group',
-    commands: ['totag'],
+    commands: ['totag', 'kelolagrup-totag', 'gr-totag'],
+    commandAliases: { 'kelolagrup-totag': 'totag', 'gr-totag': 'totag' },
 
     async execute(ctx) {
         const { Dinz, m, isCreator, Reply } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'haditsarbain',
     category: 'islami',
-    commands: ['haditsarbain', 'arbain'],
+    commands: ['haditsarbain', 'arbain', 'baca-haditsarbain', 'is-hadaain'],
+    commandAliases: { 'baca-haditsarbain': 'haditsarbain', 'is-hadaain': 'haditsarbain' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

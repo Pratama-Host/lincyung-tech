@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_
 module.exports = {
     name: 'bingimg',
     category: 'extras',
-    commands: ['bingimg', 'bingimage'],
+    commands: ['bingimg', 'bingimage', 'info-bingimg', 'ex-bingimg'],
+    commandAliases: { 'info-bingimg': 'bingimg', 'ex-bingimg': 'bingimg' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, Reply, example } = ctx;

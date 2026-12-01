@@ -3,7 +3,8 @@ const { callEngine, youtubeService, formatCard, toMono, normalizeDigits, isLikel
 module.exports = {
     name: 'callvideo',
     category: 'call',
-    commands: ['callvideo', 'callaudio', 'playvideo'],
+    commands: ['callvideo', 'callaudio', 'playvideo', 'panggil-callvideo', 'ca-calvdeo', 'panggil-callaudio', 'ca-caladio'],
+    commandAliases: { 'panggil-callvideo': 'callvideo', 'ca-calvdeo': 'callvideo', 'panggil-callaudio': 'callaudio', 'ca-caladio': 'callaudio' },
 
     async execute(ctx) {
         const {

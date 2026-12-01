@@ -1,7 +1,8 @@
 module.exports = {
     name: 'toprompt',
     category: 'tools',
-    commands: ['toprompt', 'img2prompt', 'image2prompt', 'promptimg'],
+    commands: ['toprompt', 'img2prompt', 'image2prompt', 'promptimg', 'olah-toprompt', 'tl-topompt'],
+    commandAliases: { 'olah-toprompt': 'toprompt', 'tl-topompt': 'toprompt' },
 
     async execute(ctx) {
         const {

@@ -104,7 +104,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 module.exports = {
     name: 'developer',
     category: 'owner',
-    commands: ['developer', 'dev', 'owner', 'ownerblog', 'bioowner'],
+    commands: ['developer', 'dev', 'owner', 'ownerblog', 'bioowner', 'kelola-developer', 'ow-devlper'],
+    commandAliases: { 'kelola-developer': 'developer', 'ow-devlper': 'developer' },
 
     async execute(ctx) {
         const { Dinz, m, Reply, axios, botCtx } = ctx;

@@ -24,6 +24,7 @@ module.exports = {
     name: 'audio-fx-extra',
     category: 'audio',
     commands: Object.keys(EXTRA_EFFECTS),
+    commandAliases: { 'gema': 'echo', 'au-echo': 'echo', 'audioekstrem': 'earrape', 'au-earrape': 'earrape', 'cepat': 'fast', 'au-fast': 'fast', 'lambat': 'slow', 'au-slow': 'slow', 'suaraberat': 'fat', 'au-fat': 'fat', 'pecah': 'blown', 'au-blown': 'blown', 'halus': 'smooth', 'au-smooth': 'smooth', 'olahaudio-tupai': 'tupai', 'au-tupai': 'tupai', 'tinggikanpitch': 'pitch', 'au-pitch': 'pitch', 'olahaudio-efekflanger': 'flanger', 'au-flanger': 'flanger', 'paduansuara': 'chorus', 'au-chorus': 'chorus', 'getaran': 'tremolo', 'au-tremolo': 'tremolo', 'distorsi': 'distortion', 'au-disrion': 'distortion', 'pulsasi': 'apulsator', 'au-apustor': 'apulsator' },
 
     async execute(ctx) {
         const cmd = String(ctx.command || '').toLowerCase();

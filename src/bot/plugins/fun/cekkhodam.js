@@ -1,7 +1,8 @@
 module.exports = {
     name: 'cekkhodam',
     category: 'fun',
-    commands: ['cekkhodam', 'khodam'],
+    commands: ['cekkhodam', 'khodam', 'fn-cekhdam'],
+    commandAliases: { 'fn-cekhdam': 'cekkhodam' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

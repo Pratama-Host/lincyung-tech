@@ -68,7 +68,8 @@ function pickRandom(arr) {
 module.exports = {
     name: 'cek-radar-suite',
     category: 'fun',
-    commands: [...Object.keys(CEK_TRAITS), ...FUN_EXTRA_CMDS],
+    commands: [],
+    commandAliases: {},
 
     async execute(ctx) {
         const { Dinz, m, command, text, Reply, usedPrefix } = ctx;

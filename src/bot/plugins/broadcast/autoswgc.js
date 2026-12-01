@@ -1,7 +1,8 @@
 module.exports = {
     name: 'autoswgc',
     category: 'broadcast',
-    commands: ['autoswgc'],
+    commands: ['autoswgc', 'siarkan-autoswgc', 'bc-autswgc'],
+    commandAliases: { 'siarkan-autoswgc': 'autoswgc', 'bc-autswgc': 'autoswgc' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example } = ctx;

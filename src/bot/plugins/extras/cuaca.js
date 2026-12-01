@@ -3,7 +3,8 @@ const { toBoldSans, toMono, toSmallCaps, formatCard, loadScraper } = require('./
 module.exports = {
     name: 'cuaca',
     category: 'extras',
-    commands: ['cuaca', 'weather', 'infocuaca'],
+    commands: ['cuaca', 'weather', 'infocuaca', 'ex-cuaca'],
+    commandAliases: { 'ex-cuaca': 'cuaca' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, example } = ctx;

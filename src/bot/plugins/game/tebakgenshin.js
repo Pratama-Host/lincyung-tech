@@ -1,7 +1,8 @@
 module.exports = {
     name: 'tebakgenshin',
     category: 'game',
-    commands: ['tebakgenshin'],
+    commands: ['tebakgenshin', 'main-tebakgenshin', 'gm-tebehin'],
+    commandAliases: { 'main-tebakgenshin': 'tebakgenshin', 'gm-tebehin': 'tebakgenshin' },
 
     async execute(ctx) {
         const { Dinz, m, command, startGame } = ctx;

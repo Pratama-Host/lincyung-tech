@@ -1,7 +1,8 @@
 module.exports = {
     name: 'igstalk',
     category: 'stalk',
-    commands: ['igstalk', 'stalkig'],
+    commands: ['igstalk', 'stalkig', 'lacak-igstalk', 'lk-igstalk'],
+    commandAliases: { 'lacak-igstalk': 'igstalk', 'lk-igstalk': 'igstalk' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

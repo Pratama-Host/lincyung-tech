@@ -16,7 +16,8 @@ const RENUNGAN_LIST = [
 module.exports = {
     name: 'elsyaa-fun-user',
     category: 'fun',
-    commands: ['birthday', 'setbirthday', 'birthdaylist', 'puisi', 'renungan', 'top5', 'rules', 'setrules'],
+    commands: ['birthday', 'setbirthday', 'birthdaylist', 'puisi', 'renungan', 'top5', 'rules', 'setrules', 'main-ulangtahun', 'fn-birhday', 'aturbirthday', 'fn-setrday', 'main-birthdaylist', 'fn-biraist', 'main-puisi', 'fn-puisi', 'main-renungan', 'fn-renngan', 'main-top5', 'fn-top5', 'main-aturan', 'fn-rules', 'aturrules', 'fn-setules'],
+    commandAliases: { 'main-ulangtahun': 'birthday', 'fn-birhday': 'birthday', 'aturbirthday': 'setbirthday', 'fn-setrday': 'setbirthday', 'main-birthdaylist': 'birthdaylist', 'fn-biraist': 'birthdaylist', 'main-puisi': 'puisi', 'fn-puisi': 'puisi', 'main-renungan': 'renungan', 'fn-renngan': 'renungan', 'main-top5': 'top5', 'fn-top5': 'top5', 'main-aturan': 'rules', 'fn-rules': 'rules', 'aturrules': 'setrules', 'fn-setules': 'setrules' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, args, isCreator, Reply, usedPrefix } = ctx;

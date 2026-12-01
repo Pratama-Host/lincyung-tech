@@ -3,9 +3,8 @@ const { callEngine, formatCard, toMono, toBoldSans, toSmallCaps, getSavedDefault
 module.exports = {
     name: 'callquality',
     category: 'call',
-    commands: [
-        'callquality', 'setcallquality', 'kualitascall', 'callaudioquality', 'audiocallquality', 'setcallaudio', 'mlowquality'
-    ],
+    commands: ['callquality', 'setcallquality', 'kualitascall', 'callaudioquality', 'audiocallquality', 'setcallaudio', 'mlowquality', 'panggil-callquality', 'ca-caluity', 'panggil-callaudioquality', 'ca-caloity'],
+    commandAliases: { 'panggil-callquality': 'callquality', 'ca-caluity': 'callquality', 'panggil-callaudioquality': 'callaudioquality', 'ca-caloity': 'callaudioquality' },
 
     async execute(ctx) {
         const { Dinz, command, args, text, body, Reply, botCtx, prefixMgr, usedPrefix } = ctx;

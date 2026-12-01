@@ -1,7 +1,8 @@
 module.exports = {
     name: 'venice',
     category: 'ai',
-    commands: ['venice'],
+    commands: ['venice', 'info-venice', 'ai-venice'],
+    commandAliases: { 'info-venice': 'venice', 'ai-venice': 'venice' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

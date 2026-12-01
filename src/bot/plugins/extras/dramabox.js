@@ -3,7 +3,8 @@ const { formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
 module.exports = {
     name: 'dramabox',
     category: 'extras',
-    commands: ['dramabox', 'dbsearch'],
+    commands: ['dramabox', 'dbsearch', 'info-dramabox', 'ex-draabox'],
+    commandAliases: { 'info-dramabox': 'dramabox', 'ex-draabox': 'dramabox' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, quoted, Reply, example, usedPrefix } = ctx;

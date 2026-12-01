@@ -1,7 +1,8 @@
 module.exports = {
     name: 'kapan',
     category: 'fun',
-    commands: ['kapan'],
+    commands: ['kapan', 'main-kapan', 'fn-kapan'],
+    commandAliases: { 'main-kapan': 'kapan', 'fn-kapan': 'kapan' },
 
     async execute(ctx) {
         const { text, Reply, usedPrefix } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'menu-audio',
     category: 'menu',
-    commands: ['menu-audio', 'menuaudio', 'audiofx'],
+    commands: ['menu-audio', 'menuaudio', 'audiofx', 'mn-menadio'],
+    commandAliases: { 'mn-menadio': 'menu-audio' },
 
     async execute(ctx) {
         const { Dinz, m, Reply, menureply, formatWithPrefix } = ctx;

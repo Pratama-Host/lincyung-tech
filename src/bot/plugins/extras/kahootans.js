@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'kahootans',
     category: 'extras',
-    commands: ['kahootans', 'kuncikahoot'],
+    commands: ['kahootans', 'kuncikahoot', 'info-kahootans', 'ex-kahoans'],
+    commandAliases: { 'info-kahootans': 'kahootans', 'ex-kahoans': 'kahootans' },
 
     async execute(ctx) {
         const { Dinz, m, text, q, body, Reply, example } = ctx;

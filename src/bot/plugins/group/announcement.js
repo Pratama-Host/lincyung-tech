@@ -7,7 +7,8 @@ const MAX_LENGTH = 1500;
 module.exports = {
     name: 'group-announcement',
     category: 'group',
-    commands: ['announce', 'pengumuman'],
+    commands: ['announce', 'pengumuman', 'kelolagrup-announce', 'gr-annunce'],
+    commandAliases: { 'kelolagrup-announce': 'announce', 'gr-annunce': 'announce' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply } = ctx;

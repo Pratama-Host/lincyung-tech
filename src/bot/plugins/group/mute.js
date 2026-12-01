@@ -1,7 +1,8 @@
 module.exports = {
     name: 'mute',
     category: 'group',
-    commands: ['mute'],
+    commands: ['mute', 'kelolagrup-mute', 'gr-mute'],
+    commandAliases: { 'kelolagrup-mute': 'mute', 'gr-mute': 'mute' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply, example } = ctx;

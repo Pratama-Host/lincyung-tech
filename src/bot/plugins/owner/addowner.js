@@ -1,7 +1,8 @@
 module.exports = {
     name: 'addowner',
     category: 'owner',
-    commands: ['addowner'],
+    commands: ['addowner', 'tambahowner', 'ow-addwner'],
+    commandAliases: { 'tambahowner': 'addowner', 'ow-addwner': 'addowner' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example, getTargetNumber, botCtx, jadibotMgr } = ctx;

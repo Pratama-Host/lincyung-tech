@@ -79,7 +79,8 @@ function renderTextCanvas(text, { bg = 'transparent', fg = '#FFFFFF', stroke = '
 module.exports = {
     name: 'elsyaa-stickers',
     category: 'sticker',
-    commands: ['smeme', 'stikermeme', 'ttp', 'attp', 'bratgreen', 'bratijo'],
+    commands: ['smeme', 'stikermeme', 'ttp', 'attp', 'bratgreen', 'bratijo', 'buatstiker-smeme', 'sk-smeme', 'buatstiker-ttp', 'sk-ttp', 'buatstiker-attp', 'sk-attp', 'buatstiker-bratgreen', 'sk-brageen'],
+    commandAliases: { 'buatstiker-smeme': 'smeme', 'sk-smeme': 'smeme', 'buatstiker-ttp': 'ttp', 'sk-ttp': 'ttp', 'buatstiker-attp': 'attp', 'sk-attp': 'attp', 'buatstiker-bratgreen': 'bratgreen', 'sk-brageen': 'bratgreen' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, qmsg, mime, isCreator, Reply, botCtx, checkLimit, addLimit, usedPrefix } = ctx;

@@ -4,7 +4,8 @@ const richMessage = require('../../../services/rich-message');
 module.exports = {
     name: 'stikerly',
     category: 'sticker',
-    commands: ['stikerly', 'stickerly', 'sly', 'stikerlysearch'],
+    commands: ['stikerly', 'stickerly', 'sly', 'stikerlysearch', 'buatstiker-stikerly', 'sk-stierly'],
+    commandAliases: { 'buatstiker-stikerly': 'stikerly', 'sk-stierly': 'stikerly' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example, botCtx, checkLimit, addLimit, usedPrefix, sendSelectList } = ctx;

@@ -3,7 +3,8 @@ const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
 module.exports = {
     name: 'totalfitur',
     category: 'menu',
-    commands: ['totalfitur', 'totalfiturs', 'totalcommand', 'totalcase'],
+    commands: ['totalfitur', 'totalfiturs', 'totalcommand', 'totalcase', 'menu-totalfitur', 'mn-totftur'],
+    commandAliases: { 'menu-totalfitur': 'totalfitur', 'mn-totftur': 'totalfitur' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, validCommandsList, botCtx } = ctx;

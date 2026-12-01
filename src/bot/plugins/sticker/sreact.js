@@ -55,7 +55,8 @@ function buildParentKey(m) {
 module.exports = {
     name: 'sreact',
     category: 'sticker',
-    commands: ['sreact', 'stickerreact', 'reactsticker'],
+    commands: ['sreact', 'stickerreact', 'reactsticker', 'buatstiker-sreact', 'sk-sreact'],
+    commandAliases: { 'buatstiker-sreact': 'sreact', 'sk-sreact': 'sreact' },
 
     async execute(ctx) {
         const { Dinz, m, args, quoted, mime, qmsg, isCreator, Reply, botCtx, checkLimit, addLimit, usedPrefix } = ctx;

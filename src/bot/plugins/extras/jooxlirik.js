@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'jooxlirik',
     category: 'extras',
-    commands: ['jooxlirik', 'lirikjoox'],
+    commands: ['jooxlirik', 'lirikjoox', 'info-jooxlirik', 'ex-joolrik'],
+    commandAliases: { 'info-jooxlirik': 'jooxlirik', 'ex-joolrik': 'jooxlirik' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, example } = ctx;

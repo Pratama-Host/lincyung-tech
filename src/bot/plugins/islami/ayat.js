@@ -1,7 +1,8 @@
 module.exports = {
     name: 'ayat',
     category: 'islami',
-    commands: ['ayat', 'bacaayat'],
+    commands: ['ayat', 'bacaayat', 'baca-ayat', 'is-ayat'],
+    commandAliases: { 'baca-ayat': 'ayat', 'is-ayat': 'ayat' },
 
     async execute(ctx) {
         const {

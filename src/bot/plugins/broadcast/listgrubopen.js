@@ -1,7 +1,8 @@
 module.exports = {
     name: 'listgrubopen',
     category: 'broadcast',
-    commands: ['listgrubopen', 'listgrupopen', 'listgcopen'],
+    commands: ['listgrubopen', 'listgrupopen', 'listgcopen', 'siarkan-listgrubopen', 'bc-lisupen'],
+    commandAliases: { 'siarkan-listgrubopen': 'listgrubopen', 'bc-lisupen': 'listgrubopen' },
 
     async execute(ctx) {
         const { Dinz, isCreator, Reply } = ctx;

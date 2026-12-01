@@ -1,7 +1,8 @@
 module.exports = {
     name: 'menu-download',
     category: 'menu',
-    commands: ['menu-download', 'menudownload', 'downloadmenu', 'menu-dl', 'menudl'],
+    commands: ['menu-download', 'menudownload', 'downloadmenu', 'menu-dl', 'menudl', 'mn-menwoad'],
+    commandAliases: { 'mn-menwoad': 'menu-download' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, menureply, formatWithPrefix } = ctx;

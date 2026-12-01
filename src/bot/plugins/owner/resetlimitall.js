@@ -1,7 +1,8 @@
 module.exports = {
     name: 'resetlimitall',
     category: 'owner',
-    commands: ['resetlimitall'],
+    commands: ['resetlimitall', 'kelola-resetlimitall', 'ow-resiall'],
+    commandAliases: { 'kelola-resetlimitall': 'resetlimitall', 'ow-resiall': 'resetlimitall' },
 
     async execute(ctx) {
         const { isCreator, Reply, resetAllLimitUsage } = ctx;

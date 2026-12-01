@@ -4,7 +4,8 @@ const { renderMessage } = require('../../../utils/message-catalog');
 module.exports = {
     name: 'official-channel',
     category: 'channel',
-    commands: ['channel', 'officialchannel', 'saluranresmi'],
+    commands: ['channel', 'officialchannel', 'saluranresmi', 'kelolasaluran-saluran', 'ch-channel'],
+    commandAliases: { 'kelolasaluran-saluran': 'channel', 'ch-channel': 'channel' },
 
     async execute(ctx) {
         const { Reply } = ctx;

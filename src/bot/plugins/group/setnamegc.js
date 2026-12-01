@@ -1,7 +1,8 @@
 module.exports = {
     name: 'setnamegc',
     category: 'group',
-    commands: ['setnamegc'],
+    commands: ['setnamegc', 'aturnamegc', 'gr-setaegc'],
+    commandAliases: { 'aturnamegc': 'setnamegc', 'gr-setaegc': 'setnamegc' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, usedPrefix } = ctx;

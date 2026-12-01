@@ -1,7 +1,8 @@
 module.exports = {
     name: 'on',
     category: 'group',
-    commands: ['on', 'off'],
+    commands: ['on', 'off', 'kelolagrup-aktif', 'gr-on', 'kelolagrup-nonaktif', 'gr-off'],
+    commandAliases: { 'kelolagrup-aktif': 'on', 'gr-on': 'on', 'kelolagrup-nonaktif': 'off', 'gr-off': 'off' },
 
     async execute(ctx) {
         const { m, command, text, isCreator, Reply } = ctx;

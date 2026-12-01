@@ -3,7 +3,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'setblog',
     category: 'owner',
-    commands: ['setblog', 'setownerbio', 'setbioowner'],
+    commands: ['setblog', 'setownerbio', 'setbioowner', 'ow-setblog'],
+    commandAliases: { 'ow-setblog': 'setblog' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, quoted, mime, qmsg, isCreator, Reply, botCtx, uploadToCDN, usedPrefix } = ctx;

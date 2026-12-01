@@ -1,7 +1,8 @@
 module.exports = {
     name: 'gdrive',
     category: 'downloader',
-    commands: ['gdrive', 'gdrivedl'],
+    commands: ['gdrive', 'gdrivedl', 'unduh-gdrive', 'dl-gdrive'],
+    commandAliases: { 'unduh-gdrive': 'gdrive', 'dl-gdrive': 'gdrive' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

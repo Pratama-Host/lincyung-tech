@@ -1,7 +1,8 @@
 module.exports = {
     name: 'dellimit',
     category: 'owner',
-    commands: ['dellimit'],
+    commands: ['dellimit', 'hapuslimit', 'ow-delimit'],
+    commandAliases: { 'hapuslimit': 'dellimit', 'ow-delimit': 'dellimit' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply, getTargetNumber, setUserCustomLimit } = ctx;

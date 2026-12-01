@@ -3,7 +3,8 @@ const { formatCard, cleanNum, getGroupObj } = require('./_helper');
 module.exports = {
     name: 'mulaiabsen',
     category: 'group',
-    commands: ['mulaiabsen', 'startabsen'],
+    commands: ['mulaiabsen', 'startabsen', 'kelolagrup-mulaiabsen', 'gr-mulasen'],
+    commandAliases: { 'kelolagrup-mulaiabsen': 'mulaiabsen', 'gr-mulasen': 'mulaiabsen' },
 
     async execute(ctx) {
         const { m, text, body, isCreator, Reply, moment, usedPrefix } = ctx;

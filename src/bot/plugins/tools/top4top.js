@@ -3,7 +3,8 @@ const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
 module.exports = {
     name: 'top4top',
     category: 'tools',
-    commands: ['top4top'],
+    commands: ['top4top', 'olah-top4top', 'tl-top4top'],
+    commandAliases: { 'olah-top4top': 'top4top', 'tl-top4top': 'top4top' },
 
     async execute(ctx) {
         const {

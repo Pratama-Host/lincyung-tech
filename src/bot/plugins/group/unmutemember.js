@@ -3,7 +3,8 @@ const { cleanNum, getGroupObj, resolveTargetJid: _resolveTargetJid } = require('
 module.exports = {
     name: 'unmutemember',
     category: 'group',
-    commands: ['unmutemember'],
+    commands: ['unmutemember', 'kelolagrup-unmutemember', 'gr-unmmber'],
+    commandAliases: { 'kelolagrup-unmutemember': 'unmutemember', 'gr-unmmber': 'unmutemember' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply } = ctx;

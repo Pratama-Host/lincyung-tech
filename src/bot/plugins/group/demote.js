@@ -3,7 +3,8 @@ const { cleanNum, resolveTargetJid: _resolveTargetJid } = require('./_helper');
 module.exports = {
     name: 'demote',
     category: 'group',
-    commands: ['demote'],
+    commands: ['demote', 'turunkan', 'gr-demote'],
+    commandAliases: { 'turunkan': 'demote', 'gr-demote': 'demote' },
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply } = ctx;

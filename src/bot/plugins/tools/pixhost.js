@@ -3,7 +3,8 @@ const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
 module.exports = {
     name: 'pixhost',
     category: 'tools',
-    commands: ['pixhost'],
+    commands: ['pixhost', 'olah-pixhost', 'tl-pixhost'],
+    commandAliases: { 'olah-pixhost': 'pixhost', 'tl-pixhost': 'pixhost' },
 
     async execute(ctx) {
         const {

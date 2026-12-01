@@ -26,8 +26,10 @@ function collectActions() {
         const source = fs.readFileSync(file, 'utf8');
         const decl = extractCommandList(source);
         if (decl.kind === 'none') continue;
-        const rel = path.relative(ROOT, file).split(path.sep).join('/');
-        const category = rel.split('/')[3] || '';
+        // Mirror the runtime loader's `toRelativeName` (relative to the plugins dir) so the
+        // deterministic hash-suffix fallback alias matches the one that ships at runtime.
+        const rel = path.relative(PLUGINS, file).split(path.sep).join('/');
+        const category = rel.split('/')[0] || '';
         entries.push({ fileName: rel, category, source, commands: decl.commands });
     }
     // The runtime loader derives aliases from one global plan; the tests must inspect that same plan.

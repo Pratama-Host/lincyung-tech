@@ -3,7 +3,8 @@ const { formatCard, formatNumber, CREATE_COST, MAX_MEMBERS, EMBLEMS, cleanNum, g
 module.exports = {
     name: 'clancreate',
     category: 'clan',
-    commands: ['clancreate', 'createclan', 'guildcreate'],
+    commands: ['clancreate', 'createclan', 'guildcreate', 'kelolaklan-clancreate', 'cl-clarate'],
+    commandAliases: { 'kelolaklan-clancreate': 'clancreate', 'cl-clarate': 'clancreate' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, botCtx, usedPrefix } = ctx;

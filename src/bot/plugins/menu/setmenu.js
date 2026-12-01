@@ -3,7 +3,8 @@ const { formatCard, toMono, toBoldSans, toSmallCaps } = require('../../../utils/
 module.exports = {
     name: 'setmenu',
     category: 'menu',
-    commands: ['setmenu', 'setmenutype', 'setallmenu', 'menustyle', 'cekmenu'],
+    commands: ['setmenu', 'setmenutype', 'setallmenu', 'menustyle', 'cekmenu', 'mn-setmenu', 'menucek', 'mn-cekmenu'],
+    commandAliases: { 'mn-setmenu': 'setmenu', 'menucek': 'cekmenu', 'mn-cekmenu': 'cekmenu' },
 
     async execute(ctx) {
         const {

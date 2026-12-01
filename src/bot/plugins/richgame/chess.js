@@ -6,7 +6,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'chess',
     category: 'richgame',
-    commands: ['chess', 'catur', 'chessrich', 'chesspvp'],
+    commands: ['chess', 'catur', 'chessrich', 'chesspvp', 'main-catur', 'rg-chess'],
+    commandAliases: { 'main-catur': 'chess', 'rg-chess': 'chess' },
 
     async execute(ctx) {
         const { Dinz, m, args, Reply, botCtx, usedPrefix } = ctx;

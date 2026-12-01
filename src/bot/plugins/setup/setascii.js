@@ -3,7 +3,8 @@ const { formatCard, requireMainSetupAccess, updateSettingsScalar } = require('./
 module.exports = {
     name: 'setascii',
     category: 'setup',
-    commands: ['setascii', 'setasciiname', 'setbanner'],
+    commands: ['setascii', 'setasciiname', 'setbanner', 'st-setscii'],
+    commandAliases: { 'st-setscii': 'setascii' },
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

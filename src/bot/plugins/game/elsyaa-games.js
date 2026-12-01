@@ -236,7 +236,8 @@ async function handleElsyaaGameReply(Dinz, m, body, Reply) {
 module.exports = {
     name: 'elsyaa-games',
     category: 'game',
-    commands: ['bomb', 'tebakbom', 'hangman', 'mathquiz', 'kuismtk', 'tebakangka', 'tebakemoji', 'stopgame'],
+    commands: ['bomb', 'tebakbom', 'hangman', 'mathquiz', 'kuismtk', 'tebakangka', 'tebakemoji', 'stopgame', 'main-bomb', 'gm-bomb', 'main-hangman', 'gm-hangman', 'main-mathquiz', 'gm-matquiz', 'main-tebakangka', 'gm-tebagka', 'main-tebakemoji', 'gm-tebeoji', 'main-stopgame', 'gm-stogame'],
+    commandAliases: { 'main-bomb': 'bomb', 'gm-bomb': 'bomb', 'main-hangman': 'hangman', 'gm-hangman': 'hangman', 'main-mathquiz': 'mathquiz', 'gm-matquiz': 'mathquiz', 'main-tebakangka': 'tebakangka', 'gm-tebagka': 'tebakangka', 'main-tebakemoji': 'tebakemoji', 'gm-tebeoji': 'tebakemoji', 'main-stopgame': 'stopgame', 'gm-stogame': 'stopgame' },
     handleElsyaaGameReply,
 
     async execute(ctx) {

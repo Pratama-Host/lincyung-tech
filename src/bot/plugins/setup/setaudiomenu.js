@@ -8,7 +8,8 @@ const {
 module.exports = {
     name: 'setaudiomenu',
     category: 'setup',
-    commands: ['setaudiomenu', 'setaudio', 'audiomenu'],
+    commands: ['setaudiomenu', 'setaudio', 'audiomenu', 'st-setienu'],
+    commandAliases: { 'st-setienu': 'setaudiomenu' },
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

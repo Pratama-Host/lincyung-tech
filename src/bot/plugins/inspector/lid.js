@@ -3,9 +3,8 @@ const { formatCard, resolveFullIdentity } = require('./_helper');
 module.exports = {
     name: 'lid',
     category: 'inspector',
-    commands: [
-        'lid', 'ceklid', 'lidinfo', 'inspectlid', 'getlid', 'jid', 'cekjid'
-    ],
+    commands: ['lid', 'ceklid', 'lidinfo', 'inspectlid', 'getlid', 'jid', 'cekjid', 'periksa-lid', 'in-lid'],
+    commandAliases: { 'periksa-lid': 'lid', 'in-lid': 'lid' },
 
     async execute(ctx) {
         const {

@@ -9,7 +9,8 @@ const {
 module.exports = {
     name: 'setthumb',
     category: 'setup',
-    commands: ['setthumb', 'setthumbnail', 'setimgmenu', 'setimgbot'],
+    commands: ['setthumb', 'setthumbnail', 'setimgmenu', 'setimgbot', 'st-sethumb'],
+    commandAliases: { 'st-sethumb': 'setthumb' },
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

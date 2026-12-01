@@ -3,7 +3,8 @@ const { callEngine, formatCard, toMono, toBoldSans } = require('./_helper');
 module.exports = {
     name: 'calllink',
     category: 'call',
-    commands: ['calllink', 'vclink'],
+    commands: ['calllink', 'vclink', 'panggil-calllink', 'ca-callink'],
+    commandAliases: { 'panggil-calllink': 'calllink', 'ca-callink': 'calllink' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, body, Reply, prefixMgr, usedPrefix } = ctx;

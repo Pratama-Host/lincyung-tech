@@ -3,7 +3,8 @@ const { formatCard, toMono, requireMainSetupAccess, updateSettingsScalar, normal
 module.exports = {
     name: 'setowner',
     category: 'setup',
-    commands: ['setowner', 'setnoowner', 'setnomorowner'],
+    commands: ['setowner', 'setnoowner', 'setnomorowner', 'st-setwner'],
+    commandAliases: { 'st-setwner': 'setowner' },
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'sunora',
     category: 'ai',
-    commands: ['sunora', 'aimusic'],
+    commands: ['sunora', 'aimusic', 'info-sunora', 'ai-sunora'],
+    commandAliases: { 'info-sunora': 'sunora', 'ai-sunora': 'sunora' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'bananaai',
     category: 'ai',
-    commands: ['bananaai', 'banana', 'editfoto', 'aiedit', 'imgai', 'editai'],
+    commands: ['bananaai', 'banana', 'editfoto', 'aiedit', 'imgai', 'editai', 'info-bananaai', 'ai-bannaai'],
+    commandAliases: { 'info-bananaai': 'bananaai', 'ai-bannaai': 'bananaai' },
 
     async execute(ctx) {
         const {

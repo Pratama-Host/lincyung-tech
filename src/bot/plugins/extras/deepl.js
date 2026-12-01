@@ -3,7 +3,8 @@ const { formatCard, loadScraper, getQuotedText } = require('./_helper');
 module.exports = {
     name: 'deepl',
     category: 'extras',
-    commands: ['deepl', 'dltr', 'terjemah'],
+    commands: ['deepl', 'dltr', 'terjemah', 'info-deepl', 'ex-deepl'],
+    commandAliases: { 'info-deepl': 'deepl', 'ex-deepl': 'deepl' },
 
     async execute(ctx) {
         const { Dinz, m, command, args, text, body, Reply, usedPrefix } = ctx;

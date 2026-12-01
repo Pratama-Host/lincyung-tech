@@ -1,7 +1,8 @@
 module.exports = {
     name: 'yts',
     category: 'search',
-    commands: ['yts', 'ytsearch'],
+    commands: ['yts', 'ytsearch', 'cari-yts', 'sr-yts'],
+    commandAliases: { 'cari-yts': 'yts', 'sr-yts': 'yts' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

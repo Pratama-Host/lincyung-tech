@@ -3,7 +3,8 @@ const { formatCard } = require('./_helper');
 module.exports = {
     name: 'balasconfess',
     category: 'fun',
-    commands: ['balasconfess'],
+    commands: ['balasconfess', 'main-balasconfess', 'fn-baloess'],
+    commandAliases: { 'main-balasconfess': 'balasconfess', 'fn-baloess': 'balasconfess' },
 
     async execute(ctx) {
         const { Dinz, text, body, Reply, botCtx, usedPrefix } = ctx;

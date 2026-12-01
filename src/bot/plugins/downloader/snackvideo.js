@@ -1,7 +1,8 @@
 module.exports = {
     name: 'snackvideo',
     category: 'downloader',
-    commands: ['snackvideo', 'snackdl'],
+    commands: ['snackvideo', 'snackdl', 'unduh-snackvideo', 'dl-snavdeo'],
+    commandAliases: { 'unduh-snackvideo': 'snackvideo', 'dl-snavdeo': 'snackvideo' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

@@ -3,7 +3,8 @@ const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
 module.exports = {
     name: 'uguu',
     category: 'tools',
-    commands: ['uguu'],
+    commands: ['uguu', 'olah-uguu', 'tl-uguu'],
+    commandAliases: { 'olah-uguu': 'uguu', 'tl-uguu': 'uguu' },
 
     async execute(ctx) {
         const {

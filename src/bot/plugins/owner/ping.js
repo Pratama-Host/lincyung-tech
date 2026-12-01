@@ -1,7 +1,8 @@
 module.exports = {
     name: 'ping',
     category: 'owner',
-    commands: ['ping'],
+    commands: ['ping', 'kelola-ping', 'ow-ping'],
+    commandAliases: { 'kelola-ping': 'ping', 'ow-ping': 'ping' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply } = ctx;

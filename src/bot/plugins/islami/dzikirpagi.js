@@ -1,7 +1,8 @@
 module.exports = {
     name: 'dzikirpagi',
     category: 'islami',
-    commands: ['dzikirpagi', 'almatsuratpagi'],
+    commands: ['dzikirpagi', 'almatsuratpagi', 'baca-dzikirpagi', 'is-dziragi'],
+    commandAliases: { 'baca-dzikirpagi': 'dzikirpagi', 'is-dziragi': 'dzikirpagi' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'delreselleram',
     category: 'am',
-    commands: ['delreselleram'],
+    commands: ['delreselleram', 'hapusreselleram', 'am-deleram'],
+    commandAliases: { 'hapusreselleram': 'delreselleram', 'am-deleram': 'delreselleram' },
 
     async execute(ctx) {
         const { m, command, text, isCreator, Reply, getTargetNumber, getSenderNumber, amRoles } = ctx;

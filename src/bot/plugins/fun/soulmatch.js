@@ -3,7 +3,8 @@ const { formatCard, cleanNum } = require('./_helper');
 module.exports = {
     name: 'soulmatch',
     category: 'fun',
-    commands: ['soulmatch'],
+    commands: ['soulmatch', 'main-soulmatch', 'fn-soumtch'],
+    commandAliases: { 'main-soulmatch': 'soulmatch', 'fn-soumtch': 'soulmatch' },
 
     async execute(ctx) {
         const { m, text, Reply } = ctx;

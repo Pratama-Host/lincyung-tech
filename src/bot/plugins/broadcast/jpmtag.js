@@ -1,7 +1,8 @@
 module.exports = {
     name: 'jpmtag',
     category: 'broadcast',
-    commands: ['jpmtag'],
+    commands: ['jpmtag', 'siarkan-jpmtag', 'bc-jpmtag'],
+    commandAliases: { 'siarkan-jpmtag': 'jpmtag', 'bc-jpmtag': 'jpmtag' },
 
     async execute(ctx) {
         const { Dinz, text, mime, qmsg, isCreator, Reply } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'niatpuasa',
     category: 'islami',
-    commands: ['niatpuasa', 'puasa'],
+    commands: ['niatpuasa', 'puasa', 'baca-niatpuasa', 'is-niapasa'],
+    commandAliases: { 'baca-niatpuasa': 'niatpuasa', 'is-niapasa': 'niatpuasa' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'delbadword',
     category: 'group',
-    commands: ['delbadword'],
+    commands: ['delbadword', 'hapusbadword', 'gr-deldord'],
+    commandAliases: { 'hapusbadword': 'delbadword', 'gr-deldord': 'delbadword' },
 
     async execute(ctx) {
         const { text, isCreator, Reply, example, loadBadwords, saveBadwords } = ctx;

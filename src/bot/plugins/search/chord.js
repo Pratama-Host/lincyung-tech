@@ -1,7 +1,8 @@
 module.exports = {
     name: 'chord',
     category: 'search',
-    commands: ['chord', 'kord'],
+    commands: ['chord', 'kord', 'cari-chord', 'sr-chord'],
+    commandAliases: { 'cari-chord': 'chord', 'sr-chord': 'chord' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

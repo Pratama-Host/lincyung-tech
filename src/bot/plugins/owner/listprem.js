@@ -1,7 +1,8 @@
 module.exports = {
     name: 'listprem',
     category: 'owner',
-    commands: ['listprem', 'premlist'],
+    commands: ['listprem', 'premlist', 'kelola-listprem', 'ow-lisprem'],
+    commandAliases: { 'kelola-listprem': 'listprem', 'ow-lisprem': 'listprem' },
 
     async execute(ctx) {
         const { isCreator, Reply, getPremiumList } = ctx;

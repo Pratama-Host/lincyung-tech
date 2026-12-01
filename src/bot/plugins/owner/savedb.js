@@ -1,7 +1,8 @@
 module.exports = {
     name: 'savedb',
     category: 'owner',
-    commands: ['savedb', 'syncdb'],
+    commands: ['savedb', 'syncdb', 'kelola-savedb', 'ow-savedb'],
+    commandAliases: { 'kelola-savedb': 'savedb', 'ow-savedb': 'savedb' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, botCtx, database } = ctx;

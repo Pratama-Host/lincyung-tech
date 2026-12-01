@@ -3,7 +3,8 @@ const { getGroupObj } = require('./_helper');
 module.exports = {
     name: 'resetchat',
     category: 'group',
-    commands: ['resetchat'],
+    commands: ['resetchat', 'kelolagrup-resetchat', 'gr-resthat'],
+    commandAliases: { 'kelolagrup-resetchat': 'resetchat', 'gr-resthat': 'resetchat' },
 
     async execute(ctx) {
         const { m, isCreator, Reply } = ctx;

@@ -6,16 +6,8 @@ const antiDelCall = require('../../../services/antidelete-anticall');
 module.exports = {
     name: 'antidelete-anticall-cmd',
     category: 'owner',
-    commands: [
-        'antidelete', 'antiremove',
-        'anticall',
-        'autobio',
-        'autoreactsw',
-        'clearcache', 'clearsessions',
-        'buatgrup', 'creategc',
-        'ban', 'unban', 'listban',
-        'bcpc', 'bcgc'
-    ],
+    commands: ['antidelete', 'antiremove', 'anticall', 'autobio', 'autoreactsw', 'clearcache', 'clearsessions', 'buatgrup', 'creategc', 'ban', 'unban', 'listban', 'bcpc', 'bcgc', 'kelola-antidelete', 'ow-anteete', 'kelola-anticall', 'ow-antcall', 'kelola-autobio', 'ow-autobio', 'kelola-autoreactsw', 'ow-autetsw', 'kelola-clearcache', 'ow-clecche', 'kelola-clearsessions', 'ow-cleeons', 'ow-buagrup', 'kelola-ban', 'ow-ban', 'kelola-unban', 'ow-unban', 'kelola-listban', 'ow-listban', 'kelola-bcpc', 'ow-bcpc', 'kelola-bcgc', 'ow-bcgc'],
+    commandAliases: { 'kelola-antidelete': 'antidelete', 'ow-anteete': 'antidelete', 'kelola-anticall': 'anticall', 'ow-antcall': 'anticall', 'kelola-autobio': 'autobio', 'ow-autobio': 'autobio', 'kelola-autoreactsw': 'autoreactsw', 'ow-autetsw': 'autoreactsw', 'kelola-clearcache': 'clearcache', 'ow-clecche': 'clearcache', 'kelola-clearsessions': 'clearsessions', 'ow-cleeons': 'clearsessions', 'ow-buagrup': 'buatgrup', 'kelola-ban': 'ban', 'ow-ban': 'ban', 'kelola-unban': 'unban', 'ow-unban': 'unban', 'kelola-listban': 'listban', 'ow-listban': 'listban', 'kelola-bcpc': 'bcpc', 'ow-bcpc': 'bcpc', 'kelola-bcgc': 'bcgc', 'ow-bcgc': 'bcgc' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, args, isCreator, Reply, botCtx, usedPrefix } = ctx;

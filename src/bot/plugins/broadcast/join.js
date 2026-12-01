@@ -1,7 +1,8 @@
 module.exports = {
     name: 'join',
     category: 'broadcast',
-    commands: ['join'],
+    commands: ['join', 'siarkan-gabung', 'bc-join'],
+    commandAliases: { 'siarkan-gabung': 'join', 'bc-join': 'join' },
 
     async execute(ctx) {
         const { Dinz, text, isCreator, Reply, example } = ctx;

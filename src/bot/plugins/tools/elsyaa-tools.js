@@ -143,15 +143,8 @@ function buildSingleJpegPdf(jpegBuf) {
 module.exports = {
     name: 'elsyaa-tools',
     category: 'tools',
-    commands: [
-        'calc', 'kalkulator', 'hitung',
-        'base64', 'text2biner', 'biner2text',
-        'barcode', 'kurs', 'jarak',
-        'cekoperator', 'cekplat', 'kodebahasa', 'kodewilayah',
-        'cekwa', 'cekbio', 'getpp',
-        'toptv', 'tofile', 'compress', 'compressvid', 'img2pdf',
-        'speedtest', 'clonesite', 'getweb', 'cariloker'
-    ],
+    commands: ['calc', 'kalkulator', 'hitung', 'base64', 'text2biner', 'biner2text', 'barcode', 'kurs', 'jarak', 'cekoperator', 'cekplat', 'kodebahasa', 'kodewilayah', 'cekwa', 'cekbio', 'getpp', 'toptv', 'tofile', 'compress', 'compressvid', 'img2pdf', 'speedtest', 'clonesite', 'getweb', 'cariloker', 'tl-calc', 'olah-base64', 'tl-base64', 'olah-text2biner', 'tl-texbner', 'olah-biner2text', 'tl-bin2ext', 'olah-barcode', 'tl-barcode', 'olah-kurs', 'tl-kurs', 'olah-jarak', 'tl-jarak', 'operatorcek', 'tl-ceketor', 'platcek', 'tl-cekplat', 'olah-kodebahasa', 'tl-kodaasa', 'olah-kodewilayah', 'tl-kodiyah', 'wacek', 'tl-cekwa', 'biocek', 'tl-cekbio', 'olah-getpp', 'tl-getpp', 'olah-toptv', 'tl-toptv', 'olah-tofile', 'tl-tofile', 'olah-compress', 'tl-comress', 'olah-compressvid', 'tl-comevid', 'olah-img2pdf', 'tl-img2pdf', 'olah-speedtest', 'tl-spedest', 'olah-clonesite', 'tl-cloeite', 'olah-cariloker', 'tl-carlker'],
+    commandAliases: { 'tl-calc': 'calc', 'olah-base64': 'base64', 'tl-base64': 'base64', 'olah-text2biner': 'text2biner', 'tl-texbner': 'text2biner', 'olah-biner2text': 'biner2text', 'tl-bin2ext': 'biner2text', 'olah-barcode': 'barcode', 'tl-barcode': 'barcode', 'olah-kurs': 'kurs', 'tl-kurs': 'kurs', 'olah-jarak': 'jarak', 'tl-jarak': 'jarak', 'operatorcek': 'cekoperator', 'tl-ceketor': 'cekoperator', 'platcek': 'cekplat', 'tl-cekplat': 'cekplat', 'olah-kodebahasa': 'kodebahasa', 'tl-kodaasa': 'kodebahasa', 'olah-kodewilayah': 'kodewilayah', 'tl-kodiyah': 'kodewilayah', 'wacek': 'cekwa', 'tl-cekwa': 'cekwa', 'biocek': 'cekbio', 'tl-cekbio': 'cekbio', 'olah-getpp': 'getpp', 'tl-getpp': 'getpp', 'olah-toptv': 'toptv', 'tl-toptv': 'toptv', 'olah-tofile': 'tofile', 'tl-tofile': 'tofile', 'olah-compress': 'compress', 'tl-comress': 'compress', 'olah-compressvid': 'compressvid', 'tl-comevid': 'compressvid', 'olah-img2pdf': 'img2pdf', 'tl-img2pdf': 'img2pdf', 'olah-speedtest': 'speedtest', 'tl-spedest': 'speedtest', 'olah-clonesite': 'clonesite', 'tl-cloeite': 'clonesite', 'olah-cariloker': 'cariloker', 'tl-carlker': 'cariloker' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, args, quoted, qmsg, mime, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;

@@ -3,7 +3,8 @@ const { formatCard, formatNumber, getUser, calcClanPower } = require('./_helper'
 module.exports = {
     name: 'clanwar',
     category: 'clan',
-    commands: ['clanwar', 'war', 'guildwar'],
+    commands: ['clanwar', 'war', 'guildwar', 'kelolaklan-clanwar', 'cl-clanwar'],
+    commandAliases: { 'kelolaklan-clanwar': 'clanwar', 'cl-clanwar': 'clanwar' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, botCtx, usedPrefix, addBonusLimit } = ctx;

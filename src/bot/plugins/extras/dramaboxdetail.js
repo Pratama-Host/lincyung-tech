@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_
 module.exports = {
     name: 'dramaboxdetail',
     category: 'extras',
-    commands: ['dramaboxdetail', 'dbdetail'],
+    commands: ['dramaboxdetail', 'dbdetail', 'info-dramaboxdetail', 'ex-draxail'],
+    commandAliases: { 'info-dramaboxdetail': 'dramaboxdetail', 'ex-draxail': 'dramaboxdetail' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, quoted, Reply, example } = ctx;

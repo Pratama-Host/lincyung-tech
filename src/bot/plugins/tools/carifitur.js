@@ -3,7 +3,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'carifitur',
     category: 'tools',
-    commands: ['carifitur', 'searchfitur', 'cekfitur'],
+    commands: ['carifitur', 'searchfitur', 'cekfitur', 'tl-carftur'],
+    commandAliases: { 'tl-carftur': 'carifitur' },
 
     async execute(ctx) {
         const { text, body, Reply, validCommandsList, usedPrefix } = ctx;

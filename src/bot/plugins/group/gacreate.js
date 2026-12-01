@@ -3,7 +3,8 @@ const { formatCard, parseDurationMs, genGiveawayId } = require('./_helper');
 module.exports = {
     name: 'gacreate',
     category: 'group',
-    commands: ['gacreate', 'buatgiveaway', 'giveawaycreate'],
+    commands: ['gacreate', 'buatgiveaway', 'giveawaycreate', 'kelolagrup-gacreate', 'gr-gaceate'],
+    commandAliases: { 'kelolagrup-gacreate': 'gacreate', 'gr-gaceate': 'gacreate' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, isCreator, Reply, moment, botCtx, usedPrefix } = ctx;

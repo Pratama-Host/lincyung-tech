@@ -3,7 +3,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'cekphising',
     category: 'tools',
-    commands: ['cekphising', 'phisingataubukan', 'scanurl'],
+    commands: ['cekphising', 'phisingataubukan', 'scanurl', 'tl-cekiing'],
+    commandAliases: { 'tl-cekiing': 'cekphising' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, Reply, axios, usedPrefix } = ctx;

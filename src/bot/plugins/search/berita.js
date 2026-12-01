@@ -1,7 +1,8 @@
 module.exports = {
     name: 'berita',
     category: 'search',
-    commands: ['berita', 'news'],
+    commands: ['berita', 'news', 'sr-berita'],
+    commandAliases: { 'sr-berita': 'berita' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

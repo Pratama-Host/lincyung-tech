@@ -30,7 +30,8 @@ const TEMPLATE_SNIPPET = `module.exports = {
         requiredDependencies: [],
         optionalDependencies: []
     },
-    commands: ['contoh'],
+    commands: ['contoh', 'kelola-contoh', 'ow-contoh'],
+    commandAliases: { 'kelola-contoh': 'contoh', 'ow-contoh': 'contoh' },
 
     async execute(ctx) {
         const { Reply, text } = ctx;

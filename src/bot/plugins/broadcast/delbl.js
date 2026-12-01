@@ -1,7 +1,8 @@
 module.exports = {
     name: 'delbl',
     category: 'broadcast',
-    commands: ['delbl'],
+    commands: ['delbl', 'hapusbl', 'bc-delbl'],
+    commandAliases: { 'hapusbl': 'delbl', 'bc-delbl': 'delbl' },
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply, example } = ctx;

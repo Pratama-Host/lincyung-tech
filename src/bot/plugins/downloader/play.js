@@ -5,7 +5,8 @@ const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
 module.exports = {
     name: 'play',
     category: 'downloader',
-    commands: ['play', 'playmusic', 'lagu', 'music'],
+    commands: ['play', 'playmusic', 'lagu', 'music', 'putar', 'dl-play'],
+    commandAliases: { 'putar': 'play', 'dl-play': 'play' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

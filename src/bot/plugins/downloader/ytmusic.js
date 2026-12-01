@@ -4,7 +4,8 @@ const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
 module.exports = {
     name: 'ytmusic',
     category: 'downloader',
-    commands: ['ytmusic', 'ytm', 'ytmaudio', 'ytmplay'],
+    commands: ['ytmusic', 'ytm', 'ytmaudio', 'ytmplay', 'unduh-ytmusic', 'dl-ytmusic'],
+    commandAliases: { 'unduh-ytmusic': 'ytmusic', 'dl-ytmusic': 'ytmusic' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit } = ctx;

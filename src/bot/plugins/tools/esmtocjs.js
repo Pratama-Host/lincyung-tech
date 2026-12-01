@@ -3,7 +3,8 @@ const { convertEsmToCjs } = require('./_helper');
 module.exports = {
     name: 'esmtocjs',
     category: 'tools',
-    commands: ['esmtocjs'],
+    commands: ['esmtocjs', 'olah-esmtocjs', 'tl-esmocjs'],
+    commandAliases: { 'olah-esmtocjs': 'esmtocjs', 'tl-esmocjs': 'esmtocjs' },
 
     async execute(ctx) {
         const { m, text, Reply, usedPrefix } = ctx;

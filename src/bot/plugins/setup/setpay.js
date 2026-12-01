@@ -9,7 +9,8 @@ const {
 module.exports = {
     name: 'setpay',
     category: 'setup',
-    commands: ['setpay', 'setpayment', 'setglobalpay', 'setqris'],
+    commands: ['setpay', 'setpayment', 'setglobalpay', 'setqris', 'st-setpay', 'aturqris', 'st-setqris'],
+    commandAliases: { 'st-setpay': 'setpay', 'aturqris': 'setqris', 'st-setqris': 'setqris' },
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

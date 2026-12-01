@@ -1,7 +1,8 @@
 module.exports = {
     name: 'potensipenyakit',
     category: 'primbon',
-    commands: ['potensipenyakit', 'kesehatanweton'],
+    commands: ['potensipenyakit', 'kesehatanweton', 'ramal-potensipenyakit', 'pr-potpkit'],
+    commandAliases: { 'ramal-potensipenyakit': 'potensipenyakit', 'pr-potpkit': 'potensipenyakit' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, checkLimit, addLimit, primbon } = ctx;

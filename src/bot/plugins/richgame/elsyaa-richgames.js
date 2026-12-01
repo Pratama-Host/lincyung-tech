@@ -27,6 +27,7 @@ module.exports = {
     name: 'elsyaa-richgames',
     category: 'richgame',
     commands: Object.keys(ALIAS_TO_GAME_KEY),
+    commandAliases: { 'main-ludo': 'ludo', 'rg-ludo': 'ludo', 'main-uno': 'uno', 'rg-uno': 'uno', 'main-poker': 'poker', 'rg-poker': 'poker', 'main-gaple': 'gaple', 'rg-gaple': 'gaple', 'main-dam': 'dam', 'rg-dam': 'dam', 'main-othello': 'othello', 'rg-othello': 'othello', 'main-ceme': 'ceme', 'rg-ceme': 'ceme', 'main-bjrich': 'bjrich', 'rg-bjrich': 'bjrich', 'main-mafia': 'mafia', 'rg-mafia': 'mafia', 'main-undercover': 'undercover', 'rg-undcver': 'undercover', 'main-ulartanggarich': 'ulartanggarich', 'rg-ulagich': 'ulartanggarich', 'main-sudoku': 'sudoku', 'rg-sudoku': 'sudoku', 'main-pong': 'pong', 'rg-pong': 'pong', 'main-geodash': 'geodash', 'rg-geodash': 'geodash', 'main-typing': 'typing', 'rg-typing': 'typing', 'main-whack': 'whack', 'rg-whack': 'whack', 'main-catchstar': 'catchstar', 'rg-cathtar': 'catchstar', 'main-colortest': 'colortest', 'rg-colrest': 'colortest', 'main-destroy': 'destroy', 'rg-destroy': 'destroy', 'main-mathrich': 'mathrich', 'rg-matrich': 'mathrich' },
 
     async execute(ctx) {
         const { Dinz, m, command, isCreator, Reply, checkLimit, addLimit } = ctx;

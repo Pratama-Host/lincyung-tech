@@ -1,7 +1,8 @@
 module.exports = {
     name: 'addbl',
     category: 'broadcast',
-    commands: ['addbl'],
+    commands: ['addbl', 'tambahbl', 'bc-addbl'],
+    commandAliases: { 'tambahbl': 'addbl', 'bc-addbl': 'addbl' },
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply, example } = ctx;

@@ -3,7 +3,8 @@ const { processAudioFilter, parseTimestampSec, formatTimestamp } = require('./_h
 module.exports = {
     name: 'cutaudio',
     category: 'audio',
-    commands: ['cutaudio', 'potongaudio', 'trim'],
+    commands: ['cutaudio', 'potongaudio', 'trim', 'olahaudio-cutaudio', 'au-cutudio'],
+    commandAliases: { 'olahaudio-cutaudio': 'cutaudio', 'au-cutudio': 'cutaudio' },
 
     async execute(ctx) {
         const { args, Reply, usedPrefix, command } = ctx;

@@ -11,7 +11,9 @@ const entries=[];
 for(const file of walk(PLUGINS)){
  const source=fs.readFileSync(file,'utf8'),decl=extractCommandList(source);
  if(decl.kind==='none')continue;
- const rel=path.relative(ROOT,file).split(path.sep).join('/'),category=rel.split('/')[3]||'';
+ // Names mirror the runtime loader's `toRelativeName` so the deterministic hash-suffix fallback
+ // alias matches the one that actually ships at runtime.
+ const rel=path.relative(PLUGINS,file).split(path.sep).join('/'),category=rel.split('/')[0]||'';
  entries.push({fileName:rel,category,source,commands:decl.commands});
 }
 const plan=buildAliasPlan(entries);

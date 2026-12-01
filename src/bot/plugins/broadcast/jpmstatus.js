@@ -1,7 +1,8 @@
 module.exports = {
     name: 'jpmstatus',
     category: 'broadcast',
-    commands: ['jpmstatus'],
+    commands: ['jpmstatus', 'siarkan-jpmstatus', 'bc-jpmttus'],
+    commandAliases: { 'siarkan-jpmstatus': 'jpmstatus', 'bc-jpmttus': 'jpmstatus' },
 
     async execute(ctx) {
         const { Dinz, isCreator, Reply } = ctx;

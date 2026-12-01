@@ -1,7 +1,8 @@
 module.exports = {
     name: 'listreselleram',
     category: 'am',
-    commands: ['listreselleram', 'reselleramlist'],
+    commands: ['listreselleram', 'reselleramlist', 'kelolaam-listreselleram', 'am-liseram'],
+    commandAliases: { 'kelolaam-listreselleram': 'listreselleram', 'am-liseram': 'listreselleram' },
 
     async execute(ctx) {
         const { m, isCreator, Reply, getSenderNumber, amRoles } = ctx;

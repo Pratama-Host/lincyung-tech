@@ -1,7 +1,8 @@
 module.exports = {
     name: 'tafsir',
     category: 'islami',
-    commands: ['tafsir', 'tafsirsurah'],
+    commands: ['tafsir', 'tafsirsurah', 'baca-tafsir', 'is-tafsir'],
+    commandAliases: { 'baca-tafsir': 'tafsir', 'is-tafsir': 'tafsir' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

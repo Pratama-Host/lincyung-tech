@@ -1,7 +1,8 @@
 module.exports = {
     name: 'sholatsunnah',
     category: 'islami',
-    commands: ['sholatsunnah', 'tatacarasholat'],
+    commands: ['sholatsunnah', 'tatacarasholat', 'baca-sholatsunnah', 'is-shosnah'],
+    commandAliases: { 'baca-sholatsunnah': 'sholatsunnah', 'is-shosnah': 'sholatsunnah' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

@@ -4,7 +4,8 @@ const presenceSvc = require('../../../services/presence');
 module.exports = {
     name: 'sider',
     category: 'group',
-    commands: ['sider', 'ceksider', 'jarangnimbrung', 'kicksider', 'ghost'],
+    commands: ['sider', 'ceksider', 'jarangnimbrung', 'kicksider', 'ghost', 'kelolagrup-sider', 'gr-sider', 'kelolagrup-kicksider', 'gr-kicsder'],
+    commandAliases: { 'kelolagrup-sider': 'sider', 'gr-sider': 'sider', 'kelolagrup-kicksider': 'kicksider', 'gr-kicsder': 'kicksider' },
 
     async execute(ctx) {
         const { Dinz, m, command, args, isCreator, Reply, botNumberOnly, usedPrefix } = ctx;

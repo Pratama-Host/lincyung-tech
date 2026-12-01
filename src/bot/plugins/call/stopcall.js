@@ -3,7 +3,8 @@ const { callEngine } = require('./_helper');
 module.exports = {
     name: 'stopcall',
     category: 'call',
-    commands: ['stopcall', 'hangup', 'endcall'],
+    commands: ['stopcall', 'hangup', 'endcall', 'panggil-stopcall', 'ca-stocall'],
+    commandAliases: { 'panggil-stopcall': 'stopcall', 'ca-stocall': 'stopcall' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply } = ctx;

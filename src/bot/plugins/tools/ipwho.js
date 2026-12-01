@@ -3,7 +3,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'ipwho',
     category: 'tools',
-    commands: ['ipwho', 'iplookup', 'ipinfo'],
+    commands: ['ipwho', 'iplookup', 'ipinfo', 'olah-ipwho', 'tl-ipwho'],
+    commandAliases: { 'olah-ipwho': 'ipwho', 'tl-ipwho': 'ipwho' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, quoted, Reply, axios, usedPrefix } = ctx;

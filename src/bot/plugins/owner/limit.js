@@ -1,7 +1,8 @@
 module.exports = {
     name: 'limit',
     category: 'owner',
-    commands: ['limit', 'ceklimit'],
+    commands: ['limit', 'ceklimit', 'kelola-limit', 'ow-limit'],
+    commandAliases: { 'kelola-limit': 'limit', 'ow-limit': 'limit' },
 
     async execute(ctx) {
         const { m, botNumber, isCreator, Reply, getUserLimitInfo } = ctx;

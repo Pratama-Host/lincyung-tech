@@ -5,7 +5,8 @@ const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
 module.exports = {
     name: 'sessionsync',
     category: 'owner',
-    commands: ['backupsesi', 'backupauth', 'savesesi', 'restoresesi', 'restoreauth', 'syncsesi', 'ceksesi'],
+    commands: ['backupsesi', 'backupauth', 'savesesi', 'restoresesi', 'restoreauth', 'syncsesi', 'ceksesi', 'kelola-backupsesi', 'ow-bacpesi', 'kelola-restoresesi', 'ow-resresi', 'kelola-syncsesi', 'ow-synsesi'],
+    commandAliases: { 'kelola-backupsesi': 'backupsesi', 'ow-bacpesi': 'backupsesi', 'kelola-restoresesi': 'restoresesi', 'ow-resresi': 'restoresesi', 'kelola-syncsesi': 'syncsesi', 'ow-synsesi': 'syncsesi' },
 
     async execute(ctx) {
         const { Dinz, m, command, quoted, qmsg, isCreator, isMainOwner, Reply, botCtx, prefixMgr, usedPrefix } = ctx;

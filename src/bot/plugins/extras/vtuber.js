@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_
 module.exports = {
     name: 'vtuber',
     category: 'extras',
-    commands: ['vtuber', 'vtubersearch'],
+    commands: ['vtuber', 'vtubersearch', 'info-vtuber', 'ex-vtuber'],
+    commandAliases: { 'info-vtuber': 'vtuber', 'ex-vtuber': 'vtuber' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, quoted, Reply, example } = ctx;

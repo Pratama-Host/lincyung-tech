@@ -1,7 +1,8 @@
 module.exports = {
     name: 'menu-islami',
     category: 'menu',
-    commands: ['menu-islami', 'menuislami', 'islamimenu', 'islami', 'islam'],
+    commands: ['menu-islami', 'menuislami', 'islamimenu', 'islami', 'islam', 'mn-mensami'],
+    commandAliases: { 'mn-mensami': 'menu-islami' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, menureply, formatWithPrefix } = ctx;

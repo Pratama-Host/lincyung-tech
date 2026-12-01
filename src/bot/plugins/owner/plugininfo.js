@@ -3,7 +3,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'plugininfo',
     category: 'owner',
-    commands: ['plugininfo', 'registryplugin'],
+    commands: ['plugininfo', 'registryplugin', 'kelola-plugininfo', 'ow-plunnfo'],
+    commandAliases: { 'kelola-plugininfo': 'plugininfo', 'ow-plunnfo': 'plugininfo' },
 
     async execute(ctx) {
         const { Dinz, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;

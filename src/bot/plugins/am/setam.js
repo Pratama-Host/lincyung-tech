@@ -4,7 +4,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'setam',
     category: 'am',
-    commands: ['setam', 'setammode'],
+    commands: ['setam', 'setammode', 'am-setam'],
+    commandAliases: { 'am-setam': 'setam' },
 
     async execute(ctx) {
         const { Dinz, args, isCreator, Reply, botCtx, usedPrefix } = ctx;

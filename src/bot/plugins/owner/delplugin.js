@@ -12,7 +12,8 @@ const PROTECTED_PLUGINS = new Set([
 module.exports = {
     name: 'delplugin',
     category: 'owner',
-    commands: ['delplugin', 'delfitur', 'delcase'],
+    commands: ['delplugin', 'delfitur', 'delcase', 'ow-dellgin'],
+    commandAliases: { 'ow-dellgin': 'delplugin' },
 
     async execute(ctx) {
         const { Dinz, text, isCreator, isMainOwner, Reply, example, fs, path, pluginLoader } = ctx;

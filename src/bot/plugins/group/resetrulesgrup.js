@@ -3,7 +3,8 @@ const { getGroupObj } = require('./_helper');
 module.exports = {
     name: 'resetrulesgrup',
     category: 'group',
-    commands: ['resetrulesgrup'],
+    commands: ['resetrulesgrup', 'kelolagrup-resetrulesgrup', 'gr-reslrup'],
+    commandAliases: { 'kelolagrup-resetrulesgrup': 'resetrulesgrup', 'gr-reslrup': 'resetrulesgrup' },
 
     async execute(ctx) {
         const { m, isCreator, Reply } = ctx;

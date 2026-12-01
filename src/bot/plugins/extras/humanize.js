@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper, getQuotedText } = require('./_helper'
 module.exports = {
     name: 'humanize',
     category: 'extras',
-    commands: ['humanize', 'humanizer'],
+    commands: ['humanize', 'humanizer', 'info-humanize', 'ex-humnize'],
+    commandAliases: { 'info-humanize': 'humanize', 'ex-humnize': 'humanize' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, example } = ctx;

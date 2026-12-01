@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'cekmail',
     category: 'extras',
-    commands: ['cekmail', 'inboxmail'],
+    commands: ['cekmail', 'inboxmail', 'ex-cekmail'],
+    commandAliases: { 'ex-cekmail': 'cekmail' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, usedPrefix } = ctx;

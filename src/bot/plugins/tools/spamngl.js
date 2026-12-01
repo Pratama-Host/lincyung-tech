@@ -1,7 +1,8 @@
 module.exports = {
     name: 'spamngl',
     category: 'tools',
-    commands: ['spamngl', 'ngl'],
+    commands: ['spamngl', 'ngl', 'olah-spamngl', 'tl-spamngl'],
+    commandAliases: { 'olah-spamngl': 'spamngl', 'tl-spamngl': 'spamngl' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

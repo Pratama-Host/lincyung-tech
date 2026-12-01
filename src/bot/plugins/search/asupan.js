@@ -1,7 +1,8 @@
 module.exports = {
     name: 'asupan',
     category: 'search',
-    commands: ['asupan'],
+    commands: ['asupan', 'cari-asupan', 'sr-asupan'],
+    commandAliases: { 'cari-asupan': 'asupan', 'sr-asupan': 'asupan' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, isPrem, Reply, axios, checkLimit, addLimit } = ctx;

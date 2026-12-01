@@ -3,7 +3,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'harilibur',
     category: 'tools',
-    commands: ['harilibur', 'libur', 'harinasional'],
+    commands: ['harilibur', 'libur', 'harinasional', 'olah-harilibur', 'tl-harlbur'],
+    commandAliases: { 'olah-harilibur': 'harilibur', 'tl-harlbur': 'harilibur' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, axios } = ctx;

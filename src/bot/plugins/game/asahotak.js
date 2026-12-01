@@ -1,7 +1,8 @@
 module.exports = {
     name: 'asahotak',
     category: 'game',
-    commands: ['asahotak'],
+    commands: ['asahotak', 'main-asahotak', 'gm-asaotak'],
+    commandAliases: { 'main-asahotak': 'asahotak', 'gm-asaotak': 'asahotak' },
 
     async execute(ctx) {
         const { Dinz, m, command, startGame } = ctx;

@@ -3,7 +3,8 @@ const { callEngine, normalizeDigits } = require('./_helper');
 module.exports = {
     name: 'callinvite',
     category: 'call',
-    commands: ['callinvite', 'calladd', 'addcall', 'invitecall'],
+    commands: ['callinvite', 'calladd', 'addcall', 'invitecall', 'panggil-callinvite', 'ca-calnite'],
+    commandAliases: { 'panggil-callinvite': 'callinvite', 'ca-calnite': 'callinvite' },
 
     async execute(ctx) {
         const { m, args, Reply, example, getTargetNumber, getSenderNumber } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'tarot',
     category: 'primbon',
-    commands: ['tarot', 'kartutarot'],
+    commands: ['tarot', 'kartutarot', 'ramal-tarot', 'pr-tarot'],
+    commandAliases: { 'ramal-tarot': 'tarot', 'pr-tarot': 'tarot' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, checkLimit, addLimit, primbon } = ctx;

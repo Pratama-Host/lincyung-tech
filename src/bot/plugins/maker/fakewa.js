@@ -1,7 +1,8 @@
 module.exports = {
     name: 'fakewa',
     category: 'maker',
-    commands: ['fakewa', 'qwa'],
+    commands: ['fakewa', 'qwa', 'buat-fakewa', 'mk-fakewa'],
+    commandAliases: { 'buat-fakewa': 'fakewa', 'mk-fakewa': 'fakewa' },
 
     async execute(ctx) {
         const {

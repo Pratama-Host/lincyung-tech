@@ -1,7 +1,8 @@
 module.exports = {
     name: 'dbstatus',
     category: 'owner',
-    commands: ['dbstatus', 'cekdb', 'infodb'],
+    commands: ['dbstatus', 'cekdb', 'infodb', 'kelola-dbstatus', 'ow-dbsatus'],
+    commandAliases: { 'kelola-dbstatus': 'dbstatus', 'ow-dbsatus': 'dbstatus' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, fs, botCtx, pluginLoader, prefixMgr } = ctx;

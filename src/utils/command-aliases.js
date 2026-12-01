@@ -56,7 +56,20 @@ function blockAfter(source,index) {
   }
   return source.slice(open+1);
 }
-function extractCommandList(source) {
+// Feature files declare their standardized aliases directly via `commandAliases: { alias: canonical }`.
+// This helper recovers that declaration so readers can tell a real command apart from an alias that
+// was written into the same `commands` array.
+function parseCommandAliases(source) {
+  const block=String(source||'').match(/\bcommandAliases\s*:\s*\{([\s\S]*?)\}/);
+  if(!block)return {};
+  const aliases={};
+  for(const pair of block[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g)){
+    const alias=normalize(pair[1]),canonical=normalize(pair[2]);
+    if(alias&&canonical)aliases[alias]=canonical;
+  }
+  return aliases;
+}
+function extractDeclaredCommands(source) {
   const code=String(source||'');
   const literal=code.match(/\bcommands\s*:\s*\[([\s\S]*?)\]/);
   if(literal)return {kind:'literal',commands:[...literal[1].matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1])};
@@ -76,6 +89,16 @@ function extractCommandList(source) {
     if(declaration)return {kind:'computed-list',commands:[...declaration[1].matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1])};
   }
   return {kind:'none',commands:[]};
+}
+// `commands` returns the plugin's own commands (aliases stripped out) so callers keep feeding only the
+// real command names to the planner; `aliases` exposes the file's declared alias -> canonical mapping.
+function extractCommandList(source) {
+  const declared=extractDeclaredCommands(source);
+  if(declared.kind==='none')return {kind:'none',commands:[],aliases:{}};
+  const aliases=parseCommandAliases(source);
+  const aliasKeys=new Set(Object.keys(aliases));
+  const commands=declared.commands.filter(command=>!aliasKeys.has(command));
+  return {...declared,commands,aliases,declaredCommands:declared.commands};
 }
 const IDENT='[A-Za-z_$][\\w$]*';
 // Remove comments and string/template literals so that occurrences of the word `command` inside
@@ -275,4 +298,4 @@ function buildAliasPlan(entries) {
 function expandCommands(actions) {
   return [...new Set((Array.isArray(actions)?actions:[]).flatMap(action=>action.aliases||[]))];
 }
-module.exports={normalize,extractCommandList,commandGroups,buildPluginAliasActions,buildAliasPlan,expandCommands};
+module.exports={normalize,parseCommandAliases,extractCommandList,commandGroups,buildPluginAliasActions,buildAliasPlan,expandCommands};

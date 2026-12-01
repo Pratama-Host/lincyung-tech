@@ -1,7 +1,8 @@
 module.exports = {
     name: 'ht',
     category: 'group',
-    commands: ['ht', 'h', 'hidetag'],
+    commands: ['ht', 'h', 'hidetag', 'kelolagrup-ht', 'gr-ht'],
+    commandAliases: { 'kelolagrup-ht': 'ht', 'gr-ht': 'ht' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, validCommands } = ctx;

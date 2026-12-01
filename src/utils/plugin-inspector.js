@@ -1,6 +1,6 @@
 'use strict';
 
-const { buildPluginAliasActions, expandCommands } = require('./command-aliases');
+const { buildPluginAliasActions } = require('./command-aliases');
 
 const fs = require('fs');
 const path = require('path');
@@ -49,6 +49,26 @@ function getPluginManifest(plugin) {
         ? plugin.manifest
         : (plugin && typeof plugin.metadata === 'object' && plugin.metadata ? plugin.metadata : {});
     return manifest;
+}
+
+// Feature files may embed their standardized aliases directly through `commandAliases`, an
+// alias -> canonical map. Read it from the runtime export or the manifest so the rest of the
+// pipeline can separate a plugin's real commands from the aliases layered on top of them.
+function readAliasDeclaration(plugin, manifest) {
+    const raw = plugin && plugin.commandAliases !== undefined
+        ? plugin.commandAliases
+        : (manifest && manifest.commandAliases !== undefined ? manifest.commandAliases : undefined);
+    if (raw === undefined || raw === null) return { aliases: {} };
+    if (typeof raw !== 'object' || Array.isArray(raw)) {
+        return { aliases: {}, error: 'commandAliases harus berupa object pemetaan alias ke command kanonis.' };
+    }
+    const aliases = {};
+    for (const [key, target] of Object.entries(raw)) {
+        const alias = normalizeCommand(key);
+        const canonical = normalizeCommand(target);
+        if (alias && canonical) aliases[alias] = canonical;
+    }
+    return { aliases };
 }
 
 function readArray(source, keys) {
@@ -223,8 +243,14 @@ function inspectPluginDefinition(plugin, options = {}) {
     }
     const duplicateCommands = commands.filter((command, index) => commands.indexOf(command) !== index);
     const normalizedCommands = unique(commands);
-    const aliasActions = buildPluginAliasActions(fileName, folder || plugin?.category, source, normalizedCommands);
-    const registeredCommands = expandCommands(aliasActions);
+    // Feature files declare their standardized aliases directly. Strip those alias names back out so
+    // the planner keeps receiving only the plugin's real commands and reproduces exactly the alias
+    // set the file already declares (never an alias of an alias).
+    const aliasDeclaration = readAliasDeclaration(plugin, manifest);
+    if (aliasDeclaration.error) errors.push(aliasDeclaration.error);
+    const declaredAliasKeys = new Set(Object.keys(aliasDeclaration.aliases));
+    const registeredCommands = normalizedCommands.filter((command) => !declaredAliasKeys.has(command));
+    const aliasActions = buildPluginAliasActions(fileName, folder || plugin?.category, source, registeredCommands);
 
     if (invalidCommands.length) errors.push(`Command tidak valid: ${invalidCommands.map((item) => String(item)).slice(0, 8).join(', ')}.`);
     if (duplicateCommands.length) errors.push(`Command duplikat dalam plugin: ${unique(duplicateCommands).join(', ')}.`);
@@ -263,7 +289,7 @@ function inspectPluginDefinition(plugin, options = {}) {
 
     const id = String(manifestId || `${folder || 'uncategorized'}/${path.basename(fileName, '.js') || 'unknown'}`)
         .trim().toLowerCase();
-    const registered = normalizedCommands.length > 0;
+    const registered = registeredCommands.length > 0;
     return {
         ok: errors.length === 0,
         errors,
@@ -271,7 +297,7 @@ function inspectPluginDefinition(plugin, options = {}) {
         id,
         name: typeof rawName === 'string' && rawName.trim() ? rawName.trim() : path.basename(fileName, '.js'),
         category: typeof rawCategory === 'string' && rawCategory.trim() ? rawCategory.trim().toLowerCase() : (folder || 'uncategorized'),
-        commands: normalizedCommands,
+        commands: registeredCommands,
         aliasActions,
         commandSource,
         registered,

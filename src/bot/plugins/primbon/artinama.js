@@ -1,7 +1,8 @@
 module.exports = {
     name: 'artinama',
     category: 'primbon',
-    commands: ['artinama'],
+    commands: ['artinama', 'ramal-artinama', 'pr-artnama'],
+    commandAliases: { 'ramal-artinama': 'artinama', 'pr-artnama': 'artinama' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit, primbon } = ctx;

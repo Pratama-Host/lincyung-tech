@@ -3,7 +3,8 @@ const { GOMBAL_LIST } = require('./_helper');
 module.exports = {
     name: 'gombal',
     category: 'fun',
-    commands: ['gombal'],
+    commands: ['gombal', 'main-gombal', 'fn-gombal'],
+    commandAliases: { 'main-gombal': 'gombal', 'fn-gombal': 'gombal' },
 
     async execute(ctx) {
         const { Reply } = ctx;

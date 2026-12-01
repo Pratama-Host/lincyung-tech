@@ -1,7 +1,8 @@
 module.exports = {
     name: 'stoppush',
     category: 'broadcast',
-    commands: ['stoppush'],
+    commands: ['stoppush', 'siarkan-stoppush', 'bc-stopush'],
+    commandAliases: { 'siarkan-stoppush': 'stoppush', 'bc-stopush': 'stoppush' },
 
     async execute(ctx) {
         const { isCreator, Reply } = ctx;

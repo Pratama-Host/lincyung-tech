@@ -1,7 +1,8 @@
 module.exports = {
     name: 'instagram',
     category: 'downloader',
-    commands: ['ig', 'instagram', 'igdl', 'instagramdl'],
+    commands: ['ig', 'instagram', 'igdl', 'instagramdl', 'unduh-ig', 'dl-ig'],
+    commandAliases: { 'unduh-ig': 'ig', 'dl-ig': 'ig' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

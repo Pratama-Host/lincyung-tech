@@ -1,7 +1,8 @@
 module.exports = {
     name: 'delowner',
     category: 'owner',
-    commands: ['delowner'],
+    commands: ['delowner', 'hapusowner', 'ow-delwner'],
+    commandAliases: { 'hapusowner': 'delowner', 'ow-delwner': 'delowner' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example, getTargetNumber, botCtx, jadibotMgr } = ctx;

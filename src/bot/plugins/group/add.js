@@ -3,7 +3,8 @@ const { cleanNum, resolveTargetJid: _resolveTargetJid } = require('./_helper');
 module.exports = {
     name: 'add',
     category: 'group',
-    commands: ['add'],
+    commands: ['add', 'tambah', 'gr-add'],
+    commandAliases: { 'tambah': 'add', 'gr-add': 'add' },
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply, usedPrefix } = ctx;

@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'yttranscript',
     category: 'extras',
-    commands: ['yttranscript', 'transkripyt', 'yttext'],
+    commands: ['yttranscript', 'transkripyt', 'yttext', 'info-yttranscript', 'ex-yttsipt'],
+    commandAliases: { 'info-yttranscript': 'yttranscript', 'ex-yttsipt': 'yttranscript' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, example } = ctx;

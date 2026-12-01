@@ -3,7 +3,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'brat',
     category: 'sticker',
-    commands: ['brat'],
+    commands: ['brat', 'buatstiker-brat', 'sk-brat'],
+    commandAliases: { 'buatstiker-brat': 'brat', 'sk-brat': 'brat' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, example, sendSelectList, checkLimit, addLimit } = ctx;

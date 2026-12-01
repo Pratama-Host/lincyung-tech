@@ -62,13 +62,8 @@ async function scrapeChannelInfo(code) {
 module.exports = {
     name: 'channel-tools',
     category: 'channel',
-    commands: [
-        'idch', 'cekidch', 'channelid',
-        'stalkch', 'chinfo',
-        'setch', 'chcreate', 'chname', 'chdesc', 'chpp',
-        'chfollow', 'chunfollow', 'chmute', 'chunmute',
-        'chptv', 'chvn'
-    ],
+    commands: ['idch', 'cekidch', 'channelid', 'stalkch', 'chinfo', 'setch', 'chcreate', 'chname', 'chdesc', 'chpp', 'chfollow', 'chunfollow', 'chmute', 'chunmute', 'chptv', 'chvn', 'kelolasaluran-idch', 'ch-idch', 'kelolasaluran-stalkch', 'ch-stalkch', 'aturch', 'ch-setch', 'kelolasaluran-chcreate', 'ch-chceate', 'kelolasaluran-chname', 'ch-chname', 'kelolasaluran-chdesc', 'ch-chdesc', 'kelolasaluran-chpp', 'ch-chpp', 'kelolasaluran-chfollow', 'ch-chfllow', 'kelolasaluran-chunfollow', 'ch-chuolow', 'kelolasaluran-chmute', 'ch-chmute', 'kelolasaluran-chunmute', 'ch-chumute', 'kelolasaluran-chptv', 'ch-chptv', 'kelolasaluran-chvn', 'ch-chvn'],
+    commandAliases: { 'kelolasaluran-idch': 'idch', 'ch-idch': 'idch', 'kelolasaluran-stalkch': 'stalkch', 'ch-stalkch': 'stalkch', 'aturch': 'setch', 'ch-setch': 'setch', 'kelolasaluran-chcreate': 'chcreate', 'ch-chceate': 'chcreate', 'kelolasaluran-chname': 'chname', 'ch-chname': 'chname', 'kelolasaluran-chdesc': 'chdesc', 'ch-chdesc': 'chdesc', 'kelolasaluran-chpp': 'chpp', 'ch-chpp': 'chpp', 'kelolasaluran-chfollow': 'chfollow', 'ch-chfllow': 'chfollow', 'kelolasaluran-chunfollow': 'chunfollow', 'ch-chuolow': 'chunfollow', 'kelolasaluran-chmute': 'chmute', 'ch-chmute': 'chmute', 'kelolasaluran-chunmute': 'chunmute', 'ch-chumute': 'chunmute', 'kelolasaluran-chptv': 'chptv', 'ch-chptv': 'chptv', 'kelolasaluran-chvn': 'chvn', 'ch-chvn': 'chvn' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, args, quoted, qmsg, mime, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'menu-stalk',
     category: 'menu',
-    commands: ['menu-stalk', 'menustalk', 'stalkmenu', 'stalk'],
+    commands: ['menu-stalk', 'menustalk', 'stalkmenu', 'stalk', 'mn-mensalk'],
+    commandAliases: { 'mn-mensalk': 'menu-stalk' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, menureply, formatWithPrefix } = ctx;

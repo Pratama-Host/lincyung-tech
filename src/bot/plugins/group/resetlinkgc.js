@@ -1,7 +1,8 @@
 module.exports = {
     name: 'resetlinkgc',
     category: 'group',
-    commands: ['resetlinkgc', 'revoke'],
+    commands: ['resetlinkgc', 'revoke', 'kelolagrup-resetlinkgc', 'gr-reslkgc'],
+    commandAliases: { 'kelolagrup-resetlinkgc': 'resetlinkgc', 'gr-reslkgc': 'resetlinkgc' },
 
     async execute(ctx) {
         const { Dinz, m, isCreator, Reply } = ctx;

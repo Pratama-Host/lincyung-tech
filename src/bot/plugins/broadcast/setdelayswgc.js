@@ -1,7 +1,8 @@
 module.exports = {
     name: 'setdelayswgc',
     category: 'broadcast',
-    commands: ['setdelayswgc', 'setdelayautoswgc'],
+    commands: ['setdelayswgc', 'setdelayautoswgc', 'bc-setawgc'],
+    commandAliases: { 'bc-setawgc': 'setdelayswgc' },
 
     async execute(ctx) {
         const { text, isCreator, Reply, example } = ctx;

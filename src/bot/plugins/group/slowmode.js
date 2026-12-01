@@ -3,7 +3,8 @@ const { getGroupObj } = require('./_helper');
 module.exports = {
     name: 'slowmode',
     category: 'group',
-    commands: ['slowmode'],
+    commands: ['slowmode', 'kelolagrup-slowmode', 'gr-slomode'],
+    commandAliases: { 'kelolagrup-slowmode': 'slowmode', 'gr-slomode': 'slowmode' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply, usedPrefix } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'pinterest',
     category: 'search',
-    commands: ['pinterest', 'pin', 'pinterestsearch', 'pinsearch'],
+    commands: ['pinterest', 'pin', 'pinterestsearch', 'pinsearch', 'cari-pinterest', 'sr-pineest'],
+    commandAliases: { 'cari-pinterest': 'pinterest', 'sr-pineest': 'pinterest' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

@@ -17,7 +17,7 @@
 - Alias terdaftar: 2430
 - Deklarasi dinamis yang berhasil diekstrak: 3
 - Berkas tanpa deklarasi command: 4
-- Implementation commit: ddd5db666d3f7a51bef7dc83020e839ec5c248a5
+- Implementation commit: 7990ff000596eb84f8fbcd237eb80fb7f8df4e71
 
 ## Pemetaan lengkap
 
@@ -398,7 +398,7 @@
 | group | src/bot/plugins/group/jagagrup.js | antiswgc | kelolagrup-antiswgc | antiswgc | gr-antswgc |
 | group | src/bot/plugins/group/jagagrup.js | antiswgckick | kelolagrup-antiswgckick | antiswgckick | gr-antgick |
 | group | src/bot/plugins/group/jagagrup.js | antitagsw | kelolagrup-antitagsw | antitagsw | gr-anttgsw |
-| group | src/bot/plugins/group/jagagrup.js | antitagswkick | kelolagrup-antitagswkick | antitagswkick | cmd-antitagswkick-rptv |
+| group | src/bot/plugins/group/jagagrup.js | antitagswkick | kelolagrup-antitagswkick | antitagswkick | cmd-antitagswkick-8us7 |
 | group | src/bot/plugins/group/jagagrup.js | antitoxic | kelolagrup-antitoxic | antitoxic | gr-anttxic |
 | group | src/bot/plugins/group/jagagrup.js | antivirtex | kelolagrup-antivirtex | antivirtex | gr-antitex |
 | group | src/bot/plugins/group/jagagrup.js | jagagrup | kelolagrup-jagagrup | jagagrup | gr-jaggrup |

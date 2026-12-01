@@ -3,7 +3,8 @@ const { callEngine } = require('./_helper');
 module.exports = {
     name: 'calllogout',
     category: 'call',
-    commands: ['calllogout'],
+    commands: ['calllogout', 'panggil-calllogout', 'ca-caloout'],
+    commandAliases: { 'panggil-calllogout': 'calllogout', 'ca-caloout': 'calllogout' },
 
     async execute(ctx) {
         const { isCreator, Reply } = ctx;

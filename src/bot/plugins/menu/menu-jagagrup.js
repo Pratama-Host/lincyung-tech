@@ -1,7 +1,8 @@
 module.exports = {
     name: 'menu-jagagrup',
     category: 'menu',
-    commands: ['menu-jagagrup', 'menujagagrup', 'jagagrupmenu', 'menu-anti', 'menuanti'],
+    commands: ['menu-jagagrup', 'menujagagrup', 'jagagrupmenu', 'menu-anti', 'menuanti', 'mn-mengrup'],
+    commandAliases: { 'mn-mengrup': 'menu-jagagrup' },
 
     async execute(ctx) {
         const { Dinz, m, Reply, menureply, formatWithPrefix } = ctx;

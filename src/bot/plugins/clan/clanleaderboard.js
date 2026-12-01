@@ -3,7 +3,8 @@ const { formatCard, formatNumber, calcClanPower } = require('./_helper');
 module.exports = {
     name: 'clanleaderboard',
     category: 'clan',
-    commands: ['clanleaderboard', 'clanlb', 'topclan'],
+    commands: ['clanleaderboard', 'clanlb', 'topclan', 'kelolaklan-clanleaderboard', 'cl-cladard'],
+    commandAliases: { 'kelolaklan-clanleaderboard': 'clanleaderboard', 'cl-cladard': 'clanleaderboard' },
 
     async execute(ctx) {
         const { Dinz, Reply, botCtx, usedPrefix } = ctx;

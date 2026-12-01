@@ -162,14 +162,8 @@ async function sendGuardInteractivePanel({ Dinz, m, group, pfx, botname, Reply }
 module.exports = {
     name: 'jagagrup',
     category: 'group',
-    commands: [
-        'jagagrup', 'panelgrup', 'pengamanangrup', 'antipanel', 'settinggrup', 'fiturgrup',
-        'antilink', 'antilink2', 'antilinkwa', 'antilinkall',
-        'antihidetag', 'antibadword', 'antitoxic',
-        'antiswgc', 'antiswgckick', 'antitagsw', 'antitagswkick',
-        'antisticker', 'antidocument', 'antivirtex', 'antispam',
-        'antijudol', 'antiphising', 'welcome', 'left', 'levelupgrup', 'mutegrup'
-    ],
+    commands: ['jagagrup', 'panelgrup', 'pengamanangrup', 'antipanel', 'settinggrup', 'fiturgrup', 'antilink', 'antilink2', 'antilinkwa', 'antilinkall', 'antihidetag', 'antibadword', 'antitoxic', 'antiswgc', 'antiswgckick', 'antitagsw', 'antitagswkick', 'antisticker', 'antidocument', 'antivirtex', 'antispam', 'antijudol', 'antiphising', 'welcome', 'left', 'levelupgrup', 'mutegrup', 'kelolagrup-jagagrup', 'gr-jaggrup', 'kelolagrup-antilink', 'gr-antlink', 'kelolagrup-antilink2', 'gr-antlnk2', 'kelolagrup-antilinkwa', 'gr-antikwa', 'kelolagrup-antilinkall', 'gr-antiall', 'kelolagrup-antihidetag', 'gr-antitag', 'kelolagrup-antibadword', 'gr-antaord', 'kelolagrup-antitoxic', 'gr-anttxic', 'kelolagrup-antiswgc', 'gr-antswgc', 'kelolagrup-antiswgckick', 'gr-antgick', 'kelolagrup-antitagsw', 'gr-anttgsw', 'kelolagrup-antitagswkick', 'cmd-antitagswkick-8us7', 'kelolagrup-antisticker', 'gr-anttker', 'kelolagrup-antidocument', 'gr-antcent', 'kelolagrup-antivirtex', 'gr-antitex', 'kelolagrup-antispam', 'gr-antspam', 'kelolagrup-antijudol', 'gr-antjdol', 'kelolagrup-antiphising', 'gr-anthing', 'kelolagrup-welcome', 'gr-welcome', 'kelolagrup-left', 'gr-left', 'kelolagrup-levelupgrup', 'gr-levurup', 'kelolagrup-mutegrup', 'gr-mutgrup'],
+    commandAliases: { 'kelolagrup-jagagrup': 'jagagrup', 'gr-jaggrup': 'jagagrup', 'kelolagrup-antilink': 'antilink', 'gr-antlink': 'antilink', 'kelolagrup-antilink2': 'antilink2', 'gr-antlnk2': 'antilink2', 'kelolagrup-antilinkwa': 'antilinkwa', 'gr-antikwa': 'antilinkwa', 'kelolagrup-antilinkall': 'antilinkall', 'gr-antiall': 'antilinkall', 'kelolagrup-antihidetag': 'antihidetag', 'gr-antitag': 'antihidetag', 'kelolagrup-antibadword': 'antibadword', 'gr-antaord': 'antibadword', 'kelolagrup-antitoxic': 'antitoxic', 'gr-anttxic': 'antitoxic', 'kelolagrup-antiswgc': 'antiswgc', 'gr-antswgc': 'antiswgc', 'kelolagrup-antiswgckick': 'antiswgckick', 'gr-antgick': 'antiswgckick', 'kelolagrup-antitagsw': 'antitagsw', 'gr-anttgsw': 'antitagsw', 'kelolagrup-antitagswkick': 'antitagswkick', 'cmd-antitagswkick-8us7': 'antitagswkick', 'kelolagrup-antisticker': 'antisticker', 'gr-anttker': 'antisticker', 'kelolagrup-antidocument': 'antidocument', 'gr-antcent': 'antidocument', 'kelolagrup-antivirtex': 'antivirtex', 'gr-antitex': 'antivirtex', 'kelolagrup-antispam': 'antispam', 'gr-antspam': 'antispam', 'kelolagrup-antijudol': 'antijudol', 'gr-antjdol': 'antijudol', 'kelolagrup-antiphising': 'antiphising', 'gr-anthing': 'antiphising', 'kelolagrup-welcome': 'welcome', 'gr-welcome': 'welcome', 'kelolagrup-left': 'left', 'gr-left': 'left', 'kelolagrup-levelupgrup': 'levelupgrup', 'gr-levurup': 'levelupgrup', 'kelolagrup-mutegrup': 'mutegrup', 'gr-mutgrup': 'mutegrup' },
     GUARD_CATEGORIES,
     isFlagActive,
 

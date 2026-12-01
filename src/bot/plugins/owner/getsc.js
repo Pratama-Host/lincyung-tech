@@ -1,7 +1,8 @@
 module.exports = {
     name: 'getsc',
     category: 'owner',
-    commands: ['getsc'],
+    commands: ['getsc', 'kelola-getsc', 'ow-getsc'],
+    commandAliases: { 'kelola-getsc': 'getsc', 'ow-getsc': 'getsc' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, isMainOwner, Reply, fs, path, exec } = ctx;

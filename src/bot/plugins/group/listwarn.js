@@ -3,7 +3,8 @@ const { formatCard, cleanNum, getGroupObj } = require('./_helper');
 module.exports = {
     name: 'listwarn',
     category: 'group',
-    commands: ['listwarn'],
+    commands: ['listwarn', 'kelolagrup-listwarn', 'gr-liswarn'],
+    commandAliases: { 'kelolagrup-listwarn': 'listwarn', 'gr-liswarn': 'listwarn' },
 
     async execute(ctx) {
         const { m, Reply } = ctx;

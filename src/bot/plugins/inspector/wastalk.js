@@ -3,7 +3,8 @@ const { formatCard, resolveFullIdentity } = require('./_helper');
 module.exports = {
     name: 'wastalk',
     category: 'inspector',
-    commands: ['wastalk', 'stalkwa', 'whatsappstalk'],
+    commands: ['wastalk', 'stalkwa', 'whatsappstalk', 'periksa-wastalk', 'in-wastalk'],
+    commandAliases: { 'periksa-wastalk': 'wastalk', 'in-wastalk': 'wastalk' },
 
     async execute(ctx) {
         const {

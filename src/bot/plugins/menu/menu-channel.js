@@ -3,7 +3,8 @@ const customReact = require('../../../services/custom-react');
 module.exports = {
     name: 'menu-channel',
     category: 'menu',
-    commands: ['menu-channel', 'menuchannel', 'menu-saluran'],
+    commands: ['menu-channel', 'menuchannel', 'menu-saluran', 'mn-menhnel'],
+    commandAliases: { 'mn-menhnel': 'menu-channel' },
 
     async execute(ctx) {
         const { Dinz, m, command, Reply, menureply, formatWithPrefix } = ctx;

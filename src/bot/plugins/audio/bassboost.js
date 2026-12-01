@@ -3,7 +3,8 @@ const { processAudioFilter } = require('./_helper');
 module.exports = {
     name: 'bassboost',
     category: 'audio',
-    commands: ['bassboost', 'bass'],
+    commands: ['bassboost', 'bass', 'olahaudio-bassboost', 'au-basbost'],
+    commandAliases: { 'olahaudio-bassboost': 'bassboost', 'au-basbost': 'bassboost' },
 
     async execute(ctx) {
         const rawGain = parseInt(String(ctx.text || '').replace(/[^0-9]/g, ''), 10);

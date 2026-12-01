@@ -1,7 +1,8 @@
 module.exports = {
     name: 'menu-jpm',
     category: 'menu',
-    commands: ['menu-jpm', 'menujpm', 'jpm-menu'],
+    commands: ['menu-jpm', 'menujpm', 'jpm-menu', 'mn-menujpm'],
+    commandAliases: { 'mn-menujpm': 'menu-jpm' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply, menureply, formatWithPrefix } = ctx;

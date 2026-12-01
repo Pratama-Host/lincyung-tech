@@ -1,7 +1,8 @@
 module.exports = {
     name: 'autojpm',
     category: 'broadcast',
-    commands: ['autojpm'],
+    commands: ['autojpm', 'siarkan-autojpm', 'bc-autojpm'],
+    commandAliases: { 'siarkan-autojpm': 'autojpm', 'bc-autojpm': 'autojpm' },
 
     async execute(ctx) {
         const { Dinz, args, text, mime, qmsg, isCreator, Reply, example } = ctx;

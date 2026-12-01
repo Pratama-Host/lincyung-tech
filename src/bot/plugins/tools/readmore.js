@@ -1,7 +1,8 @@
 module.exports = {
     name: 'readmore',
     category: 'tools',
-    commands: ['readmore', 'spoiler', 'more'],
+    commands: ['readmore', 'spoiler', 'more', 'olah-readmore', 'tl-reamore'],
+    commandAliases: { 'olah-readmore': 'readmore', 'tl-reamore': 'readmore' },
 
     async execute(ctx) {
         const { m, command, text, isCreator, Reply, checkLimit, addLimit } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'gempa',
     category: 'tools',
-    commands: ['gempa', 'gempabmkg', 'bmkg'],
+    commands: ['gempa', 'gempabmkg', 'bmkg', 'olah-gempa', 'tl-gempa'],
+    commandAliases: { 'olah-gempa': 'gempa', 'tl-gempa': 'gempa' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

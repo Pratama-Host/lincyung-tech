@@ -1,7 +1,8 @@
 module.exports = {
     name: 'outpilih',
     category: 'broadcast',
-    commands: ['outpilih'],
+    commands: ['outpilih', 'siarkan-outpilih', 'bc-outilih'],
+    commandAliases: { 'siarkan-outpilih': 'outpilih', 'bc-outilih': 'outpilih' },
 
     async execute(ctx) {
         const { Dinz, isCreator, Reply, sendSelectList } = ctx;

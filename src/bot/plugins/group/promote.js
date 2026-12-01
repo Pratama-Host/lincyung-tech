@@ -3,7 +3,8 @@ const { cleanNum, resolveTargetJid: _resolveTargetJid } = require('./_helper');
 module.exports = {
     name: 'promote',
     category: 'group',
-    commands: ['promote'],
+    commands: ['promote', 'naikkan', 'gr-promote'],
+    commandAliases: { 'naikkan': 'promote', 'gr-promote': 'promote' },
 
     async execute(ctx) {
         const { Dinz, m, args, isCreator, Reply } = ctx;

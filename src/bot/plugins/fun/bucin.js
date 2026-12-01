@@ -3,7 +3,8 @@ const { QUIZ_BANK, GOMBAL_LIST } = require('./_helper');
 module.exports = {
     name: 'bucin',
     category: 'fun',
-    commands: ['bucin'],
+    commands: ['bucin', 'main-bucin', 'fn-bucin'],
+    commandAliases: { 'main-bucin': 'bucin', 'fn-bucin': 'bucin' },
 
     async execute(ctx) {
         const { Reply } = ctx;

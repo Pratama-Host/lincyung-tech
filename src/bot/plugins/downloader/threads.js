@@ -1,7 +1,8 @@
 module.exports = {
     name: 'threads',
     category: 'downloader',
-    commands: ['threads', 'threadsdl'],
+    commands: ['threads', 'threadsdl', 'unduh-threads', 'dl-threads'],
+    commandAliases: { 'unduh-threads': 'threads', 'dl-threads': 'threads' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

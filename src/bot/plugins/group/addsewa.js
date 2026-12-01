@@ -1,7 +1,8 @@
 module.exports = {
     name: 'addsewa',
     category: 'group',
-    commands: ['addsewa', 'renewsewa'],
+    commands: ['addsewa', 'renewsewa', 'gr-addsewa'],
+    commandAliases: { 'gr-addsewa': 'addsewa' },
 
     async execute(ctx) {
         const {

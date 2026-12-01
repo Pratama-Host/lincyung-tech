@@ -3,7 +3,8 @@ const { cleanNum } = require('./_helper');
 module.exports = {
     name: 'pomodoro',
     category: 'tools',
-    commands: ['pomodoro'],
+    commands: ['pomodoro', 'olah-pomodoro', 'tl-pomdoro'],
+    commandAliases: { 'olah-pomodoro': 'pomodoro', 'tl-pomdoro': 'pomodoro' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, Reply, usedPrefix } = ctx;

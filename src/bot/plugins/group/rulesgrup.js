@@ -3,7 +3,8 @@ const { formatCard, getGroupObj } = require('./_helper');
 module.exports = {
     name: 'rulesgrup',
     category: 'group',
-    commands: ['rulesgrup', 'rulesgc'],
+    commands: ['rulesgrup', 'rulesgc', 'kelolagrup-rulesgrup', 'gr-rulsrup'],
+    commandAliases: { 'kelolagrup-rulesgrup': 'rulesgrup', 'gr-rulsrup': 'rulesgrup' },
 
     async execute(ctx) {
         const { m, body, Reply, usedPrefix } = ctx;

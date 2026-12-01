@@ -1,7 +1,8 @@
 module.exports = {
     name: 'translate',
     category: 'ai',
-    commands: ['translate', 'tr'],
+    commands: ['translate', 'tr', 'terjemahkan', 'ai-trasate'],
+    commandAliases: { 'terjemahkan': 'translate', 'ai-trasate': 'translate' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

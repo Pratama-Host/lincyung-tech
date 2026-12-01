@@ -3,7 +3,8 @@ const { formatCard, cleanNum, getCouplesState } = require('./_helper');
 module.exports = {
     name: 'terima',
     category: 'fun',
-    commands: ['terima'],
+    commands: ['terima', 'main-terima', 'fn-terima'],
+    commandAliases: { 'main-terima': 'terima', 'fn-terima': 'terima' },
 
     async execute(ctx) {
         const { Dinz, m, body, Reply, botCtx } = ctx;

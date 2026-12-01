@@ -3,7 +3,8 @@ const { formatCard, requireMainSetupAccess, updateSettingsScalar } = require('./
 module.exports = {
     name: 'setnamaowner',
     category: 'setup',
-    commands: ['setnamaowner', 'setownername', 'renameowner'],
+    commands: ['setnamaowner', 'setownername', 'renameowner', 'st-setaner'],
+    commandAliases: { 'st-setaner': 'setnamaowner' },
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;

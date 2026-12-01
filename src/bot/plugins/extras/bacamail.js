@@ -3,7 +3,8 @@ const { trimText, formatCard, loadScraper } = require('./_helper');
 module.exports = {
     name: 'bacamail',
     category: 'extras',
-    commands: ['bacamail'],
+    commands: ['bacamail', 'info-bacamail', 'ex-bacmail'],
+    commandAliases: { 'info-bacamail': 'bacamail', 'ex-bacmail': 'bacamail' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, body, Reply, example, usedPrefix } = ctx;

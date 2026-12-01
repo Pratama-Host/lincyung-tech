@@ -1,7 +1,8 @@
 module.exports = {
     name: 'setdeskgc',
     category: 'group',
-    commands: ['setdeskgc'],
+    commands: ['setdeskgc', 'aturdeskgc', 'gr-setekgc'],
+    commandAliases: { 'aturdeskgc': 'setdeskgc', 'gr-setekgc': 'setdeskgc' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply } = ctx;

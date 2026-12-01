@@ -3,7 +3,8 @@ const { getGroupObj } = require('./_helper');
 module.exports = {
     name: 'setintro',
     category: 'group',
-    commands: ['setintro'],
+    commands: ['setintro', 'aturintro', 'gr-setntro'],
+    commandAliases: { 'aturintro': 'setintro', 'gr-setntro': 'setintro' },
 
     async execute(ctx) {
         const { m, text, isCreator, Reply } = ctx;

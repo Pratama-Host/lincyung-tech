@@ -1,7 +1,8 @@
 module.exports = {
     name: 'nsfwcheck',
     category: 'ai',
-    commands: ['nsfwcheck'],
+    commands: ['nsfwcheck', 'info-nsfwcheck', 'ai-nsfceck'],
+    commandAliases: { 'info-nsfwcheck': 'nsfwcheck', 'ai-nsfceck': 'nsfwcheck' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, uploadToCDN, axios, checkLimit, addLimit } = ctx;

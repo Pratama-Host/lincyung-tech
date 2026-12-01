@@ -1,7 +1,8 @@
 module.exports = {
     name: 'claim',
     category: 'owner',
-    commands: ['claim'],
+    commands: ['claim', 'kelola-claim', 'ow-claim'],
+    commandAliases: { 'kelola-claim': 'claim', 'ow-claim': 'claim' },
 
     async execute(ctx) {
         const { m, isCreator, Reply, claimLimit } = ctx;

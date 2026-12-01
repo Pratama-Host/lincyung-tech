@@ -1,7 +1,8 @@
 module.exports = {
     name: 'listgrub',
     category: 'broadcast',
-    commands: ['listgrub', 'listgrup', 'listgc'],
+    commands: ['listgrub', 'listgrup', 'listgc', 'siarkan-listgrub', 'bc-lisgrub'],
+    commandAliases: { 'siarkan-listgrub': 'listgrub', 'bc-lisgrub': 'listgrub' },
 
     async execute(ctx) {
         const { Dinz, isCreator, Reply } = ctx;

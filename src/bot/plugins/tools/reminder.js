@@ -17,7 +17,8 @@ function parseDurationMs(raw) {
 module.exports = {
     name: 'reminder',
     category: 'tools',
-    commands: ['ingatkan', 'remind', 'reminder', 'listingat', 'delingat'],
+    commands: ['ingatkan', 'remind', 'reminder', 'listingat', 'delingat', 'tl-ingtkan', 'olah-listingat', 'tl-lisigat', 'hapusingat', 'tl-delngat'],
+    commandAliases: { 'tl-ingtkan': 'ingatkan', 'olah-listingat': 'listingat', 'tl-lisigat': 'listingat', 'hapusingat': 'delingat', 'tl-delngat': 'delingat' },
 
     async execute(ctx) {
         const { Dinz, m, command, args, Reply, usedPrefix } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'setopen',
     category: 'group',
-    commands: ['setopen', 'setbuka'],
+    commands: ['setopen', 'setbuka', 'gr-setopen'],
+    commandAliases: { 'gr-setopen': 'setopen' },
 
     async execute(ctx) {
         const { m, args, isCreator, Reply } = ctx;

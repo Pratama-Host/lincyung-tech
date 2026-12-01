@@ -1,7 +1,8 @@
 module.exports = {
     name: 'surah',
     category: 'islami',
-    commands: ['surah', 'surat'],
+    commands: ['surah', 'surat', 'is-surah'],
+    commandAliases: { 'is-surah': 'surah' },
 
     async execute(ctx) {
         const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, ISLAMIC_ENGINE } = ctx;

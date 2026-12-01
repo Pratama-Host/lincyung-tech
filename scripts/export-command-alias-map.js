@@ -8,10 +8,13 @@ const rows=[],computed=[],unregistered=[],originalSet=new Set(),files=walk(PLUGI
 for(const file of files){
  const source=fs.readFileSync(file,'utf8'),decl=extractCommandList(source);
  const rel=path.relative(ROOT,file).split(path.sep).join('/'),category=rel.split('/')[3]||'';
+ // The planner must be fed the same name the runtime loader uses (`toRelativeName`), so a
+ // hash-suffix fallback alias in the published map is identical to the one that ships.
+ const planName=path.relative(PLUGINS,file).split(path.sep).join('/');
  if(decl.kind==='none'){unregistered.push(rel);continue;}
  if(decl.kind!=='literal')computed.push(rel+' ('+decl.kind+')');
  for(const command of decl.commands)originalSet.add(command);
- entries.push({fileName:rel,category,source,commands:decl.commands});
+ entries.push({fileName:planName,category,source,commands:decl.commands});
 }
 // Derive the whole alias map from the same global plan the runtime loader uses.
 for(const actions of buildAliasPlan(entries).values())for(const action of actions)rows.push(action);
@@ -39,7 +42,7 @@ const lines=[
  '| Kategori | Plugin | Aksi kanonis | Alias utama | Sinonim | Singkatan |',
  '|---|---|---|---|---|---|'
 ];
-for(const r of rows)lines.push('| '+r.category+' | '+r.file+' | '+r.canonical+' | '+r.aliases[0]+' | '+r.aliases[1]+' | '+r.aliases[2]+' |');
+for(const r of rows)lines.push('| '+r.category+' | src/bot/plugins/'+r.file+' | '+r.canonical+' | '+r.aliases[0]+' | '+r.aliases[1]+' | '+r.aliases[2]+' |');
 lines.push('','## Deklarasi dinamis','');
 if(computed.length)for(const f of computed)lines.push('- '+f);else lines.push('- Tidak ada.');
 lines.push('','## Berkas tanpa command','');

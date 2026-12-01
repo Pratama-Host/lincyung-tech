@@ -1,7 +1,8 @@
 module.exports = {
     name: 'gimage',
     category: 'search',
-    commands: ['gimage', 'googleimage'],
+    commands: ['gimage', 'googleimage', 'cari-gimage', 'sr-gimage'],
+    commandAliases: { 'cari-gimage': 'gimage', 'sr-gimage': 'gimage' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

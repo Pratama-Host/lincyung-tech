@@ -1,7 +1,8 @@
 module.exports = {
     name: 'arahrejeki',
     category: 'primbon',
-    commands: ['arahrejeki', 'arahhoki'],
+    commands: ['arahrejeki', 'arahhoki', 'ramal-arahrejeki', 'pr-araeeki'],
+    commandAliases: { 'ramal-arahrejeki': 'arahrejeki', 'pr-araeeki': 'arahrejeki' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, checkLimit, addLimit, primbon } = ctx;

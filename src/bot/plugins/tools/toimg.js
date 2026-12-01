@@ -1,7 +1,8 @@
 module.exports = {
     name: 'toimg',
     category: 'tools',
-    commands: ['toimg', 'toimage', 'tophoto'],
+    commands: ['toimg', 'toimage', 'tophoto', 'olah-toimg', 'tl-toimg'],
+    commandAliases: { 'olah-toimg': 'toimg', 'tl-toimg': 'toimg' },
 
     async execute(ctx) {
         const {

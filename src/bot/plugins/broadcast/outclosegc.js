@@ -1,7 +1,8 @@
 module.exports = {
     name: 'outclosegc',
     category: 'broadcast',
-    commands: ['outclosegc'],
+    commands: ['outclosegc', 'siarkan-outclosegc', 'bc-outoegc'],
+    commandAliases: { 'siarkan-outclosegc': 'outclosegc', 'bc-outoegc': 'outclosegc' },
 
     async execute(ctx) {
         const { Dinz, isCreator, Reply } = ctx;

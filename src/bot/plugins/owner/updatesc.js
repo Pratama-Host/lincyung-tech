@@ -3,7 +3,8 @@ const updater = require('../../../services/updater');
 module.exports = {
     name: 'updatesc',
     category: 'owner',
-    commands: ['updatesc', 'updatebot', 'cekupdate', 'notifupdate'],
+    commands: ['updatesc', 'updatebot', 'cekupdate', 'notifupdate', 'kelola-updatesc', 'ow-updtesc', 'updatecek', 'ow-cekpate', 'kelola-notifupdate', 'ow-notuate'],
+    commandAliases: { 'kelola-updatesc': 'updatesc', 'ow-updtesc': 'updatesc', 'updatecek': 'cekupdate', 'ow-cekpate': 'cekupdate', 'kelola-notifupdate': 'notifupdate', 'ow-notuate': 'notifupdate' },
 
     async execute(ctx) {
         const { Dinz, m, command, args, isCreator, isMainOwner, Reply, database, usedPrefix } = ctx;

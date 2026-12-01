@@ -1,7 +1,8 @@
 module.exports = {
     name: 'setprefix',
     category: 'owner',
-    commands: ['setprefix', 'prefix', 'cekprefix'],
+    commands: ['setprefix', 'prefix', 'cekprefix', 'ow-setrfix'],
+    commandAliases: { 'ow-setrfix': 'setprefix' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, isCreator, Reply, database, prefixMgr } = ctx;

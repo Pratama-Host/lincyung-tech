@@ -3,7 +3,8 @@ const { formatCard } = require('../../../utils/formatter');
 module.exports = {
     name: 'livescore',
     category: 'tools',
-    commands: ['livescore', 'skorbola', 'livebola'],
+    commands: ['livescore', 'skorbola', 'livebola', 'olah-livescore', 'tl-livsore'],
+    commandAliases: { 'olah-livescore': 'livescore', 'tl-livsore': 'livescore' },
 
     async execute(ctx) {
         const { Dinz, m, text, body, Reply, axios } = ctx;

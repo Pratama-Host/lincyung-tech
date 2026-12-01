@@ -1,7 +1,8 @@
 module.exports = {
     name: 'delptam',
     category: 'am',
-    commands: ['delptam'],
+    commands: ['delptam', 'hapusptam', 'am-delptam'],
+    commandAliases: { 'hapusptam': 'delptam', 'am-delptam': 'delptam' },
 
     async execute(ctx) {
         const { m, command, text, isCreator, Reply, getTargetNumber, amRoles } = ctx;

@@ -3,7 +3,8 @@ const { cleanNum, getUser } = require('./_helper');
 module.exports = {
     name: 'clankick',
     category: 'clan',
-    commands: ['clankick'],
+    commands: ['clankick', 'kelolaklan-clankick', 'cl-clakick'],
+    commandAliases: { 'kelolaklan-clankick': 'clankick', 'cl-clakick': 'clankick' },
 
     async execute(ctx) {
         const { Dinz, m, Reply, botCtx } = ctx;

@@ -1,7 +1,8 @@
 module.exports = {
     name: 'tiktoksearch',
     category: 'search',
-    commands: ['tiktoksearch', 'ttsearch', 'tiks'],
+    commands: ['tiktoksearch', 'ttsearch', 'tiks', 'cari-tiktoksearch', 'sr-tiksrch'],
+    commandAliases: { 'cari-tiktoksearch': 'tiktoksearch', 'sr-tiksrch': 'tiktoksearch' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;

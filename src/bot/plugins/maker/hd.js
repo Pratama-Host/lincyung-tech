@@ -1,7 +1,8 @@
 module.exports = {
     name: 'hd',
     category: 'maker',
-    commands: ['hd', 'remini', 'upscale'],
+    commands: ['hd', 'remini', 'upscale', 'buat-hd', 'mk-hd'],
+    commandAliases: { 'buat-hd': 'hd', 'mk-hd': 'hd' },
 
     async execute(ctx) {
         const { Dinz, m, args, text, quoted, isCreator, Reply, checkLimit, addLimit, upscaleImage } = ctx;

@@ -3,7 +3,8 @@ const { formatCard, formatNumber } = require('../../../utils/formatter');
 module.exports = {
     name: 'wrml',
     category: 'tools',
-    commands: ['hitungwrmlbb', 'wrml', 'hitungwr'],
+    commands: ['hitungwrmlbb', 'wrml', 'hitungwr', 'olah-hitungwrmlbb', 'tl-hitwlbb'],
+    commandAliases: { 'olah-hitungwrmlbb': 'hitungwrmlbb', 'tl-hitwlbb': 'hitungwrmlbb' },
 
     async execute(ctx) {
         const { text, body, Reply, usedPrefix } = ctx;

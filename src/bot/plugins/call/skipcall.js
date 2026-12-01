@@ -3,7 +3,8 @@ const { callEngine, toMono } = require('./_helper');
 module.exports = {
     name: 'skipcall',
     category: 'call',
-    commands: ['skipcall', 'nextcall', 'callskip', 'callnext'],
+    commands: ['skipcall', 'nextcall', 'callskip', 'callnext', 'panggil-skipcall', 'ca-skicall'],
+    commandAliases: { 'panggil-skipcall': 'skipcall', 'ca-skicall': 'skipcall' },
 
     async execute(ctx) {
         const { Dinz, m, text, Reply } = ctx;

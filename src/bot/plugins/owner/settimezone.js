@@ -1,7 +1,8 @@
 module.exports = {
     name: 'settimezone',
     category: 'owner',
-    commands: ['settimezone', 'timezone'],
+    commands: ['settimezone', 'timezone', 'ow-setmone'],
+    commandAliases: { 'ow-setmone': 'settimezone' },
 
     async execute(ctx) {
         const { text, isCreator, Reply } = ctx;

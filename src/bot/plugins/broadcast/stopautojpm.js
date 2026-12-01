@@ -1,7 +1,8 @@
 module.exports = {
     name: 'stopautojpm',
     category: 'broadcast',
-    commands: ['stopautojpm'],
+    commands: ['stopautojpm', 'siarkan-stopautojpm', 'bc-stoujpm'],
+    commandAliases: { 'siarkan-stopautojpm': 'stopautojpm', 'bc-stoujpm': 'stopautojpm' },
 
     async execute(ctx) {
         const { isCreator, Reply } = ctx;

@@ -39,7 +39,8 @@ async function probeMongo() {
 module.exports = {
     name: 'cekapi',
     category: 'owner',
-    commands: ['cekapi', 'healthcheck', 'testapi'],
+    commands: ['cekapi', 'healthcheck', 'testapi', 'ow-cekapi'],
+    commandAliases: { 'ow-cekapi': 'cekapi' },
 
     async execute(ctx) {
         const { Dinz, m, isCreator, isMainOwner, Reply, axios, pluginLoader, botCtx, jadibotMgr } = ctx;

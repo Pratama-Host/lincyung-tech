@@ -1,7 +1,8 @@
 module.exports = {
     name: 'sticker',
     category: 'sticker',
-    commands: ['s', 'stiker', 'sticker', 'sgif'],
+    commands: ['s', 'stiker', 'sticker', 'sgif', 'buatstiker-s', 'sk-s'],
+    commandAliases: { 'buatstiker-s': 's', 'sk-s': 's' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, mime, qmsg, isCreator, Reply, checkLimit, addLimit } = ctx;

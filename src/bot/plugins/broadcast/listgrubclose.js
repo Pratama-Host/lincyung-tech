@@ -1,7 +1,8 @@
 module.exports = {
     name: 'listgrubclose',
     category: 'broadcast',
-    commands: ['listgrubclose', 'listgrupclose', 'listgcclose'],
+    commands: ['listgrubclose', 'listgrupclose', 'listgcclose', 'siarkan-listgrubclose', 'bc-lisuose'],
+    commandAliases: { 'siarkan-listgrubclose': 'listgrubclose', 'bc-lisuose': 'listgrubclose' },
 
     async execute(ctx) {
         const { Dinz, isCreator, Reply } = ctx;

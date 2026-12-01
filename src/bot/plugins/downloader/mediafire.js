@@ -1,7 +1,8 @@
 module.exports = {
     name: 'mediafire',
     category: 'downloader',
-    commands: ['mediafire', 'mf'],
+    commands: ['mediafire', 'mf', 'unduh-mediafire', 'dl-medaire'],
+    commandAliases: { 'unduh-mediafire': 'mediafire', 'dl-medaire': 'mediafire' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

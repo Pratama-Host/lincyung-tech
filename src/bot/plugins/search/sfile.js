@@ -1,7 +1,8 @@
 module.exports = {
     name: 'sfile',
     category: 'search',
-    commands: ['sfile', 'sfilesearch'],
+    commands: ['sfile', 'sfilesearch', 'cari-sfile', 'sr-sfile'],
+    commandAliases: { 'cari-sfile': 'sfile', 'sr-sfile': 'sfile' },
 
     async execute(ctx) {
         const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;

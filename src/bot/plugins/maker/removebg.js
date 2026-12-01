@@ -1,7 +1,8 @@
 module.exports = {
     name: 'removebg',
     category: 'maker',
-    commands: ['removebg', 'nobg', 'hapusbg', 'rbg'],
+    commands: ['removebg', 'nobg', 'hapusbg', 'rbg', 'buat-removebg', 'mk-remvebg'],
+    commandAliases: { 'buat-removebg': 'removebg', 'mk-remvebg': 'removebg' },
 
     async execute(ctx) {
         const { Dinz, m, text, quoted, isCreator, Reply, checkLimit, addLimit, removeBackground } = ctx;

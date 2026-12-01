@@ -13,7 +13,7 @@ for(const file of walk(PLUGINS)){
  if(!declaration){if(/\bcommands\s*:/.test(source))computed.push(path.relative(ROOT,file));continue;}
  const commands=[...declaration[1].matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1]);
  const rel=path.relative(ROOT,file).split(path.sep).join('/');
- const category=rel.split('/')[2]||'';
+ const category=rel.split('/')[3]||'';
  for(const action of buildPluginAliasActions(rel,category,source,commands))for(const alias of action.aliases){
   if(!owners.has(alias))owners.set(alias,new Set());
   owners.get(alias).add(`${rel}#${action.canonical}`);

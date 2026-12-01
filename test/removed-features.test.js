@@ -16,11 +16,14 @@ test('Cloner/Jadibot facade is inert and never starts clone sockets', async () =
     assert.equal(manager.autoConfigureClone().ok, false);
 });
 
-test('Cloner command plugins and level-up notification plugin are absent', () => {
+test('Cloner, roleplay, sound and level-up notification plugins are absent', () => {
     for (const relative of [
         'src/bot/plugins/cloner',
         'src/bot/plugins/menu/menu-cloner.js',
-        'src/bot/plugins/group/levelupnotif.js'
+        'src/bot/plugins/group/levelupnotif.js',
+        'src/bot/plugins/roleplay/roleplay.js',
+        'src/bot/plugins/fun/sound.js',
+        'src/bot/plugins/menu/menu-roleplay.js'
     ]) assert.equal(exists(relative), false, relative);
 });
 

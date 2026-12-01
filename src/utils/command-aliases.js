@@ -56,7 +56,43 @@ function blockAfter(source,index) {
   }
   return source.slice(open+1);
 }
+function extractCommandList(source) {
+  const code=String(source||'');
+  const literal=code.match(/\bcommands\s*:\s*\[([\s\S]*?)\]/);
+  if(literal)return {kind:'literal',commands:[...literal[1].matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1])};
+  const objectKeys=code.match(/\bcommands\s*:\s*Object\.keys\(\s*([A-Za-z_$][\w$]*)\s*\)/);
+  if(objectKeys){
+    const name=objectKeys[1];
+    const declaration=code.match(new RegExp('const\\s+'+name+'\\s*=\\s*\\{([\\s\\S]*?)\\n\\};'));
+    if(declaration){
+      const keys=[...declaration[1].matchAll(/^ {4}([a-z0-9_-]+)\s*:/gm)].map(m=>m[1]);
+      return {kind:'object-keys',objectName:name,objectSource:declaration[1],commands:keys};
+    }
+  }
+  const variable=code.match(/\bcommands\s*:\s*([A-Za-z_$][\w$]*)\s*,/);
+  if(variable){
+    const name=variable[1];
+    const declaration=code.match(new RegExp('const\\s+'+name+'\\s*=\\s*\\[([\\s\\S]*?)\\]'));
+    if(declaration)return {kind:'computed-list',commands:[...declaration[1].matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1])};
+  }
+  return {kind:'none',commands:[]};
+}
 function commandGroups(source,commands) {
+  const extracted=extractCommandList(source);
+  const dynamicObject=String(source||'').match(/\bcommands\s*:\s*Object\.keys\(\s*([A-Za-z_$][\w$]*)\s*\)/);
+  if(dynamicObject){
+    const declaration=String(source||'').match(new RegExp('const\\s+'+dynamicObject[1]+'\\s*=\\s*\\{([\\s\\S]*?)\\n\\};'));
+    const pairs=declaration?[...declaration[1].matchAll(/^ {4}([a-z0-9_-]+)\s*:\s*['"]([a-z0-9_-]+)['"]\s*,?/gm)]:[];
+    if(pairs.length){
+      const byTarget=new Map();
+      for(const pair of pairs){if(!byTarget.has(pair[2]))byTarget.set(pair[2],[]);byTarget.get(pair[2]).push(pair[1]);}
+      const groups=[...byTarget.values()].map(g=>g.filter(v=>commands.includes(v))).filter(g=>g.length);
+      const covered=new Set(groups.flat());
+      for(const value of commands)if(!covered.has(value))groups.push([value]);
+      return groups;
+    }
+    return commands.map(value=>[value]);
+  }
   const values=[...new Set(commands.map(normalize).filter(Boolean))],declared=new Set(values),uf=unionFind(values);
   const code=String(source||''),handled=new Set();
   const orPattern=/(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\1(?:\s*\|\|\s*(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\3)+/g;
@@ -153,4 +189,4 @@ function buildPluginAliasActions(fileName,category,source,commands) {
 function expandCommands(actions) {
   return [...new Set((Array.isArray(actions)?actions:[]).flatMap(action=>action.aliases||[]))];
 }
-module.exports={normalize,commandGroups,buildPluginAliasActions,expandCommands};
+module.exports={normalize,extractCommandList,commandGroups,buildPluginAliasActions,expandCommands};

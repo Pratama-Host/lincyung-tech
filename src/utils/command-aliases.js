@@ -71,9 +71,9 @@ function translatedPrimary(command,category) {
   return `${CATEGORY_VERB[category]||'gunakan'}${command}`.replace(/[^a-z0-9_-]/g,'').slice(0,64);
 }
 function synonymFor(command,primary,category,originals) {
+  if(primary!==command)return command;
   const existing=originals.find(v=>v!==primary&&v!==command);
   if(existing)return existing;
-  if(primary!==command)return command;
   if(command.startsWith('cek')&&command.length>3)return `${command.slice(3)}cek`;
   if(command.startsWith('set')&&command.length>3)return `atur${command.slice(3)}`;
   if(command.startsWith('add')&&command.length>3)return `tambah${command.slice(3)}`;

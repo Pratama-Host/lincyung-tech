@@ -94,29 +94,27 @@ function commandGroups(source,commands) {
   return result.sort((a,b)=>order.get(a[0])-order.get(b[0]));
 }
 function translatedPrimary(command,category) {
-  if(EXACT_ID[command])return EXACT_ID[command];
-  let rest=command,result='';
-  const prefixes=Object.keys(EXACT_ID).filter(k=>k.length>=3).sort((a,b)=>b.length-a.length);
-  while(rest){const key=prefixes.find(k=>rest.startsWith(k));if(!key)break;result+=EXACT_ID[key];rest=rest.slice(key.length);}
-  if(rest&&result)return `${result}${rest}`;
-  if(result)return result;
-  if(/^(cek|set|add|del|hapus|tambah|atur|buat|cari|daftar|menu|unduh|lacak|baca)/.test(command))return command;
-  return `${CATEGORY_VERB[category]||'gunakan'}${command}`.replace(/[^a-z0-9_-]/g,'').slice(0,64);
+  const cat=String(category||'').toLowerCase();
+  const direct=EXACT_ID[command];
+  if(direct===command)return command;
+  if(direct)return (CATEGORY_VERB[cat]||'info')+'-'+direct;
+  if(/^(cek|set|add|del|hapus|tambah|atur|buat|cari|daftar|menu|unduh|lacak|baca|ringkas|ingatkan|cuaca|berita|lirik|weton|jodoh|buka|tutup|grup|surat|surah|doa|zodiak)/.test(command))return command;
+  const verb=CATEGORY_VERB[cat]||'info';
+  return (verb+'-'+command).replace(/[^a-z0-9_-]/g,'').slice(0,64);
 }
 function synonymFor(command,primary,category,originals) {
   if(primary!==command)return command;
-  const existing=originals.find(v=>v!==primary&&v!==command);
+  const existing=originals.find(v=>v!==command);
   if(existing)return existing;
-  if(command.startsWith('cek')&&command.length>3)return `${command.slice(3)}cek`;
-  if(command.startsWith('set')&&command.length>3)return `atur${command.slice(3)}`;
-  if(command.startsWith('add')&&command.length>3)return `tambah${command.slice(3)}`;
-  if(command.startsWith('del')&&command.length>3)return `hapus${command.slice(3)}`;
-  if(command.startsWith('list')&&command.length>4)return `daftar${command.slice(4)}`;
-  if(command.startsWith('menu')&&command.length>4)return `${command.slice(4)}menu`;
+  if(command.startsWith('cek')&&command.length>3)return command.slice(3)+'cek';
+  if(command.startsWith('set')&&command.length>3)return 'atur'+command.slice(3);
+  if(command.startsWith('add')&&command.length>3)return 'tambah'+command.slice(3);
+  if(command.startsWith('del')&&command.length>3)return 'hapus'+command.slice(3);
+  if(command.startsWith('list')&&command.length>4)return 'daftar'+command.slice(4);
+  if(command.startsWith('menu')&&command.length>4)return command.slice(4)+'menu';
   const alternatives={cuaca:'weather',berita:'news',lirik:'lyrics',ringkas:'summary',unduh:'download',cari:'search',putar:'play',stiker:'sticker',grup:'group',saluran:'channel',bantuan:'help',hitung:'calc',daftar:'list',tambah:'add',hapus:'delete',atur:'configure',ambil:'get',buka:'open',tutup:'close',mulai:'start',pengingat:'reminder',ingatkan:'remind',lacak:'stalk',periksa:'inspect',kelola:'manage',buat:'create',unggah:'upload'};
-  if(alternatives[primary])return alternatives[primary];
-  const candidate=`${CATEGORY_VERB[category]||'info'}${command}`;
-  return candidate===primary?`info${command}`:candidate;
+  if(alternatives[command])return alternatives[command];
+  return (CATEGORY_VERB[category]||'info')+'-'+command;
 }
 function abbreviationFor(primary,command,category,originals) {
   const existing=originals.find(v=>v!==primary&&v!==command&&v.length<=5);

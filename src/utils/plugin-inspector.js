@@ -263,7 +263,7 @@ function inspectPluginDefinition(plugin, options = {}) {
 
     const id = String(manifestId || `${folder || 'uncategorized'}/${path.basename(fileName, '.js') || 'unknown'}`)
         .trim().toLowerCase();
-    const registered = registeredCommands.length > 0;
+    const registered = normalizedCommands.length > 0;
     return {
         ok: errors.length === 0,
         errors,
@@ -271,7 +271,7 @@ function inspectPluginDefinition(plugin, options = {}) {
         id,
         name: typeof rawName === 'string' && rawName.trim() ? rawName.trim() : path.basename(fileName, '.js'),
         category: typeof rawCategory === 'string' && rawCategory.trim() ? rawCategory.trim().toLowerCase() : (folder || 'uncategorized'),
-        commands: registeredCommands,
+        commands: normalizedCommands,
         aliasActions,
         commandSource,
         registered,

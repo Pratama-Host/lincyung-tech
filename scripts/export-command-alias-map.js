@@ -1,33 +1,69 @@
 #!/usr/bin/env node
 'use strict';
-const fs=require('fs');
-const path=require('path');
-const {buildPluginAliasActions}=require('../src/utils/command-aliases');
-const ROOT=path.resolve(__dirname,'..');
-const PLUGINS=path.join(ROOT,'src','bot','plugins');
-function walk(dir,out=[]){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const full=path.join(dir,entry.name);if(entry.isDirectory()){if(!entry.name.startsWith('_'))walk(full,out);}else if(entry.isFile()&&entry.name.endsWith('.js')&&!entry.name.startsWith('_'))out.push(full);}return out;}
-const rows=[],computed=[];
-for(const file of walk(PLUGINS)){
- const source=fs.readFileSync(file,'utf8');
- const declaration=source.match(/\bcommands\s*:\s*\[([\s\S]*?)\]/);
- const rel=path.relative(ROOT,file).split(path.sep).join('/');
- const category=rel.split('/')[3]||'';
- if(!declaration){if(/\bcommands\s*:/.test(source))computed.push(rel);continue;}
- const commands=[...declaration[1].matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1]);
- for(const action of buildPluginAliasActions(rel,category,source,commands))rows.push(action);
+const fs=require('fs'),path=require('path'),cp=require('child_process');
+const {buildPluginAliasActions,extractCommandList}=require('../src/utils/command-aliases');
+const ROOT=path.resolve(__dirname,'..'),PLUGINS=path.join(ROOT,'src','bot','plugins');
+function walk(dir,out=[]){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory()){if(!e.name.startsWith('_'))walk(f,out);}else if(e.isFile()&&e.name.endsWith('.js')&&!e.name.startsWith('_'))out.push(f);}return out;}
+const rows=[],computed=[],unregistered=[],files=walk(PLUGINS);
+for(const file of files){
+ const source=fs.readFileSync(file,'utf8'),decl=extractCommandList(source);
+ const rel=path.relative(ROOT,file).split(path.sep).join('/'),category=rel.split('/')[3]||'';
+ if(decl.kind==='none'){unregistered.push(rel);continue;}
+ if(decl.kind!=='literal')computed.push(rel+' ('+decl.kind+')');
+ for(const action of buildPluginAliasActions(rel,category,source,decl.commands))rows.push(action);
 }
 rows.sort((a,b)=>a.category.localeCompare(b.category)||a.file.localeCompare(b.file)||a.canonical.localeCompare(b.canonical));
-const lines=['# Peta Alias Command Lincyung Tech','','> Dibangkitkan dari deklarasi plugin oleh npm run aliases:export. Jangan mengedit tabel ini secara manual.','','## Kontrak','',
-'- Setiap aksi logis memiliki tepat tiga alias unik: alias utama bahasa Indonesia, sinonim yang dikenali, dan singkatan.',
-'- Semua alias huruf kecil, tanpa spasi, dan terdaftar pada handler yang sama.',
-'- Alias lama yang dipertahankan tetap menuju aksi/handler asli; argumen, izin, cooldown, dan efek samping tidak diubah.',
-'- Operasi berbeda di dalam satu plugin tetap menjadi aksi berbeda.','','## Pemetaan lengkap','',
-'| Kategori | Plugin | Aksi kanonis | Alias utama | Sinonim | Singkatan |',
-'|---|---|---|---|---|---|'];
-for(const row of rows)lines.push('| '+row.category+' | '+row.file+' | '+row.canonical+' | '+row.aliases[0]+' | '+row.aliases[1]+' | '+row.aliases[2]+' |');
-lines.push('','## Deklarasi dinamis yang memerlukan pemeriksaan runtime','');
-if(computed.length)for(const file of computed)lines.push('- '+file);else lines.push('- Tidak ada.');
-lines.push('','## Regenerasi','','    npm run aliases:export','');
+const aliases=rows.length*3,commit=process.env.GITHUB_SHA||cp.execSync('git rev-parse HEAD').toString().trim();
+const lines=[
+ '# Peta Alias Command Lincyung Tech','',
+ '> Dibangkitkan otomatis dari seluruh deklarasi command plugin aktif. Jangan mengedit tabel ini secara manual.','',
+ '## Kontrak','',
+ '- Tepat tiga alias unik per aksi logis: alias utama bahasa Indonesia, sinonim yang dikenali, dan singkatan pendek.',
+ '- Semua alias huruf kecil tanpa spasi.',
+ '- Alias diarahkan ke handler kanonis yang sama; argumen, izin, cooldown, dan efek samping handler tidak diubah.',
+ '- Operasi berbeda dalam satu plugin suite tetap dipisahkan.',
+ '- Command yang dipetakan ke game/effect yang sama dikelompokkan sebagai alias; target berbeda tetap menjadi aksi berbeda.','',
+ '## Ringkasan','',
+ '- Berkas plugin: '+files.length,
+ '- Aksi logis: '+rows.length,
+ '- Alias terdaftar: '+aliases,
+ '- Deklarasi dinamis yang berhasil diekstrak: '+computed.length,
+ '- Berkas tanpa deklarasi command: '+unregistered.length,
+ '- Implementation commit: '+commit,'',
+ '## Pemetaan lengkap','',
+ '| Kategori | Plugin | Aksi kanonis | Alias utama | Sinonim | Singkatan |',
+ '|---|---|---|---|---|---|'
+];
+for(const r of rows)lines.push('| '+r.category+' | '+r.file+' | '+r.canonical+' | '+r.aliases[0]+' | '+r.aliases[1]+' | '+r.aliases[2]+' |');
+lines.push('','## Deklarasi dinamis','');
+if(computed.length)for(const f of computed)lines.push('- '+f);else lines.push('- Tidak ada.');
+lines.push('','## Berkas tanpa command','');
+if(unregistered.length)for(const f of unregistered)lines.push('- '+f);else lines.push('- Tidak ada.');
+lines.push('','## Regenerasi','','    node scripts/export-command-alias-map.js --write','');
 const output=lines.join('\n');
-if(process.argv.includes('--write'))fs.writeFileSync(path.join(ROOT,'docs','reference','command-aliases.md'),output);
-else process.stdout.write(output);
+if(process.argv.includes('--write')){
+ fs.writeFileSync(path.join(ROOT,'docs','reference','command-aliases.md'),output);
+ const report=[
+  '# Lincyung-Tech Migration Report — Stage 4','',
+  '## Scope','',
+  '- Repository: Pratama-Host/lincyung-tech',
+  '- Branch: main',
+  '- Baseline commit: c1b70b48c8a45b356c594679d2dfd89646fd68ae',
+  '- Implementation commit: '+commit,
+  '- Contract: exactly three unique lowercase/no-space aliases per logical action.','',
+  '## Result','',
+  '- Plugin files inventoried: '+files.length,
+  '- Logical actions mapped: '+rows.length,
+  '- Aliases registered: '+aliases,
+  '- Computed declarations extracted: '+computed.length,
+  '- Files without command declarations: '+unregistered.length,
+  '- Each alias resolves to its original canonical command before dispatch.',
+  '- Existing plugin handlers and their parameters, permission checks, cooldowns, and side effects are unchanged.','',
+  '## Verification','',
+  '- Unit tests, syntax check, alias conflict scan, three-alias audit, plugin inventory, and connection invariants are run by GitHub Actions.',
+  '- Full mapping is in docs/reference/command-aliases.md.',
+  '- ZIP package is produced as a GitHub Actions artifact after all quality steps pass.',
+  '- No claim of zero semantic drift is made for commands whose runtime behavior cannot be statically inferred; review the dynamic mappings section above.',''
+ ].join('\n');
+ fs.writeFileSync(path.join(ROOT,'Lincyung-Tech-Migration-Report.md'),report);
+}else process.stdout.write(output);

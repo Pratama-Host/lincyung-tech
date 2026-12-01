@@ -77,8 +77,26 @@ function extractCommandList(source) {
   }
   return {kind:'none',commands:[]};
 }
+const IDENT='[A-Za-z_$][\\w$]*';
+// Remove comments and string/template literals so that occurrences of the word `command` inside
+// user-facing message strings cannot be mistaken for real dispatch on the invoked command name.
+function stripLiterals(code) {
+  let out='',i=0;
+  const text=String(code||'');
+  while(i<text.length){
+    const ch=text[i];
+    if(ch==='/'&&text[i+1]==='/'){while(i<text.length&&text[i]!=='\n')i++;continue;}
+    if(ch==='/'&&text[i+1]==='*'){i+=2;while(i<text.length&&!(text[i]==='*'&&text[i+1]==='/'))i++;i+=2;continue;}
+    if(ch==="'"||ch==='"'||ch==='`'){
+      const quote=ch;i++;
+      while(i<text.length&&text[i]!==quote){if(text[i]==='\\')i+=2;else i++;}
+      i++;out+='""';continue;
+    }
+    out+=ch;i++;
+  }
+  return out;
+}
 function commandGroups(source,commands) {
-  const extracted=extractCommandList(source);
   const dynamicObject=String(source||'').match(/\bcommands\s*:\s*Object\.keys\(\s*([A-Za-z_$][\w$]*)\s*\)/);
   if(dynamicObject){
     const declaration=String(source||'').match(new RegExp('const\\s+'+dynamicObject[1]+'\\s*=\\s*\\{([\\s\\S]*?)\\n\\};'));
@@ -93,17 +111,22 @@ function commandGroups(source,commands) {
     }
     return commands.map(value=>[value]);
   }
-  const values=[...new Set(commands.map(normalize).filter(Boolean))],declared=new Set(values),uf=unionFind(values);
+  const values=[...new Set(commands.map(normalize).filter(Boolean))];
+  if(values.length<2)return values.length?[[values[0]]]:[];
+  const declared=new Set(values),uf=unionFind(values);
   const code=String(source||''),handled=new Set();
-  const orPattern=/(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\1(?:\s*\|\|\s*(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\3)+/g;
+  // The left-hand variable is intentionally loose (any identifier): `cmd`, `command`, `cmdLower`,
+  // `commandName`, ... all compare against the invoked command. Command names are filtered against
+  // the plugin's own declared commands, so unrelated comparisons cannot leak in.
+  const orPattern=new RegExp('('+IDENT+')\\s*={2,3}\\s*([\'"])([a-z0-9_-]+)\\2(?:\\s*\\|\\|\\s*'+IDENT+'\\s*={2,3}\\s*([\'"])([a-z0-9_-]+)\\4)+','g');
   for(const match of code.matchAll(orPattern)){
     const tokens=[...match[0].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
     for(const token of tokens)handled.add(token);
     const body=blockAfter(code,match.index+match[0].length);
-    const branchSpecific=tokens.some(token=>body.includes("cmd === '"+token+"'")||body.includes('cmd === "'+token+'"')||body.includes("command === '"+token+"'")||body.includes('command === "'+token+'"'));
+    const branchSpecific=tokens.some(token=>new RegExp('[=!]==?\\s*[\'"]'+token+'[\'"]').test(body));
     if(tokens.length>1&&!branchSpecific)for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
   }
-  const singlePattern=/(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\1/g;
+  const singlePattern=new RegExp(IDENT+'\\s*={2,3}\\s*([\'"])([a-z0-9_-]+)\\1','g');
   for(const match of code.matchAll(singlePattern))if(declared.has(match[2]))handled.add(match[2]);
   const casePattern=/(?:case\s+(['"])([a-z0-9_-]+)\1\s*:\s*){2,}/g;
   const singleCasePattern=/case\s+(['"])([a-z0-9_-]+)\1\s*:/g;
@@ -113,13 +136,34 @@ function commandGroups(source,commands) {
     for(const token of tokens)handled.add(token);
     if(tokens.length>1)for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
   }
-  const includesPattern=/\[((?:\s*['"][a-z0-9_-]+['"]\s*,?)+)\]\s*\.includes\s*\(\s*(?:cmd|command)\s*\)/g;
+  const includesPattern=/\[((?:\s*['"][a-z0-9_-]+['"]\s*,?)+)\]\s*\.includes\s*\(\s*[A-Za-z_$][\w$]*\s*\)/g;
   for(const match of code.matchAll(includesPattern)){
     const tokens=[...match[1].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
     for(const token of tokens)handled.add(token);
     if(tokens.length>1)for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
   }
-  const byRoot=new Map(),order=new Map(values.map((v,i)=>[v,i]));
+  // Beyond literal comparisons, a plugin dispatches per command when the invoked command value is
+  //   1. forwarded as an argument to another handler: `handleX(Dinz, m, command, ...)`
+  //   2. normalised then used as an object/array key: `const k = String(command).toLowerCase(); MAP[k]`
+  //   3. transformed inline: `command.toLowerCase()`, `command.slice(...)`, ...
+  // In each case every declared name is an independent dispatch target even without a `===`.
+  const bare=stripLiterals(code);
+  let forwarded=false;
+  for(const match of bare.matchAll(/[A-Za-z_$][\w$]*\(([^(){}\[\]]*)\)/g)){
+    if(/(^|[\s,(])command(\s*[,)\]])/.test(match[1])&&!/command\s*(\|\||\?|\+|:)/.test(match[1])){forwarded=true;break;}
+  }
+  const derivedIdents=[...bare.matchAll(/(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*[^;\n]*\bcommand\b/g)].map(m=>m[1]);
+  const derivedLookup=derivedIdents.some(ident=>new RegExp('\\[\\s*'+ident.replace(/[$]/g,'\\$')+'\\s*\\]').test(bare));
+  const derivedInline=/\bcommand\s*\.\s*(toLowerCase|toUpperCase|trim|slice|split|replace|match|startsWith|endsWith|charAt)\b/.test(bare);
+  const separate=forwarded||derivedLookup||derivedInline;
+  const hasDispatch=handled.size>0||separate;
+  const order=new Map(values.map((v,i)=>[v,i]));
+  if(!hasDispatch){
+    // The plugin never differentiates between its declared names (the command value only reaches
+    // user-facing strings or cosmetic helpers), so they are true synonyms of one logical action.
+    return [values];
+  }
+  const byRoot=new Map();
   for(const value of values)if(handled.has(value)){
     const root=uf.find(value);
     if(!byRoot.has(root))byRoot.set(root,[]);
@@ -127,8 +171,12 @@ function commandGroups(source,commands) {
   }
   const result=[...byRoot.values()].map(g=>g.sort((a,b)=>order.get(a)-order.get(b)));
   const unhandled=values.filter(v=>!handled.has(v));
-  if(unhandled.length)result.push(unhandled);
-  if(!result.length&&values.length)result.push(values);
+  if(unhandled.length){
+    // Names with no literal comparison either share one fall-through default handler (aliases) or
+    // are routed through a command-keyed dispatcher (separate operations).
+    if(separate)for(const value of unhandled)result.push([value]);
+    else result.push(unhandled);
+  }
   return result.sort((a,b)=>order.get(a[0])-order.get(b[0]));
 }
 function translatedPrimary(command,category) {
@@ -166,31 +214,65 @@ function abbreviationFor(primary,command,category,originals,fileName) {
   let short=stem.length<=6?stem:stem.slice(0,3)+middle+stem.slice(-3);
   return (codes[category]||String(category||'cm').slice(0,2))+'-'+short;
 }
-function uniqueTriple(primary,synonym,abbreviation,command,category,fileName) {
+function aliasRejected(value,result,options,ownOriginals) {
+  if(!value)return true;
+  if(result.includes(value))return true;
+  if(options&&options.taken&&options.taken.has(value))return true;
+  // A generated alias must never be equal to another logical action's original command name,
+  // otherwise dispatching that real command would be hijacked by the standardized layer.
+  if(options&&options.reserved&&options.reserved.has(value)&&!(ownOriginals&&ownOriginals.has(value)))return true;
+  return false;
+}
+function uniqueTriple(primary,synonym,abbreviation,command,category,fileName,options) {
+  const ownOriginals=options&&options.ownOriginals;
   const values=[primary,synonym,abbreviation].map(normalize),result=[];
+  const rejected=value=>aliasRejected(value,result,options,ownOriginals);
   for(let i=0;i<3;i++){
     let value=values[i];
-    if(!value||result.includes(value)){
+    if(rejected(value)){
       const suffix=shortHash(String(fileName||'')+'#'+command+'#'+i);
-      value=(i===1?'info-':'cmd-')+command.slice(0,42)+'-'+suffix;
-      value=normalize(value);
+      value=normalize((i===1?'info-':'cmd-')+String(command||'cmd').slice(0,42)+'-'+suffix);
     }
-    let n=2,base=value;
-    while(!value||result.includes(value))value=normalize(base.slice(0,58)+n++);
+    let n=2,base=value||('cmd-'+String(command||'cmd'));
+    while(rejected(value))value=normalize(String(base).slice(0,58)+n++);
     result.push(value);
   }
   return result;
 }
-function buildPluginAliasActions(fileName,category,source,commands) {
+function buildPluginAliasActions(fileName,category,source,commands,options) {
+  // Aliases handed out for earlier actions (in this file and, when a global plan supplies one, in
+  // previously processed files) must be visible to later actions or two logical actions could be
+  // assigned the same short alias. Seed a local set from the shared one and write back as we go.
+  const sharedTaken=options&&options.taken instanceof Set?options.taken:null;
+  const taken=new Set(sharedTaken||[]);
   return commandGroups(source,commands).map(originals=>{
     const canonical=originals[0],cat=String(category||'').toLowerCase();
     const primary=translatedPrimary(canonical,cat);
     const synonym=synonymFor(canonical,primary,cat,originals);
     const abbreviation=abbreviationFor(primary,canonical,cat,originals,fileName);
-    return {file:String(fileName||''),category:cat,canonical,originals,aliases:uniqueTriple(primary,synonym,abbreviation,canonical,cat,fileName)};
+    const actionOptions={...(options||{}),taken,ownOriginals:new Set(originals)};
+    const aliases=uniqueTriple(primary,synonym,abbreviation,canonical,cat,fileName,actionOptions);
+    for(const alias of aliases){taken.add(alias);if(sharedTaken)sharedTaken.add(alias);}
+    return {file:String(fileName||''),category:cat,canonical,originals,aliases};
   });
+}
+// Global planner: knowledge of every original command name is required to guarantee that a
+// generated alias never shadows a real command and never collides with another action's alias.
+function buildAliasPlan(entries) {
+  const list=Array.isArray(entries)?entries:[];
+  const reserved=new Set();
+  for(const entry of list)for(const command of (entry&&entry.commands)||[]){const n=normalize(command);if(n)reserved.add(n);}
+  const taken=new Set();
+  const plan=new Map();
+  const ordered=[...list].sort((a,b)=>String(a.fileName).localeCompare(String(b.fileName)));
+  for(const entry of ordered){
+    const actions=buildPluginAliasActions(entry.fileName,entry.category,entry.source,entry.commands,{reserved,taken});
+    for(const action of actions)for(const alias of action.aliases)taken.add(alias);
+    plan.set(entry.fileName,actions);
+  }
+  return plan;
 }
 function expandCommands(actions) {
   return [...new Set((Array.isArray(actions)?actions:[]).flatMap(action=>action.aliases||[]))];
 }
-module.exports={normalize,extractCommandList,commandGroups,buildPluginAliasActions,expandCommands};
+module.exports={normalize,extractCommandList,commandGroups,buildPluginAliasActions,buildAliasPlan,expandCommands};

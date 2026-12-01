@@ -4,7 +4,7 @@ const vm = require('vm');
 const Module = require('module');
 const chalk = require('chalk');
 const { buildPluginRegistry } = require('../utils/plugin-registry');
-const { expandCommands } = require('../utils/command-aliases');
+const { expandCommands, buildAliasPlan } = require('../utils/command-aliases');
 const { inspectPluginDefinition, validatePluginSet, shouldCommitPluginSnapshot } = require('../utils/plugin-inspector');
 
 const PLUGINS_DIR = path.join(__dirname, '..', 'bot', 'plugins');
@@ -142,6 +142,7 @@ function loadAllPlugins(silent = false) {
 
     const files = getPluginFiles();
     const nextPlugins = [];
+    const plannerInputs = [];
     const nextMap = new Map();
     const nextAliasMap = new Map();
     const nextResolveMap = new Map();
@@ -179,8 +180,8 @@ function loadAllPlugins(silent = false) {
                 folder: folderCat,
                 fileName: relName,
                 filePath,
-                commands: expandCommands(analysis.aliasActions || []),
-                aliasActions: analysis.aliasActions || [],
+                commands: [],
+                aliasActions: [],
                 legacyCommands: analysis.commands || [],
                 commandSource: analysis.commandSource,
                 registrationStatus: analysis.registrationStatus,
@@ -191,23 +192,13 @@ function loadAllPlugins(silent = false) {
                 execute: plugin.execute
             };
 
+            // The standardized aliases are derived later from one global plan (see below) so a
+            // generated alias can never collide with another action's alias nor shadow any plugin's
+            // original command name. Here we only collect the per-file inputs and keep the original
+            // command names as compatibility dispatch names (zero semantic drift).
+            plannerInputs.push({ fileName: relName, category: folderCat, source, commands: analysis.commands });
             nextPlugins.push(entry);
-            for (const action of entry.aliasActions) {
-                for (const alias of action.aliases) {
-                    nextAliasMap.set(`${relName}:${alias}`, action.canonical);
-                    nextResolveMap.set(alias, action.canonical);
-                    // Register the standardized alias as a dispatchable command that resolves
-                    // to the action's canonical (original) command. Aliases are globally unique
-                    // (verified by scripts/check-command-conflicts.js), so this cannot shadow
-                    // another plugin.
-                    nextCmdSet.add(alias);
-                    if (!nextMap.has(alias)) nextMap.set(alias, []);
-                    nextMap.get(alias).push(entry);
-                }
-            }
             categorySet.add(folderCat);
-            // Retain the plugin's original command names as compatibility names so existing
-            // invocations keep dispatching to the exact same handler (zero semantic drift).
             for (const command of analysis.commands) {
                 nextCmdSet.add(command);
                 if (!nextMap.has(command)) nextMap.set(command, []);
@@ -216,6 +207,27 @@ function loadAllPlugins(silent = false) {
             for (const warning of analysis.warnings) warnings.push({ file: relName, warning });
         } catch (error) {
             loadErrors.push({ file: relName, error: error?.message || String(error) });
+        }
+    }
+
+    // Derive every standardized alias from a single global plan. Because the plan knows all original
+    // command names and every alias already handed out, each generated alias is guaranteed unique and
+    // can never shadow a real command of another action.
+    const aliasPlan = buildAliasPlan(plannerInputs);
+    for (const entry of nextPlugins) {
+        const actions = aliasPlan.get(entry.fileName) || [];
+        entry.aliasActions = actions;
+        entry.commands = expandCommands(actions);
+        for (const action of actions) {
+            for (const alias of action.aliases) {
+                nextAliasMap.set(`${entry.fileName}:${alias}`, action.canonical);
+                nextResolveMap.set(alias, action.canonical);
+                // Register the standardized alias as a dispatchable command that resolves to the
+                // action's canonical (original) command.
+                nextCmdSet.add(alias);
+                if (!nextMap.has(alias)) nextMap.set(alias, []);
+                nextMap.get(alias).push(entry);
+            }
         }
     }
 

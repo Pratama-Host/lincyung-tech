@@ -1,17 +1,21 @@
 #!/usr/bin/env node
 'use strict';
 const fs=require('fs'),path=require('path');
-const {buildPluginAliasActions,extractCommandList}=require('../src/utils/command-aliases');
+const {buildAliasPlan,extractCommandList}=require('../src/utils/command-aliases');
 const ROOT=path.resolve(__dirname,'..'),PLUGINS=path.join(ROOT,'src','bot','plugins');
 function walk(dir,out=[]){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory()){if(!e.name.startsWith('_'))walk(f,out);}else if(e.isFile()&&e.name.endsWith('.js')&&!e.name.startsWith('_'))out.push(f);}return out;}
 
-const actions=[];
+// Aliases are derived from one global plan (same planner the runtime loader uses) so the check runs
+// against the exact set of aliases that would actually be registered.
+const entries=[];
 for(const file of walk(PLUGINS)){
  const source=fs.readFileSync(file,'utf8'),decl=extractCommandList(source);
  if(decl.kind==='none')continue;
  const rel=path.relative(ROOT,file).split(path.sep).join('/'),category=rel.split('/')[3]||'';
- for(const action of buildPluginAliasActions(rel,category,source,decl.commands))actions.push(action);
+ entries.push({fileName:rel,category,source,commands:decl.commands});
 }
+const plan=buildAliasPlan(entries);
+const actions=[...plan.values()].flat();
 
 // 1) alias <-> alias collisions across distinct logical actions
 const aliasOwners=new Map();

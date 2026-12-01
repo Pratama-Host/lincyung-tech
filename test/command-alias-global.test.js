@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { buildPluginAliasActions, extractCommandList } = require('../src/utils/command-aliases');
+const { buildAliasPlan, extractCommandList } = require('../src/utils/command-aliases');
 
 const ROOT = path.resolve(__dirname, '..');
 const PLUGINS = path.join(ROOT, 'src', 'bot', 'plugins');
@@ -21,18 +21,17 @@ function walk(dir, out = []) {
 }
 
 function collectActions() {
-    const actions = [];
+    const entries = [];
     for (const file of walk(PLUGINS)) {
         const source = fs.readFileSync(file, 'utf8');
         const decl = extractCommandList(source);
         if (decl.kind === 'none') continue;
         const rel = path.relative(ROOT, file).split(path.sep).join('/');
         const category = rel.split('/')[3] || '';
-        for (const action of buildPluginAliasActions(rel, category, source, decl.commands)) {
-            actions.push(action);
-        }
+        entries.push({ fileName: rel, category, source, commands: decl.commands });
     }
-    return actions;
+    // The runtime loader derives aliases from one global plan; the tests must inspect that same plan.
+    return [...buildAliasPlan(entries).values()].flat();
 }
 
 function actionKey(action) {

@@ -1,5 +1,7 @@
 'use strict';
 
+const { buildPluginAliasActions, expandCommands } = require('./command-aliases');
+
 const fs = require('fs');
 const path = require('path');
 const Module = require('module');
@@ -221,6 +223,8 @@ function inspectPluginDefinition(plugin, options = {}) {
     }
     const duplicateCommands = commands.filter((command, index) => commands.indexOf(command) !== index);
     const normalizedCommands = unique(commands);
+    const aliasActions = buildPluginAliasActions(fileName, folder || plugin?.category, source, normalizedCommands);
+    const registeredCommands = expandCommands(aliasActions);
 
     if (invalidCommands.length) errors.push(`Command tidak valid: ${invalidCommands.map((item) => String(item)).slice(0, 8).join(', ')}.`);
     if (duplicateCommands.length) errors.push(`Command duplikat dalam plugin: ${unique(duplicateCommands).join(', ')}.`);
@@ -259,7 +263,7 @@ function inspectPluginDefinition(plugin, options = {}) {
 
     const id = String(manifestId || `${folder || 'uncategorized'}/${path.basename(fileName, '.js') || 'unknown'}`)
         .trim().toLowerCase();
-    const registered = normalizedCommands.length > 0;
+    const registered = registeredCommands.length > 0;
     return {
         ok: errors.length === 0,
         errors,
@@ -267,7 +271,8 @@ function inspectPluginDefinition(plugin, options = {}) {
         id,
         name: typeof rawName === 'string' && rawName.trim() ? rawName.trim() : path.basename(fileName, '.js'),
         category: typeof rawCategory === 'string' && rawCategory.trim() ? rawCategory.trim().toLowerCase() : (folder || 'uncategorized'),
-        commands: normalizedCommands,
+        commands: registeredCommands,
+        aliasActions,
         commandSource,
         registered,
         registrationStatus: registered ? 'registered' : 'unregistered',

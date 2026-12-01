@@ -493,6 +493,7 @@ const LOCAL_LAYOUT_FILES = new Set([
 
 function mapUpstreamPath(relPath) {
     const norm = normalizeRelPath(relPath);
+    if (norm.startsWith('assets/richgames/')) return `src/games/richgames/${norm.slice('assets/richgames/'.length)}`;
     if (LOCAL_LAYOUT_FILES.has(norm)) return null;
     if (REMOVED_FEATURE_PLUGIN_PATHS.has(norm) || REMOVED_SERVICE_FILES.has(norm)) return null;
     if (norm === 'src/services/cpanel.js' || norm === 'src/services/qris-store.js') return null;

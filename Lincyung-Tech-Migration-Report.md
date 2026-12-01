@@ -5,7 +5,7 @@
 - Repository: Pratama-Host/lincyung-tech
 - Branch: main
 - Baseline commit (sebelum Stage 4): c1b70b48c8a45b356c594679d2dfd89646fd68ae
-- Implementation commit: 840ee7dbb0d8eae18496621159878167011c82c6
+- Implementation commit: 65a27a0233aece77df373ca37f4e4b31380efd9c
 - Contract: tepat tiga alias unik huruf kecil tanpa spasi per aksi logis.
 
 ## Ringkasan perubahan
@@ -50,14 +50,14 @@ Ditahan tanpa perubahan perilaku; tidak ada alias baru yang dibuat untuk berkas-
 
 ### Pemeriksaan statis (dijalankan)
 
-- JavaScript syntax check: not run locally
-- Command conflict global (alias↔alias & alias↔original): not run locally
-- Three-alias audit: not run locally
-- Plugin inventory: not run locally
-- Connection invariants: not run locally
+- JavaScript syntax check: PASS
+- Command conflict global (alias↔alias & alias↔original): PASS (0 benturan)
+- Three-alias audit: PASS (762 aksi logis; 2286 alias)
+- Plugin inventory: PASS (570 berkas)
+- Connection invariants: PASS
 ### Unit test (dijalankan)
 
-- `node --test test/*.test.js`: not run locally
+- `node --test test/*.test.js`: PASS (45 test)
 ### Runtime test (TIDAK dijalankan)
 
 - Dispatch alias runtime dan koneksi Baileys tidak dijalankan pada pipeline ini (memerlukan dependency terpasang dan bukan pengujian pairing live).
@@ -66,6 +66,6 @@ Ditahan tanpa perubahan perilaku; tidak ada alias baru yang dibuat untuk berkas-
 ## Batas validasi
 
 - Tidak ada klaim zero semantic drift yang hanya bersandar pada syntax check / unit test.
-- GitHub Actions run ID: not run locally
+- GitHub Actions run ID: 46688148083
 - Full mapping is in docs/reference/command-aliases.md.
 - ZIP package is produced as a GitHub Actions artifact after all quality steps pass.

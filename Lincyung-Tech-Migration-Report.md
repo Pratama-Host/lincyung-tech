@@ -5,7 +5,7 @@
 - Repository: Pratama-Host/lincyung-tech
 - Branch: main
 - Baseline commit: c1b70b48c8a45b356c594679d2dfd89646fd68ae
-- Implementation commit: cd7ab078ead77aca42261fcd6e27bda6a8846fd7
+- Implementation commit: 9eaecad8eeddd7064e16fca8f78f0552c7c3536e
 - Contract: exactly three unique lowercase/no-space aliases per logical action.
 
 ## Result
@@ -20,7 +20,13 @@
 
 ## Verification
 
-- Unit tests, syntax check, alias conflict scan, three-alias audit, plugin inventory, and connection invariants are run by GitHub Actions.
+- GitHub Actions run ID: 46685607834
+- CI matrix Node.js 18, 20, 22: PASS
+- Unit tests and JavaScript syntax: PASS
+- Alias conflict scan: PASS (0 conflicts)
+- Three-alias audit: PASS (762 logical actions; 2,286 aliases)
+- Plugin inventory and connection invariants: PASS
+
 - Full mapping is in docs/reference/command-aliases.md.
 - ZIP package is produced as a GitHub Actions artifact after all quality steps pass.
 - No claim of zero semantic drift is made for commands whose runtime behavior cannot be statically inferred; review the dynamic mappings section above.

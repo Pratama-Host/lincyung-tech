@@ -53,8 +53,10 @@ Panduan Termux tersedia di [`docs/guides/termux.md`](docs/guides/termux.md).
 ```text
 .
 ├── assets/
-│   ├── media/
-│   └── richgames/
+│   └── media/
+├── src/
+│   ├── games/
+│   │   └── richgames/
 ├── call-engine/
 ├── data/
 ├── docs/
@@ -62,7 +64,6 @@ Panduan Termux tersedia di [`docs/guides/termux.md`](docs/guides/termux.md).
 │   ├── guides/
 │   └── reference/
 ├── scripts/
-├── src/
 │   ├── bot/
 │   │   ├── handlers/
 │   │   └── plugins/

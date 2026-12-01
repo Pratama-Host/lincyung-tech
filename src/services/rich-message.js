@@ -10,7 +10,7 @@ const RAW_BASE = 'https://raw.githubusercontent.com/noxXza/data/refs/heads/main'
 const CERT_URL = `${RAW_BASE}/certificate.json`;
 const DEFAULT_SIGNATURE = 'TklYRUwuTWVzc2FnZUJ1aWxkZXJWNC43LVZlcmlmaWNhdGlvblNpZ25hdHVyZS5NZXRhZGF0YeN55YRyad2+ZA==';
 const CACHE_TTL_MS = 30 * 60 * 1000;
-const LOCAL_GAMES_DIR = path.join(process.cwd(), 'assets', 'richgames');
+const LOCAL_GAMES_DIR = path.join(process.cwd(), 'src', 'games', 'richgames');
 
 const cache = new Map();
 

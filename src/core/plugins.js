@@ -4,6 +4,7 @@ const vm = require('vm');
 const Module = require('module');
 const chalk = require('chalk');
 const { buildPluginRegistry } = require('../utils/plugin-registry');
+const { expandCommands } = require('../utils/command-aliases');
 const { inspectPluginDefinition, validatePluginSet, shouldCommitPluginSnapshot } = require('../utils/plugin-inspector');
 
 const PLUGINS_DIR = path.join(__dirname, '..', 'bot', 'plugins');
@@ -176,7 +177,7 @@ function loadAllPlugins(silent = false) {
                 folder: folderCat,
                 fileName: relName,
                 filePath,
-                commands: analysis.commands,
+                commands: expandCommands(analysis.aliasActions || []),
                 aliasActions: analysis.aliasActions || [],
                 commandSource: analysis.commandSource,
                 registrationStatus: analysis.registrationStatus,

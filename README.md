@@ -54,9 +54,6 @@ Panduan Termux tersedia di [`docs/guides/termux.md`](docs/guides/termux.md).
 .
 ├── assets/
 │   └── media/
-├── src/
-│   ├── games/
-│   │   └── richgames/
 ├── call-engine/
 ├── data/
 ├── docs/
@@ -64,11 +61,14 @@ Panduan Termux tersedia di [`docs/guides/termux.md`](docs/guides/termux.md).
 │   ├── guides/
 │   └── reference/
 ├── scripts/
+├── src/
 │   ├── bot/
 │   │   ├── handlers/
 │   │   └── plugins/
 │   ├── config/
 │   ├── core/
+│   ├── games/
+│   │   └── richgames/
 │   ├── handlers/       # compatibility entry points
 │   ├── services/
 │   └── utils/
@@ -76,6 +76,7 @@ Panduan Termux tersedia di [`docs/guides/termux.md`](docs/guides/termux.md).
 ├── settings.js
 └── index.js
 ```
+
 
 `src/handlers/` berisi penghubung kompatibilitas untuk pemanggil lama. Implementasi handler berada di `src/bot/handlers/`. Core koneksi tetap berada di `src/core/`.
 

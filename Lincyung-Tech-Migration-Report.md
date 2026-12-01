@@ -5,7 +5,7 @@
 - Repository: Pratama-Host/lincyung-tech
 - Branch: main
 - Baseline commit (sebelum Stage 4): c1b70b48c8a45b356c594679d2dfd89646fd68ae
-- Implementation commit: 07ee0589fd53bc5a3abc875859fcc394695fedb3
+- Implementation commit: 224ca62558d0e0d272b9039ecad33151f327ed0f
 - Kontrak: setiap aksi logis mendeklarasikan tepat tiga nama berurutan di `commands` — `[nama fitur (kanonis), alias bahasa Indonesia, singkatan]`.
 
 ## Ringkasan perubahan
@@ -69,7 +69,7 @@ Catatan transparansi untuk berkas non-literal:
 
 ### Pemeriksaan statis (dijalankan)
 
-- JavaScript syntax check: PASS — SYNTAX CHECK: PASS (677 berkas; 662 JS/CJS, 15 ESM).
+- JavaScript syntax check: PASS — SYNTAX CHECK: PASS (673 berkas; 660 JS/CJS, 13 ESM).
 - Command name conflict global (name↔name): PASS — OK: 814 logical actions; 2442 unique names; no name shared between actions.
 - Three-name standardization audit: PASS — OK: every logical action declares exactly three unique names, no legacy commandAliases block remains.
 - Plugin inventory: PASS — PLUGIN INVENTORY: 570 files, 25 categories, 566 literal-command files, 0 computed-command files, 4 without static command declaration, 0 syntax errors.
@@ -87,6 +87,6 @@ Catatan transparansi untuk berkas non-literal:
 
 - Tidak ada klaim zero semantic drift yang hanya bersandar pada syntax check / unit test; hasil runtime penuh tidak diklaim. Khusus penghapusan nama lama, perubahannya dilaporkan eksplisit di atas.
 - Status di atas dihasilkan dengan menjalankan perintah check yang sama seperti pada workflow GitHub Actions; kegagalan salah satu check akan tampil sebagai FAIL dan membuat job CI gagal.
-- GitHub Actions run ID: 46708319816
+- GitHub Actions run ID: 46722567119
 - Full mapping is in docs/reference/command-aliases.md.
 - ZIP package is produced as a GitHub Actions artifact after all quality steps pass.

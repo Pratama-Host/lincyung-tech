@@ -66,8 +66,7 @@ module.exports = {
                 await menureply(global.menuinspector);
             } else if (sub === 'setup' || sub === 'rename' || sub === 'config' || sub === 'setupbot') {
                 await menureply(global.menusetup);
-            } else if (sub === 'cloner' || sub === 'clone' || sub === 'setupclone' || sub === 'setupcloner') {
-                await menureply(global.menucloner);
+
             } else if (sub === 'audio' || sub === 'audiofx' || sub === 'efekaudio') {
                 await menureply(global.menuaudio);
             } else if (sub === 'channel' || sub === 'saluran' || sub === 'ch') {

@@ -129,7 +129,7 @@ global.menugroup = buildMenuBlock('Menu Group', [
     'resetwarn 🅐', 'selfthisgc 🅐', 'setdeskgc 🅐', 'setnamegc 🅐', 'addbadword 🅐', 'delbadword 🅐',
     'hapusabsen 🅐', 'mulaiabsen 🅐', 'mutemember 🅐', 'setwelcome 🅐',
     'listbadword 🅐', 'publicthisgc 🅐', 'resetlinkgc 🅐', 'addcmdsticker 🅐', 'delcmdsticker 🅐', 'listcmdsticker',
-    'levelupnotif 🅐', 'setrulesgrup 🅐',
+    'setrulesgrup 🅐',
     'sistemsewa 🅞', 'unmutemember 🅐', 'settheme 🅐', 'cekonoff 🅐', 'jagagrup 🅐'
 ]);
 
@@ -139,7 +139,7 @@ global.menujagagrup = buildMenuBlock('Menu Jaga Grup', [
     'antispam 🅐', 'antivirtex 🅐', 'antisticker 🅐', 'antidocument 🅐',
     'antihidetag 🅐', 'antibadword 🅐', 'antiswgc 🅐', 'antiswgckick 🅐',
     'antitagsw 🅐', 'antitagswkick 🅐', 'antijudol 🅐', 'antiphising 🅐',
-    'welcome 🅐', 'left 🅐', 'levelupgrup 🅐', 'mutegrup 🅐',
+    'welcome 🅐', 'left 🅐', 'mutegrup 🅐',
     'slowmode 🅐', 'setopen 🅐', 'setclose 🅐', 'addbadword 🅐', 'delbadword 🅐'
 ]);
 
@@ -179,7 +179,7 @@ global.menuowner = buildMenuBlock('Menu Owner', [
     'outpilih 🅞', 'setblog 🅞', 'setlimit 🅞', 'addplugin 🅞', 'delplugin 🅞', 'developer 🅞',
     'getplugin 🅞', 'outopengc 🅞', 'setprefix 🅞', 'antidelete 🅞', 'autobackup 🅞', 'clearcache 🅞', 'listplugin 🅞',
     'outclosegc 🅞', 'setrestart 🅞', 'autoreactsw 🅞', 'settimezone 🅞', 'togglefitur 🅞',
-    'clearsessions 🅞', 'levelupnotif 🅞', 'listgrubopen 🅞', 'reloadplugin 🅞', 'listgrubclose 🅞',
+    'clearsessions 🅞', 'listgrubopen 🅞', 'reloadplugin 🅞', 'listgrubclose 🅞',
     'resetlimitall 🅞', 'setlimitharian 🅞',
     'updatesc 🅞', 'cekupdate 🅞', 'notifupdate 🅞', 'cekonoff 🅞',
     'autotyping 🅞', 'readsw 🅞', 'kirimch 🅞', 'sendch 🅞', 'fwdch 🅞',
@@ -187,8 +187,7 @@ global.menuowner = buildMenuBlock('Menu Owner', [
     'backupsesi 🅞', 'restoresesi 🅞', 'syncsesi 🅞', 'backupclone 🅞',
     'customreact 🅞', 'addreact 🅞', 'setreact 🅞', 'delreact 🅞', 'listreact 🅞',
     'clearreact 🅞', 'reactcount 🅞', 'savereact 🅞', 'setrules 🅞',
-    'addmoney 🅞', 'delmoney 🅞', 'addbank 🅞', 'addexp 🅞', 'addlevel 🅞',
-    'setlevel 🅞', 'adddiamond 🅞', 'addgold 🅞', 'addpotion 🅞', 'additem 🅞', 'delitem 🅞'
+    'addmoney 🅞', 'delmoney 🅞', 'addbank 🅞', 'adddiamond 🅞', 'addgold 🅞', 'addpotion 🅞', 'additem 🅞', 'delitem 🅞'
 ]);
 
 global.menusetup = buildMenuBlock('Menu Setup Bot', [
@@ -197,12 +196,6 @@ global.menusetup = buildMenuBlock('Menu Setup Bot', [
     'setaudiomenu 🅞', 'setnamaowner 🅞'
 ]);
 
-global.menucloner = buildMenuBlock('Menu Setup Cloner', [
-    'clonepay 🅞', 'cekcloner 🅞', 'clonestop 🅞', 'cloneascii 🅞', 'cloneaudio 🅞',
-    'cloneimage 🅞', 'cloneowner 🅞', 'clonethumb 🅞', 'clonelogout 🅞',
-    'resetcloner 🅞', 'clonebotname 🅞', 'clonerestart 🅞', 'clonepackname 🅞',
-    'clonenamaowner 🅞', 'backupclone 🅞'
-]);
 
 global.menuprem = buildMenuBlock('Menu Premium', [
     'tempo 🅟', 'videy 🅟', 'asupan 🅟', 'bananaai 🅟', 'tofigure 🅟', 'toprompt 🅟'
@@ -273,7 +266,7 @@ global.mainmenu = buildMenuBlock('Daftar Menu', [
     'allmenu', 'menu ai', 'menu am', 'menu fun', 'menu jpm', 'menu lid',
     'menu call', 'menu clan', 'menu game', 'menu join', 'menu rich',
     'menu audio', 'menu extra', 'menu group', 'menu jagagrup', 'menu maker',
-    'menu owner', 'menu setup', 'menu stalk', 'menu tools', 'menu cloner',
+    'menu owner', 'menu setup', 'menu stalk', 'menu tools',
     'menu ephoto', 'menu islami', 'menu search', 'menu stiker', 'menu channel',
     'menu premium', 'menu primbon', 'menu download', 'menu roleplay'
 ]);
@@ -304,7 +297,6 @@ global.allmenu = [
     global.menuroleplay,
     global.menusearch,
     global.menusetup,
-    global.menucloner,
     global.menustalk,
     global.menusticker,
     global.menutools,

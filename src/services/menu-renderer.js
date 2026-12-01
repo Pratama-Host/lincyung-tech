@@ -80,7 +80,6 @@ const MENU_CATEGORIES = [
     { group: 'main', title: 'Menu Saluran Resmi', emoji: '📡', cmd: 'channel', desc: 'Info dan tautan resmi Lincyung Tech' },
     { group: 'main', title: 'Menu Owner', emoji: '👑', cmd: 'menu-owner', desc: 'Kontrol Owner & Pengaturan Bot' },
     { group: 'main', title: 'Menu Setup Bot', emoji: '⚙️', cmd: 'menu-setup', desc: 'Rename Bot, Owner, Thumb, Pay & Audio' },
-    { group: 'main', title: 'Menu Setup Cloner', emoji: '🧩', cmd: 'menu-cloner', desc: 'Rename & Setup Terisolasi Bot Clone' },
     { group: 'main', title: 'Menu Group', emoji: '👥', cmd: 'menu-group', desc: 'Manajemen Grup, CekOnline & Sider' },
     { group: 'main', title: 'Menu Jaga Grup', emoji: '🛡️', cmd: 'menu-jagagrup', desc: 'Panel Button Anti-Link, Spam, Virtex, Judol, SWGC' },
     { group: 'main', title: 'Menu Rich & Game', emoji: '🎮', cmd: 'menu-rich', desc: 'Rich HTML Games, Chess Co-op & Meta AI' },
@@ -369,8 +368,6 @@ function getUserStats(m, isCreator, isPrem, getUserLimitInfo) {
     }
     return {
         pushName: m.pushName || 'User',
-        exp: Number(u.exp || 0),
-        level: Number(u.level || 1),
         limitText,
         role: isCreator ? 'Owner' : isPrem ? 'Premium' : 'Free'
     };
@@ -387,7 +384,6 @@ function buildInfoHeader({ botname, ownerName, senderTag, totalFitur, styleId, s
         return `${formatSectionHeader('USER INFO')}\n` +
             `> ɴᴀᴍᴀ : ${cleanPushName}\n` +
             `> ʀᴏʟᴇ : ${roleLabel}\n` +
-            `> ʟᴇᴠᴇʟ : ${toMono(stats.level)} (${toMono(stats.exp)} ᴇxᴘ)\n` +
             `> ʟɪᴍɪᴛ : ${toMono(stats.limitText)}`;
     }
 
@@ -404,7 +400,7 @@ function buildInfoHeader({ botname, ownerName, senderTag, totalFitur, styleId, s
             `> ᴡᴀᴋᴛᴜ : ${toMono(`${timeStr} WIB`)}\n\n` +
             `${formatSectionHeader('USER INFO')}\n` +
             `> ɴᴀᴍᴀ : ${cleanPushName}\n` +
-            `> ʀᴏʟᴇ : ${roleLabel} • ʟᴠ.${toMono(stats.level)}\n` +
+            `> ʀᴏʟᴇ : ${roleLabel}\n` +
             `> ʟɪᴍɪᴛ : ${toMono(stats.limitText)}`;
     }
 
@@ -421,7 +417,6 @@ function buildInfoHeader({ botname, ownerName, senderTag, totalFitur, styleId, s
         `${formatSectionHeader('USER INFO')}\n` +
         `> ɴᴀᴍᴀ : ${cleanPushName}\n` +
         `> ʀᴏʟᴇ : ${roleLabel}\n` +
-        `> ʟᴇᴠᴇʟ : ${toMono(stats.level)} (${toMono(stats.exp)} ᴇxᴘ)\n` +
         `> ʟɪᴍɪᴛ : ${toMono(stats.limitText)}`;
 }
 
@@ -538,9 +533,6 @@ async function resolveMenuImageBuffer(Dinz, botCtx, imageUrl) {
     global._menuImgCache = global._menuImgCache || new Map();
     const localMediaDir = botCtx.getAudioMenuDir ? botCtx.getAudioMenuDir(Dinz) : path.join(process.cwd(), 'assets', 'media');
     const fallbackAssets = path.join(process.cwd(), 'assets', 'media');
-    const isClone = Boolean(Dinz && Dinz.isJadibot);
-    const identity = botCtx.getBotIdentity ? botCtx.getBotIdentity(Dinz) : null;
-
     const readLocalFromDir = (dir) => {
         for (const imgName of ['menu.jpg', 'menu.png', 'menu.jpeg']) {
             const localImgPath = path.join(dir, imgName);
@@ -587,10 +579,6 @@ async function resolveMenuImageBuffer(Dinz, botCtx, imageUrl) {
     const ownLocal = readLocalFromDir(localMediaDir);
     if (ownLocal) return ownLocal;
 
-    if (isClone && identity?.hasCustomMenuImage && imageUrl) {
-        const cloneUrlBuf = await fetchUrlBuffer(imageUrl);
-        if (cloneUrlBuf) return cloneUrlBuf;
-    }
 
     if (localMediaDir !== fallbackAssets) {
         const fallbackLocal = readLocalFromDir(fallbackAssets);

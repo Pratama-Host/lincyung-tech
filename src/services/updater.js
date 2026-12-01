@@ -463,10 +463,10 @@ function pruneOldBackups(keep = 3) {
     } catch (_) {}
 }
 
-const REMOVED_PLUGIN_CATEGORIES = new Set(['anime', 'cpanel', 'jadibot', 'obfuscator', 'rpg', 'store', 'vercel']);
+const REMOVED_PLUGIN_CATEGORIES = new Set(['anime', 'cpanel', 'jadibot', 'obfuscator', 'rpg', 'store', 'vercel', 'cloner']);
 const REMOVED_MENU_PLUGIN_FILES = new Set([
     'menu-anime.js', 'menu-cpanel.js', 'menu-cpanel-v1.js', 'menu-cpanel-v2.js', 'menu-cpanel-v3.js',
-    'menu-enc.js', 'menu-jadibot.js', 'menu-list.js', 'menu-rpg.js', 'menu-vercel.js'
+    'menu-enc.js', 'menu-jadibot.js', 'menu-list.js', 'menu-rpg.js', 'menu-vercel.js', 'menu-cloner.js'
 ]);
 const REMOVED_FEATURE_PLUGIN_PATHS = new Set([
     'src/plugins/search/anime.js',

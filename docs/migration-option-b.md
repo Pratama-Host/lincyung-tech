@@ -1,18 +1,23 @@
 # Laporan Migrasi Lincyung Tech — Option B
 
-## Ruang lingkup commit ini
+## Perubahan yang diterapkan
 
-- Memindahkan 31 berkas HTML permainan dari `assets/richgames/` ke `src/games/richgames/` tanpa mengubah isi masing-masing berkas.
-- Memperbarui resolver aset lokal di `src/services/rich-message.js` agar membaca direktori baru.
-- Memperbarui gambaran struktur proyek pada README.
+- 31 game HTML dipindahkan ke `src/games/richgames/` dengan blob konten identik; resolver dan pemetaan auto-updater telah diperbarui.
+- Seluruh 16 plugin Cloner dihapus, bersama menu Cloner dan notifikasi level-up.
+- Handler Jadibot diganti facade kompatibilitas nonaktif karena bootstrap koneksi utama yang dibekukan masih mengimpor modul tersebut. Facade tidak membuat socket, pairing, atau sesi clone.
+- Jalur dispatcher XP otomatis dan tampilan EXP/level pada menu dihapus. Inisialisasi data pengguna lama tetap dipertahankan agar kompatibilitas data RPG tidak rusak.
+- Scheduler dan bootstrap utama yang termasuk connection invariants tidak dimodifikasi.
+- Data database lama dan direktori session lama tidak dihapus secara fisik.
 
 ## Validasi
 
-- Setiap berkas game dipindahkan dengan mempertahankan Git blob SHA yang sama; konten game tidak ditulis ulang.
-- Perubahan runtime hanya pada lokasi direktori game lokal.
-- Belum menjalankan test runtime / integrasi WhatsApp. Verifikasi build dan pengujian lanjutan tetap diperlukan sebelum merge.
+- File JavaScript yang diubah lolos pemeriksaan sintaks statis sebelum commit.
+- GitHub Actions sebelumnya lulus pada Node.js 18, 20, dan 22 untuk migrasi game.
+- CI untuk commit ini harus selesai sebelum perubahan dianggap lolos.
+- Tidak ada koneksi WhatsApp produksi yang dibuka; runtime production belum diuji dari lingkungan ini.
+- Standardisasi tepat tiga alias untuk setiap aksi logis belum dinyatakan selesai; itu memerlukan inventarisasi dan pengujian command terpisah.
 
-## Catatan keselamatan
+## Batas perubahan
 
-- Direktori data, session, konfigurasi runtime, database, dan kredensial tidak disentuh pada commit ini.
-- Penghapusan XP/progression dan Cloner/Jadibot merupakan tahap terpisah karena implementasinya saling terkait dengan inisialisasi user, command dispatcher, scheduler, session cleanup, dan context database.
+- Tidak mengubah autentikasi, sesi utama, koneksi Baileys, database utama, atau kredensial.
+- Tidak merge ke `main`.

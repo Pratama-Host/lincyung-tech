@@ -33,7 +33,6 @@ const PLUGIN_PRIORITY = [
     'group',
     'group-extra',
     'setup',
-    'cloner',
     'owner',
     'broadcast',
     'am',

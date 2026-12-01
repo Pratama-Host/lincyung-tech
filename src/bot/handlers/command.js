@@ -27,7 +27,6 @@ const { downloadCapcut } = require('../../services/capcut');
 const { downloadFacebook } = require('../../services/facebook');
 const { downloadSpotify } = require('../../services/spotify');
 const { setAfk } = require('../../services/afk');
-const { HITORI_RPG, initRpgUser } = require('../../services/progression');
 const { ISLAMIC_ENGINE } = require('../../services/islamic');
 const { toVideo, toAudio, toPTT, toImage, toVideoFromSticker, toGif } = require('../../utils/converter');
 const { uploadTop4Top, uploadCatbox, uploadQuax, uploadUguu, uploadPixhost, uploadUniversalTourl, getMimeExt } = require('../../services/uploader');
@@ -148,7 +147,7 @@ const FREE_LIMIT_CMDS = new Set([
     'menu', 'allmenu', 'listmenu', 'help', 'limit', 'ceklimit', 'claim',
     'buylimit', 'belilimit', 'shoplimit', 'shop', 'me',
     'ping', 'owner', 'developer', 'dev',
-    'ownerblog', 'bioowner', 'pay', 'payment', 'list', 'ceksetup', 'cekcloner',
+    'ownerblog', 'bioowner', 'pay', 'payment', 'list', 'ceksetup',
     'setlimit', 'limitmode', 'setlimitmode', 'setlimitharian', 'resetlimitall',
     'addlimit', 'dellimit', 'daily', 'weekly', 'monthly', 'kerja', 'nguli',
     'mulung', 'beg', 'nabung', 'tarik', 'atm', 'setblog', 'setam'
@@ -843,7 +842,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                 setDefaultDailyLimit, getLimitConfig, resetAllLimitUsage, getUserLimitInfo,
                 primbon, upscaleImage, removeBackground,
                 downloadCapcut, downloadFacebook, downloadSpotify,
-                setAfk, HITORI_RPG, initRpgUser, ISLAMIC_ENGINE,
+                setAfk, ISLAMIC_ENGINE,
                 toVideo, toAudio, toPTT, toImage, toVideoFromSticker, toGif,
                 uploadTop4Top, uploadCatbox, uploadQuax, uploadUguu, uploadPixhost, uploadUniversalTourl, getMimeExt,
                 formatFancyFont, getAllFancyFonts, FONT_MAPS,
@@ -856,69 +855,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                 try { addLimit(m.sender, isCreator); } catch (_) {}
             }
 
-            const isValidXpUser = m.sender && !m.sender.endsWith('@newsletter') && !m.sender.endsWith('@g.us') && !m.sender.includes('broadcast');
-            if (dispatched !== false && isValidXpUser) {
-                try {
-                    const userObj = global.db.users[m.sender] || (global.db.users[m.sender] = {});
-                    const xpRes = HITORI_RPG.grantCommandExp(userObj, { userKey: m.sender });
 
-                    const isNotifActive = (() => {
-                        if (m.isGroup) {
-                            const grp = global.db.groups?.[m.chat];
-                            if (grp && grp.levelupNotif === true) return true;
-                            if (grp && grp.levelupNotifExplicit === true && grp.levelupNotif === false) return false;
-                            return Boolean(global.db.settings?.levelupNotif === true);
-                        }
-                        return Boolean(global.db.settings?.levelupNotif === true);
-                    })();
-
-                    if (xpRes.leveledUp && isNotifActive) {
-                        const senderJid = String(m.sender || '').replace(/:\d+@/, '@');
-                        const senderTag = senderJid.split('@')[0].split(':')[0];
-                        const statusIcon = isCreator ? 'OWNER' : (isPrem ? 'PREMIUM' : 'MEMBER');
-                        const { min, xp } = HITORI_RPG.xpRange(userObj.level || 0);
-                        const curExp = Math.max(0, (userObj.exp || 0) - min);
-                        const pct = Math.min(100, Math.round((curExp / Math.max(1, xp)) * 100));
-
-                        let ppUrl = '';
-                        try {
-                            ppUrl = await Dinz.profilePictureUrl(senderJid, 'image').catch(() => '');
-                        } catch (_) {}
-
-                        const cardBuffer = await HITORI_RPG.renderLevelCard(
-                            userObj,
-                            m.pushName || 'Player',
-                            xpRes.beforeLevel,
-                            true,
-                            ppUrl,
-                            statusIcon,
-                            senderTag,
-                            { moneyBonus: xpRes.moneyBonus }
-                        ).catch(() => null);
-
-                        const lvlCaption =
-                            `\`🎉 ${toBoldSans('LEVEL UP!')}\`\n` +
-                            `> ᴜsᴇʀ : @${senderTag}\n` +
-                            `> ʟᴇᴠᴇʟ : ${toMono(`Lv. ${xpRes.beforeLevel} ➔ Lv. ${xpRes.afterLevel}`)}\n` +
-                            `> ʀᴏʟᴇ : *${xpRes.role}*\n` +
-                            `> ʙᴏɴᴜs : ${toMono(`+Rp ${xpRes.moneyBonus.toLocaleString('id-ID')}`)} ᴍᴏɴᴇʏ\n` +
-                            `> ᴇxᴘ : ${toMono(`${curExp.toLocaleString('id-ID')}/${xp.toLocaleString('id-ID')} (${pct}%)`)}\n\n` +
-                            `_${toSmallCaps('selamat! terus gunakan bot untuk menaikkan levelmu')}_`;
-
-                        if (cardBuffer && Buffer.isBuffer(cardBuffer)) {
-                            await Dinz.sendMessage(m.chat, {
-                                image: cardBuffer,
-                                caption: lvlCaption,
-                                contextInfo: { mentionedJid: [senderJid] }
-                            }, { quoted: m }).catch(() => {});
-                        } else {
-                            await Reply(lvlCaption, [senderJid]).catch(() => {});
-                        }
-                    }
-                } catch (xpErr) {
-                    console.log('[AutoEXP Error]', xpErr?.message || xpErr);
-                }
-            }
         }
     } catch (err) {
         console.error(err);

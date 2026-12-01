@@ -29,11 +29,6 @@ global.menuchannel = buildMenuBlock('Menu Channel', [
     'fwdch 🅞', 'playch 🅞'
 ]);
 
-global.menuroleplay = buildMenuBlock('Menu Roleplay', [
-    'hug', 'pat', 'kiss', 'slap', 'cuddle', 'poke', 'blush', 'bonk',
-    'bite', 'dance', 'rpprofile', 'rpmood', 'rpact'
-]);
-
 global.menuam = buildMenuBlock('Menu Alight Motion', [
     'amprem', 'bulkam', 'setam 🅞', 'addptam 🅞',
     'delptam 🅞', 'listptam 🅞', 'statusbulkam', 'addreselleram', 'delreselleram',
@@ -252,7 +247,7 @@ global.menutools = buildMenuBlock('Menu Tools', [
     'tovideo', 'wastalk', 'esmtocjs', 'cjstoesm', 'harilibur', 'nikparser',
     'pomodoro', 'qrcustom', 'readmore', 'spamngl', 'carifitur', 'dnslookup',
     'livescore', 'shortlink', 'whatmusic', 'cekphising', 'text2sound',
-    'toprompt 🅟', 'infotourney', 'font1 - font10', 'sound1 - sound200',
+    'toprompt 🅟', 'infotourney', 'font1 - font10',
     'calc', 'base64', 'text2biner', 'biner2text', 'barcode', 'kurs', 'jarak',
     'cekoperator', 'cekplat', 'kodebahasa', 'kodewilayah', 'cekwa', 'cekbio',
     'getpp', 'toptv', 'tofile', 'compress', 'compressvid', 'img2pdf',
@@ -268,7 +263,7 @@ global.mainmenu = buildMenuBlock('Daftar Menu', [
     'menu audio', 'menu extra', 'menu group', 'menu jagagrup', 'menu maker',
     'menu owner', 'menu setup', 'menu stalk', 'menu tools',
     'menu ephoto', 'menu islami', 'menu search', 'menu stiker', 'menu channel',
-    'menu premium', 'menu primbon', 'menu download', 'menu roleplay'
+    'menu premium', 'menu primbon', 'menu download'
 ]);
 
 global.allmenu = [
@@ -294,7 +289,6 @@ global.allmenu = [
     global.menuprem,
     global.menuprimbon,
     global.menurich,
-    global.menuroleplay,
     global.menusearch,
     global.menusetup,
     global.menustalk,

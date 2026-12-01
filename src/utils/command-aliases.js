@@ -1,7 +1,7 @@
 'use strict';
 const COMMAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const EXACT_ID = {
-  cuaca:'cuaca',ringkas:'ringkas',terjemah:'terjemah',buka:'buka',tutup:'tutup',grup:'grup',weton:'weton',jodoh:'jodoh',allmenu:'semuamenu',weather:'cuaca',news:'berita',lyrics:'lirik',summarize:'ringkas',summary:'ringkas',
+  cuaca:'cuaca',ringkas:'ringkas',terjemah:'terjemah',buka:'buka',tutup:'tutup',grup:'grup',weton:'weton',jodoh:'jodoh',apakah:'apakah',bisakah:'bisakah',haruskah:'haruskah',akankah:'akankah',menfess:'pesanrahasia',balasmenfess:'balaspesanrahasia',menfessku:'pesanrahasiaaku',cekmenfess:'cekpesanrahasia',tarikmenfess:'tarikpesanrahasia',tolakmenfess:'tolakpesanrahasia',blokmenfess:'blokirpesanrahasia',unblokmenfess:'bukablokirpesanrahasia',lapormenfess:'laporkanpesanrahasia',samaranmenfess:'anonimkanpesanrahasia',banmenfess:'larangpesanrahasia',apulsator:'pulsasi',blown:'pecah',chorus:'paduansuara',distortion:'distorsi',earrape:'audioekstrem',echo:'gema',fast:'cepat',fat:'suaraberat',flanger:'efekflanger',pitch:'tinggikanpitch',slow:'lambat',smooth:'halus',tremolo:'getaran',tupai:'tupai',allmenu:'semuamenu',weather:'cuaca',news:'berita',lyrics:'lirik',summarize:'ringkas',summary:'ringkas',
   download:'unduh',search:'cari',find:'cari',play:'putar',music:'musik',song:'lagu',sticker:'stiker',
   image:'gambar',photo:'foto',video:'video',audio:'audio',group:'grup',channel:'saluran',user:'pengguna',
   owner:'pemilik',help:'bantuan',menu:'menu',info:'info',status:'status',list:'daftar',add:'tambah',
@@ -132,11 +132,11 @@ function commandGroups(source,commands) {
   return result.sort((a,b)=>order.get(a[0])-order.get(b[0]));
 }
 function translatedPrimary(command,category) {
-  const cat=String(category||'').toLowerCase();
-  const direct=EXACT_ID[command];
+  const cat=String(category||'').toLowerCase(),direct=EXACT_ID[command];
+  const standalone=new Set(['unduh','cari','putar','hitung','tambah','hapus','atur','buka','tutup','terjemah','ringkas','cek','setujui','tolak','blokir','keluarkan','naikkan','turunkan','gema','cepat','lambat','pecah','pulsasi','distorsi','halus','getaran','tupai','paduansuara','audioekstrem','suaraberat','tinggikanpitch','pesanrahasia','balaspesanrahasia','pesanrahasiaaku','cekpesanrahasia','tarikpesanrahasia','tolakpesanrahasia','blokirpesanrahasia','bukablokirpesanrahasia','laporkanpesanrahasia','anonimkanpesanrahasia','larangpesanrahasia','apakah','bisakah','haruskah','akankah']);
   if(direct===command)return command;
-  if(direct)return (CATEGORY_VERB[cat]||'info')+'-'+direct;
-  if(/^(cek|set|add|del|hapus|tambah|atur|buat|cari|daftar|menu|unduh|lacak|baca|ringkas|ingatkan|cuaca|berita|lirik|weton|jodoh|buka|tutup|grup|surat|surah|doa|zodiak)/.test(command))return command;
+  if(direct)return standalone.has(direct)?direct:(CATEGORY_VERB[cat]||'info')+'-'+direct;
+  if(/^(cek|set|add|del|hapus|tambah|atur|buat|cari|daftar|menu|unduh|lacak|baca|ringkas|ingatkan|cuaca|berita|lirik|weton|jodoh|buka|tutup|grup|surat|surah|doa|zodiak|pesanrahasia|balas|tarik|tolak|blokir|lapor|samaran)/.test(command))return command;
   const verb=CATEGORY_VERB[cat]||'info';
   return (verb+'-'+command).replace(/[^a-z0-9_-]/g,'').slice(0,64);
 }
@@ -160,7 +160,17 @@ function shortHash(value) {
   return (hash>>>0).toString(36).padStart(7,'0').slice(-4);
 }
 function abbreviationFor(primary,command,category,originals,fileName) {
-  return command.slice(0,2)+shortHash(String(fileName||'')+'#'+command);
+  const codes={downloader:'dl',search:'sr',stalk:'lk',maker:'mk',owner:'ow',setup:'st',inspector:'in',primbon:'pr',richgame:'rg',game:'gm',fun:'fn',islami:'is',sticker:'sk',tools:'tl',extras:'ex',ephoto:'ep',audio:'au',group:'gr',clan:'cl',channel:'ch',menu:'mn',broadcast:'bc',am:'am',call:'ca'};
+  const prefixes=['unblok','samaran','ingatkan','listingat','delingat','tambah','hapus','balas','tarik','tolak','lapor','blok','ban','cek','set','add','del','list','menu','anti','unduh','cari','buat','baca','kelola','rename','get','top','total'];
+  let stem=command.replace(/[-_]/g,''),short='';
+  if(stem.startsWith('menfess'))short='mf'+stem.slice(7,9);
+  else{
+    const prefix=prefixes.find(item=>stem.startsWith(item)&&stem.length>item.length);
+    if(prefix){const rest=stem.slice(prefix.length);short=prefix.slice(0,3)+rest.slice(0,2);}
+    else short=stem.slice(0,3);
+  }
+  if(short.length<3)short=stem.slice(0,3);
+  return (codes[category]||String(category||'cm').slice(0,2))+'-'+short;
 }
 function uniqueTriple(primary,synonym,abbreviation,command,category,fileName) {
   const values=[primary,synonym,abbreviation].map(normalize),result=[];

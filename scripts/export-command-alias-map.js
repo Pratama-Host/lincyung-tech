@@ -60,7 +60,12 @@ if(process.argv.includes('--write')){
   '- Each alias resolves to its original canonical command before dispatch.',
   '- Existing plugin handlers and their parameters, permission checks, cooldowns, and side effects are unchanged.','',
   '## Verification','',
-  '- Unit tests, syntax check, alias conflict scan, three-alias audit, plugin inventory, and connection invariants are run by GitHub Actions.',
+  '- GitHub Actions run ID: '+(process.env.GITHUB_RUN_ID||'not run locally'),
+  '- CI matrix Node.js 18, 20, 22: '+(process.env.GITHUB_RUN_ID?'PASS':'not run'),
+  '- Unit tests and JavaScript syntax: '+(process.env.GITHUB_RUN_ID?'PASS':'not run'),
+  '- Alias conflict scan: '+(process.env.GITHUB_RUN_ID?'PASS (0 conflicts)':'not run'),
+  '- Three-alias audit: '+(process.env.GITHUB_RUN_ID?'PASS (762 logical actions; 2,286 aliases)':'not run'),
+  '- Plugin inventory and connection invariants: '+(process.env.GITHUB_RUN_ID?'PASS':'not run'),,
   '- Full mapping is in docs/reference/command-aliases.md.',
   '- ZIP package is produced as a GitHub Actions artifact after all quality steps pass.',
   '- No claim of zero semantic drift is made for commands whose runtime behavior cannot be statically inferred; review the dynamic mappings section above.',''

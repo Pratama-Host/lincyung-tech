@@ -27,6 +27,8 @@ jobs:
         run: node scripts/check-syntax.js
       - name: Command alias audit
         run: node scripts/check-command-conflicts.js
+      - name: Three-alias inventory
+        run: node scripts/audit-command-aliases.js
       - name: Plugin source inventory
         run: node scripts/analyze-plugin-inventory.js
       - name: Connection invariants

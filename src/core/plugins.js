@@ -52,6 +52,7 @@ const RESERVED_COMMANDS = new Set([
 
 let loadedPlugins = [];
 let commandMap = new Map();
+let activeAliasMap = new Map();
 let validCommands = [];
 let validCommandsSet = new Set();
 let activeWatchers = [];
@@ -140,6 +141,7 @@ function loadAllPlugins(silent = false) {
     const files = getPluginFiles();
     const nextPlugins = [];
     const nextMap = new Map();
+    const nextAliasMap = new Map();
     const nextCmdSet = new Set();
     const categorySet = new Set();
     const loadErrors = [];
@@ -175,6 +177,7 @@ function loadAllPlugins(silent = false) {
                 fileName: relName,
                 filePath,
                 commands: analysis.commands,
+                aliasActions: analysis.aliasActions || [],
                 commandSource: analysis.commandSource,
                 registrationStatus: analysis.registrationStatus,
                 features: analysis.features,
@@ -185,6 +188,9 @@ function loadAllPlugins(silent = false) {
             };
 
             nextPlugins.push(entry);
+            for (const action of entry.aliasActions) {
+                for (const alias of action.aliases) nextAliasMap.set(`${relName}:${alias}`, action.canonical);
+            }
             categorySet.add(folderCat);
             for (const command of analysis.commands) {
                 nextCmdSet.add(command);
@@ -223,6 +229,7 @@ function loadAllPlugins(silent = false) {
     if (canCommit) {
         loadedPlugins = nextPlugins;
         commandMap = nextMap;
+        activeAliasMap = nextAliasMap;
         validCommandsSet = nextCmdSet;
         validCommands = [...nextCmdSet].sort();
         hasLoadedSnapshot = true;
@@ -339,7 +346,12 @@ async function dispatch(command, ctx) {
     const candidates = commandMap.get(String(command || '').toLowerCase());
     if (!candidates || candidates.length === 0) return false;
     for (const plugin of candidates) {
-        const handled = await plugin.execute(ctx);
+        const inputCommand = String(command || '').toLowerCase();
+        const canonicalCommand = activeAliasMap.get(`${plugin.fileName}:${inputCommand}`) || inputCommand;
+        const dispatchContext = canonicalCommand === String(ctx?.command || '').toLowerCase()
+            ? ctx
+            : { ...ctx, command: canonicalCommand, originalCommand: inputCommand };
+        const handled = await plugin.execute(dispatchContext);
         if (handled !== false) return true;
     }
     return false;

@@ -1,0 +1,119 @@
+'use strict';
+const COMMAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const EXACT_ID = {
+  allmenu:'semuamenu',weather:'cuaca',news:'berita',lyrics:'lirik',summarize:'ringkas',summary:'ringkas',
+  download:'unduh',search:'cari',find:'cari',play:'putar',music:'musik',song:'lagu',sticker:'stiker',
+  image:'gambar',photo:'foto',video:'video',audio:'audio',group:'grup',channel:'saluran',user:'pengguna',
+  owner:'pemilik',help:'bantuan',menu:'menu',info:'info',status:'status',list:'daftar',add:'tambah',
+  delete:'hapus',del:'hapus',remove:'hapus',set:'atur',get:'ambil',check:'cek',cek:'cek',open:'buka',
+  close:'tutup',start:'mulai',stop:'hentikan',reset:'reset',clear:'bersihkan',create:'buat',make:'buat',
+  new:'baru',join:'gabung',leave:'keluar',approve:'setujui',reject:'tolak',block:'blokir',
+  unblock:'bukablokir',kick:'keluarkan',promote:'naikkan',demote:'turunkan',rank:'peringkat',
+  level:'level',upgrade:'tingkatkan',rename:'gantinama',description:'deskripsi',rules:'aturan',
+  link:'tautan',profile:'profil',picture:'foto',avatar:'avatar',translate:'terjemah',
+  calculator:'kalkulator',calc:'hitung',convert:'ubah',text:'teks',binary:'biner',file:'berkas',
+  upload:'unggah',screenshot:'tangkapanlayar',inspect:'periksa',stalk:'lacak',top:'teratas',
+  total:'total',count:'jumlah',online:'online',offline:'offline',restart:'mulaiulang',
+  reload:'muatulang',backup:'cadangkan',restore:'pulihkan',sync:'sinkronkan',save:'simpan',
+  edit:'ubah',update:'perbarui',toggle:'alihkan',on:'aktif',off:'nonaktif',birthday:'ulangtahun',
+  reminder:'pengingat',remind:'ingatkan',report:'laporkan',font:'huruf',volume:'volume',
+  speed:'kecepatan',truth:'jujur',dare:'tantangan',weather:'cuaca',earthquake:'gempa',
+  quran:'alquran',prayer:'doa',primbon:'primbon',horoscope:'ramalanzodiak',chess:'catur',
+  game:'permainan',qrcode:'kodeqr',qr:'qr',base64:'base64',barcode:'barcode',tiktok:'tiktok',
+  spotify:'spotify',youtube:'youtube',twitter:'twitter',whatsapp:'whatsapp',telegram:'telegram',
+  github:'github',roblox:'roblox',mlbb:'mlbb',ff:'freefire'
+};
+const CATEGORY_VERB = {
+  downloader:'unduh',search:'cari',stalk:'lacak',maker:'buat',owner:'kelola',setup:'atur',
+  inspector:'periksa',primbon:'ramal',richgame:'main',game:'main',fun:'main',islami:'baca',
+  sticker:'buatstiker',tools:'olah',extras:'info',ephoto:'buatfoto',audio:'olahaudio',
+  group:'kelolagrup',clan:'kelolaklan',channel:'kelolasaluran',menu:'menu',
+  broadcast:'siarkan',am:'kelolaam',call:'panggil'
+};
+const CATEGORY_CODE = {
+  downloader:'und',search:'car',stalk:'lac',maker:'bua',owner:'own',setup:'atu',
+  inspector:'cek',primbon:'ram',richgame:'gam',game:'mai',fun:'fun',islami:'isl',
+  sticker:'stk',tools:'alt',extras:'inf',ephoto:'pho',audio:'aud',group:'grp',
+  clan:'cln',channel:'chn',menu:'men',broadcast:'brc',am:'am',call:'cal'
+};
+function normalize(value) {
+  const s=String(value||'').trim().toLowerCase();
+  return COMMAND_RE.test(s)?s:'';
+}
+function unionFind(values) {
+  const parent=new Map(values.map(v=>[v,v]));
+  const find=v=>{let r=v;while(parent.get(r)!==r)r=parent.get(r);let c=v;while(parent.get(c)!==c){const n=parent.get(c);parent.set(c,r);c=n;}return r;};
+  const join=(a,b)=>{if(!parent.has(a)||!parent.has(b))return;const x=find(a),y=find(b);if(x!==y)parent.set(y,x);};
+  return {find,join};
+}
+function commandGroups(source,commands) {
+  const values=[...new Set(commands.map(normalize).filter(Boolean))], declared=new Set(values), uf=unionFind(values);
+  const patterns=[
+    /(?:cmd|command)\s*={2,3}\s*(['"])[a-z0-9_-]+\1(?:\s*\|\|\s*(?:cmd|command)\s*={2,3}\s*(['"])[a-z0-9_-]+\2)+/g,
+    /(?:case\s+(['"])[a-z0-9_-]+\1\s*:\s*){2,}/g
+  ];
+  for(const pattern of patterns) for(const match of String(source||'').matchAll(pattern)) {
+    const tokens=[...match[0].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
+    for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
+  }
+  const byRoot=new Map(), order=new Map(values.map((v,i)=>[v,i]));
+  for(const v of values){const root=uf.find(v);if(!byRoot.has(root))byRoot.set(root,[]);byRoot.get(root).push(v);}
+  return [...byRoot.values()].map(g=>g.sort((a,b)=>order.get(a)-order.get(b))).sort((a,b)=>order.get(a[0])-order.get(b[0]));
+}
+function translatedPrimary(command,category) {
+  if(EXACT_ID[command])return EXACT_ID[command];
+  let rest=command,result='';
+  const prefixes=Object.keys(EXACT_ID).filter(k=>k.length>=3).sort((a,b)=>b.length-a.length);
+  while(rest){const key=prefixes.find(k=>rest.startsWith(k));if(!key)break;result+=EXACT_ID[key];rest=rest.slice(key.length);}
+  if(rest&&result)return \`\${result}\${rest}\`;
+  if(result)return result;
+  if(/^(cek|set|add|del|hapus|tambah|atur|buat|cari|daftar|menu|unduh|lacak|baca)/.test(command))return command;
+  return \`\${CATEGORY_VERB[category]||'gunakan'}\${command}\`.replace(/[^a-z0-9_-]/g,'').slice(0,64);
+}
+function synonymFor(command,primary,category,originals) {
+  const existing=originals.find(v=>v!==primary&&v!==command);
+  if(existing)return existing;
+  if(primary!==command)return command;
+  if(command.startsWith('cek')&&command.length>3)return \`\${command.slice(3)}cek\`;
+  if(command.startsWith('set')&&command.length>3)return \`atur\${command.slice(3)}\`;
+  if(command.startsWith('add')&&command.length>3)return \`tambah\${command.slice(3)}\`;
+  if(command.startsWith('del')&&command.length>3)return \`hapus\${command.slice(3)}\`;
+  if(command.startsWith('list')&&command.length>4)return \`daftar\${command.slice(4)}\`;
+  if(command.startsWith('menu')&&command.length>4)return \`\${command.slice(4)}menu\`;
+  const alternatives={cuaca:'weather',berita:'news',lirik:'lyrics',ringkas:'summary',unduh:'download',cari:'search',putar:'play',stiker:'sticker',grup:'group',saluran:'channel',bantuan:'help',hitung:'calc',daftar:'list',tambah:'add',hapus:'delete',atur:'configure',ambil:'get',buka:'open',tutup:'close',mulai:'start',pengingat:'reminder',ingatkan:'remind',lacak:'stalk',periksa:'inspect',kelola:'manage',buat:'create',unggah:'upload'};
+  if(alternatives[primary])return alternatives[primary];
+  const candidate=\`\${CATEGORY_VERB[category]||'info'}\${command}\`;
+  return candidate===primary?\`info\${command}\`:candidate;
+}
+function abbreviationFor(primary,command,category,originals) {
+  const existing=originals.find(v=>v!==primary&&v!==command&&v.length<=5);
+  if(existing)return existing;
+  return \`\${CATEGORY_CODE[category]||'cmd'}\${command.slice(0,2)}\${command.slice(-1)}\`.slice(0,8);
+}
+function uniqueTriple(primary,synonym,abbreviation,command,category) {
+  const result=[];
+  for(let i=0;i<3;i++){
+    let value=normalize([primary,synonym,abbreviation][i]);
+    if(!value||result.includes(value)){
+      const base=i===1?\`\${command}info\`:\`\${CATEGORY_CODE[category]||'cmd'}\${command.slice(0,4)}\`;
+      value=normalize(base);
+    }
+    let suffix=2,original=value;
+    while(!value||result.includes(value))value=\`\${original.slice(0,60)}\${suffix++}\`;
+    result.push(value);
+  }
+  return result;
+}
+function buildPluginAliasActions(fileName,category,source,commands) {
+  return commandGroups(source,commands).map(originals=>{
+    const canonical=originals[0],cat=String(category||'').toLowerCase();
+    const primary=translatedPrimary(canonical,cat);
+    const synonym=synonymFor(canonical,primary,cat,originals);
+    const abbreviation=abbreviationFor(primary,canonical,cat,originals);
+    return {file:String(fileName||''),category:cat,canonical,originals,aliases:uniqueTriple(primary,synonym,abbreviation,canonical,cat)};
+  });
+}
+function expandCommands(actions) {
+  return [...new Set((Array.isArray(actions)?actions:[]).flatMap(action=>action.aliases||[]))];
+}
+module.exports={normalize,commandGroups,buildPluginAliasActions,expandCommands};

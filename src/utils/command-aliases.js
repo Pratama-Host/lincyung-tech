@@ -161,15 +161,9 @@ function shortHash(value) {
 }
 function abbreviationFor(primary,command,category,originals,fileName) {
   const codes={downloader:'dl',search:'sr',stalk:'lk',maker:'mk',owner:'ow',setup:'st',inspector:'in',primbon:'pr',richgame:'rg',game:'gm',fun:'fn',islami:'is',sticker:'sk',tools:'tl',extras:'ex',ephoto:'ep',audio:'au',group:'gr',clan:'cl',channel:'ch',menu:'mn',broadcast:'bc',am:'am',call:'ca'};
-  const prefixes=['unblok','samaran','ingatkan','listingat','delingat','tambah','hapus','balas','tarik','tolak','lapor','blok','ban','cek','set','add','del','list','menu','anti','unduh','cari','buat','baca','kelola','rename','get','top','total'];
-  let stem=command.replace(/[-_]/g,''),short='';
-  if(stem.startsWith('menfess'))short='mf'+stem.slice(7,9);
-  else{
-    const prefix=prefixes.find(item=>stem.startsWith(item)&&stem.length>item.length);
-    if(prefix){const rest=stem.slice(prefix.length);short=prefix.slice(0,3)+rest.slice(0,2);}
-    else short=stem.slice(0,3);
-  }
-  if(short.length<3)short=stem.slice(0,3);
+  const stem=String(command||'').replace(/[-_]/g,'');
+  const middle=stem.length>5?stem[Math.floor(stem.length/2)]:'';
+  const short=stem.length<=5?stem:stem.slice(0,2)+middle+stem.slice(-2);
   return (codes[category]||String(category||'cm').slice(0,2))+'-'+short;
 }
 function uniqueTriple(primary,synonym,abbreviation,command,category,fileName) {

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "frozenFiles": {
+    "index.js": "e41549407326841aec781ba115f07e36360de8b8fe6736f7b2cf214099922a6e",
+    "src/core/bot.js": "4b8c7fe9c2805c147eab45b521936279f23025f72f031a4509d7ec5d729161a5",
+    "src/core/message.js": "45e27320ed6f87ef67e169c896fe5f4db2b60850d92388e4b7714a41ac13ae47",
+    "termux-start.sh": "c7ba570fdcb0fa1aa9c694e6d947c534ed7157ff558207a9cabcca8720ce9db2",
+    "railway.json": "9069f543e175331440a8c4cffee6a1c31dc167d41171fa3abea0b489a09f9aed",
+    "nixpacks.toml": "fded019653ae83260244683290fb42e4799d9632d88811d22604e92d1392d6d2",
+    "call-engine/main.go": "2a56d56a904da1f77053957a231e9c26519e98137a3d534077e39cc8b9a6d188",
+    "call-engine/go.mod": "8fbe75e5fe4259198edf43e3f3259621e12cf9f877c0cf0869cddbec6539f2c4"
+  },
+  "packageContract": {
+    "scripts": "36037fd2e04fc4034548ad9b017dc6e3bfd19663d71f778b03bfb34e20ffa6b3",
+    "dependencies": "6f43e1af6c0afc69aee17e1121dc32254713ebbb50a0f1084a9c5146d40bbc30",
+    "optionalDependencies": "48d6faf66ad78b189a1d0da5b7ddebd0dcf222c1cde43330a9285b79fdcaf144",
+    "overrides": "b1d1f75d560cf82a1cfbc8d462fd98a623c672849fbdd5a10bd8a153c8f1acd6",
+    "engines": "ae5148d728836e989c7b3ec0951084626ffa27ceeb6a6dac62fdd44678396b8e"
+  },
+  "lockContract": {
+    "rootDependencies": "83abaa6d28460c76e2279ce79b1cd2d33b118e64dfb4367430654ce3be746684",
+    "rootEngines": "ae5148d728836e989c7b3ec0951084626ffa27ceeb6a6dac62fdd44678396b8e",
+    "baileysEntry": "8eb816a2c31b2c6b2d9793db164d7315452bee95d7c158902ec3743a54ead973",
+    "manifestBaileysSpec": "https://github.com/dinzid04/hutao-baileys.git",
+    "lockBaileysResolved": "git+https://github.com/alifalfrl/alipclutch-baileys.git#85141b180e71217524fac8bdd91e48c9c86b70a2"
+  }
+}

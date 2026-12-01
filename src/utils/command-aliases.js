@@ -46,19 +46,52 @@ function unionFind(values) {
   const join=(a,b)=>{if(!parent.has(a)||!parent.has(b))return;const x=find(a),y=find(b);if(x!==y)parent.set(y,x);};
   return {find,join};
 }
-function commandGroups(source,commands) {
-  const values=[...new Set(commands.map(normalize).filter(Boolean))], declared=new Set(values), uf=unionFind(values);
-  const patterns=[
-    /(?:cmd|command)\s*={2,3}\s*(['"])[a-z0-9_-]+\1(?:\s*\|\|\s*(?:cmd|command)\s*={2,3}\s*(['"])[a-z0-9_-]+\2)+/g,
-    /(?:case\s+(['"])[a-z0-9_-]+\1\s*:\s*){2,}/g
-  ];
-  for(const pattern of patterns) for(const match of String(source||'').matchAll(pattern)) {
-    const tokens=[...match[0].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
-    for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
+function blockAfter(source,index) {
+  const open=source.indexOf('{',index);
+  if(open<0)return '';
+  let depth=0;
+  for(let i=open;i<source.length;i++){
+    if(source[i]==='{')depth++;
+    else if(source[i]==='}'&&--depth===0)return source.slice(open+1,i);
   }
-  const byRoot=new Map(), order=new Map(values.map((v,i)=>[v,i]));
-  for(const v of values){const root=uf.find(v);if(!byRoot.has(root))byRoot.set(root,[]);byRoot.get(root).push(v);}
-  return [...byRoot.values()].map(g=>g.sort((a,b)=>order.get(a)-order.get(b))).sort((a,b)=>order.get(a[0])-order.get(b[0]));
+  return source.slice(open+1);
+}
+function commandGroups(source,commands) {
+  const values=[...new Set(commands.map(normalize).filter(Boolean))],declared=new Set(values),uf=unionFind(values);
+  const code=String(source||''),handled=new Set();
+  const orPattern=/(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\1(?:\s*\|\|\s*(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\3)+/g;
+  for(const match of code.matchAll(orPattern)){
+    const tokens=[...match[0].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
+    for(const token of tokens)handled.add(token);
+    const body=blockAfter(code,match.index+match[0].length);
+    const branchSpecific=tokens.some(token=>body.includes("cmd === '"+token+"'")||body.includes('cmd === "'+token+'"')||body.includes("command === '"+token+"'")||body.includes('command === "'+token+'"'));
+    if(tokens.length>1&&!branchSpecific)for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
+  }
+  const singlePattern=/(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\1/g;
+  for(const match of code.matchAll(singlePattern))if(declared.has(match[2]))handled.add(match[2]);
+  const casePattern=/(?:case\s+(['"])([a-z0-9_-]+)\1\s*:\s*){2,}/g;
+  for(const match of code.matchAll(casePattern)){
+    const tokens=[...match[0].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
+    for(const token of tokens)handled.add(token);
+    if(tokens.length>1)for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
+  }
+  const includesPattern=/\[((?:\s*['"][a-z0-9_-]+['"]\s*,?)+)\]\s*\.includes\s*\(\s*(?:cmd|command)\s*\)/g;
+  for(const match of code.matchAll(includesPattern)){
+    const tokens=[...match[1].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
+    for(const token of tokens)handled.add(token);
+    if(tokens.length>1)for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
+  }
+  const byRoot=new Map(),order=new Map(values.map((v,i)=>[v,i]));
+  for(const value of values)if(handled.has(value)){
+    const root=uf.find(value);
+    if(!byRoot.has(root))byRoot.set(root,[]);
+    byRoot.get(root).push(value);
+  }
+  const result=[...byRoot.values()].map(g=>g.sort((a,b)=>order.get(a)-order.get(b)));
+  const unhandled=values.filter(v=>!handled.has(v));
+  if(unhandled.length)result.push(unhandled);
+  if(!result.length&&values.length)result.push(values);
+  return result.sort((a,b)=>order.get(a[0])-order.get(b[0]));
 }
 function translatedPrimary(command,category) {
   if(EXACT_ID[command])return EXACT_ID[command];

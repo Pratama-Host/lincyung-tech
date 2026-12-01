@@ -70,6 +70,8 @@ function commandGroups(source,commands) {
   const singlePattern=/(?:cmd|command)\s*={2,3}\s*(['"])([a-z0-9_-]+)\1/g;
   for(const match of code.matchAll(singlePattern))if(declared.has(match[2]))handled.add(match[2]);
   const casePattern=/(?:case\s+(['"])([a-z0-9_-]+)\1\s*:\s*){2,}/g;
+  const singleCasePattern=/case\s+(['"])([a-z0-9_-]+)\1\s*:/g;
+  for(const match of code.matchAll(singleCasePattern))if(declared.has(match[2]))handled.add(match[2]);
   for(const match of code.matchAll(casePattern)){
     const tokens=[...match[0].matchAll(/['"]([a-z0-9_-]+)['"]/g)].map(m=>m[1]).filter(v=>declared.has(v));
     for(const token of tokens)handled.add(token);

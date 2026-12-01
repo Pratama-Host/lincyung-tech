@@ -33,3 +33,13 @@ test('command dispatcher no longer awards automatic XP or exposes clone manager'
         assert.equal(source.includes(token), false, token);
     }
 });
+
+test('removed features are absent from generated menu content and routing', () => {
+    const menuSource = fs.readFileSync(path.join(root, 'src/bot/handlers/menu.js'), 'utf8');
+    const menuRoute = fs.readFileSync(path.join(root, 'src/bot/plugins/menu/menu.js'), 'utf8');
+    const renderer = fs.readFileSync(path.join(root, 'src/services/menu-renderer.js'), 'utf8');
+    for (const source of [menuSource, menuRoute, renderer]) {
+        assert.equal(/menuroleplay|menu-roleplay|global\\.menuroleplay/i.test(source), false);
+    }
+    assert.equal(menuSource.includes('sound1 - sound200'), false);
+});

@@ -5,7 +5,7 @@
 - Repository: Pratama-Host/lincyung-tech
 - Branch: main
 - Baseline commit (sebelum Stage 4): c1b70b48c8a45b356c594679d2dfd89646fd68ae
-- Implementation commit: 7990ff000596eb84f8fbcd237eb80fb7f8df4e71
+- Implementation commit: 5737dc8b050569f4e7bcbde58c96ad09d33fdfcb
 - Contract: tepat tiga alias unik huruf kecil tanpa spasi per aksi logis.
 
 ## Ringkasan perubahan
@@ -74,6 +74,6 @@ Perilaku dispatch tidak diubah; catatan transparansi untuk berkas non-literal:
 
 - Tidak ada klaim zero semantic drift yang hanya bersandar pada syntax check / unit test; hasil runtime penuh tidak diklaim.
 - Status di atas dihasilkan dengan menjalankan perintah check yang sama seperti pada workflow GitHub Actions; kegagalan salah satu check akan tampil sebagai FAIL dan membuat job CI gagal.
-- GitHub Actions run ID: tidak dijalankan di CI (dibangkitkan lokal)
+- GitHub Actions run ID: 46699959464
 - Full mapping is in docs/reference/command-aliases.md.
 - ZIP package is produced as a GitHub Actions artifact after all quality steps pass.

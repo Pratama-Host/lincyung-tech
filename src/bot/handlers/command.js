@@ -205,7 +205,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
             'templateButtonReplyMessage',
             'interactiveResponseMessage'
         ].includes(m.type) || Boolean(m.interactive?.id);
-        const parsedCmd = prefixMgr.parseCommand(body, validCommandsSet, global.db?.settings, isCreator, isButtonReply);
+        const parsedCmd = prefixMgr.parseCommand(body, validCommandsSet, global.db?.settings, isButtonReply);
         let isCmd = parsedCmd.isCmd;
         let command = parsedCmd.command;
         let args = parsedCmd.args;

@@ -1,4 +1,7 @@
-const MULTI_PREFIXES = ['.', '!', '/', '#', '$'];
+// Centralized prefix policy: every typed command MUST begin with one of these. There is no
+// "noprefix" or "single prefix" mode anymore. The only exception is a bot-authored interactive
+// reply (menu button / list row), which is not typed by the user (see parseCommand).
+const MULTI_PREFIXES = ['.', '/', '#'];
 
 const REVERSE_FONT_MAP = {
     '𝚊': 'a', '𝚋': 'b', '𝚌': 'c', '𝚍': 'd', '𝚎': 'e', '𝚏': 'f', '𝚐': 'g', '𝚑': 'h', '𝚒': 'i', '𝚓': 'j', '𝚔': 'k', '𝚕': 'l', '𝚖': 'm',
@@ -24,28 +27,21 @@ function normalizeCommandToken(raw) {
 }
 
 function getPrefixConfig(settings = {}) {
-    const rawMode = settings?.prefixMode;
-    let mode = 'multi';
-
-    if (rawMode === 'single') {
-        mode = 'single';
-    } else if (rawMode === 'noprefix' || rawMode === false) {
-        mode = 'noprefix';
-    } else {
-        mode = 'multi';
-    }
-
-    const prefix = String(settings?.prefix || '.').trim() || '.';
-    return { mode, prefix };
+    // Mode is locked to "multi": the prefix requirement cannot be disabled. The configurable
+    // "main prefix" is only accepted when it is one of the allowed prefixes; anything else falls
+    // back to ".".
+    const raw = String(settings?.prefix ?? '').trim();
+    const prefix = MULTI_PREFIXES.includes(raw) ? raw : '.';
+    return { mode: 'multi', prefix };
 }
 
-function getDisplayPrefix(settings = {}) {
-    const { mode, prefix } = getPrefixConfig(settings);
-    if (mode === 'single') return prefix;
+function getDisplayPrefix() {
+    // Menus and button IDs intentionally render WITHOUT a prefix (buttons are the documented
+    // exception to the prefix requirement), so the display prefix is always empty.
     return '';
 }
 
-function parseCommand(body, validCommands, settings = {}, allowOwnerBypass = false, allowNoPrefix = false) {
+function parseCommand(body, validCommands, settings = {}, allowNoPrefix = false) {
     const empty = { isCmd: false, command: '', args: [], usedPrefix: '' };
     if (typeof body !== 'string') return empty;
 
@@ -53,7 +49,7 @@ function parseCommand(body, validCommands, settings = {}, allowOwnerBypass = fal
     if (!trimmed) return empty;
 
     const cmdSet = validCommands instanceof Set ? validCommands : new Set(validCommands || []);
-    const { mode, prefix } = getPrefixConfig(settings);
+    const { prefix } = getPrefixConfig(settings);
 
     const tryWithPrefix = (pref) => {
         if (!pref || !trimmed.startsWith(pref)) return null;
@@ -67,7 +63,10 @@ function parseCommand(body, validCommands, settings = {}, allowOwnerBypass = fal
         return null;
     };
 
+    // Interactive menu button / list replies are the single exception: they carry a raw command id
+    // without a prefix, so only those (allowNoPrefix === true) may be interpreted prefix-less.
     const tryNoPrefix = () => {
+        if (!allowNoPrefix) return null;
         const parts = trimmed.split(/\s+/);
         const cmd = normalizeCommandToken(parts[0] || '');
         if (cmdSet.has(cmd)) {
@@ -75,34 +74,6 @@ function parseCommand(body, validCommands, settings = {}, allowOwnerBypass = fal
         }
         return null;
     };
-
-    if (mode === 'single') {
-        const matched = tryWithPrefix(prefix);
-        if (matched) return matched;
-
-        if (allowNoPrefix) {
-            const multiTry = [...new Set([prefix, ...MULTI_PREFIXES])].sort((a, b) => b.length - a.length);
-            for (const p of multiTry) {
-                const mPref = tryWithPrefix(p);
-                if (mPref) return mPref;
-            }
-            const noPref = tryNoPrefix();
-            if (noPref) return { ...noPref, usedPrefix: prefix };
-        }
-
-        if (allowOwnerBypass) {
-            const parts = trimmed.split(/\s+/);
-            const cmd = (parts[0] || '').toLowerCase();
-            if (cmd === 'setprefix' || cmd === 'cekprefix') {
-                return { isCmd: true, command: cmd, args: parts.slice(1), usedPrefix: '' };
-            }
-        }
-        return empty;
-    }
-
-    if (mode === 'noprefix') {
-        return tryNoPrefix() || empty;
-    }
 
     const allPrefixes = [...new Set([prefix, ...MULTI_PREFIXES])].sort((a, b) => b.length - a.length);
     for (const p of allPrefixes) {

@@ -687,7 +687,8 @@ async function checkAndNotifyOwner(sock) {
         const mainOwner = String(botCtx.getMainOwner() || global.owner || '').replace(/[^0-9]/g, '');
         if (!mainOwner) return false;
 
-        const pfx = rootDb?.settings?.prefixMode === 'single' ? (rootDb?.settings?.prefix || '.') : '.';
+        const configuredPrefix = String(rootDb?.settings?.prefix || '').trim();
+        const pfx = ['.', '/', '#'].includes(configuredPrefix) ? configuredPrefix : '.';
         const caption = formatUpdateCaption(info, { mode: 'notify', usedPrefix: pfx });
         await sock.sendMessage(`${mainOwner}@s.whatsapp.net`, { text: caption });
         saveUpdateState({ lastNotifiedSha: info.remoteSha });

@@ -32,11 +32,8 @@ module.exports = {
             const totalCmds = pluginLoader.getValidCommands().length;
             const authMode = String(global._authSessionMode || 'local').toUpperCase();
             const prefCfg = prefixMgr ? prefixMgr.getPrefixConfig(global.db?.settings) : { mode: 'multi', prefix: '.' };
-            const prefLabel = prefCfg.mode === 'single'
-                ? `1 Prefix (${prefCfg.prefix})`
-                : prefCfg.mode === 'noprefix'
-                    ? 'Tanpa Prefix'
-                    : `Multi (. ! / # $ & tanpa prefix)`;
+            const allowedPrefixes = ((prefixMgr && prefixMgr.MULTI_PREFIXES) || ['.', '/', '#']).join(' ');
+            const prefLabel = `Utama \`${prefCfg.prefix}\` (wajib salah satu: ${allowedPrefixes})`;
 
             await Dinz.sendMessage(m.chat, { react: { text: '🗄️', key: m.key } }).catch(() => {});
             return Reply(

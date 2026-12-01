@@ -31,9 +31,7 @@ module.exports = {
             const disabledCmds = Array.isArray(botCtx.getRootDb()?.settings?.disabledCommands)
                 ? botCtx.getRootDb().settings.disabledCommands
                 : [];
-            const prefixMode = settings.prefixMode === 'single'
-                ? `Single (${settings.prefix || '.'})`
-                : (settings.prefixMode === 'noprefix' ? 'No Prefix' : 'Multi Prefix');
+            const prefixMode = `Utama \`${settings.prefix || '.'}\` (wajib: . / #)`;
 
             const botToggles = [
                 { name: 'Mode Public', val: settings.isPublic !== false, custom: settings.isPublic !== false ? '🟢 PUBLIC' : '🔴 SELF', toggleCmd: settings.isPublic !== false ? `${pfx}self` : `${pfx}public` },

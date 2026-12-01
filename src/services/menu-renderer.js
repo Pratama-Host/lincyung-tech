@@ -91,7 +91,6 @@ const MENU_CATEGORIES = [
     { group: 'feature', title: 'Menu Call', emoji: '📹', cmd: 'menu-call', desc: 'PlayCall Video & Musik YouTube' },
     { group: 'feature', title: 'Menu Download', emoji: '📥', cmd: 'menu-download', desc: 'YouTube, YTMusic, TikTok, IG, dll' },
     { group: 'feature', title: 'Menu Search', emoji: '🔍', cmd: 'menu-search', desc: 'Play, YTS, Wiki, Kripto, NASA, Detik, Cookpad' },
-    { group: 'feature', title: 'Menu Roleplay', emoji: '🎭', cmd: 'menu-roleplay', desc: 'Hug, Pat, Kiss, Slap, Cuddle, RP Profile & Mood' },
     { group: 'feature', title: 'Menu Stiker', emoji: '🖼️', cmd: 'menu-stiker', desc: 'Sticker, Brat, QC, Smeme, TTP, ATTP, SReact' },
     { group: 'feature', title: 'Menu Maker', emoji: '🎨', cmd: 'menu-maker', desc: 'HD, Remini, RemoveBG, IQC' },
     { group: 'feature', title: 'Menu Ephoto360', emoji: '✨', cmd: 'menu-ephoto', desc: 'Efek Teks Ephoto360' },

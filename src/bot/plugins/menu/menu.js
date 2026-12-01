@@ -1,4 +1,39 @@
 const customReact = require('../../../services/custom-react');
+const menuRegistry = require('../../../services/menu-registry');
+
+// Indonesian / colloquial synonyms → the canonical category key understood by menu-registry.
+// Anything not listed here is resolved directly by the registry (folder name, `menu-xxx` command,
+// global key or title), so new plugins are reachable through `.menu <sub>` without any code change.
+const SUB_ALIASES = {
+    grup: 'group', gc: 'group', sewa: 'group', manager: 'group', 'group-manager': 'group',
+    jaga: 'jagagrup', anti: 'jagagrup', guard: 'jagagrup', pengamanan: 'jagagrup', keamanan: 'jagagrup',
+    creator: 'owner', admin: 'owner',
+    broadcast: 'jpm', push: 'jpm', pushkontak: 'jpm',
+    autojoin: 'join',
+    dl: 'download', unduh: 'download', downloader: 'download',
+    cari: 'search', play: 'search', pencarian: 'search',
+    gemini: 'ai', chatgpt: 'ai',
+    premium: 'prem', vip: 'prem',
+    amprem: 'am', motion: 'am', 'menu-am': 'am', menuam: 'am',
+    make: 'maker', edit: 'maker',
+    sticker: 'stiker', brat: 'stiker',
+    tool: 'tools', alat: 'tools',
+    hiburan: 'fun', lelucon: 'fun',
+    stalker: 'stalk',
+    islam: 'islami', agama: 'islami',
+    ephoto360: 'ephoto', photo: 'ephoto', foto: 'ephoto', efoto: 'ephoto', 'e-photo': 'ephoto',
+    games: 'game', permainan: 'game',
+    extras: 'extra', baru: 'extra', new: 'extra',
+    richgame: 'rich', gamenew: 'rich',
+    playcall: 'call', vc: 'call', voip: 'call', panggilan: 'call',
+    guild: 'clan',
+    inspector: 'lid', jid: 'lid',
+    rename: 'setup', config: 'setup', setupbot: 'setup',
+    audiofx: 'audio', efekaudio: 'audio', sound: 'audio',
+    saluran: 'channel', ch: 'channel',
+    ramalan: 'primbon',
+    semua: 'all', allmenu: 'all', full: 'all'
+};
 
 module.exports = {
     name: 'menu',
@@ -6,78 +41,26 @@ module.exports = {
     commands: ['menu', 'listmenu', 'mn-menu'],
 
     async execute(ctx) {
-        const { Dinz, m, args, command, text, Reply, menureply, sendMenuAudio, formatWithPrefix } = ctx;
+        const { Dinz, m, args, command, Reply, menureply, sendMenuAudio, formatWithPrefix } = ctx;
         const hasCustomReact = customReact.hasCustomReactFor(Dinz, command || 'menu');
 
         if (!hasCustomReact) {
             await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         }
         try {
-            const sub = (args[0] || '').toLowerCase();
-            if (sub === 'group' || sub === 'grup' || sub === 'gc') {
-                await menureply(global.menugroup);
-            } else if (sub === 'jagagrup' || sub === 'jaga' || sub === 'anti' || sub === 'guard' || sub === 'pengamanan') {
-                await menureply(global.menujagagrup);
-            } else if (sub === 'owner' || sub === 'creator') {
-                await menureply(global.menuowner);
-            } else if (sub === 'sewa' || sub === 'rent') {
-                await menureply(global.menugroup);
-            } else if (sub === 'jpm' || sub === 'broadcast' || sub === 'push') {
-                await menureply(global.menujpm);
-            } else if (sub === 'join' || sub === 'autojoin') {
-                await menureply(global.menujoin);
-            } else if (sub === 'download' || sub === 'dl' || sub === 'unduh') {
-                await menureply(global.menudownload);
-            } else if (sub === 'search' || sub === 'cari' || sub === 'play') {
-                await menureply(global.menusearch);
-            } else if (sub === 'ai' || sub === 'gemini') {
-                await menureply(global.menuai);
-            } else if (sub === 'prem' || sub === 'premium' || sub === 'vip') {
-                await menureply(global.menuprem);
-            } else if (sub === 'am' || sub === 'amprem' || sub === 'menu-am' || sub === 'menuam') {
-                await menureply(global.menuam);
-            } else if (sub === 'maker' || sub === 'make') {
-                await menureply(global.menumaker);
-            } else if (sub === 'stiker' || sub === 'sticker' || sub === 'brat') {
-                await menureply(global.menusticker);
-            } else if (sub === 'tools' || sub === 'tool' || sub === 'alat') {
-                await menureply(global.menutools);
-            } else if (sub === 'fun' || sub === 'hiburan' || sub === 'lelucon') {
-                await menureply(global.menufun);
-            } else if (sub === 'stalk' || sub === 'stalker') {
-                await menureply(global.menustalk);
-            } else if (sub === 'islami' || sub === 'islam' || sub === 'agama') {
-                await menureply(global.menuislami);
-            } else if (sub === 'ephoto' || sub === 'ephoto360' || sub === 'photo' || sub === 'foto' || sub === 'efoto' || sub === 'e-photo') {
-                await menureply(global.menuephoto);
-            } else if (sub === 'game' || sub === 'games' || sub === 'permainan') {
-                await menureply(global.menugame);
-            } else if (sub === 'gc' || sub === 'group-manager' || sub === 'manager') {
-                await menureply(global.menugc);
-            } else if (sub === 'extra' || sub === 'extras' || sub === 'baru' || sub === 'new') {
-                await menureply(global.menuextra);
-            } else if (sub === 'rich' || sub === 'richgame' || sub === 'gamenew') {
-                await menureply(global.menurich);
-            } else if (sub === 'call' || sub === 'playcall' || sub === 'vc' || sub === 'voip') {
-                await menureply(global.menucall);
-            } else if (sub === 'clan' || sub === 'guild') {
-                await menureply(global.menuclan);
-            } else if (sub === 'lid' || sub === 'inspector' || sub === 'jid') {
-                await menureply(global.menuinspector);
-            } else if (sub === 'setup' || sub === 'rename' || sub === 'config' || sub === 'setupbot') {
-                await menureply(global.menusetup);
+            const sub = (args[0] || '').trim().toLowerCase();
+            const key = SUB_ALIASES[sub] || sub;
+            const def = sub ? menuRegistry.getCategoryByInput(key) : null;
+            const block = def ? menuRegistry.getCategoryText(key) : '';
 
-            } else if (sub === 'audio' || sub === 'audiofx' || sub === 'efekaudio') {
-                await menureply(global.menuaudio);
-            } else if (sub === 'channel' || sub === 'saluran' || sub === 'ch') {
-                await menureply(global.menuchannel);
-            } else if (sub === 'all' || sub === 'allmenu' || sub === 'semua') {
-                await menureply(global.allmenu, { isAllMenu: true });
-                await sendMenuAudio();
+            if (block) {
+                await menureply(block, def.all ? { isAllMenu: true } : {});
+                if (def.all) await sendMenuAudio();
             } else {
                 await menureply('', { isMainMenu: true });
                 await sendMenuAudio();
             }
+
             if (!hasCustomReact) {
                 await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             }

@@ -75,7 +75,10 @@ const MENU_STYLES = [
     }
 ];
 
-const MENU_CATEGORIES = [
+// Static fallback used only if the dynamic registry is somehow unavailable. In normal operation
+// the category list is pulled straight from the loaded plugin registry so the interactive buttons
+// always match the plugins that are actually active — and update live on a hot-reload.
+const FALLBACK_MENU_CATEGORIES = [
     { group: 'main', title: 'All Menu', emoji: '📚', cmd: 'allmenu', desc: 'Tampilkan seluruh perintah bot' },
     { group: 'main', title: 'Menu Saluran Resmi', emoji: '📡', cmd: 'channel', desc: 'Info dan tautan resmi Lincyung Tech' },
     { group: 'main', title: 'Menu Owner', emoji: '👑', cmd: 'menu-owner', desc: 'Kontrol Owner & Pengaturan Bot' },
@@ -106,6 +109,19 @@ const MENU_CATEGORIES = [
     { group: 'feature', title: 'Menu Jpm', emoji: '📢', cmd: 'menu-jpm', desc: 'Broadcast & Push Kontak' },
     { group: 'feature', title: 'Menu Auto Join', emoji: '🚪', cmd: 'menu-join', desc: 'Auto Join Grup Otomatis' },
 ];
+
+// Categories come from the live plugin registry (folder per category, alphabetical), so the menu
+// buttons stay in sync with the plugins that are actually loaded and refresh on hot-reload.
+function getMenuCategories() {
+    try {
+        const registry = require('./menu-registry');
+        if (registry && typeof registry.getCategories === 'function') {
+            const list = registry.getCategories();
+            if (Array.isArray(list) && list.length) return list;
+        }
+    } catch (_) {}
+    return FALLBACK_MENU_CATEGORIES;
+}
 
 function getMenuStyle(settings) {
     const raw = settings?.menuStyle;
@@ -420,13 +436,14 @@ function buildInfoHeader({ botname, ownerName, senderTag, totalFitur, styleId, s
 }
 
 function buildMainMenuCategoryList(activePrefix) {
-    const mainAll = MENU_CATEGORIES.filter((c) => c.group === 'main' && c.cmd === 'allmenu');
-    const mainRest = MENU_CATEGORIES
+    const categories = getMenuCategories();
+    const mainAll = categories.filter((c) => c.group === 'main' && c.cmd === 'allmenu');
+    const mainRest = categories
         .filter((c) => c.group === 'main' && c.cmd !== 'allmenu')
         .sort((a, b) => compareLengthThenAlpha(a.cmd, b.cmd));
     const mainCats = [...mainAll, ...mainRest];
 
-    const featCats = MENU_CATEGORIES
+    const featCats = categories
         .filter((c) => c.group === 'feature')
         .sort((a, b) => compareLengthThenAlpha(a.cmd, b.cmd));
 
@@ -493,8 +510,9 @@ function buildCleanHutaoMenuText(opts) {
 }
 
 function buildHutaoSections(activePrefix) {
-    const mainAll = MENU_CATEGORIES.filter((c) => c.group === 'main' && c.cmd === 'allmenu');
-    const mainRest = MENU_CATEGORIES
+    const categories = getMenuCategories();
+    const mainAll = categories.filter((c) => c.group === 'main' && c.cmd === 'allmenu');
+    const mainRest = categories
         .filter((c) => c.group === 'main' && c.cmd !== 'allmenu')
         .sort((a, b) => compareLengthThenAlpha(a.cmd, b.cmd));
     const mainRows = [...mainAll, ...mainRest].map((c) => ({
@@ -502,7 +520,7 @@ function buildHutaoSections(activePrefix) {
         description: toSmallCaps(c.desc),
         id: prefixCmd(c.cmd, activePrefix)
     }));
-    const featRows = MENU_CATEGORIES
+    const featRows = categories
         .filter((c) => c.group === 'feature')
         .sort((a, b) => compareLengthThenAlpha(a.cmd, b.cmd))
         .map((c) => ({
@@ -517,8 +535,9 @@ function buildHutaoSections(activePrefix) {
 }
 
 function buildFlatRows(activePrefix) {
-    const allItem = MENU_CATEGORIES.filter((c) => c.cmd === 'allmenu');
-    const rest = MENU_CATEGORIES
+    const categories = getMenuCategories();
+    const allItem = categories.filter((c) => c.cmd === 'allmenu');
+    const rest = categories
         .filter((c) => c.cmd !== 'allmenu')
         .sort((a, b) => compareLengthThenAlpha(a.cmd, b.cmd));
     return [...allItem, ...rest].map((c) => ({
@@ -1037,7 +1056,7 @@ async function sendStyledMenu({
             const { generateWAMessageFromContent, prepareWAMessageMedia } = require('@whiskeysockets/baileys');
             const ownerNumber = String(identity.owner || global.owner || '').replace(/[^0-9]/g, '');
 
-            const catRows = MENU_CATEGORIES.filter((c) => c.cmd !== 'allmenu').map((c) => ({
+            const catRows = getMenuCategories().filter((c) => c.cmd !== 'allmenu').map((c) => ({
                 title: `${c.emoji || '▪'} ${c.title.toUpperCase()}`,
                 description: c.desc,
                 id: prefixCmd(c.cmd, activePrefix)
@@ -1166,7 +1185,7 @@ async function sendStyledMenu({
 
 module.exports = {
     MENU_STYLES,
-    MENU_CATEGORIES,
+    getMenuCategories,
     getMenuStyle,
     resolveStyleInput,
     getStyleInfo,
@@ -1179,3 +1198,10 @@ module.exports = {
     toBoldSans,
     toMonoBold: toBoldSans
 };
+
+// Backward-compatible live view: reading menuRenderer.MENU_CATEGORIES always returns the current
+// registry-derived categories instead of a stale hard-coded snapshot.
+Object.defineProperty(module.exports, 'MENU_CATEGORIES', {
+    get: getMenuCategories,
+    enumerable: true
+});

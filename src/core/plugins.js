@@ -271,6 +271,7 @@ function loadAllPlugins(silent = false) {
     }
 
     installWatchers(true);
+    if (canCommit) notifyMenuRefresh();
     return {
         plugins: loadedPlugins,
         validCommands,
@@ -316,6 +317,17 @@ function collectWatchDirs(dir) {
         }
     } catch (_) {}
     return dirs;
+}
+
+// Rebuild the dynamic menu after the registry commits. Lazy require avoids a cycle: the menu
+// module reads back from this loader, so it must not be required at load time.
+function notifyMenuRefresh() {
+    try {
+        const registry = require('../services/menu-registry');
+        if (registry && typeof registry.refresh === 'function') registry.refresh();
+    } catch (error) {
+        console.error(chalk.yellow('[Plugins] Menu refresh gagal:'), error?.message || error);
+    }
 }
 
 function scheduleReload(changedLabel) {

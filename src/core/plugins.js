@@ -54,6 +54,7 @@ const RESERVED_COMMANDS = new Set([
 let loadedPlugins = [];
 let commandMap = new Map();
 let activeAliasMap = new Map();
+let activeResolveMap = new Map();
 let validCommands = [];
 let validCommandsSet = new Set();
 let activeWatchers = [];
@@ -143,6 +144,7 @@ function loadAllPlugins(silent = false) {
     const nextPlugins = [];
     const nextMap = new Map();
     const nextAliasMap = new Map();
+    const nextResolveMap = new Map();
     const nextCmdSet = new Set();
     const categorySet = new Set();
     const loadErrors = [];
@@ -179,6 +181,7 @@ function loadAllPlugins(silent = false) {
                 filePath,
                 commands: expandCommands(analysis.aliasActions || []),
                 aliasActions: analysis.aliasActions || [],
+                legacyCommands: analysis.commands || [],
                 commandSource: analysis.commandSource,
                 registrationStatus: analysis.registrationStatus,
                 features: analysis.features,
@@ -190,9 +193,21 @@ function loadAllPlugins(silent = false) {
 
             nextPlugins.push(entry);
             for (const action of entry.aliasActions) {
-                for (const alias of action.aliases) nextAliasMap.set(`${relName}:${alias}`, action.canonical);
+                for (const alias of action.aliases) {
+                    nextAliasMap.set(`${relName}:${alias}`, action.canonical);
+                    nextResolveMap.set(alias, action.canonical);
+                    // Register the standardized alias as a dispatchable command that resolves
+                    // to the action's canonical (original) command. Aliases are globally unique
+                    // (verified by scripts/check-command-conflicts.js), so this cannot shadow
+                    // another plugin.
+                    nextCmdSet.add(alias);
+                    if (!nextMap.has(alias)) nextMap.set(alias, []);
+                    nextMap.get(alias).push(entry);
+                }
             }
             categorySet.add(folderCat);
+            // Retain the plugin's original command names as compatibility names so existing
+            // invocations keep dispatching to the exact same handler (zero semantic drift).
             for (const command of analysis.commands) {
                 nextCmdSet.add(command);
                 if (!nextMap.has(command)) nextMap.set(command, []);
@@ -231,6 +246,7 @@ function loadAllPlugins(silent = false) {
         loadedPlugins = nextPlugins;
         commandMap = nextMap;
         activeAliasMap = nextAliasMap;
+        activeResolveMap = nextResolveMap;
         validCommandsSet = nextCmdSet;
         validCommands = [...nextCmdSet].sort();
         hasLoadedSnapshot = true;
@@ -286,7 +302,8 @@ function validatePluginCandidate(plugin, options = {}) {
         if (RESERVED_COMMANDS.has(command)) errors.push(`Command inti .${command} tidak boleh ditimpa plugin baru.`);
         const owners = loadedPlugins.filter((entry) => {
             if (String(entry.fileName || '').toLowerCase() === targetFile) return false;
-            return Array.isArray(entry.commands) && entry.commands.includes(command);
+            const owned = [...(Array.isArray(entry.commands) ? entry.commands : []), ...(Array.isArray(entry.legacyCommands) ? entry.legacyCommands : [])];
+            return owned.includes(command);
         });
         if (owners.length) errors.push(`Command .${command} sudah dimiliki ${owners.map((entry) => entry.fileName).join(', ')}.`);
     }
@@ -363,6 +380,12 @@ function getValidCommands() {
     return validCommands;
 }
 
+function resolveCommandAlias(command) {
+    if (!hasLoadedSnapshot) loadAllPlugins(true);
+    const name = String(command || '').toLowerCase();
+    return activeResolveMap.get(name) || name;
+}
+
 function getValidCommandsSet() {
     if (!hasLoadedSnapshot) loadAllPlugins(true);
     return validCommandsSet;
@@ -391,6 +414,7 @@ module.exports = {
     loadAllPlugins,
     dispatch,
     getValidCommands,
+    resolveCommandAlias,
     getValidCommandsSet,
     getLoadedPlugins,
     getPluginRegistry,

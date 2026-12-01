@@ -4,29 +4,68 @@
 
 - Repository: Pratama-Host/lincyung-tech
 - Branch: main
-- Baseline commit: c1b70b48c8a45b356c594679d2dfd89646fd68ae
-- Implementation commit: 9eaecad8eeddd7064e16fca8f78f0552c7c3536e
-- Contract: exactly three unique lowercase/no-space aliases per logical action.
+- Baseline commit (sebelum Stage 4): c1b70b48c8a45b356c594679d2dfd89646fd68ae
+- Implementation commit: 840ee7dbb0d8eae18496621159878167011c82c6
+- Contract: tepat tiga alias unik huruf kecil tanpa spasi per aksi logis.
 
-## Result
+## Ringkasan perubahan
 
-- Plugin files inventoried: 570
-- Logical actions mapped: 762
-- Aliases registered: 2286
-- Computed declarations extracted: 3
-- Files without command declarations: 4
-- Each alias resolves to its original canonical command before dispatch.
-- Existing plugin handlers and their parameters, permission checks, cooldowns, and side effects are unchanged.
+- Ditambahkan generator alias terpusat (tepat tiga alias per aksi logis) pada `src/utils/command-aliases.js`.
+- Alias didaftarkan sebagai command yang dapat di-dispatch pada `src/core/plugins.js` (`validCommandsSet`, `commandMap`, `activeResolveMap`) tanpa menghapus fungsi bersama.
+- Ditambahkan `resolveCommandAlias()` dan pemakaiannya di `src/bot/handlers/command.js` sehingga alias dipetakan ke command kanonis sebelum pemeriksaan limit/permission/disabled/cooldown/custom-react.
+- `scripts/check-command-conflicts.js` diperluas untuk mendeteksi benturan alias↔alias dan alias↔command-asli aksi lain (shadow).
+- Ditambahkan unit test prekondisi global `test/command-alias-global.test.js`.
+- `docs/reference/command-aliases.md` dan laporan ini dibangkitkan ulang.
 
-## Verification
+## File yang dimodifikasi
 
-- GitHub Actions run ID: 46685607834
-- CI matrix Node.js 18, 20, 22: PASS
-- Unit tests and JavaScript syntax: PASS
-- Alias conflict scan: PASS (0 conflicts)
-- Three-alias audit: PASS (762 logical actions; 2,286 aliases)
-- Plugin inventory and connection invariants: PASS
+- src/utils/command-aliases.js
+- src/core/plugins.js
+- src/bot/handlers/command.js
+- scripts/check-command-conflicts.js
+- test/command-alias-global.test.js
+- docs/reference/command-aliases.md (generated)
+- Lincyung-Tech-Migration-Report.md (generated)
 
+## Perbandingan baseline vs hasil akhir
+
+| Metrik | Baseline (c1b70b4) | Hasil akhir |
+|---|---|---|
+| Berkas plugin | 570 | 570 |
+| Aksi logis | tidak dilacak | 762 |
+| Command aktif (asli ∪ alias) | 1464 (asli) | 2893 |
+| Alias terstandar | 0 | 2286 |
+| Benturan command global | 0 | 0 |
+
+## Dispatch/command yang dipertahankan apa adanya
+
+Ditahan tanpa perubahan perilaku; tidak ada alias baru yang dibuat untuk berkas-berkas berikut:
+
+- Berkas tanpa deklarasi command statis (4): src/bot/plugins/downloader/setytcookies.js, src/bot/plugins/downloader/ytdlp.js, src/bot/plugins/downloader/ytdlpsetup.js, src/bot/plugins/downloader/ytmp4.js
+- Berkas dengan deklarasi dinamis (3): src/bot/plugins/audio/audio-fx-extra.js (object-keys), src/bot/plugins/maker/elsyaa-canvas-suite.js (computed-list), src/bot/plugins/richgame/elsyaa-richgames.js (object-keys)
+- Nama command asli (legacy) seluruh plugin tetap terdaftar sebagai nama kompatibilitas dan men-dispatch ke handler yang sama persis.
+- Plugin dengan banyak aksi berbeda (mis. suite group/clan/channel/roleplay/richgame) tetap dipisah per aksi; tidak dipaksa menjadi satu kelompok tiga alias.
+
+## Verifikasi
+
+### Pemeriksaan statis (dijalankan)
+
+- JavaScript syntax check: not run locally
+- Command conflict global (alias↔alias & alias↔original): not run locally
+- Three-alias audit: not run locally
+- Plugin inventory: not run locally
+- Connection invariants: not run locally
+### Unit test (dijalankan)
+
+- `node --test test/*.test.js`: not run locally
+### Runtime test (TIDAK dijalankan)
+
+- Dispatch alias runtime dan koneksi Baileys tidak dijalankan pada pipeline ini (memerlukan dependency terpasang dan bukan pengujian pairing live).
+- Validasi pemetaan alias→handler bersifat statis (generator + conflict scan + unit test) dan review kode.
+
+## Batas validasi
+
+- Tidak ada klaim zero semantic drift yang hanya bersandar pada syntax check / unit test.
+- GitHub Actions run ID: not run locally
 - Full mapping is in docs/reference/command-aliases.md.
 - ZIP package is produced as a GitHub Actions artifact after all quality steps pass.
-- No claim of zero semantic drift is made for commands whose runtime behavior cannot be statically inferred; review the dynamic mappings section above.

@@ -17,7 +17,7 @@
 - Alias terdaftar: 2286
 - Deklarasi dinamis yang berhasil diekstrak: 3
 - Berkas tanpa deklarasi command: 4
-- Implementation commit: 9eaecad8eeddd7064e16fca8f78f0552c7c3536e
+- Implementation commit: 840ee7dbb0d8eae18496621159878167011c82c6
 
 ## Pemetaan lengkap
 
@@ -35,7 +35,7 @@
 | ai | src/bot/plugins/ai/powerbrain.js | powerbrain | info-powerbrain | powerbrain | ai-powbain |
 | ai | src/bot/plugins/ai/publicai.js | publicai | info-publicai | publicai | ai-pubicai |
 | ai | src/bot/plugins/ai/sunora.js | sunora | info-sunora | sunora | ai-sunora |
-| ai | src/bot/plugins/ai/translate.js | translate | terjemah | translate | ai-trasate |
+| ai | src/bot/plugins/ai/translate.js | translate | terjemahkan | translate | ai-trasate |
 | ai | src/bot/plugins/ai/venice.js | venice | info-venice | venice | ai-venice |
 | ai | src/bot/plugins/ai/webpilot.js | webpilot | info-webpilot | webpilot | ai-webilot |
 | am | src/bot/plugins/am/addptam.js | addptam | addptam | tambahptam | am-addptam |

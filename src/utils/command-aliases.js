@@ -10,7 +10,7 @@ const EXACT_ID = {
   new:'baru',join:'gabung',leave:'keluar',approve:'setujui',reject:'tolak',block:'blokir',
   unblock:'bukablokir',kick:'keluarkan',promote:'naikkan',demote:'turunkan',rank:'peringkat',
   level:'level',upgrade:'tingkatkan',rename:'gantinama',description:'deskripsi',rules:'aturan',
-  link:'tautan',profile:'profil',picture:'foto',avatar:'avatar',translate:'terjemah',
+  link:'tautan',profile:'profil',picture:'foto',avatar:'avatar',translate:'terjemahkan',
   calculator:'kalkulator',calc:'hitung',convert:'ubah',text:'teks',binary:'biner',file:'berkas',
   upload:'unggah',screenshot:'tangkapanlayar',inspect:'periksa',stalk:'lacak',top:'teratas',
   total:'total',count:'jumlah',online:'online',offline:'offline',restart:'mulaiulang',
@@ -133,7 +133,7 @@ function commandGroups(source,commands) {
 }
 function translatedPrimary(command,category) {
   const cat=String(category||'').toLowerCase(),direct=EXACT_ID[command];
-  const standalone=new Set(['unduh','cari','putar','hitung','tambah','hapus','atur','buka','tutup','terjemah','ringkas','cek','setujui','tolak','blokir','keluarkan','naikkan','turunkan','gema','cepat','lambat','pecah','pulsasi','distorsi','halus','getaran','tupai','paduansuara','audioekstrem','suaraberat','tinggikanpitch','pesanrahasia','balaspesanrahasia','pesanrahasiaaku','cekpesanrahasia','tarikpesanrahasia','tolakpesanrahasia','blokirpesanrahasia','bukablokirpesanrahasia','laporkanpesanrahasia','anonimkanpesanrahasia','larangpesanrahasia','apakah','bisakah','haruskah','akankah']);
+  const standalone=new Set(['unduh','cari','putar','hitung','tambah','hapus','atur','buka','tutup','terjemah','terjemahkan','ringkas','cek','setujui','tolak','blokir','keluarkan','naikkan','turunkan','gema','cepat','lambat','pecah','pulsasi','distorsi','halus','getaran','tupai','paduansuara','audioekstrem','suaraberat','tinggikanpitch','pesanrahasia','balaspesanrahasia','pesanrahasiaaku','cekpesanrahasia','tarikpesanrahasia','tolakpesanrahasia','blokirpesanrahasia','bukablokirpesanrahasia','laporkanpesanrahasia','anonimkanpesanrahasia','larangpesanrahasia','apakah','bisakah','haruskah','akankah']);
   if(direct===command)return command;
   if(direct)return standalone.has(direct)?direct:(CATEGORY_VERB[cat]||'info')+'-'+direct;
   if(/^(cek|set|add|del|hapus|tambah|atur|buat|cari|daftar|menu|unduh|lacak|baca|ringkas|ingatkan|cuaca|berita|lirik|weton|jodoh|buka|tutup|grup|surat|surah|doa|zodiak|pesanrahasia|balas|tarik|tolak|blokir|lapor|samaran)/.test(command))return command;

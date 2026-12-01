@@ -224,6 +224,11 @@ const handler = async (Dinz, m, chatUpdate, store) => {
             }
         }
 
+        // Standardized alias resolution: map any generated alias to the action's canonical
+        // command so downstream limit/permission/disabled/cooldown/custom-react checks keep
+        // observing the exact same command identity. Legacy original names pass through unchanged.
+        if (command) command = pluginLoader.resolveCommandAlias(command);
+
 		const mainOwnersList = (() => {
 			try {
 				const extra = botCtx.getMainSection('owner');

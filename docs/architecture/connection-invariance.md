@@ -10,7 +10,6 @@ Berkas berikut dipertahankan byte-for-byte dari ZIP sumber:
 
 - `index.js` — bootstrap, pemeriksaan dependency, dan compatibility patch Baileys.
 - `src/core/bot.js` — auth state, pairing, socket, connection update, reconnect, shutdown, dan event lifecycle.
-- `termux-start.sh` — launcher Termux.
 - `railway.json` — manifest deploy/start.
 - `nixpacks.toml` — fase build/install/start.
 - `call-engine/main.go` dan `call-engine/go.mod` — mesin Go pendamping.

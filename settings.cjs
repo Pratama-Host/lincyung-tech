@@ -39,6 +39,9 @@ global.tempatDB = 'database.json';  // Nama file database tunggal di folder data
 // - Kosongkan ('') jika cuma mau pakai file lokal data/database.json
 // - Session login WA TIDAK disimpan ke MongoDB (tetap 100% lokal di folder ./session masing-masing)
 global.mongoUri = process.env.MONGO_URI || '';
+if (!global.mongoUri) {
+    console.warn('[Database] MONGO_URI belum diatur; MongoDB Cloud nonaktif dan database lokal JSON akan digunakan.');
+}
 global.mongoDbName = 'shiki_ai';
 global.mongoSession = false;         // Session WA selalu lokal masing-masing (tidak disimpan ke MongoDB)
 

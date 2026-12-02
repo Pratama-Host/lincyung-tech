@@ -351,4 +351,4 @@ Root project memakai ESM dan Node.js 20+, dengan entrypoint `index.js`. Adapter 
 
 Baileys memakai rilis resmi `@whiskeysockets/baileys@7.0.0`. Adapter store, perubahan protobuf, dan event LID v7 berada di `src/core/`. Jalankan `npm install` setelah menarik perubahan untuk memperbarui `package-lock.json`, lalu `npm run check:baileys` untuk menguji ekspor ESM Baileys v7 yang benar-benar terpasang.
 
-URI MongoDB dibaca dari environment variable `MONGO_URI`; jangan menyimpan kredensial database di repository. Kredensial yang pernah ada di riwayat publik harus dirotasi secara terpisah.
+URI MongoDB dibaca dari environment variable `MONGO_URI`; set variabel itu pada environment deployment untuk mempertahankan mode MongoDB Cloud. Bila kosong, bot memberi peringatan dan memakai database lokal JSON. Jangan menyimpan kredensial database di repository. Kredensial yang pernah ada di riwayat publik harus dirotasi secara terpisah.

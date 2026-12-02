@@ -1,6 +1,7 @@
-const { processAudioFilter } = require('./_helper');
+import __imp0 from './_helper.js';
+const { processAudioFilter } = __imp0;
 
-module.exports = {
+export default {
     name: 'bassboost',
     category: 'audio',
     commands: ['bassboost', 'olahaudio-bassboost', 'au-basbost'],

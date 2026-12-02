@@ -1,4 +1,5 @@
-const { formatCard, formatNumber, getUser } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, formatNumber, getUser } = __imp0;
 
 function findUserClan(clans, jid) {
     const u = getUser(jid);
@@ -17,17 +18,17 @@ function isClanOfficer(clan, jid) {
     return r === 'Leader' || r === 'Co-Leader' || r === 'Elder';
 }
 
-module.exports = {
+export default {
     name: 'clan-expansion',
     category: 'clan',
     commands: ['clanbank', 'kelolaklan-clanbank', 'cl-clabank', 'clancheckin', 'kelolaklan-clancheckin', 'cl-clahkin', 'clanlevel', 'kelolaklan-clanlevel', 'cl-clalvel', 'clanupgrade', 'kelolaklan-clanupgrade', 'cl-clapade', 'clandesc', 'kelolaklan-clandesc', 'cl-cladesc', 'clanrename', 'kelolaklan-clanrename', 'cl-claeame', 'logoclan', 'kelolaklan-logoclan', 'cl-logclan', 'clanpromote', 'kelolaklan-clanpromote', 'cl-clarote', 'clandemote', 'kelolaklan-clandemote', 'cl-claeote', 'clanannounce', 'kelolaklan-clanannounce', 'cl-clannce', 'clanboss', 'kelolaklan-clanboss', 'cl-claboss', 'clanraid', 'kelolaklan-clanraid', 'cl-claraid', 'clanjoinraid', 'kelolaklan-clanjoinraid', 'cl-claiaid', 'clanrank', 'kelolaklan-clanrank', 'cl-clarank', 'clanraport', 'kelolaklan-clanraport', 'cl-claaort', 'clanwaraccept', 'kelolaklan-clanwaraccept', 'cl-clarept'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, args, quoted, qmsg, mime, Reply, botCtx, usedPrefix, uploadUniversalTourl } = ctx;
+        const { masdo, m, command, text, args, quoted, qmsg, mime, Reply, botCtx, usedPrefix, uploadUniversalTourl } = ctx;
         const pfx = usedPrefix || '.';
         const cmd = String(command || '').toLowerCase();
-        const clans = botCtx.getSection('clans', Dinz) || {};
-        const saveClans = () => botCtx.setSection('clans', clans, Dinz);
+        const clans = botCtx.getSection('clans', masdo) || {};
+        const saveClans = () => botCtx.setSection('clans', clans, masdo);
         const user = getUser(m.sender);
         const clan = findUserClan(clans, m.sender);
 
@@ -175,7 +176,7 @@ module.exports = {
             if (!isClanOfficer(clan, m.sender)) return Reply('🔒 Khusus pengurus clan.');
             const isImg = /image/i.test(mime || '') || m.quoted?.type === 'imageMessage' || m.type === 'imageMessage';
             if (!isImg) return Reply(`🖼️ Reply/kirim foto lalu ketik \`${pfx}logoclan\`!`);
-            const buf = typeof qmsg?.download === 'function' ? await qmsg.download() : await Dinz.downloadMediaMessage(quoted || m);
+            const buf = typeof qmsg?.download === 'function' ? await qmsg.download() : await masdo.downloadMediaMessage(quoted || m);
             if (typeof uploadUniversalTourl === 'function') {
                 const up = await uploadUniversalTourl(buf, 'clan_logo.jpg');
                 const url = typeof up === 'string' ? up : up?.url;

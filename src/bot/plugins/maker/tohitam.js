@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'tohitam',
     category: 'maker',
     commands: ['tohitam', 'buat-tohitam', 'mk-tohitam'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, isCreator, Reply, example, uploadToCDN, axios, checkLimit,
+            masdo, m, text, quoted, isCreator, Reply, example, uploadToCDN, axios, checkLimit,
             addLimit
         } = ctx;
 
@@ -16,7 +16,7 @@ module.exports = {
 
         if (!/image/i.test(mime)) return Reply(example("dengan reply gambar"));
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏰", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏰", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         const PROMPT_HITAM = `Make the person skin tone darker and tanned, rich deep dark skin complexion, natural lighting, high quality portrait, keep original facial features, face, hair, and head shape identical.`;
@@ -28,8 +28,8 @@ module.exports = {
             const userImageUrl = await uploadToCDN(userImageBuffer, mime);
             if (!userImageUrl) throw new Error("Gagal upload gambar ke server");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const apiUrl = `${baseUrl}/imagecreator/bananaai?apikey=${apiKey}&url=${encodeURIComponent(userImageUrl)}&prompt=${encodeURIComponent(PROMPT_HITAM)}`;
 
             const response = await axios.get(apiUrl, {
@@ -40,17 +40,17 @@ module.exports = {
 
             const hasilBuffer = Buffer.from(response.data);
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: hasilBuffer,
                 caption: `\`⌜ To Hitam AI ⌟\`\n> ◦ *Status :* Sukses Dibuat\n> ◦ *Efek :* Kulit Hitam / Tanned Realistis`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
 
         } catch (e) {
             console.error('[TOHITAM ERROR]', e);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal mengedit foto: ${e.message}`);
         }
         return true;

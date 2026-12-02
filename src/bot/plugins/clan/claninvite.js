@@ -1,15 +1,16 @@
-const { cleanNum, getUser } = require('./_helper');
+import __imp0 from './_helper.js';
+const { cleanNum, getUser } = __imp0;
 
-module.exports = {
+export default {
     name: 'claninvite',
     category: 'clan',
     commands: ['claninvite', 'kelolaklan-claninvite', 'cl-clanite'],
 
     async execute(ctx) {
-        const { Dinz, m, Reply, botCtx, usedPrefix } = ctx;
-        const clans = botCtx.getSection('clans', Dinz) || {};
-        const invites = botCtx.getSection('clan_invites', Dinz) || {};
-        const saveInvites = () => botCtx.setSection('clan_invites', invites, Dinz);
+        const { masdo, m, Reply, botCtx, usedPrefix } = ctx;
+        const clans = botCtx.getSection('clans', masdo) || {};
+        const invites = botCtx.getSection('clan_invites', masdo) || {};
+        const saveInvites = () => botCtx.setSection('clan_invites', invites, masdo);
         const user = getUser(m.sender);
 
         if (!user.clanId || !clans[user.clanId]) return Reply('❌ Kamu belum bergabung di clan mana pun.');

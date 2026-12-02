@@ -1,7 +1,9 @@
-const { formatCard } = require('../../../utils/formatter');
-const { parseNikOffline } = require('./_helper');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
+import __imp1 from './_helper.js';
+const { parseNikOffline } = __imp1;
 
-module.exports = {
+export default {
     name: 'nikparser',
     category: 'tools',
     commands: ['nikparser', 'olah-nikparser', 'tl-nikaser'],

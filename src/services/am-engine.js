@@ -1,6 +1,6 @@
-const axios = require('axios');
-const crypto = require('crypto');
-const botCtx = require('../core/context');
+import axios from 'axios';
+import crypto from 'crypto';
+import botCtx from '../core/context.js';
 
 const DEFAULT_AM_BASE = 'https://am.gadingkencana04.workers.dev';
 const GEN_EMAIL_BASE = 'https://generator.email';
@@ -14,23 +14,23 @@ function getAmBaseUrl() {
     return raw;
 }
 
-function getAmAccessConfig(Dinz) {
-    const saved = botCtx.getSection('am_access', Dinz);
+function getAmAccessConfig(masdo) {
+    const saved = botCtx.getSection('am_access', masdo);
     return {
         amprem: saved?.amprem || 'free',
         bulkam: saved?.bulkam || 'prem'
     };
 }
 
-function setAmAccessConfig(Dinz, patch) {
-    const next = { ...getAmAccessConfig(Dinz), ...patch };
-    botCtx.setSection('am_access', next, Dinz);
+function setAmAccessConfig(masdo, patch) {
+    const next = { ...getAmAccessConfig(masdo), ...patch };
+    botCtx.setSection('am_access', next, masdo);
     return next;
 }
 
-function checkAmAccess({ Dinz, feature, senderNum, isCreator, isPrem, amRoles }) {
+function checkAmAccess({ masdo, feature, senderNum, isCreator, isPrem, amRoles }) {
     if (isCreator) return { allowed: true, role: 'owner' };
-    const cfg = getAmAccessConfig(Dinz);
+    const cfg = getAmAccessConfig(masdo);
     const mode = cfg[feature] || 'role';
     if (mode === 'free') return { allowed: true, role: 'free' };
     if (mode === 'prem') {
@@ -75,7 +75,7 @@ async function generateTempEmail() {
     }
     const rawEmail = m[1].trim().toLowerCase();
     const [, domain] = rawEmail.split('@');
-    const randUser = `dinz${crypto.randomBytes(4).toString('hex')}`;
+    const randUser = `masdo${crypto.randomBytes(4).toString('hex')}`;
     const email = `${randUser}@${domain}`;
     const inboxUrl = `${GEN_EMAIL_BASE}/${domain}/${randUser}`;
     return { email, user: randUser, domain, inboxUrl };
@@ -220,7 +220,7 @@ async function createSingleAutoAmAccount() {
     };
 }
 
-function startBulkAmJob({ Dinz, chatId, quoted, qty, requestedBy }) {
+function startBulkAmJob({ masdo, chatId, quoted, qty, requestedBy }) {
     const jobId = `am-${Date.now().toString(36)}-${crypto.randomBytes(2).toString('hex')}`;
     const job = {
         id: jobId,
@@ -291,8 +291,8 @@ function startBulkAmJob({ Dinz, chatId, quoted, qty, requestedBy }) {
                 `> ◦ *Gagal :* ${job.total_failed}\n` +
                 `> ◦ *File :* Daftar email, status, & URL inbox generator.email terlampir.`;
 
-            if (Dinz && typeof Dinz.sendMessage === 'function' && chatId) {
-                await Dinz.sendMessage(chatId, {
+            if (masdo && typeof masdo.sendMessage === 'function' && chatId) {
+                await masdo.sendMessage(chatId, {
                     document: Buffer.from(txt, 'utf8'),
                     mimetype: 'text/plain',
                     fileName: `am-bulk-${job.id}.txt`,
@@ -342,7 +342,7 @@ function formatBulkJobTxt(job) {
     return lines.join('\n');
 }
 
-module.exports = {
+export default {
     DEFAULT_AM_BASE,
     getAmBaseUrl,
     getAmAccessConfig,

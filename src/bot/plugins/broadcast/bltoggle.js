@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'bltoggle',
     category: 'broadcast',
     commands: ['bltoggle', 'siarkan-bltoggle', 'bc-bltggle'],
 
     async execute(ctx) {
-        const { Dinz, args, isCreator, Reply } = ctx;
+        const { masdo, args, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         const targetJid = args[0] ? (args[0].endsWith('@g.us') ? args[0] : args[0] + '@g.us') : '';
@@ -13,7 +13,7 @@ module.exports = {
         if (!global.db.groups[targetJid]) global.db.groups[targetJid] = {};
         let groupSubject = targetJid;
         try {
-            const meta = await Dinz.groupMetadata(targetJid);
+            const meta = await masdo.groupMetadata(targetJid);
             groupSubject = meta.subject || targetJid;
         } catch (e) {}
 

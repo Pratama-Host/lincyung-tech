@@ -1,6 +1,6 @@
-const fs = require('fs');
-const path = require('path');
-const zlib = require('zlib');
+import fs from 'fs';
+import path from 'path';
+import zlib from 'zlib';
 
 // CRC32 tabel standar untuk ZIP murni Node.js (jalan di Termux, Railway, Linux, Windows tanpa binary zip/unzip)
 const CRC_TABLE = (() => {
@@ -236,7 +236,7 @@ function restoreSessionFromZipBuffer(zipBuf, sessionDir = './session') {
     return { fileCount: jsonFiles.length, botNumber };
 }
 
-module.exports = {
+export default {
     isCloudSessionSyncEnabled,
     buildZipBuffer,
     parseZipBuffer,

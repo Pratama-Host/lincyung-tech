@@ -1,6 +1,7 @@
-const moment = require('moment-timezone');
-const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
-const botCtx = require('../core/context');
+import moment from 'moment-timezone';
+import __imp0 from '@whiskeysockets/baileys';
+const { downloadContentFromMessage } = __imp0;
+import botCtx from '../core/context.js';
 
 // Cache ringan khusus AntiDelete: hanya aktif jika antidelete ON, TIDAK menyimpan Buffer media di RAM!
 const MAX_CACHE_ITEMS = 350;
@@ -9,12 +10,12 @@ const msgCache = new Map(); // key: `${botKey}:${chatJid}:${msgId}`
 const processedRevokes = new Map(); // dedup agar tidak kirim 2x ke owner
 const processedCalls = new Map();
 
-function getBotKey(Dinz) {
-    return Dinz?.isJadibot && Dinz?.jadibotNumber ? `jb_${Dinz.jadibotNumber}` : 'main';
+function getBotKey(masdo) {
+    return masdo?.isJadibot && masdo?.jadibotNumber ? `jb_${masdo.jadibotNumber}` : 'main';
 }
 
-function getOwnerJidForBot(Dinz) {
-    const id = botCtx.getBotIdentity ? botCtx.getBotIdentity(Dinz) : {};
+function getOwnerJidForBot(masdo) {
+    const id = botCtx.getBotIdentity ? botCtx.getBotIdentity(masdo) : {};
     const num = String(id.owner || global.owner || '').replace(/[^0-9]/g, '');
     return num ? `${num}@s.whatsapp.net` : '';
 }
@@ -38,13 +39,13 @@ function pruneCaches() {
 
 setInterval(pruneCaches, 5 * 60 * 1000).unref?.();
 
-function isAntiDeleteEnabled(Dinz) {
-    const target = botCtx.getTargetBotData ? botCtx.getTargetBotData(Dinz) : global.db;
+function isAntiDeleteEnabled(masdo) {
+    const target = botCtx.getTargetBotData ? botCtx.getTargetBotData(masdo) : global.db;
     return target?.settings?.antidelete === true;
 }
 
-function getAntiCallMode(Dinz) {
-    const target = botCtx.getTargetBotData ? botCtx.getTargetBotData(Dinz) : global.db;
+function getAntiCallMode(masdo) {
+    const target = botCtx.getTargetBotData ? botCtx.getTargetBotData(masdo) : global.db;
     const raw = target?.settings?.anticall;
     if (raw === 'block') return 'block';
     if (raw === true || raw === 'on' || raw === 'reject') return 'reject';
@@ -64,8 +65,8 @@ function unwrapContent(rawMessage) {
     return cur;
 }
 
-function recordIncomingForAntiDelete(Dinz, m, rawWebMsg) {
-    if (!isAntiDeleteEnabled(Dinz)) return;
+function recordIncomingForAntiDelete(masdo, m, rawWebMsg) {
+    if (!isAntiDeleteEnabled(masdo)) return;
     if (!m || !m.chat || !m.id || m.key?.fromMe) return;
     if (m.chat === 'status@broadcast' || m.chat.endsWith('@newsletter')) return;
 
@@ -113,7 +114,7 @@ function recordIncomingForAntiDelete(Dinz, m, rawWebMsg) {
         };
     }
 
-    const cacheKey = `${getBotKey(Dinz)}:${m.chat}:${m.id}`;
+    const cacheKey = `${getBotKey(masdo)}:${m.chat}:${m.id}`;
     msgCache.set(cacheKey, {
         sender: m.sender || rawWebMsg?.key?.participant || m.chat,
         pushName: m.pushName || global.db?.users?.[m.sender]?.name || 'Tanpa Nama',
@@ -148,11 +149,11 @@ async function downloadDeletedMedia(entry) {
     }
 }
 
-async function notifyDeletedMessage(Dinz, { chatJid, targetMsgId, deleterJid, deleterName }) {
-    if (!isAntiDeleteEnabled(Dinz)) return false;
+async function notifyDeletedMessage(masdo, { chatJid, targetMsgId, deleterJid, deleterName }) {
+    if (!isAntiDeleteEnabled(masdo)) return false;
     if (!chatJid || !targetMsgId) return false;
 
-    const botKey = getBotKey(Dinz);
+    const botKey = getBotKey(masdo);
     const dedupKey = `${botKey}:${chatJid}:${targetMsgId}`;
     if (processedRevokes.has(dedupKey)) return false;
     processedRevokes.set(dedupKey, Date.now());
@@ -161,7 +162,7 @@ async function notifyDeletedMessage(Dinz, { chatJid, targetMsgId, deleterJid, de
     if (!entry) return false;
     msgCache.delete(dedupKey);
 
-    const ownerJid = getOwnerJidForBot(Dinz);
+    const ownerJid = getOwnerJidForBot(masdo);
     if (!ownerJid) return false;
 
     const tz = global.db?.settings?.timezone || global.timezone || 'Asia/Jakarta';
@@ -169,12 +170,12 @@ async function notifyDeletedMessage(Dinz, { chatJid, targetMsgId, deleterJid, de
     const actorJid = deleterJid || entry.sender;
     const actorNum = String(actorJid || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
     const senderNum = String(entry.sender || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
-    const contactName = deleterName || entry.pushName || global.db?.users?.[entry.sender]?.name || (Dinz.getName ? await Dinz.getName(entry.sender).catch(() => '') : '') || 'Tanpa Nama';
+    const contactName = deleterName || entry.pushName || global.db?.users?.[entry.sender]?.name || (masdo.getName ? await masdo.getName(entry.sender).catch(() => '') : '') || 'Tanpa Nama';
 
     let groupSubject = entry.groupName;
     if (entry.isGroup && !groupSubject) {
         try {
-            const meta = Dinz.safeGroupMetadata ? await Dinz.safeGroupMetadata(chatJid) : await Dinz.groupMetadata(chatJid);
+            const meta = masdo.safeGroupMetadata ? await masdo.safeGroupMetadata(chatJid) : await masdo.groupMetadata(chatJid);
             groupSubject = meta?.subject || chatJid;
         } catch (_) {
             groupSubject = chatJid;
@@ -208,21 +209,21 @@ async function notifyDeletedMessage(Dinz, { chatJid, targetMsgId, deleterJid, de
     try {
         if (mediaBuf) {
             if (entry.dlType === 'image') {
-                await Dinz.sendMessage(ownerJid, { image: mediaBuf, caption, mentions });
+                await masdo.sendMessage(ownerJid, { image: mediaBuf, caption, mentions });
                 return true;
             }
             if (entry.dlType === 'video') {
-                await Dinz.sendMessage(ownerJid, { video: mediaBuf, caption, mentions });
+                await masdo.sendMessage(ownerJid, { video: mediaBuf, caption, mentions });
                 return true;
             }
             if (entry.dlType === 'sticker') {
-                await Dinz.sendMessage(ownerJid, { text: caption, mentions });
-                await Dinz.sendMessage(ownerJid, { sticker: mediaBuf });
+                await masdo.sendMessage(ownerJid, { text: caption, mentions });
+                await masdo.sendMessage(ownerJid, { sticker: mediaBuf });
                 return true;
             }
             if (entry.dlType === 'audio') {
-                await Dinz.sendMessage(ownerJid, { text: caption, mentions });
-                await Dinz.sendMessage(ownerJid, {
+                await masdo.sendMessage(ownerJid, { text: caption, mentions });
+                await masdo.sendMessage(ownerJid, {
                     audio: mediaBuf,
                     mimetype: entry.slimMedia?.ptt ? 'audio/ogg; codecs=opus' : (entry.slimMedia?.mimetype || 'audio/mpeg'),
                     ptt: Boolean(entry.slimMedia?.ptt)
@@ -230,7 +231,7 @@ async function notifyDeletedMessage(Dinz, { chatJid, targetMsgId, deleterJid, de
                 return true;
             }
             if (entry.dlType === 'document') {
-                await Dinz.sendMessage(ownerJid, {
+                await masdo.sendMessage(ownerJid, {
                     document: mediaBuf,
                     mimetype: entry.slimMedia?.mimetype || 'application/octet-stream',
                     fileName: entry.slimMedia?.fileName || 'deleted_file',
@@ -240,15 +241,15 @@ async function notifyDeletedMessage(Dinz, { chatJid, targetMsgId, deleterJid, de
                 return true;
             }
         }
-        await Dinz.sendMessage(ownerJid, { text: caption, mentions });
+        await masdo.sendMessage(ownerJid, { text: caption, mentions });
         return true;
     } catch (_) {
         return false;
     }
 }
 
-async function checkProtocolRevokeOnUpsert(Dinz, rawWebMsg, m) {
-    if (!isAntiDeleteEnabled(Dinz)) return false;
+async function checkProtocolRevokeOnUpsert(masdo, rawWebMsg, m) {
+    if (!isAntiDeleteEnabled(masdo)) return false;
     const protoMsg = rawWebMsg?.message?.protocolMessage || rawWebMsg?.message?.ephemeralMessage?.message?.protocolMessage;
     if (!protoMsg) return false;
     const isRevoke = protoMsg.type === 0 || protoMsg.type === 'REVOKE';
@@ -256,7 +257,7 @@ async function checkProtocolRevokeOnUpsert(Dinz, rawWebMsg, m) {
 
     const chatJid = protoMsg.key.remoteJid || rawWebMsg.key?.remoteJid || m?.chat;
     const deleterJid = m?.sender || rawWebMsg.key?.participant || rawWebMsg.key?.remoteJid;
-    return notifyDeletedMessage(Dinz, {
+    return notifyDeletedMessage(masdo, {
         chatJid,
         targetMsgId: protoMsg.key.id,
         deleterJid,
@@ -264,8 +265,8 @@ async function checkProtocolRevokeOnUpsert(Dinz, rawWebMsg, m) {
     });
 }
 
-async function handleMessagesUpdateForAntiDelete(Dinz, updates) {
-    if (!isAntiDeleteEnabled(Dinz) || !Array.isArray(updates)) return;
+async function handleMessagesUpdateForAntiDelete(masdo, updates) {
+    if (!isAntiDeleteEnabled(masdo) || !Array.isArray(updates)) return;
     for (const u of updates) {
         try {
             const protoMsg = u?.update?.message?.protocolMessage;
@@ -276,28 +277,28 @@ async function handleMessagesUpdateForAntiDelete(Dinz, updates) {
             const chatJid = u.key?.remoteJid;
             const targetMsgId = protoMsg?.key?.id || u.key?.id;
             const deleterJid = u.key?.participant || protoMsg?.key?.participant || chatJid;
-            await notifyDeletedMessage(Dinz, { chatJid, targetMsgId, deleterJid, deleterName: '' });
+            await notifyDeletedMessage(masdo, { chatJid, targetMsgId, deleterJid, deleterName: '' });
         } catch (_) {}
     }
 }
 
-async function handleIncomingCalls(Dinz, calls) {
-    const mode = getAntiCallMode(Dinz);
+async function handleIncomingCalls(masdo, calls) {
+    const mode = getAntiCallMode(masdo);
     if (mode === 'off' || !Array.isArray(calls)) return;
 
     const tz = global.db?.settings?.timezone || global.timezone || 'Asia/Jakarta';
-    const ownerJid = getOwnerJidForBot(Dinz);
+    const ownerJid = getOwnerJidForBot(masdo);
 
     for (const call of calls) {
         try {
             if (!call || call.status !== 'offer') continue;
-            const callKey = `${getBotKey(Dinz)}:${call.id}`;
+            const callKey = `${getBotKey(masdo)}:${call.id}`;
             if (processedCalls.has(callKey)) continue;
             processedCalls.set(callKey, Date.now());
 
             const callerRaw = call.from || call.chatId || '';
             if (!callerRaw) continue;
-            const callerJid = Dinz.decodeJid ? Dinz.decodeJid(callerRaw) : callerRaw;
+            const callerJid = masdo.decodeJid ? masdo.decodeJid(callerRaw) : callerRaw;
             const callerNum = String(callerJid).split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
             const isVideo = Boolean(call.isVideo);
             const isGroupCall = Boolean(call.isGroup);
@@ -306,8 +307,8 @@ async function handleIncomingCalls(Dinz, calls) {
                 : (isGroupCall ? '📞 Telepon Suara Grup' : '📞 Telepon Suara (Biasa)');
 
             // 1. Tolak panggilan (baik suara maupun video!)
-            if (typeof Dinz.rejectCall === 'function') {
-                await Dinz.rejectCall(call.id, call.from).catch(() => {});
+            if (typeof masdo.rejectCall === 'function') {
+                await masdo.rejectCall(call.id, call.from).catch(() => {});
             }
 
             // 2. Peringatan ke penelpon
@@ -318,21 +319,21 @@ async function handleIncomingCalls(Dinz, calls) {
                 `⚠️ Mohon tidak menelpon (suara maupun video) ke nomor bot. Gunakan chat teks saja.`;
 
             if (!callerJid.endsWith('@g.us')) {
-                await Dinz.sendMessage(callerJid, { text: warnText }).catch(() => {});
+                await masdo.sendMessage(callerJid, { text: warnText }).catch(() => {});
             }
 
             // 3. Jika mode block, blokir penelpon (kecuali owner sendiri!)
             const ownerNum = String(ownerJid).split('@')[0];
             let blocked = false;
-            if (mode === 'block' && callerNum && callerNum !== ownerNum && !callerJid.endsWith('@g.us') && typeof Dinz.updateBlockStatus === 'function') {
+            if (mode === 'block' && callerNum && callerNum !== ownerNum && !callerJid.endsWith('@g.us') && typeof masdo.updateBlockStatus === 'function') {
                 await new Promise((r) => setTimeout(r, 800));
-                await Dinz.updateBlockStatus(callerJid, 'block').catch(() => {});
+                await masdo.updateBlockStatus(callerJid, 'block').catch(() => {});
                 blocked = true;
             }
 
             // 4. Kirim laporan ke Owner
             if (ownerJid) {
-                const callerName = global.db?.users?.[callerJid]?.name || (Dinz.getName ? await Dinz.getName(callerJid).catch(() => '') : '') || 'Tanpa Nama';
+                const callerName = global.db?.users?.[callerJid]?.name || (masdo.getName ? await masdo.getName(callerJid).catch(() => '') : '') || 'Tanpa Nama';
                 const report =
                     `\`📵 LAPORAN ANTI-CALL\`\n` +
                     `> ◦ *Nama :* ${callerName}\n` +
@@ -340,7 +341,7 @@ async function handleIncomingCalls(Dinz, calls) {
                     `> ◦ *Jenis Call :* *${callKind}*\n` +
                     `> ◦ *Tindakan :* ${blocked ? '🚫 Ditolak & Diblokir Otomatis' : '📵 Ditolak Otomatis'}\n` +
                     `> ◦ *Waktu :* ${moment().tz(tz).format('DD/MM/YYYY HH:mm:ss [WIB]')}`;
-                await Dinz.sendMessage(ownerJid, {
+                await masdo.sendMessage(ownerJid, {
                     text: report,
                     mentions: callerJid.endsWith('@s.whatsapp.net') ? [callerJid] : []
                 }).catch(() => {});
@@ -357,7 +358,7 @@ function clearAntiDeleteCache() {
     msgCache.clear();
 }
 
-module.exports = {
+export default {
     isAntiDeleteEnabled,
     getAntiCallMode,
     recordIncomingForAntiDelete,

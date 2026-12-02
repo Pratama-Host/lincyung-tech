@@ -1,6 +1,7 @@
-const { runRichGame } = require('./_helper');
+import __imp0 from './_helper.js';
+const { runRichGame } = __imp0;
 
-module.exports = {
+export default {
     name: 'breakout',
     category: 'richgame',
     commands: ['breakout', 'main-breakout', 'rg-brekout'],

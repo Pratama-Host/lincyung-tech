@@ -1,8 +1,10 @@
-const fs = require('fs');
-const path = require('path');
-const axios = require('axios');
-const { randomBytes } = require('crypto');
-const { runFfmpegFile } = require('../audio/_helper');
+import fs from 'fs';
+import path from 'path';
+import axios from 'axios';
+import __imp0 from 'crypto';
+const { randomBytes } = __imp0;
+import __imp1 from '../audio/_helper.js';
+const { runFfmpegFile } = __imp1;
 
 let sharp = null;
 try { sharp = require('sharp'); } catch (_) {}
@@ -140,13 +142,13 @@ function buildSingleJpegPdf(jpegBuf) {
     return Buffer.concat(parts);
 }
 
-module.exports = {
+export default {
     name: 'elsyaa-tools',
     category: 'tools',
     commands: ['calc', 'hitung', 'tl-calc', 'base64', 'olah-base64', 'tl-base64', 'text2biner', 'olah-text2biner', 'tl-texbner', 'biner2text', 'olah-biner2text', 'tl-bin2ext', 'barcode', 'olah-barcode', 'tl-barcode', 'kurs', 'olah-kurs', 'tl-kurs', 'jarak', 'olah-jarak', 'tl-jarak', 'cekoperator', 'operatorcek', 'tl-ceketor', 'cekplat', 'platcek', 'tl-cekplat', 'kodebahasa', 'olah-kodebahasa', 'tl-kodaasa', 'kodewilayah', 'olah-kodewilayah', 'tl-kodiyah', 'cekwa', 'wacek', 'tl-cekwa', 'cekbio', 'biocek', 'tl-cekbio', 'getpp', 'olah-getpp', 'tl-getpp', 'toptv', 'olah-toptv', 'tl-toptv', 'tofile', 'olah-tofile', 'tl-tofile', 'compress', 'olah-compress', 'tl-comress', 'compressvid', 'olah-compressvid', 'tl-comevid', 'img2pdf', 'olah-img2pdf', 'tl-img2pdf', 'speedtest', 'olah-speedtest', 'tl-spedest', 'clonesite', 'olah-clonesite', 'tl-cloeite', 'cariloker', 'olah-cariloker', 'tl-carlker'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, args, quoted, qmsg, mime, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;
+        const { masdo, m, command, text, args, quoted, qmsg, mime, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;
         const pfx = usedPrefix || '.';
         const cmd = String(command || '').toLowerCase();
 
@@ -192,16 +194,16 @@ module.exports = {
             if (cmd === 'barcode') {
                 const q = String(text || '').trim();
                 if (!q) return Reply(`🏷️ Contoh: \`${pfx}barcode Lincyung-Tech-2026\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const res = await axios.get(`https://barcodeapi.org/api/128/${encodeURIComponent(q)}`, { responseType: 'arraybuffer', timeout: 15000 });
-                await Dinz.sendMessage(m.chat, { image: Buffer.from(res.data), caption: `🏷️ *Barcode Code128*\n> \`${q}\`` }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: Buffer.from(res.data), caption: `🏷️ *Barcode Code128*\n> \`${q}\`` }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             if (cmd === 'kurs') {
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const amount = parseFloat(args[0]) || 1;
                 const from = (args[1] || 'USD').toUpperCase();
                 const to = (args[2] || 'IDR').toUpperCase();
@@ -216,14 +218,14 @@ module.exports = {
                     `> ◦ *Update :* ${res.data?.time_last_update_utc || '-'}`
                 );
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             if (cmd === 'jarak') {
                 const parts = String(text || '').split('|').map((s) => s.trim()).filter(Boolean);
                 if (parts.length < 2) return Reply(`🗺️ Contoh: \`${pfx}jarak Jakarta | Bandung\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const lookup = async (place) => {
                     const r = await axios.get('https://nominatim.openstreetmap.org/search', {
                         params: { format: 'json', q: place, limit: 1 },
@@ -245,7 +247,7 @@ module.exports = {
                     `> ◦ *Est. Jalan Darat :* ~${estCar.toFixed(1)} km (~${estHours.toFixed(1)} jam)`
                 );
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -276,7 +278,7 @@ module.exports = {
 
             if (cmd === 'kodewilayah') {
                 const q = String(text || '').trim().toLowerCase();
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const res = await axios.get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json', { timeout: 12000 });
                 const provs = Array.isArray(res.data) ? res.data : [];
                 if (!q) {
@@ -290,7 +292,7 @@ module.exports = {
                     await Reply(`\`🇮🇩 KABUPATEN/KOTA — ${hit.name} (${hit.id})\`\n${regs.map((r) => `> ◦ \`${r.id}\` — ${r.name}`).join('\n')}`);
                 }
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -300,7 +302,7 @@ module.exports = {
                 if (!target && m.quoted?.sender) target = m.quoted.sender.split('@')[0];
                 if (!target) return Reply(`📲 Contoh: \`${pfx}cekwa 6281234567890\``);
                 if (target.startsWith('08')) target = '62' + target.slice(1);
-                const res = await Dinz.onWhatsApp(`${target}@s.whatsapp.net`);
+                const res = await masdo.onWhatsApp(`${target}@s.whatsapp.net`);
                 const info = Array.isArray(res) ? res[0] : null;
                 return Reply(
                     `\`📲 CEK NOMOR WHATSAPP\`\n` +
@@ -318,7 +320,7 @@ module.exports = {
                     if (num) jid = `${num}@s.whatsapp.net`;
                 }
                 if (!jid) jid = m.sender;
-                const st = await Dinz.fetchStatus(jid).catch(() => null);
+                const st = await masdo.fetchStatus(jid).catch(() => null);
                 const bio = Array.isArray(st) ? st[0]?.status?.status : (st?.status || '');
                 const setAt = Array.isArray(st) ? st[0]?.status?.setAt : st?.setAt;
                 return Reply(
@@ -338,23 +340,23 @@ module.exports = {
                     if (num) jid = `${num}@s.whatsapp.net`;
                 }
                 if (!jid) jid = m.sender;
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
-                const url = await Dinz.profilePictureUrl(jid, 'image').catch(() => '');
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                const url = await masdo.profilePictureUrl(jid, 'image').catch(() => '');
                 if (!url) return Reply('❌ Foto profil tidak tersedia atau disembunyikan privasi.');
-                await Dinz.sendMessage(m.chat, { image: { url }, caption: `🖼️ Foto profil @${jid.split('@')[0].split(':')[0]}`, mentions: [jid] }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: { url }, caption: `🖼️ Foto profil @${jid.split('@')[0].split(':')[0]}`, mentions: [jid] }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             if (cmd === 'toptv') {
                 const isVid = /video/i.test(mime || '') || m.quoted?.type === 'videoMessage' || m.type === 'videoMessage';
                 if (!isVid) return Reply(`📹 Reply atau kirim *video* dengan caption \`${pfx}toptv\` untuk mengubahnya jadi Video Note bulat (PTV)!`);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
-                const buf = typeof qmsg?.download === 'function' ? await qmsg.download() : await Dinz.downloadMediaMessage(quoted || m);
-                await Dinz.sendMessage(m.chat, { video: buf, ptv: true, mimetype: 'video/mp4' }, { quoted: m });
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                const buf = typeof qmsg?.download === 'function' ? await qmsg.download() : await masdo.downloadMediaMessage(quoted || m);
+                await masdo.sendMessage(m.chat, { video: buf, ptv: true, mimetype: 'video/mp4' }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -363,7 +365,7 @@ module.exports = {
                 const content = args.slice(1).join(' ').trim() || m.quoted?.text || '';
                 if (!fname || !content) return Reply(`📄 Reply teks/kode lalu ketik \`${pfx}tofile namafile.js\` atau \`${pfx}tofile catatan.txt isi teks\``);
                 const safeName = path.basename(fname).replace(/[^a-zA-Z0-9._-]/g, '_') || 'output.txt';
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     document: Buffer.from(content, 'utf8'),
                     fileName: safeName,
                     mimetype: 'text/plain'
@@ -376,25 +378,25 @@ module.exports = {
                 const isImg = /image/i.test(mime || '') || m.quoted?.type === 'imageMessage' || m.type === 'imageMessage';
                 if (!isImg) return Reply(`🗜️ Reply/kirim foto lalu ketik \`${pfx}compress [kualitas 15-80]\``);
                 if (!sharp) return Reply('❌ Fitur `compress` foto membutuhkan modul `sharp`.');
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const q = Math.max(15, Math.min(85, parseInt(args[0], 10) || 45));
-                const rawBuf = typeof qmsg?.download === 'function' ? await qmsg.download() : await Dinz.downloadMediaMessage(quoted || m);
+                const rawBuf = typeof qmsg?.download === 'function' ? await qmsg.download() : await masdo.downloadMediaMessage(quoted || m);
                 const outBuf = await sharp(rawBuf).jpeg({ quality: q, mozjpeg: true }).toBuffer();
                 const pct = Math.max(0, Math.round((1 - outBuf.length / rawBuf.length) * 100));
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     image: outBuf,
                     caption: `🗜️ *Kompresi Selesai*\n> ◦ Sebelum : ${(rawBuf.length / 1024).toFixed(1)} KB\n> ◦ Sesudah : ${(outBuf.length / 1024).toFixed(1)} KB (*-${pct}%*)`
                 }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             if (cmd === 'compressvid') {
                 const isVid = /video/i.test(mime || '') || m.quoted?.type === 'videoMessage' || m.type === 'videoMessage';
                 if (!isVid) return Reply(`🗜️ Reply/kirim video lalu ketik \`${pfx}compressvid\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
-                const rawBuf = typeof qmsg?.download === 'function' ? await qmsg.download() : await Dinz.downloadMediaMessage(quoted || m);
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                const rawBuf = typeof qmsg?.download === 'function' ? await qmsg.download() : await masdo.downloadMediaMessage(quoted || m);
                 const tmpDir = path.join(process.cwd(), 'tmp');
                 if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
                 const uid = `${Date.now()}_${randomBytes(3).toString('hex')}`;
@@ -405,12 +407,12 @@ module.exports = {
                     await runFfmpegFile(['-y', '-i', inF, '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', outF]);
                     const outBuf = fs.readFileSync(outF);
                     const pct = Math.max(0, Math.round((1 - outBuf.length / rawBuf.length) * 100));
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         video: outBuf,
                         caption: `🗜️ *Video Dikompresi*\n> ◦ Sebelum : ${(rawBuf.length / 1048576).toFixed(2)} MB\n> ◦ Sesudah : ${(outBuf.length / 1048576).toFixed(2)} MB (*-${pct}%*)`
                     }, { quoted: m });
                     addLimit(m.sender, isCreator);
-                    await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 } finally {
                     try { if (fs.existsSync(inF)) fs.unlinkSync(inF); } catch (_) {}
                     try { if (fs.existsSync(outF)) fs.unlinkSync(outF); } catch (_) {}
@@ -421,8 +423,8 @@ module.exports = {
             if (cmd === 'img2pdf') {
                 const isImg = /image/i.test(mime || '') || m.quoted?.type === 'imageMessage' || m.type === 'imageMessage';
                 if (!isImg) return Reply(`📑 Reply/kirim *foto* lalu ketik \`${pfx}img2pdf [namafile]\`!`);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
-                let rawBuf = typeof qmsg?.download === 'function' ? await qmsg.download() : await Dinz.downloadMediaMessage(quoted || m);
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                let rawBuf = typeof qmsg?.download === 'function' ? await qmsg.download() : await masdo.downloadMediaMessage(quoted || m);
                 // Pastikan format JPEG agar PDF DCTDecode 100% valid
                 if (!(rawBuf[0] === 0xff && rawBuf[1] === 0xd8)) {
                     if (sharp) {
@@ -445,14 +447,14 @@ module.exports = {
                 }
                 const pdfBuf = buildSingleJpegPdf(rawBuf);
                 const fname = (String(text || '').trim().replace(/[^a-zA-Z0-9._-]/g, '_') || `image_${Date.now()}`).replace(/\.pdf$/i, '') + '.pdf';
-                await Dinz.sendMessage(m.chat, { document: pdfBuf, mimetype: 'application/pdf', fileName: fname }, { quoted: m });
+                await masdo.sendMessage(m.chat, { document: pdfBuf, mimetype: 'application/pdf', fileName: fname }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             if (cmd === 'speedtest') {
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const tPing0 = Date.now();
                 await axios.get('https://1.1.1.1/cdn-cgi/trace', { timeout: 10000 }).catch(() => {});
                 const pingMs = Date.now() - tPing0;
@@ -468,7 +470,7 @@ module.exports = {
                     `> ◦ *Payload Uji :* ${(dlRes.data.byteLength / 1048576).toFixed(2)} MB dalam ${dlSec.toFixed(2)}s`
                 );
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -476,23 +478,23 @@ module.exports = {
                 let url = String(args[0] || '').trim();
                 if (!url) return Reply(`🌐 Contoh: \`${pfx}getweb https://example.com\``);
                 if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const res = await axios.get(url, { headers: { 'User-Agent': UA_APP }, timeout: 15000, responseType: 'text', maxContentLength: 4 * 1024 * 1024 });
                 const host = new URL(url).hostname.replace(/[^a-z0-9.-]/gi, '_');
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     document: Buffer.from(String(res.data || ''), 'utf8'),
                     mimetype: 'text/html',
                     fileName: `${host}.html`,
                     caption: `🌐 Source HTML dari *${url}*`
                 }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             if (cmd === 'cariloker') {
                 const q = String(text || '').trim() || 'developer';
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const res = await axios.get('https://himalayas.app/jobs/api/search', {
                     params: { q, limit: 6 },
                     headers: { 'User-Agent': UA_APP },
@@ -507,11 +509,11 @@ module.exports = {
                 ).join('\n\n');
                 await Reply(`\`💼 LOWONGAN KERJA REMOTE — ${q.toUpperCase()}\`\n\n${body}`);
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal memproses \`${pfx}${cmd}\`: ${err?.message || err}`);
         }
         return true;

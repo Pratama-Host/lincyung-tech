@@ -1,4 +1,5 @@
-const { processAudioFilter } = require('./_helper');
+import __imp0 from './_helper.js';
+const { processAudioFilter } = __imp0;
 
 const EXTRA_EFFECTS = {
     echo: { name: 'Audio Echo', filter: 'aecho=0.8:0.9:1000:0.3' },
@@ -20,7 +21,7 @@ const EXTRA_EFFECTS = {
 // Fix smooth filter so it is pure audio (minterpolate is video-only)
 EXTRA_EFFECTS.smooth.filter = 'lowpass=f=3200,acompressor=threshold=-18dB:ratio=3:attack=20:release=250';
 
-module.exports = {
+export default {
     name: 'audio-fx-extra',
     category: 'audio',
     commands: ['echo', 'gema', 'au-echo', 'earrape', 'audioekstrem', 'au-earrape', 'fast', 'cepat', 'au-fast', 'slow', 'lambat', 'au-slow', 'fat', 'suaraberat', 'au-fat', 'blown', 'pecah', 'au-blown', 'smooth', 'halus', 'au-smooth', 'tupai', 'olahaudio-tupai', 'au-tupai', 'pitch', 'tinggikanpitch', 'au-pitch', 'flanger', 'olahaudio-efekflanger', 'au-flanger', 'chorus', 'paduansuara', 'au-chorus', 'tremolo', 'getaran', 'au-tremolo', 'distortion', 'distorsi', 'au-disrion', 'apulsator', 'pulsasi', 'au-apustor'],

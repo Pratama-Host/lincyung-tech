@@ -1,8 +1,10 @@
-const fs = require('fs');
-const chalk = require('chalk');
-require('../../../settings');
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+import fs from 'fs';
+import chalk from 'chalk';
+import '../../../settings.js';
 
-const menuRegistry = require('../../services/menu-registry');
+import menuRegistry from '../../services/menu-registry.js';
 
 // The whole `.menu` family — global.menuXXX, global.allmenu, global.mainmenu, menugc, menusewa —
 // is derived from the live plugin registry instead of hand-written lists. Every plugin folder

@@ -1,14 +1,15 @@
-const { callEngine } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine } = __imp0;
 
-module.exports = {
+export default {
     name: 'stopcall',
     category: 'call',
     commands: ['stopcall', 'panggil-stopcall', 'ca-stocall'],
 
     async execute(ctx) {
-        const { Dinz, m, text, Reply } = ctx;
+        const { masdo, m, text, Reply } = ctx;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🛑', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🛑', key: m.key } }).catch(() => {});
         try {
             const res = await callEngine.stopCalls();
             const stopped = Number(res?.stopped || 0);

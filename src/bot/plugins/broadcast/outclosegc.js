@@ -1,16 +1,16 @@
-module.exports = {
+export default {
     name: 'outclosegc',
     category: 'broadcast',
     commands: ['outclosegc', 'siarkan-outclosegc', 'bc-outoegc'],
 
     async execute(ctx) {
-        const { Dinz, isCreator, Reply } = ctx;
+        const { masdo, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         Reply(global.mess.wait);
 
         try {
-            const allGrup = await Dinz.groupFetchAllParticipating();
+            const allGrup = await masdo.groupFetchAllParticipating();
             const closeGrup = Object.entries(allGrup).filter(([, meta]) => meta.announce);
 
             if (closeGrup.length === 0) return Reply("❌ Tidak ada grup close untuk ditinggalkan.");
@@ -18,7 +18,7 @@ module.exports = {
             let count = 0;
             for (let [id] of closeGrup) {
                 try {
-                    await Dinz.groupLeave(id);
+                    await masdo.groupLeave(id);
                     count++;
                 } catch (e) {}
                 await new Promise(r => setTimeout(r, 1500));

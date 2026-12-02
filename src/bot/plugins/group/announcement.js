@@ -4,13 +4,13 @@ const lastAnnouncementAt = new Map();
 const CHAT_COOLDOWN_MS = 30 * 1000;
 const MAX_LENGTH = 1500;
 
-module.exports = {
+export default {
     name: 'group-announcement',
     category: 'group',
     commands: ['announce', 'kelolagrup-announce', 'gr-annunce'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply } = ctx;
+        const { masdo, m, text, isCreator, Reply } = ctx;
         if (!m?.isGroup) return Reply('Perintah ini hanya dapat digunakan di dalam grup.');
         if (!m.isAdmin && !isCreator) return Reply(global.mess.admin || 'Hanya admin grup yang dapat mengirim pengumuman.');
 
@@ -42,7 +42,7 @@ module.exports = {
         ].join('\n');
 
         try {
-            await Dinz.sendMessage(m.chat, { text: message }, { quoted: m });
+            await masdo.sendMessage(m.chat, { text: message }, { quoted: m });
             return true;
         } catch (error) {
             if (lastAnnouncementAt.get(m.chat) === now) lastAnnouncementAt.delete(m.chat);

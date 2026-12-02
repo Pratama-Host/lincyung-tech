@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'fakeff',
     category: 'maker',
     commands: ['fakeff', 'buat-fakeff', 'mk-fakeff'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -17,13 +17,13 @@ module.exports = {
             return Reply(`📌 *Format salah!*\n> ◦ Contoh: ${command} Alipp|18`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
             const paramNomor = number ? encodeURIComponent(number) : '';
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const apiUrl = `${baseUrl}/imagecreator/fakeff?apikey=${apiKey}&nama=${encodeURIComponent(name)}&nomor=${paramNomor}`;
 
             const response = await axios.get(apiUrl, {
@@ -35,7 +35,7 @@ module.exports = {
             const contentType = response.headers['content-type'];
             if (contentType && contentType.includes('application/json')) {
                 const errData = JSON.parse(Buffer.from(response.data).toString('utf-8'));
-                await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal: ${errData.error || 'Terjadi kesalahan pada API'}`);
             }
 
@@ -44,16 +44,16 @@ module.exports = {
             if (number) captionTxt += `\n> ◦ *Nomor :* ${number}`;
             else captionTxt += `\n> ◦ *Nomor :* Random`;
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: imageBuffer,
                 caption: captionTxt
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
             console.error('[fakeff-error]', e);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal membuat fake lobby Free Fire: ${e.message}`);
         }
         return true;

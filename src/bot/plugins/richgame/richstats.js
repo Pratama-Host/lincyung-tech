@@ -1,27 +1,28 @@
-const { os, sendRichTable, formatBytes, formatUptime } = require('./_helper');
+import __imp0 from './_helper.js';
+const { os, sendRichTable, formatBytes, formatUptime } = __imp0;
 
-module.exports = {
+export default {
     name: 'richstats',
     category: 'richgame',
     commands: ['richstats', 'main-richstats', 'rg-ricsats'],
 
     async execute(ctx) {
-        const { Dinz, m, text, validCommandsList, moment, botCtx } = ctx;
+        const { masdo, m, text, validCommandsList, moment, botCtx } = ctx;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '📊', key: m.key } }).catch(() => {});
-        const id = botCtx.getBotIdentity(Dinz);
+        await masdo.sendMessage(m.chat, { react: { text: '📊', key: m.key } }).catch(() => {});
+        const id = botCtx.getBotIdentity(masdo);
         const mem = process.memoryUsage();
         const totalMem = os.totalmem();
         const usedMem = totalMem - os.freemem();
         const totalUsers = Object.keys(global.db?.users || {}).length;
         const totalGroups = Object.keys(global.db?.groups || {}).length;
-        const premList = botCtx.getSection('premium', Dinz) || [];
-        const totalClans = Object.keys(botCtx.getSection('clans', Dinz) || {}).length;
+        const premList = botCtx.getSection('premium', masdo) || [];
+        const totalClans = Object.keys(botCtx.getSection('clans', masdo) || {}).length;
         const lidCount = Object.keys(global.lidMap || {}).length;
         const dbMode = botCtx.getStorageMode ? botCtx.getStorageMode().toUpperCase() : 'LOCAL';
         const nowWib = moment().tz('Asia/Jakarta').format('HH:mm:ss [WIB]');
 
-        await sendRichTable(Dinz, m, {
+        await sendRichTable(masdo, m, {
             title: `${id.botname} Statistics`,
             intro: `📊 *Statistik Realtime ${id.botname}*`,
             headers: ['Parameter', 'Nilai'],
@@ -39,7 +40,7 @@ module.exports = {
             ],
             footer: `© ${id.botname}`
         });
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         return true;
     }
 };

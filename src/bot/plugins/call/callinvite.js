@@ -1,6 +1,7 @@
-const { callEngine, normalizeDigits } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, normalizeDigits } = __imp0;
 
-module.exports = {
+export default {
     name: 'callinvite',
     category: 'call',
     commands: ['callinvite', 'panggil-callinvite', 'ca-calnite'],

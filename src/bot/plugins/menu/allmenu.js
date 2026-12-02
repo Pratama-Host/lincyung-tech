@@ -1,28 +1,28 @@
-const customReact = require('../../../services/custom-react');
+import customReact from '../../../services/custom-react.js';
 
-module.exports = {
+export default {
     name: 'allmenu',
     category: 'menu',
     commands: ['allmenu', 'menu-semuamenu', 'mn-allmenu'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, Reply, menureply, sendMenuAudio, formatWithPrefix } = ctx;
-        const hasCustomReact = customReact.hasCustomReactFor(Dinz, command || 'allmenu');
+        const { masdo, m, command, text, Reply, menureply, sendMenuAudio, formatWithPrefix } = ctx;
+        const hasCustomReact = customReact.hasCustomReactFor(masdo, command || 'allmenu');
 
         if (!hasCustomReact) {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         }
         try {
             await menureply(global.allmenu, { isAllMenu: true });
             await sendMenuAudio();
             if (!hasCustomReact) {
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             }
         } catch (e) {
             await Reply(formatWithPrefix(global.allmenu));
             await sendMenuAudio();
             if (!hasCustomReact) {
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             }
         }
         return true;

@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'join',
     category: 'broadcast',
     commands: ['join', 'siarkan-gabung', 'bc-join'],
 
     async execute(ctx) {
-        const { Dinz, text, isCreator, Reply, example } = ctx;
+        const { masdo, text, isCreator, Reply, example } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         if (!text) return Reply(example("https://chat.whatsapp.com/xxxxx"));
@@ -15,7 +15,7 @@ module.exports = {
         const invCode = linkJoin.split('chat.whatsapp.com/')[1].split(/[\s?]+/)[0].trim();
         try {
             Reply(global.mess.wait);
-            const joinRes = await Dinz.groupAcceptInvite(invCode);
+            const joinRes = await masdo.groupAcceptInvite(invCode);
             Reply(`\`⌜ Join Grup ⌟\`\n> ◦ Status : *Berhasil Join*\n> ◦ ID Grup : *${joinRes}*`);
         } catch (e) {
             Reply(`❌ Gagal join grup: ${e.message}`);

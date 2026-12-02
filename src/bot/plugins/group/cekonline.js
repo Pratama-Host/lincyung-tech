@@ -1,27 +1,28 @@
-const { formatCard } = require('./_helper');
-const presenceSvc = require('../../../services/presence');
+import __imp0 from './_helper.js';
+const { formatCard } = __imp0;
+import presenceSvc from '../../../services/presence.js';
 
-module.exports = {
+export default {
     name: 'cekonline',
     category: 'group',
     commands: ['cekonline', 'listonline', 'gr-ceknine'],
 
     async execute(ctx) {
-        const { Dinz, m, Reply } = ctx;
+        const { masdo, m, Reply } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
-        await Dinz.sendMessage(m.chat, { react: { text: '📡', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📡', key: m.key } }).catch(() => {});
 
         let participants = [];
         let subject = '';
         try {
-            const meta = await (Dinz.safeGroupMetadata ? Dinz.safeGroupMetadata(m.chat) : Dinz.groupMetadata(m.chat));
+            const meta = await (masdo.safeGroupMetadata ? masdo.safeGroupMetadata(m.chat) : masdo.groupMetadata(m.chat));
             participants = Array.isArray(meta?.participants) ? meta.participants : [];
             subject = meta?.subject || '';
         } catch (_) {}
 
-        await presenceSvc.probeGroupPresence(Dinz, m.chat, participants);
-        const list = presenceSvc.getLiveOnlineMembers(Dinz, m.chat, participants);
+        await presenceSvc.probeGroupPresence(masdo, m.chat, participants);
+        const list = presenceSvc.getLiveOnlineMembers(masdo, m.chat, participants);
 
         if (!list.length) {
             return Reply('💤 Belum ada member yang terdeteksi online saat ini (beberapa akun menyembunyikan status Online/Last Seen).');
@@ -31,7 +32,7 @@ module.exports = {
         const body = list.slice(0, 35).map((item, idx) => `${idx + 1}. @${item.canon} — ${item.label}`).join('\n');
         const mentions = list.slice(0, 35).map((x) => x.jid);
 
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         return Reply(
             formatCard({
                 icon: '🟢',

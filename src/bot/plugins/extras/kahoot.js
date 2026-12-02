@@ -1,16 +1,17 @@
-const { formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'kahoot',
     category: 'extras',
     commands: ['kahoot', 'info-kahoot', 'ex-kahoot'],
 
     async execute(ctx) {
-        const { Dinz, m, text, q, body, Reply, example, usedPrefix } = ctx;
+        const { masdo, m, text, q, body, Reply, example, usedPrefix } = ctx;
         const pref = usedPrefix || '';
 
         if (!text) return Reply(example('Sejarah Indonesia'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🎯', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎯', key: m.key } }).catch(() => {});
         try {
             const kh = await loadScraper('kahoot.mjs');
             const res = await kh.searchQuiz(text.trim(), { limit: 6 });

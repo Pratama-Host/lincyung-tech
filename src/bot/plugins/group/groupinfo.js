@@ -1,15 +1,16 @@
-const { formatCard, cleanNum, getGroupObj } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, cleanNum, getGroupObj } = __imp0;
 
-module.exports = {
+export default {
     name: 'groupinfo',
     category: 'group',
     commands: ['groupinfo', 'kelolagrup-groupinfo', 'gr-gropnfo'],
 
     async execute(ctx) {
-        const { Dinz, m, body, Reply, moment } = ctx;
+        const { masdo, m, body, Reply, moment } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
-        const meta = await Dinz.groupMetadata(m.chat).catch(() => m.metadata);
+        const meta = await masdo.groupMetadata(m.chat).catch(() => m.metadata);
         const parts = meta?.participants || [];
         const admins = parts.filter((p) => p.admin);
         const g = getGroupObj(m.chat);

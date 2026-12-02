@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'tovideo',
     category: 'tools',
     commands: ['tovideo', 'olah-tovideo', 'tl-tovideo'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
+            masdo, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
             toVideo, toVideoFromSticker
         } = ctx;
 
@@ -19,7 +19,7 @@ module.exports = {
             return Reply(example("stiker bergerak / audio / video"));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         try {
             let buffer = null;
@@ -31,8 +31,8 @@ module.exports = {
                 buffer = await quoted.download();
             } else if (typeof m.download === 'function') {
                 buffer = await m.download();
-            } else if (typeof Dinz.downloadMediaMessage === 'function') {
-                buffer = await Dinz.downloadMediaMessage(m.quoted || quoted || m);
+            } else if (typeof masdo.downloadMediaMessage === 'function') {
+                buffer = await masdo.downloadMediaMessage(m.quoted || quoted || m);
             }
 
             if (!buffer) throw new Error("Gagal mengunduh media.");
@@ -41,16 +41,16 @@ module.exports = {
                 ? await toVideoFromSticker(buffer)
                 : await toVideo(buffer, isAudio ? 'mp3' : 'mp4');
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 video: vidBuffer,
                 caption: `\`⌜ Media To Video ⌟\`\n> ◦ *Status :* Berhasil diubah ke video MP4`,
                 mimetype: 'video/mp4'
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengubah media ke video: ${e.message}`);
         }
         return true;

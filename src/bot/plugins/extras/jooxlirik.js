@@ -1,15 +1,16 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'jooxlirik',
     category: 'extras',
     commands: ['jooxlirik', 'info-jooxlirik', 'ex-joolrik'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, example } = ctx;
+        const { masdo, m, text, body, Reply, example } = ctx;
 
         if (!text) return Reply(example('Komang'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🎤', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎤', key: m.key } }).catch(() => {});
         try {
             const joox = await loadScraper('joox.mjs');
             const results = await joox.search(text.trim());

@@ -1,15 +1,16 @@
-const scheduler = require('../../../core/scheduler');
-const { formatCard } = require('../../../utils/formatter');
+import scheduler from '../../../core/scheduler.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'autobackup',
     category: 'owner',
     commands: ['autobackup', 'kelola-autobackup', 'ow-autakup'],
 
     async execute(ctx) {
-        const { Dinz, m, args, isCreator, isMainOwner, Reply, moment, usedPrefix } = ctx;
+        const { masdo, m, args, isCreator, isMainOwner, Reply, moment, usedPrefix } = ctx;
 
-        if (Dinz.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
+        if (masdo.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
         if (!isCreator) return Reply(global.mess.owner);
 
         const tz = global.db?.settings?.timezone || global.timezone || 'Asia/Jakarta';
@@ -51,14 +52,14 @@ module.exports = {
         if (sub === 'on' || sub === 'aktif' || sub === 'enable') {
             scheduler.saveAutoBackupConfig({ enabled: true });
             scheduler.syncAutoBackupTimer();
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(renderStatus('AUTO-BACKUP DIAKTIFKAN'));
         }
 
         if (sub === 'off' || sub === 'nonaktif' || sub === 'disable') {
             scheduler.saveAutoBackupConfig({ enabled: false, nextBackupAt: 0 });
             scheduler.syncAutoBackupTimer();
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(renderStatus('AUTO-BACKUP DINONAKTIFKAN'));
         }
 
@@ -78,7 +79,7 @@ module.exports = {
                 enabled: enableFlag
             });
             scheduler.syncAutoBackupTimer();
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(renderStatus(`INTERVAL DIUBAH KE ${parsed.label.toUpperCase()}`));
         }
 
@@ -88,7 +89,7 @@ module.exports = {
                 return Reply(`❌ Gunakan: \`${usedPrefix}autobackup wa on\` atau \`${usedPrefix}autobackup wa off\``);
             }
             scheduler.saveAutoBackupConfig({ sendToOwner: mode === 'on' });
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(renderStatus(`KIRIM WA OWNER: ${mode.toUpperCase()}`));
         }
 
@@ -98,7 +99,7 @@ module.exports = {
                 return Reply(`❌ Jumlah simpan lokal harus antara *1 sampai 20*.\n> ◦ Contoh: \`${usedPrefix}autobackup keep 5\``);
             }
             scheduler.saveAutoBackupConfig({ keepLocal: count });
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(renderStatus(`SIMPAN LOKAL MAX ${count} FILE`));
         }
 
@@ -120,16 +121,16 @@ module.exports = {
         }
 
         if (sub === 'now' || sub === 'run' || sub === 'test') {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             const res = await scheduler.executeDatabaseBackup({
                 manual: true,
-                sock: Dinz,
+                sock: masdo,
                 targetJid: m.chat,
                 quoted: m,
                 forceSendWa: true
             });
             if (!res.ok) return Reply(`❌ Backup gagal: ${res.message}`);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             if (!res.sentWa) {
                 return Reply(`✅ Backup lokal berhasil disimpan: *${res.fileName}* (${res.sizeKb} KB), namun gagal mengirim dokumen ke WA.`);
             }

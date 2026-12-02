@@ -1,7 +1,9 @@
-const fs = require('fs');
-const path = require('path');
-const { randomBytes } = require('crypto');
-const { spawn, execSync } = require('child_process');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from 'crypto';
+const { randomBytes } = __imp0;
+import __imp1 from 'child_process';
+const { spawn, execSync } = __imp1;
 
 function resolveFfmpegBin() {
     if (process.env.FFMPEG_PATH && fs.existsSync(process.env.FFMPEG_PATH)) {
@@ -39,7 +41,7 @@ function runFfmpegFile(args) {
 }
 
 async function downloadAudioOrVideo(ctx) {
-    const { Dinz, m, quoted, mime, qmsg } = ctx;
+    const { masdo, m, quoted, mime, qmsg } = ctx;
     const isAudio = /audio/i.test(mime) || m.type === 'audioMessage' || (m.quoted && m.quoted.type === 'audioMessage');
     const isVideo = /video/i.test(mime) || m.type === 'videoMessage' || (m.quoted && m.quoted.type === 'videoMessage');
     if (!isAudio && !isVideo) return null;
@@ -48,7 +50,7 @@ async function downloadAudioOrVideo(ctx) {
     if (typeof qmsg?.download === 'function') buf = await qmsg.download();
     else if (typeof quoted?.download === 'function') buf = await quoted.download();
     else if (typeof m?.download === 'function') buf = await m.download();
-    else buf = await Dinz.downloadMediaMessage(quoted || m);
+    else buf = await masdo.downloadMediaMessage(quoted || m);
 
     if (!buf || !buf.length) throw new Error('Gagal mengunduh media audio/video.');
     const isPtt = Boolean(isAudio && (qmsg?.ptt || quoted?.msg?.ptt));
@@ -56,7 +58,7 @@ async function downloadAudioOrVideo(ctx) {
 }
 
 async function processAudioFilter(ctx, { effectName, filter, extraInputArgs = [], extraOutputArgs = [] }) {
-    const { Dinz, m, isCreator, Reply, checkLimit, addLimit, usedPrefix, command } = ctx;
+    const { masdo, m, isCreator, Reply, checkLimit, addLimit, usedPrefix, command } = ctx;
 
     if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -70,7 +72,7 @@ async function processAudioFilter(ctx, { effectName, filter, extraInputArgs = []
         return Reply(`\`⌜ ${effectName} ⌟\`\n> ◦ *Cara pakai :* Reply audio / VN / video lalu ketik \`${usedPrefix}${command}\``);
     }
 
-    await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+    await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
     const tmpDir = path.join(process.cwd(), 'tmp');
     if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
@@ -92,7 +94,7 @@ async function processAudioFilter(ctx, { effectName, filter, extraInputArgs = []
         if (!fs.existsSync(outFile)) throw new Error('File hasil audio tidak terbentuk.');
         const outBuf = fs.readFileSync(outFile);
 
-        await Dinz.sendMessage(
+        await masdo.sendMessage(
             m.chat,
             media.isPtt
                 ? { audio: outBuf, mimetype: 'audio/ogg; codecs=opus', ptt: true }
@@ -101,9 +103,9 @@ async function processAudioFilter(ctx, { effectName, filter, extraInputArgs = []
         );
 
         addLimit(m.sender, isCreator);
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
     } catch (err) {
-        await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
         return Reply(`❌ Gagal memproses efek *${effectName}*: ${err.message}`);
     } finally {
         try { if (fs.existsSync(inFile)) fs.unlinkSync(inFile); } catch (_) {}
@@ -132,7 +134,7 @@ function formatTimestamp(sec) {
     return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
 }
 
-module.exports = {
+export default {
     FFMPEG_BIN,
     runFfmpegFile,
     downloadAudioOrVideo,

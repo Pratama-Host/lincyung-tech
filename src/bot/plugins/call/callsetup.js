@@ -1,23 +1,24 @@
-const { callEngine, formatCard, toMono, toSmallCaps } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, formatCard, toMono, toSmallCaps } = __imp0;
 
-module.exports = {
+export default {
     name: 'callsetup',
     category: 'call',
     commands: ['callsetup', 'panggil-callsetup', 'ca-calstup'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, prefixMgr, usedPrefix } = ctx;
+        const { masdo, m, text, isCreator, Reply, prefixMgr, usedPrefix } = ctx;
         const pfx = prefixMgr ? prefixMgr.getDisplayPrefix(global.db?.settings) : (usedPrefix || '.');
 
         if (!isCreator) return Reply(global.mess.owner);
-        await Dinz.sendMessage(m.chat, { react: { text: '⚙️', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⚙️', key: m.key } }).catch(() => {});
         await Reply(
             `⚙️ Memulai build otomatis *Lincyung Tech MeowCaller Bridge v2.3* (Pure Go, tanpa root)...\n` +
             `_${toSmallCaps('jika go belum ada di server, script otomatis mengunduh go portable terlebih dahulu. mohon tunggu 1-3 menit.')}_`
         );
         try {
             const res = await callEngine.buildBridge();
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(formatCard({
                 icon: '✅',
                 title: 'MEOWCALLER BRIDGE SIAP',
@@ -31,7 +32,7 @@ module.exports = {
                     : `lanjutkan dengan ${pfx}callpair 628xxx untuk menautkan akun caller`
             }));
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Build MeowCaller Bridge gagal:\n\`\`\`\n${String(err.message || err).slice(0, 1200)}\n\`\`\``);
         }
         return true;

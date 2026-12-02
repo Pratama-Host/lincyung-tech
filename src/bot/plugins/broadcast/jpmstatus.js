@@ -1,13 +1,13 @@
-module.exports = {
+export default {
     name: 'jpmstatus',
     category: 'broadcast',
     commands: ['jpmstatus', 'siarkan-jpmstatus', 'bc-jpmttus'],
 
     async execute(ctx) {
-        const { Dinz, isCreator, Reply } = ctx;
+        const { masdo, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
-        const allGrup = await Dinz.groupFetchAllParticipating();
+        const allGrup = await masdo.groupFetchAllParticipating();
         const totalGrup = Object.keys(allGrup).length;
         const blCount = Object.keys(global.db.groups || {}).filter(k => global.db.groups[k]?.blacklistjpm).length;
         const delayJpm = global.db.settings.delayJpm || 3000;

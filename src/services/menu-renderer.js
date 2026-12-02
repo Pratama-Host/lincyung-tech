@@ -1,8 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const https = require('https');
-const axios = require('axios');
-const moment = require('moment-timezone');
+import fs from 'fs';
+import path from 'path';
+import https from 'https';
+import axios from 'axios';
+import moment from 'moment-timezone';
 const {
     toMono,
     toBoldSans,
@@ -546,9 +546,9 @@ function buildFlatRows(activePrefix) {
     }));
 }
 
-async function resolveMenuImageBuffer(Dinz, botCtx, imageUrl) {
+async function resolveMenuImageBuffer(masdo, botCtx, imageUrl) {
     global._menuImgCache = global._menuImgCache || new Map();
-    const localMediaDir = botCtx.getAudioMenuDir ? botCtx.getAudioMenuDir(Dinz) : path.join(process.cwd(), 'assets', 'media');
+    const localMediaDir = botCtx.getAudioMenuDir ? botCtx.getAudioMenuDir(masdo) : path.join(process.cwd(), 'assets', 'media');
     const fallbackAssets = path.join(process.cwd(), 'assets', 'media');
     const readLocalFromDir = (dir) => {
         for (const imgName of ['menu.jpg', 'menu.png', 'menu.jpeg']) {
@@ -642,7 +642,7 @@ async function makeThumbBuffer(imageBuffer, width = 200, height = null, quality 
 }
 
 function makeVerifiedQuoted(botname, m, useUserContact = false) {
-    const stanzaId = `DINZ${Date.now().toString(36).toUpperCase()}`;
+    const stanzaId = `MASDO${Date.now().toString(36).toUpperCase()}`;
     if (useUserContact && m?.sender) {
         const num = m.sender.split('@')[0];
         return {
@@ -666,9 +666,9 @@ function makeVerifiedQuoted(botname, m, useUserContact = false) {
     };
 }
 
-async function safeSendMessage(Dinz, jid, payload, options = {}) {
+async function safeSendMessage(masdo, jid, payload, options = {}) {
     try {
-        const sent = await Dinz.sendMessage(jid, payload, options);
+        const sent = await masdo.sendMessage(jid, payload, options);
         return Boolean(sent && sent.key && sent.key.id);
     } catch (err) {
         console.log('[MenuRenderer] safeSendMessage error:', err?.message || err);
@@ -676,7 +676,7 @@ async function safeSendMessage(Dinz, jid, payload, options = {}) {
     }
 }
 
-async function sendInteractiveCard({ Dinz, m, text, footer, buttons, imageBuffer, imageUrl, mentions, quoted, messageParamsJson, locationHeader }) {
+async function sendInteractiveCard({ masdo, m, text, footer, buttons, imageBuffer, imageUrl, mentions, quoted, messageParamsJson, locationHeader }) {
     const { generateWAMessageFromContent, proto, prepareWAMessageMedia } = require('@whiskeysockets/baileys');
 
     let headerObj;
@@ -688,8 +688,8 @@ async function sendInteractiveCard({ Dinz, m, text, footer, buttons, imageBuffer
         });
     } else {
         const media = imageBuffer
-            ? await prepareWAMessageMedia({ image: imageBuffer }, { upload: Dinz.waUploadToServer })
-            : await prepareWAMessageMedia({ image: { url: imageUrl } }, { upload: Dinz.waUploadToServer });
+            ? await prepareWAMessageMedia({ image: imageBuffer }, { upload: masdo.waUploadToServer })
+            : await prepareWAMessageMedia({ image: { url: imageUrl } }, { upload: masdo.waUploadToServer });
         headerObj = proto.Message.InteractiveMessage.Header.create({
             hasMediaAttachment: true,
             imageMessage: media.imageMessage
@@ -717,17 +717,17 @@ async function sendInteractiveCard({ Dinz, m, text, footer, buttons, imageBuffer
         }
     }, { quoted: quoted || m });
 
-    await Dinz.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
+    await masdo.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
     return true;
 }
 
-async function sendFallbackMenu({ Dinz, m, imageBuffer, imageUrl, caption, mentions }) {
+async function sendFallbackMenu({ masdo, m, imageBuffer, imageUrl, caption, mentions }) {
     const cleanMentions = Array.isArray(mentions)
         ? [...new Set(mentions.map((j) => String(j || '').trim().replace(/:\d+@/, '@')).filter(Boolean))]
         : [];
     const ctxWrap = cleanMentions.length ? { contextInfo: { mentionedJid: cleanMentions } } : {};
     if (imageBuffer) {
-        const okBuf = await safeSendMessage(Dinz, m.chat, {
+        const okBuf = await safeSendMessage(masdo, m.chat, {
             image: imageBuffer,
             caption,
             ...ctxWrap
@@ -735,30 +735,30 @@ async function sendFallbackMenu({ Dinz, m, imageBuffer, imageUrl, caption, menti
         if (okBuf) return true;
     }
     if (imageUrl) {
-        const okUrl = await safeSendMessage(Dinz, m.chat, {
+        const okUrl = await safeSendMessage(masdo, m.chat, {
             image: { url: imageUrl },
             caption,
             ...ctxWrap
         }, { quoted: m });
         if (okUrl) return true;
     }
-    return safeSendMessage(Dinz, m.chat, {
+    return safeSendMessage(masdo, m.chat, {
         text: caption,
         ...ctxWrap
     }, { quoted: m });
 }
 
-async function sendExtraMenuPages(Dinz, m, extraPages) {
+async function sendExtraMenuPages(masdo, m, extraPages) {
     if (!Array.isArray(extraPages) || extraPages.length === 0) return;
     for (const pageText of extraPages) {
         if (!pageText) continue;
         await new Promise((r) => setTimeout(r, 350));
-        await safeSendMessage(Dinz, m.chat, { text: pageText }, { quoted: m });
+        await safeSendMessage(masdo, m.chat, { text: pageText }, { quoted: m });
     }
 }
 
 async function sendStyledMenu({
-    Dinz,
+    masdo,
     m,
     botCtx,
     prefixMgr,
@@ -770,7 +770,7 @@ async function sendStyledMenu({
     options = {}
 }) {
     const styleId = getMenuStyle(global.db?.settings);
-    const identity = botCtx.getBotIdentity(Dinz);
+    const identity = botCtx.getBotIdentity(masdo);
     const botname = identity.botname || global.botname || 'Lincyung Tech';
     const ownerName = identity.ownername || identity.namaOwner || global.namaOwner || 'Alfredo Philia';
     const rawSenderJid = String(m.sender || '').trim().replace(/:\d+@/, '@');
@@ -802,7 +802,7 @@ async function sendStyledMenu({
                 focus: focusKey,
                 blocks: richBlocks
             });
-            if (richHtml && await menuRegistry.sendMenuHtml(Dinz, m, richHtml, { title: richTitle })) {
+            if (richHtml && await menuRegistry.sendMenuHtml(masdo, m, richHtml, { title: richTitle })) {
                 return;
             }
         }
@@ -810,7 +810,7 @@ async function sendStyledMenu({
         console.error('[MenuRenderer] rich html error:', richErr?.message || richErr);
     }
 
-    const imageBuffer = await resolveMenuImageBuffer(Dinz, botCtx, imageUrl);
+    const imageBuffer = await resolveMenuImageBuffer(masdo, botCtx, imageUrl);
 
     const menuPages = buildCleanHutaoMenuPages({
         botname,
@@ -836,7 +836,7 @@ async function sendStyledMenu({
     try {
         if (styleId === 1) {
             await sendInteractiveCard({
-                Dinz,
+                masdo,
                 m,
                 text: cleanCaption,
                 footer: `© ${botFooterSmallCaps}`,
@@ -853,7 +853,7 @@ async function sendStyledMenu({
                     }
                 ]
             });
-            await sendExtraMenuPages(Dinz, m, extraPages);
+            await sendExtraMenuPages(masdo, m, extraPages);
             return;
         }
 
@@ -865,18 +865,18 @@ async function sendStyledMenu({
             if (mentions.length > 0) {
                 imgPayload.contextInfo = { mentionedJid: mentions };
             }
-            const sent = await safeSendMessage(Dinz, m.chat, imgPayload, { quoted: m });
+            const sent = await safeSendMessage(masdo, m.chat, imgPayload, { quoted: m });
 
             if (!sent) {
-                await sendFallbackMenu({ Dinz, m, imageBuffer: null, imageUrl, caption: cleanCaption, mentions });
+                await sendFallbackMenu({ masdo, m, imageBuffer: null, imageUrl, caption: cleanCaption, mentions });
             }
-            await sendExtraMenuPages(Dinz, m, extraPages);
+            await sendExtraMenuPages(masdo, m, extraPages);
             return;
         }
 
         if (styleId === 3) {
             await sendInteractiveCard({
-                Dinz,
+                masdo,
                 m,
                 text: cleanCaption,
                 footer: `${botFooterSmallCaps} • ${toSmallCaps('lincyung style')}`,
@@ -901,7 +901,7 @@ async function sendStyledMenu({
                     }
                 ]
             });
-            await sendExtraMenuPages(Dinz, m, extraPages);
+            await sendExtraMenuPages(masdo, m, extraPages);
             return;
         }
 
@@ -933,7 +933,7 @@ async function sendStyledMenu({
                 }
             };
 
-            let sent = await safeSendMessage(Dinz, m.chat, docPayload, { quoted: m });
+            let sent = await safeSendMessage(masdo, m.chat, docPayload, { quoted: m });
 
             if (!sent) {
                 const simpleDocPayload = {
@@ -945,19 +945,19 @@ async function sendStyledMenu({
                     ...(miniDocThumb ? { jpegThumbnail: miniDocThumb } : {}),
                     ...(mentions.length > 0 ? { contextInfo: { mentionedJid: mentions } } : {})
                 };
-                sent = await safeSendMessage(Dinz, m.chat, simpleDocPayload, { quoted: m });
+                sent = await safeSendMessage(masdo, m.chat, simpleDocPayload, { quoted: m });
             }
 
             if (!sent) {
-                await sendFallbackMenu({ Dinz, m, imageBuffer, imageUrl, caption: cleanCaption, mentions });
+                await sendFallbackMenu({ masdo, m, imageBuffer, imageUrl, caption: cleanCaption, mentions });
             }
-            await sendExtraMenuPages(Dinz, m, extraPages);
+            await sendExtraMenuPages(masdo, m, extraPages);
             return;
         }
 
         if (styleId === 5) {
             await sendInteractiveCard({
-                Dinz,
+                masdo,
                 m,
                 text: cleanCaption,
                 footer: `${botFooterSmallCaps} • ${toSmallCaps(`v${global.versi || '1.0.0'}`)}`,
@@ -992,7 +992,7 @@ async function sendStyledMenu({
                     }
                 ]
             });
-            await sendExtraMenuPages(Dinz, m, extraPages);
+            await sendExtraMenuPages(masdo, m, extraPages);
             return;
         }
 
@@ -1007,7 +1007,7 @@ async function sendStyledMenu({
             });
 
             await sendInteractiveCard({
-                Dinz,
+                masdo,
                 m,
                 text: cleanCaption,
                 footer: `${toSmallCaps('pilih tombol di bawah')} • ${botFooterSmallCaps}`,
@@ -1033,7 +1033,7 @@ async function sendStyledMenu({
                     }
                 ]
             });
-            await sendExtraMenuPages(Dinz, m, extraPages);
+            await sendExtraMenuPages(masdo, m, extraPages);
             return;
         }
 
@@ -1042,7 +1042,7 @@ async function sendStyledMenu({
             const dateStr = moment().tz(global.timezone || 'Asia/Jakarta').format('DD MMM YYYY • HH:mm [WIB]');
 
             await sendInteractiveCard({
-                Dinz,
+                masdo,
                 m,
                 text: cleanCaption,
                 footer: `© ${botFooterSmallCaps} • ${toSmallCaps('location menu')}`,
@@ -1074,7 +1074,7 @@ async function sendStyledMenu({
                     }
                 ]
             });
-            await sendExtraMenuPages(Dinz, m, extraPages);
+            await sendExtraMenuPages(masdo, m, extraPages);
             return;
         }
 
@@ -1147,8 +1147,8 @@ async function sendStyledMenu({
             let headerMedia = null;
             try {
                 headerMedia = imageBuffer
-                    ? await prepareWAMessageMedia({ image: imageBuffer }, { upload: Dinz.waUploadToServer })
-                    : await prepareWAMessageMedia({ image: { url: imageUrl } }, { upload: Dinz.waUploadToServer });
+                    ? await prepareWAMessageMedia({ image: imageBuffer }, { upload: masdo.waUploadToServer })
+                    : await prepareWAMessageMedia({ image: { url: imageUrl } }, { upload: masdo.waUploadToServer });
             } catch (_) {}
 
             const newsletterJid = String(global.autoFollowNewsletterId || '').split(/[\s,;]+/)[0] || '';
@@ -1188,28 +1188,28 @@ async function sendStyledMenu({
                         }
                     }
                 },
-                { quoted: m, userJid: Dinz.user?.id }
+                { quoted: m, userJid: masdo.user?.id }
             );
 
-            await Dinz.relayMessage(m.chat, elsyaaMsg.message, { messageId: elsyaaMsg.key.id, AI: false });
-            await sendExtraMenuPages(Dinz, m, extraPages);
+            await masdo.relayMessage(m.chat, elsyaaMsg.message, { messageId: elsyaaMsg.key.id, AI: false });
+            await sendExtraMenuPages(masdo, m, extraPages);
             return;
         }
     } catch (err) {
         console.log(`[MenuRenderer] Style ${styleId} error:`, err?.message || err);
         await sendFallbackMenu({
-            Dinz,
+            masdo,
             m,
             imageBuffer,
             imageUrl,
             caption: cleanCaption || categoryTeks || botname,
             mentions
         });
-        await sendExtraMenuPages(Dinz, m, extraPages);
+        await sendExtraMenuPages(masdo, m, extraPages);
     }
 }
 
-module.exports = {
+export default {
     MENU_STYLES,
     getMenuCategories,
     getMenuStyle,

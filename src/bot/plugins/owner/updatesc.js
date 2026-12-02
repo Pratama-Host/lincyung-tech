@@ -1,15 +1,15 @@
-const updater = require('../../../services/updater');
+import updater from '../../../services/updater.js';
 
-module.exports = {
+export default {
     name: 'updatesc',
     category: 'owner',
     commands: ['updatesc', 'kelola-updatesc', 'ow-updtesc', 'cekupdate', 'updatecek', 'ow-cekpate', 'notifupdate', 'kelola-notifupdate', 'ow-notuate'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, isCreator, isMainOwner, Reply, database, usedPrefix } = ctx;
+        const { masdo, m, command, args, isCreator, isMainOwner, Reply, database, usedPrefix } = ctx;
         const pfx = usedPrefix || '.';
 
-        if (Dinz && Dinz.isJadibot) {
+        if (masdo && masdo.isJadibot) {
             return Reply('🔒 Fitur update script hanya tersedia pada Bot Utama.');
         }
         if (!isCreator || !isMainOwner) return Reply(global.mess.owner);
@@ -100,7 +100,7 @@ module.exports = {
         }
 
         if (command === 'cekupdate' || sub === 'check' || sub === 'log') {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             try {
                 const info = await updater.fetchRemoteUpdateInfo();
                 if (!info.localSha && !info.hasUpdate) {
@@ -113,23 +113,23 @@ module.exports = {
                     info.shortLocal = info.shortRemote;
                 }
                 const caption = updater.formatUpdateCaption(info, { mode: 'check', usedPrefix: pfx });
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(caption);
             } catch (err) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal mengecek update GitHub: ${err?.message || err}`);
             }
         }
 
         // Jalankan .updatesc (atau .updatesc force)
         const force = sub === 'force' || sub === 'paksa' || sub === '-f';
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         await Reply(`⏳ Mengecek & mengunduh update terbaru dari GitHub (*${updater.getRepoConfig().repo}*)...\n_Renamean di settings.js, database, cookies, dan session WA kamu dilindungi otomatis._`);
 
         try {
             const res = await updater.applyUpdate({ force });
             if (res.upToDate) {
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(updater.formatUpdateCaption(res.info, { mode: 'check', usedPrefix: pfx }));
             }
 
@@ -141,13 +141,13 @@ module.exports = {
                 }
             } catch (_) {}
             const doneCaption = updater.formatUpdateCaption(res.info, { mode: 'done', result: res, usedPrefix: pfx });
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             await Reply(doneCaption);
 
             setTimeout(() => process.exit(1), 3000);
         } catch (err) {
             console.error('[UpdateSC Error]', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal menjalankan auto-update SC: ${err?.message || err}`);
         }
         return true;

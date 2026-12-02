@@ -1,14 +1,15 @@
-const { handleUlarTanggaCmd } = require('../../../services/games-extra');
+import __imp0 from '../../../services/games-extra.js';
+const { handleUlarTanggaCmd } = __imp0;
 
-module.exports = {
+export default {
     name: 'ulartangga',
     category: 'game',
     commands: ['ulartangga', 'main-ulartangga', 'gm-ulaagga'],
 
     async execute(ctx) {
-        const { Dinz, m, args, isCreator, usedPrefix } = ctx;
+        const { masdo, m, args, isCreator, usedPrefix } = ctx;
 
-        await handleUlarTanggaCmd(Dinz, m, args, usedPrefix, isCreator);
+        await handleUlarTanggaCmd(masdo, m, args, usedPrefix, isCreator);
         return true;
     }
 };

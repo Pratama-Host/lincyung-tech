@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'addprem',
     category: 'owner',
     commands: ['addprem', 'tambahprem', 'ow-addprem'],

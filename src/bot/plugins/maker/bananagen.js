@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'bananagen',
     category: 'maker',
     commands: ['bananagen', 'buat-bananagen', 'mk-banngen'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -12,11 +12,11 @@ module.exports = {
             return Reply(`\`⌜ Banana AI ⌟\`\n> ◦ *Format :* ${command} prompt`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "🎨", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "🎨", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/imagecreator/bananagen?apikey=${apiKey}&prompt=${encodeURIComponent(text.trim())}`, {
@@ -24,16 +24,16 @@ module.exports = {
                 timeout: 60000
             });
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: Buffer.from(res.data),
                 caption: `\`⌜ Banana AI Generator ⌟\`\n> ◦ *Prompt :* ${text.trim()}`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
             console.error('[BANANAGEN ERROR]', e);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal menghasilkan gambar: ${e.message}`);
         }
         return true;

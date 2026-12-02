@@ -1,16 +1,17 @@
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'setblog',
     category: 'owner',
     commands: ['setblog', 'setownerbio', 'ow-setblog'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, quoted, mime, qmsg, isCreator, Reply, botCtx, uploadToCDN, usedPrefix } = ctx;
+        const { masdo, m, args, text, quoted, mime, qmsg, isCreator, Reply, botCtx, uploadToCDN, usedPrefix } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
-        const cur = botCtx.getSection('owner_blog', Dinz) || {};
+        const cur = botCtx.getSection('owner_blog', masdo) || {};
         const sub = (args[0] || '').toLowerCase();
         const val = args.slice(1).join(' ').trim();
 
@@ -37,28 +38,28 @@ module.exports = {
         }
 
         if (sub === 'reset') {
-            botCtx.setSection('owner_blog', {}, Dinz);
+            botCtx.setSection('owner_blog', {}, masdo);
             return Reply('✅ Pengaturan Blog HTML Owner berhasil direset ke bawaan.');
         }
 
         if (sub === 'slogan' || sub === 'bio') {
             if (!val) return Reply(`❌ Contoh: \`${usedPrefix}setblog slogan Fullstack Bot Developer & Digital Creator\``);
             cur.slogan = val.slice(0, 160);
-            botCtx.setSection('owner_blog', cur, Dinz);
+            botCtx.setSection('owner_blog', cur, masdo);
             return Reply(`✅ Slogan Owner diperbarui:\n> ◦ *${cur.slogan}*`);
         }
 
         if (sub === 'ig' || sub === 'instagram') {
-            if (!val) return Reply(`❌ Contoh: \`${usedPrefix}setblog ig dinzid\``);
+            if (!val) return Reply(`❌ Contoh: \`${usedPrefix}setblog ig masdo\``);
             cur.ig = val.replace(/^@/, '').trim();
-            botCtx.setSection('owner_blog', cur, Dinz);
+            botCtx.setSection('owner_blog', cur, masdo);
             return Reply(`✅ Instagram Owner diatur ke: *@${cur.ig}*`);
         }
 
         if (sub === 'email' || sub === 'mail') {
             if (!val || !val.includes('@')) return Reply(`❌ Contoh: \`${usedPrefix}setblog email owner@domain.com\``);
             cur.email = val.trim();
-            botCtx.setSection('owner_blog', cur, Dinz);
+            botCtx.setSection('owner_blog', cur, masdo);
             return Reply(`✅ Email Owner diatur ke: *${cur.email}*`);
         }
 
@@ -66,14 +67,14 @@ module.exports = {
             const digits = val.replace(/[^0-9]/g, '');
             if (!digits || digits.length < 8) return Reply(`❌ Contoh: \`${usedPrefix}setblog wa 628990936282\``);
             cur.wa = digits.startsWith('0') ? '62' + digits.slice(1) : digits;
-            botCtx.setSection('owner_blog', cur, Dinz);
+            botCtx.setSection('owner_blog', cur, masdo);
             return Reply(`✅ Nomor WhatsApp kontak diatur ke: *+${cur.wa}*`);
         }
 
         if (sub === 'foto' || sub === 'photo' || sub === 'pp') {
             let url = val;
             if (!url && /image/i.test(mime)) {
-                const buf = typeof qmsg?.download === 'function' ? await qmsg.download() : await Dinz.downloadMediaMessage(quoted || m);
+                const buf = typeof qmsg?.download === 'function' ? await qmsg.download() : await masdo.downloadMediaMessage(quoted || m);
                 if (buf && buf.length && typeof uploadToCDN === 'function') {
                     url = await uploadToCDN(buf, 'owner_pp.jpg');
                 }
@@ -82,7 +83,7 @@ module.exports = {
                 return Reply(`❌ Kirim URL gambar atau reply foto dengan \`${usedPrefix}setblog foto\``);
             }
             cur.photo = url;
-            botCtx.setSection('owner_blog', cur, Dinz);
+            botCtx.setSection('owner_blog', cur, masdo);
             return Reply('✅ Foto profil Blog HTML Owner berhasil diperbarui!');
         }
 

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setclose',
     category: 'group',
     commands: ['setclose', 'settutup', 'gr-setlose'],

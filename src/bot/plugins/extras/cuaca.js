@@ -1,15 +1,16 @@
-const { toBoldSans, toMono, toSmallCaps, formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { toBoldSans, toMono, toSmallCaps, formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'cuaca',
     category: 'extras',
     commands: ['cuaca', 'weather', 'ex-cuaca'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, example } = ctx;
+        const { masdo, m, text, body, Reply, example } = ctx;
 
         if (!text) return Reply(example('Jakarta\n> Contoh lain: Bandung, Surabaya, Tokyo'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🌤️', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🌤️', key: m.key } }).catch(() => {});
         try {
             const weather = await loadScraper('weather.mjs');
             const data = await weather.getWeather(text.trim());

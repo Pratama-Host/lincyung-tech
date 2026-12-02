@@ -1,23 +1,24 @@
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'ipwho',
     category: 'tools',
     commands: ['ipwho', 'olah-ipwho', 'tl-ipwho'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, quoted, Reply, axios, usedPrefix } = ctx;
+        const { masdo, m, args, text, quoted, Reply, axios, usedPrefix } = ctx;
 
         const ip = (args[0] || '').trim();
         if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) {
             return Reply(`🌐 Masukkan IPv4 yang valid.\nContoh: \`${usedPrefix}ipwho 8.8.8.8\``);
         }
-        await Dinz.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
         try {
             const { data } = await axios.get(`https://ipwho.is/${ip}`, { timeout: 12000 });
             if (!data?.success) return Reply(`❌ IP *${ip}* tidak valid atau privat.`);
             if (data.latitude && data.longitude) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     location: { degreesLatitude: data.latitude, degreesLongitude: data.longitude }
                 }, { quoted: m }).catch(() => {});
             }
@@ -34,7 +35,7 @@ module.exports = {
                 ]
             });
             await Reply(card);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
             return Reply(`❌ Gagal lookup IP: ${e.message}`);
         }

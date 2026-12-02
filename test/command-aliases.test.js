@@ -1,7 +1,8 @@
 'use strict';
-const test=require('node:test');
-const assert=require('node:assert/strict');
-const {buildPluginAliasActions,expandNames,chunkCommands,NAMES_PER_ACTION}=require('../src/utils/command-aliases');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import __imp0 from '../src/utils/command-aliases.js';
+const {buildPluginAliasActions,expandNames,chunkCommands,NAMES_PER_ACTION} = __imp0;
 test('true synonyms are grouped; distinct actions remain separate',()=>{
  const source=["if (cmd === 'cekcuaca' || cmd === 'weather') return runWeather();","if (cmd === 'mulaiabsen') return startAttendance();","if (cmd === 'hapusabsen') return stopAttendance();"].join('\n');
  const actions=buildPluginAliasActions('group/attendance.js','group',source,['cekcuaca','weather','mulaiabsen','hapusabsen']);

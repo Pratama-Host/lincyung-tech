@@ -1,19 +1,20 @@
-const { os, formatCard, sendRichPingDashboard, formatBytes, formatUptime } = require('./_helper');
+import __imp0 from './_helper.js';
+const { os, formatCard, sendRichPingDashboard, formatBytes, formatUptime } = __imp0;
 
-module.exports = {
+export default {
     name: 'richping',
     category: 'richgame',
     commands: ['richping', 'main-richping', 'rg-ricping'],
 
     async execute(ctx) {
-        const { Dinz, m, text, Reply } = ctx;
+        const { masdo, m, text, Reply } = ctx;
 
         const start = Date.now();
-        await Dinz.sendMessage(m.chat, { react: { text: '⚡', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⚡', key: m.key } }).catch(() => {});
         try {
             const latency = Math.max(1, Date.now() - start);
-            await sendRichPingDashboard(Dinz, m, latency);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await sendRichPingDashboard(masdo, m, latency);
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             const latency = Math.max(1, Date.now() - start);
             const mem = process.memoryUsage();

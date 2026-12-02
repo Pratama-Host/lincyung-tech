@@ -1,16 +1,19 @@
-const { runRichGame } = require('./_helper');
-const chessPvp = require('../../../services/chess-pvp');
-const { grantRandomGameReward } = require('../../../services/game');
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from './_helper.js';
+const { runRichGame } = __imp0;
+import chessPvp from '../../../services/chess-pvp.js';
+import __imp1 from '../../../services/game.js';
+const { grantRandomGameReward } = __imp1;
+import __imp2 from '../../../utils/formatter.js';
+const { formatCard } = __imp2;
 
-module.exports = {
+export default {
     name: 'chess',
     category: 'richgame',
     commands: ['chess', 'main-catur', 'rg-chess'],
 
     async execute(ctx) {
-        const { Dinz, m, args, Reply, botCtx, usedPrefix } = ctx;
-        const identity = botCtx.getBotIdentity(Dinz);
+        const { masdo, m, args, Reply, botCtx, usedPrefix } = ctx;
+        const identity = botCtx.getBotIdentity(masdo);
         const botname = identity.botname || global.botname || 'Lincyung Tech';
         const sub = (args[0] || '').toLowerCase().trim();
 
@@ -37,7 +40,7 @@ module.exports = {
         }
 
         if (sub === 'room' || sub === 'pvp' || sub === 'coop' || sub === 'buat' || m.mentionedJid?.length > 0 || sub.startsWith('@')) {
-            const existing = chessPvp.findActiveRoomForPlayer(Dinz, m.sender, m.chat);
+            const existing = chessPvp.findActiveRoomForPlayer(masdo, m.sender, m.chat);
             if (existing) {
                 return Reply(`⚠️ Kamu masih berada di room \`${existing.code}\`. Ketik \`${usedPrefix}chess resign\` dulu jika ingin keluar.`);
             }
@@ -46,19 +49,19 @@ module.exports = {
                 return Reply('❌ Tidak bisa menantang diri sendiri! Tag temanmu atau pakai `chess ai`.');
             }
 
-            await Dinz.sendMessage(m.chat, { react: { text: '♟️', key: m.key } }).catch(() => {});
-            const room = chessPvp.createChessRoom(Dinz, {
+            await masdo.sendMessage(m.chat, { react: { text: '♟️', key: m.key } }).catch(() => {});
+            const room = chessPvp.createChessRoom(masdo, {
                 whiteJid: m.sender,
                 whiteName: m.pushName || chessPvp.cleanNum(m.sender),
                 whiteChat: m.chat,
                 invitedBlackJid: invited
             });
 
-            chessPvp.startRoomRelayWatcher(Dinz, room, botname);
+            chessPvp.startRoomRelayWatcher(masdo, room, botname);
             const initialRole = m.isGroup ? 'auto' : 'w';
 
             try {
-                await chessPvp.sendRichBoardToChat(Dinz, m.chat, room, { role: initialRole, botname });
+                await chessPvp.sendRichBoardToChat(masdo, m.chat, room, { role: initialRole, botname });
             } catch (err) {
                 console.error('[ChessRich] create send error:', err?.message || err);
             }
@@ -89,7 +92,7 @@ module.exports = {
 
         if (sub === 'join' || sub === 'acc' || sub === 'terima') {
             const codeArg = args[1] || '';
-            const room = codeArg ? chessPvp.getRoomByCode(Dinz, codeArg) : chessPvp.findWaitingRoomInChat(Dinz, m.chat);
+            const room = codeArg ? chessPvp.getRoomByCode(masdo, codeArg) : chessPvp.findWaitingRoomInChat(masdo, m.chat);
             if (!room || room.status !== 'waiting') {
                 return Reply(`❌ Room catur tidak ditemukan atau sudah dimulai. Buat baru dengan \`${usedPrefix}chess room\`.`);
             }
@@ -100,14 +103,14 @@ module.exports = {
                 return Reply(`❌ Room \`${room.code}\` khusus untuk @${chessPvp.cleanNum(room.blackJid)}.`, [room.blackJid]);
             }
 
-            await Dinz.sendMessage(m.chat, { react: { text: '♟️', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '♟️', key: m.key } }).catch(() => {});
             room.blackJid = m.sender;
             room.blackName = m.pushName || chessPvp.cleanNum(m.sender);
             room.blackChat = m.chat;
             room.status = 'playing';
             room.updatedAt = Date.now();
 
-            chessPvp.startRoomRelayWatcher(Dinz, room, botname);
+            chessPvp.startRoomRelayWatcher(masdo, room, botname);
             await chessPvp.publishRelayEvent(room, {
                 t: 'hello',
                 c: 'b',
@@ -123,15 +126,15 @@ module.exports = {
                 `💡 Jika WebView WA mode offline, tetap bisa ketik langkah di chat (misal \`e2e4\`, \`Nf3\`, \`O-O\`).`;
 
             if (room.whiteChat === room.blackChat) {
-                await chessPvp.sendRichBoardToChat(Dinz, m.chat, room, { role: 'auto', botname }).catch(() => {});
+                await chessPvp.sendRichBoardToChat(masdo, m.chat, room, { role: 'auto', botname }).catch(() => {});
                 await Reply(cap, [room.whiteJid, room.blackJid]);
             } else {
-                await chessPvp.sendRichBoardToChat(Dinz, room.blackChat, room, { role: 'b', botname }).catch(() => {});
-                await Dinz.sendMessage(room.blackChat, {
+                await chessPvp.sendRichBoardToChat(masdo, room.blackChat, room, { role: 'b', botname }).catch(() => {});
+                await masdo.sendMessage(room.blackChat, {
                     text: cap,
                     contextInfo: { mentionedJid: [room.whiteJid, room.blackJid] }
                 }, { quoted: m }).catch(() => {});
-                await Dinz.sendMessage(room.whiteChat, {
+                await masdo.sendMessage(room.whiteChat, {
                     text: `🔥 *${room.blackName}* telah bergabung ke Room Rich Catur \`${room.code}\`! Buka papan Rich HTML-mu, sekarang giliran *Putih ⬜*!`,
                     contextInfo: { mentionedJid: [room.whiteJid, room.blackJid] }
                 }).catch(() => {});
@@ -140,12 +143,12 @@ module.exports = {
         }
 
         if (sub === 'board' || sub === 'papan') {
-            const room = chessPvp.findActiveRoomForPlayer(Dinz, m.sender, m.chat);
+            const room = chessPvp.findActiveRoomForPlayer(masdo, m.sender, m.chat);
             if (!room) return Reply('❌ Kamu tidak sedang berada di room catur aktif.');
             const sNum = chessPvp.cleanNum(m.sender);
             const role = room.whiteChat === room.blackChat ? 'auto' : (chessPvp.cleanNum(room.whiteJid) === sNum ? 'w' : 'b');
             const turnJid = room.turn === 'w' ? room.whiteJid : room.blackJid;
-            await chessPvp.sendRichBoardToChat(Dinz, m.chat, room, { role, botname });
+            await chessPvp.sendRichBoardToChat(masdo, m.chat, room, { role, botname });
             await Reply(
                 `\`⌜ ♟️ PAPAN RICH CATUR (${room.code}) ⌟\`\n> ◦ *Giliran :* ${room.turn === 'w' ? 'Putih ⬜' : 'Hitam ⬛'}${turnJid ? ` (@${chessPvp.cleanNum(turnJid)})` : ''}`,
                 turnJid ? [turnJid] : []
@@ -154,7 +157,7 @@ module.exports = {
         }
 
         if (sub === 'moves' || sub === 'cek') {
-            const room = chessPvp.findActiveRoomForPlayer(Dinz, m.sender, m.chat);
+            const room = chessPvp.findActiveRoomForPlayer(masdo, m.sender, m.chat);
             if (!room || room.status !== 'playing') return Reply('❌ Kamu tidak sedang berada di pertandingan catur aktif.');
             const sq = chessPvp.sqToRC(args[1]);
             if (!sq) return Reply(`❌ Contoh: \`${usedPrefix}chess moves e2\``);
@@ -165,7 +168,7 @@ module.exports = {
         }
 
         if (sub === 'resign' || sub === 'menyerah' || sub === 'stop' || sub === 'batal') {
-            const room = chessPvp.findActiveRoomForPlayer(Dinz, m.sender, m.chat);
+            const room = chessPvp.findActiveRoomForPlayer(masdo, m.sender, m.chat);
             if (!room) return Reply('❌ Kamu tidak memiliki room catur aktif.');
             const loserNum = chessPvp.cleanNum(m.sender);
             const loserColor = chessPvp.cleanNum(room.whiteJid) === loserNum ? 'w' : 'b';
@@ -183,7 +186,7 @@ module.exports = {
                 (reward ? `> ◦ *Hadiah Random :*\n> ◦ ${reward.summary}` : '');
             const targets = [...new Set([room.whiteChat, room.blackChat].filter(Boolean))];
             for (const jid of targets) {
-                await Dinz.sendMessage(jid, {
+                await masdo.sendMessage(jid, {
                     text: cap,
                     contextInfo: { mentionedJid: [m.sender, winnerJid].filter(Boolean) }
                 }).catch(() => {});
@@ -193,12 +196,12 @@ module.exports = {
 
         if (sub === 'move' || sub === 'jalan') {
             const mvStr = args.slice(1).join(' ');
-            const handled = await chessPvp.handleQuickChessMove(Dinz, m, mvStr, botname);
+            const handled = await chessPvp.handleQuickChessMove(masdo, m, mvStr, botname);
             if (!handled) return Reply(`❌ Kamu tidak sedang dalam pertandingan catur aktif atau langkah \`${mvStr}\` tidak valid.`);
             return true;
         }
 
-        const directHandled = await chessPvp.handleQuickChessMove(Dinz, m, args.join(' '), botname);
+        const directHandled = await chessPvp.handleQuickChessMove(masdo, m, args.join(' '), botname);
         if (directHandled) return true;
         return Reply(`❌ Subcommand tidak dikenali. Ketik \`${usedPrefix}chess\` untuk melihat panduan.`);
     }

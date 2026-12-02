@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'addptam',
     category: 'am',
     commands: ['addptam', 'tambahptam', 'am-addptam'],

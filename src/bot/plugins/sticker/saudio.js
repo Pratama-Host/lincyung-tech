@@ -1,13 +1,14 @@
-const stickerAudio = require('../../../services/sticker-audio');
-const { formatCard, toMono, toBoldSans, toSmallCaps } = require('../../../utils/formatter');
+import stickerAudio from '../../../services/sticker-audio.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans, toSmallCaps } = __imp0;
 
-module.exports = {
+export default {
     name: 'saudio',
     category: 'sticker',
     commands: ['saudio', 'buatstiker-saudio', 'sk-saudio'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, botCtx, prefixMgr, usedPrefix, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, isCreator, Reply, botCtx, prefixMgr, usedPrefix, checkLimit, addLimit } = ctx;
 
         const pfx = prefixMgr ? prefixMgr.getDisplayPrefix(global.db?.settings) : usedPrefix;
         const rawText = (text || '').trim();
@@ -19,7 +20,7 @@ module.exports = {
         }
 
         const staticOnly = /\b(static|statis|foto|img|diam|frame)\b/i.test(rawText);
-        const identity = botCtx && typeof botCtx.getBotIdentity === 'function' ? botCtx.getBotIdentity(Dinz) : {};
+        const identity = botCtx && typeof botCtx.getBotIdentity === 'function' ? botCtx.getBotIdentity(masdo) : {};
         let packname = identity.packname || global.packname || global.botname || 'Lincyung Tech';
         let author = identity.namaOwner || global.namaOwner || global.author || 'Alfredo Philia';
 
@@ -70,7 +71,7 @@ module.exports = {
             if (videoMedia.seconds > 60) {
                 return Reply('❌ Durasi video terlalu panjang! Maksimal *60 detik* untuk Sticker Audio.');
             }
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             try {
                 const extracted = await stickerAudio.extractFromVideo(videoMedia.buf, {
                     staticOnly,
@@ -87,7 +88,7 @@ module.exports = {
                 }
             } catch (vErr) {
                 console.error('saudio video extract error:', vErr?.message || vErr);
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal memproses video untuk Sticker Audio:\n${String(vErr?.message || vErr).slice(0, 260)}`);
             }
         }
@@ -99,18 +100,18 @@ module.exports = {
         if (saved.audioBuf && saved.visualBuf) {
             if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
             stickerAudio.clearSession(m.sender);
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             try {
-                await stickerAudio.sendStickerAudio(Dinz, m.chat, saved.audioBuf, saved.visualBuf, {
+                await stickerAudio.sendStickerAudio(masdo, m.chat, saved.audioBuf, saved.visualBuf, {
                     packname,
                     author,
                     maxAudioDuration: 20
                 });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             } catch (err) {
                 console.error('saudio error:', err?.message || err);
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal membuat Sticker Audio:\n${String(err?.message || err).slice(0, 300)}`);
             }
             return true;

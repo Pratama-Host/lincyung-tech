@@ -1,15 +1,15 @@
-module.exports = {
+export default {
     name: 'delete',
     category: 'group',
     commands: ['delete', 'hapus', 'gr-delete'],
 
     async execute(ctx) {
-        const { Dinz, m, isCreator, Reply } = ctx;
+        const { masdo, m, isCreator, Reply } = ctx;
 
         if (!m.quoted) return Reply('⚠️ Reply pesan yang ingin dihapus.');
         if (m.isGroup && !m.quoted.fromMe && !m.isAdmin && !isCreator) return Reply(global.mess.admin);
         try {
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 delete: {
                     remoteJid: m.chat,
                     fromMe: m.quoted.fromMe,

@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'translate',
     category: 'ai',
     commands: ['translate', 'terjemahkan', 'ai-trasate'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         let raw = text || m.quoted?.text || m.quoted?.conversation || '';
@@ -21,9 +21,9 @@ module.exports = {
             trText = parts[1].trim();
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🌐', key: m.key } }).catch(() => {});
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        await masdo.sendMessage(m.chat, { react: { text: '🌐', key: m.key } }).catch(() => {});
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/ai/translate?apikey=${apiKey}&text=${encodeURIComponent(trText)}&to=${targetLang}&from=auto`, { timeout: 25000 });
@@ -36,9 +36,9 @@ ${data.translated}`;
 
             await Reply(resultTxt);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             Reply(`❌ Translate Error: ${e.response?.data?.error || e.message}`);
         }
         return true;

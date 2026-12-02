@@ -1,10 +1,11 @@
 'use strict';
 
-const { chunkCommands, NAMES_PER_ACTION } = require('./command-aliases');
+import __imp0 from './command-aliases.js';
+const { chunkCommands, NAMES_PER_ACTION } = __imp0;
 
-const fs = require('fs');
-const path = require('path');
-const Module = require('module');
+import fs from 'fs';
+import path from 'path';
+import Module from 'module';
 const { createRequire, isBuiltin } = Module;
 
 const COMMAND_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -321,7 +322,7 @@ function shouldCommitPluginSnapshot(hasPreviousSnapshot, errors) {
     return !hasPreviousSnapshot || !Array.isArray(errors) || errors.length === 0;
 }
 
-module.exports = {
+export default {
     COMMAND_PATTERN,
     FEATURE_RULES,
     normalizeCommand,

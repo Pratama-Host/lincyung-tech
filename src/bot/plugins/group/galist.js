@@ -1,14 +1,15 @@
-const { formatCard } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'galist',
     category: 'group',
     commands: ['galist', 'kelolagrup-galist', 'gr-galist'],
 
     async execute(ctx) {
-        const { Dinz, m, Reply, botCtx } = ctx;
+        const { masdo, m, Reply, botCtx } = ctx;
 
-        const giveaways = botCtx.getSection('giveaways', Dinz) || {};
+        const giveaways = botCtx.getSection('giveaways', masdo) || {};
         const items = Object.values(giveaways).filter((g) => !m.isGroup || g.chatId === m.chat);
         if (!items.length) return Reply('📋 Belum ada giveaway yang tercatat.');
         const body = items.slice(-10).map((g) => {

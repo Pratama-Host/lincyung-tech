@@ -6,9 +6,10 @@
 // not part of the curated layout is auto-promoted into its own category. Because the source of
 // truth is the live registry, a hot-reload instantly flows through to the rendered menu.
 
-const fs = require('fs');
-const path = require('path');
-const { chunkCommands } = require('../utils/command-aliases');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from '../utils/command-aliases.js';
+const { chunkCommands } = __imp0;
 
 function getLoader() {
     // Lazy require: keeps this module importable from inside the plugin loader without a cycle.
@@ -332,12 +333,12 @@ function buildMenuHtml({ prefix = '.', botName = 'Bot', title = 'Menu', total = 
 
 // Deliver the RICH HTML menu through the shared rich-message engine. Returns true when the rich
 // message went out, false when the caller should fall back to the legacy renderer.
-async function sendMenuHtml(Dinz, m, html, { title = 'Menu' } = {}) {
+async function sendMenuHtml(masdo, m, html, { title = 'Menu' } = {}) {
     if (!html) return false;
     try {
         const rich = require('./rich-message');
         if (!rich || typeof rich.sendRichHtml !== 'function') return false;
-        await rich.sendRichHtml(Dinz, m, {
+        await rich.sendRichHtml(masdo, m, {
             title,
             htmlPayload: html,
             trustedSources: ['nox.dev'],
@@ -350,7 +351,7 @@ async function sendMenuHtml(Dinz, m, html, { title = 'Menu' } = {}) {
     }
 }
 
-module.exports = {
+export default {
     MENU_DEFS,
     installGlobalMenus,
     refresh,

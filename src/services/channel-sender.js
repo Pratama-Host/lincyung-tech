@@ -1,7 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const { execFile } = require('child_process');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import __imp0 from 'child_process';
+const { execFile } = __imp0;
 
 const TMP_DIR = path.join(process.cwd(), 'tmp', 'kirimch');
 const DRAFT_TTL_MS = 10 * 60 * 1000;
@@ -23,8 +24,8 @@ function resolveFfmpegBin() {
     return 'ffmpeg';
 }
 
-function makeDraftKey(Dinz, chatId, senderNum) {
-    const botKey = Dinz?.isJadibot && Dinz?.jadibotNumber ? Dinz.jadibotNumber : 'main';
+function makeDraftKey(masdo, chatId, senderNum) {
+    const botKey = masdo?.isJadibot && masdo?.jadibotNumber ? masdo.jadibotNumber : 'main';
     return `${botKey}_${chatId}_${String(senderNum || '').replace(/[^0-9]/g, '')}`;
 }
 
@@ -38,9 +39,9 @@ function pruneExpiredDrafts() {
     }
 }
 
-function saveDraft(Dinz, chatId, senderNum, draftData) {
+function saveDraft(masdo, chatId, senderNum, draftData) {
     pruneExpiredDrafts();
-    const key = makeDraftKey(Dinz, chatId, senderNum);
+    const key = makeDraftKey(masdo, chatId, senderNum);
     const prev = drafts.get(key);
     if (prev?.mediaPath && prev.mediaPath !== draftData.mediaPath) {
         try { fs.unlinkSync(prev.mediaPath); } catch (_) {}
@@ -54,13 +55,13 @@ function saveDraft(Dinz, chatId, senderNum, draftData) {
     return entry;
 }
 
-function getDraft(Dinz, chatId, senderNum) {
+function getDraft(masdo, chatId, senderNum) {
     pruneExpiredDrafts();
-    return drafts.get(makeDraftKey(Dinz, chatId, senderNum)) || null;
+    return drafts.get(makeDraftKey(masdo, chatId, senderNum)) || null;
 }
 
-function clearDraft(Dinz, chatId, senderNum) {
-    const key = makeDraftKey(Dinz, chatId, senderNum);
+function clearDraft(masdo, chatId, senderNum) {
+    const key = makeDraftKey(masdo, chatId, senderNum);
     const prev = drafts.get(key);
     if (prev?.mediaPath) {
         try { fs.unlinkSync(prev.mediaPath); } catch (_) {}
@@ -81,15 +82,15 @@ function extractChannelTarget(text) {
     return null;
 }
 
-async function resolveChannelMetadata(Dinz, targetInput) {
+async function resolveChannelMetadata(masdo, targetInput) {
     const parsed = typeof targetInput === 'string' ? extractChannelTarget(targetInput) : targetInput;
     if (!parsed) throw new Error('Link saluran WhatsApp tidak valid! Contoh: https://whatsapp.com/channel/0029Vb...');
 
     let meta = null;
     if (parsed.type === 'invite') {
-        meta = await Dinz.newsletterMetadata('invite', parsed.value);
+        meta = await masdo.newsletterMetadata('invite', parsed.value);
     } else {
-        meta = await Dinz.newsletterMetadata('jid', parsed.value).catch(() => ({ id: parsed.value, name: 'Saluran WhatsApp' }));
+        meta = await masdo.newsletterMetadata('jid', parsed.value).catch(() => ({ id: parsed.value, name: 'Saluran WhatsApp' }));
     }
     if (!meta || !meta.id) {
         throw new Error('Gagal mengambil info Saluran WhatsApp. Pastikan link saluran benar & publik.');
@@ -137,7 +138,7 @@ async function convertToOpusVn(inputBuffer, extHint = 'mp3') {
     return { buffer: inputBuffer, mimetype: 'audio/mpeg', ptt: false };
 }
 
-async function sendAudioToChannel(Dinz, chId, audioBuffer, {
+async function sendAudioToChannel(masdo, chId, audioBuffer, {
     mode = 'biasa', // 'biasa' | 'forward'
     customChName = '',
     asFileMp3 = false,
@@ -173,14 +174,14 @@ async function sendAudioToChannel(Dinz, chId, audioBuffer, {
         };
     }
 
-    const sent = await Dinz.sendMessage(chId, msgPayload);
+    const sent = await masdo.sendMessage(chId, msgPayload);
     if (!sent) {
         throw new Error('Gagal mengirim audio ke Saluran. Pastikan nomor bot sudah dijadikan Admin di saluran tersebut!');
     }
     return { sent, ptt, mimetype };
 }
 
-async function sendMediaOrTextToChannel(Dinz, chId, {
+async function sendMediaOrTextToChannel(masdo, chId, {
     kind, // 'image' | 'video' | 'ptv' | 'sticker' | 'document' | 'text'
     buffer = null,
     caption = '',
@@ -209,14 +210,14 @@ async function sendMediaOrTextToChannel(Dinz, chId, {
         throw new Error('Tipe media tidak didukung untuk dikirim ke saluran.');
     }
 
-    const sent = await Dinz.sendMessage(chId, payload);
+    const sent = await masdo.sendMessage(chId, payload);
     if (!sent) {
         throw new Error('Gagal mengirim pesan ke Saluran. Pastikan nomor bot sudah dijadikan Admin di saluran tersebut!');
     }
     return sent;
 }
 
-module.exports = {
+export default {
     TMP_DIR,
     ensureTmpDir,
     saveDraft,

@@ -100,7 +100,7 @@ function getAllFancyFonts(text) {
     return resultText.trim();
 }
 
-module.exports = {
+export default {
     FONT_MAPS,
     formatFancyFont,
     getAllFancyFonts

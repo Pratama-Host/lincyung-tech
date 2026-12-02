@@ -9,15 +9,15 @@ const PROTECTED_PLUGINS = new Set([
     'owner/pluginhealth.js'
 ]);
 
-module.exports = {
+export default {
     name: 'delplugin',
     category: 'owner',
     commands: ['delplugin', 'delfitur', 'ow-dellgin'],
 
     async execute(ctx) {
-        const { Dinz, text, isCreator, isMainOwner, Reply, example, fs, path, pluginLoader } = ctx;
+        const { masdo, text, isCreator, isMainOwner, Reply, example, fs, path, pluginLoader } = ctx;
 
-        if (Dinz.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
+        if (masdo.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
         if (!isCreator) return Reply(global.mess.owner);
         if (!text || text.trim().length === 0) return Reply(example('tools/contoh  atau  nama_command'));
 

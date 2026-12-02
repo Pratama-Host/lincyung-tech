@@ -5,21 +5,21 @@ const {
     clearMediaCaches
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'setaudiomenu',
     category: 'setup',
     commands: ['setaudiomenu', 'setaudio', 'st-setienu'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;
-        const { Dinz, m, args, Reply, fs, path, database, toPTT, usedPrefix } = ctx;
+        const { masdo, m, args, Reply, fs, path, database, toPTT, usedPrefix } = ctx;
 
         const qMsg = m.quoted ? m.quoted : m;
         const mimeType = (qMsg.msg || qMsg).mimetype || '';
         const isAudio = /audio|video/.test(mimeType);
 
         if (isAudio) {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             Reply(global.mess.wait);
             try {
                 const buffer = await qMsg.download();
@@ -48,7 +48,7 @@ module.exports = {
                 clearMediaCaches();
                 try { await database.write(global.db); } catch (_) {}
 
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(formatCard({
                     icon: '🎵',
                     title: 'AUDIO MENU BOT UTAMA DIUBAH',

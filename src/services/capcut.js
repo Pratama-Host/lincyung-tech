@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 async function downloadCapcut(url) {
     if (!url || typeof url !== 'string') {
@@ -8,8 +8,8 @@ async function downloadCapcut(url) {
     const match = url.match(/https?:\/\/(?:www\.)?capcut\.com\/(?:tv2|t|watch|template-detail)\/[^\s]+/i);
     const targetUrl = match ? match[0] : url.trim();
 
-    const baseUrl = global.apiDinz;
-    const apiKey = global.ApikeyDinz;
+    const baseUrl = global.apiMasdo;
+    const apiKey = global.ApikeyMasdo;
 
     try {
         const res = await axios.get(`${baseUrl}/download/capcut?apikey=${apiKey}&url=${encodeURIComponent(targetUrl)}`, {
@@ -44,6 +44,6 @@ async function downloadCapcut(url) {
     }
 }
 
-module.exports = {
+export default {
     downloadCapcut
 };

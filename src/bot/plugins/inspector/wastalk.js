@@ -1,20 +1,21 @@
-const { formatCard, resolveFullIdentity } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, resolveFullIdentity } = __imp0;
 
-module.exports = {
+export default {
     name: 'wastalk',
     category: 'inspector',
     commands: ['wastalk', 'periksa-wastalk', 'in-wastalk'],
 
     async execute(ctx) {
         const {
-            Dinz, m, store, text, body, quoted, isCreator, Reply, loadOwners, moment, botCtx,
+            masdo, m, store, text, body, quoted, isCreator, Reply, loadOwners, moment, botCtx,
             isPremiumUser
         } = ctx;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
         try {
             const info = await resolveFullIdentity({
-                Dinz,
+                masdo,
                 m,
                 store,
                 rawInput: text,
@@ -31,16 +32,16 @@ module.exports = {
             }
 
             let ppUrl = null;
-            try { ppUrl = await Dinz.profilePictureUrl(info.jid, 'image'); } catch (_) {}
+            try { ppUrl = await masdo.profilePictureUrl(info.jid, 'image'); } catch (_) {}
 
             let bio = {};
             try {
-                const st = await Dinz.fetchStatus(info.jid);
+                const st = await masdo.fetchStatus(info.jid);
                 bio = Array.isArray(st) ? (st[0]?.status || st[0] || {}) : (st || {});
             } catch (_) {}
 
             let biz = null;
-            try { biz = await Dinz.getBusinessProfile(info.jid); } catch (_) {}
+            try { biz = await masdo.getBusinessProfile(info.jid); } catch (_) {}
 
             const bioText = typeof bio === 'string' ? bio : (bio.status || '-');
             const bioAt = bio.setAt ? moment(bio.setAt).tz('Asia/Jakarta').format('DD MMM YYYY HH:mm [WIB]') : '-';
@@ -71,13 +72,13 @@ module.exports = {
             });
 
             if (ppUrl) {
-                await Dinz.sendMessage(m.chat, { image: { url: ppUrl }, caption: card, mentions: [info.jid] }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: { url: ppUrl }, caption: card, mentions: [info.jid] }, { quoted: m });
             } else {
-                await Dinz.sendMessage(m.chat, { text: card, mentions: [info.jid] }, { quoted: m });
+                await masdo.sendMessage(m.chat, { text: card, mentions: [info.jid] }, { quoted: m });
             }
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal stalk WhatsApp: ${err.message}`);
         }
         return true;

@@ -1,4 +1,5 @@
-const { sendYouhuRichGame, YOUHU_GAMES } = require('../../../services/rich-message');
+import __imp0 from '../../../services/rich-message.js';
+const { sendYouhuRichGame, YOUHU_GAMES } = __imp0;
 
 const ALIAS_TO_GAME_KEY = {
     ludo: 'ludo', ludorich: 'ludo',
@@ -23,13 +24,13 @@ const ALIAS_TO_GAME_KEY = {
     mathrich: 'mathrich'
 };
 
-module.exports = {
+export default {
     name: 'elsyaa-richgames',
     category: 'richgame',
     commands: ['ludo', 'main-ludo', 'rg-ludo', 'uno', 'main-uno', 'rg-uno', 'poker', 'main-poker', 'rg-poker', 'gaple', 'main-gaple', 'rg-gaple', 'dam', 'main-dam', 'rg-dam', 'othello', 'main-othello', 'rg-othello', 'ceme', 'main-ceme', 'rg-ceme', 'bjrich', 'main-bjrich', 'rg-bjrich', 'mafia', 'main-mafia', 'rg-mafia', 'undercover', 'main-undercover', 'rg-undcver', 'ulartanggarich', 'main-ulartanggarich', 'rg-ulagich', 'sudoku', 'main-sudoku', 'rg-sudoku', 'pong', 'main-pong', 'rg-pong', 'geodash', 'main-geodash', 'rg-geodash', 'typing', 'main-typing', 'rg-typing', 'whack', 'main-whack', 'rg-whack', 'catchstar', 'main-catchstar', 'rg-cathtar', 'colortest', 'main-colortest', 'rg-colrest', 'destroy', 'main-destroy', 'rg-destroy', 'mathrich', 'main-mathrich', 'rg-matrich'],
 
     async execute(ctx) {
-        const { Dinz, m, command, isCreator, Reply, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, isCreator, Reply, checkLimit, addLimit } = ctx;
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
         const cmd = String(command || '').toLowerCase();
@@ -37,8 +38,8 @@ module.exports = {
         const game = YOUHU_GAMES[key];
         if (!game) return false;
 
-        await Dinz.sendMessage(m.chat, { react: { text: game.emoji || '🎮', key: m.key } }).catch(() => {});
-        await sendYouhuRichGame(Dinz, m, key);
+        await masdo.sendMessage(m.chat, { react: { text: game.emoji || '🎮', key: m.key } }).catch(() => {});
+        await sendYouhuRichGame(masdo, m, key);
         addLimit(m.sender, isCreator);
         return true;
     }

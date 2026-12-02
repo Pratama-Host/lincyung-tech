@@ -1,15 +1,16 @@
-const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = __imp0;
 
-module.exports = {
+export default {
     name: 'webtoondetail',
     category: 'extras',
     commands: ['webtoondetail', 'info-webtoondetail', 'ex-webnail'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, quoted, Reply, example } = ctx;
+        const { masdo, m, text, body, quoted, Reply, example } = ctx;
 
         if (!text) return Reply(example('532'));
-        await Dinz.sendMessage(m.chat, { react: { text: '📖', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📖', key: m.key } }).catch(() => {});
         try {
             const wt = await loadScraper('webtoon.mjs');
             const d = await wt.getDetail(text.trim());
@@ -31,7 +32,7 @@ module.exports = {
 
             const thumb = await fetchImageBufferSafe(d.thumbnail);
             if (thumb) {
-                await Dinz.sendMessage(m.chat, { image: thumb, caption }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: thumb, caption }, { quoted: m });
             } else {
                 await Reply(caption);
             }

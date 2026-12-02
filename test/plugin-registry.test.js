@@ -1,7 +1,8 @@
 'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { buildPluginRegistry } = require('../src/utils/plugin-registry');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import __imp0 from '../src/utils/plugin-registry.js';
+const { buildPluginRegistry } = __imp0;
 
 test('registry counts plugins, categories, commands and disabled aliases', () => {
     const result = buildPluginRegistry([

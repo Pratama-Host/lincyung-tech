@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'addreselleram',
     category: 'am',
     commands: ['addreselleram', 'tambahreselleram', 'am-adderam'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'font',
     category: 'tools',
     commands: ['font', 'olah-huruf', 'tl-font'],

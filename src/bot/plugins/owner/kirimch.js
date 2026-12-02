@@ -1,8 +1,9 @@
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const { generateWAMessageFromContent, proto } = require('@whiskeysockets/baileys');
-const chSender = require('../../../services/channel-sender');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import __imp0 from '@whiskeysockets/baileys';
+const { generateWAMessageFromContent, proto } = __imp0;
+import chSender from '../../../services/channel-sender.js';
 
 function buildHelpCard(pfx, savedCh) {
     const savedLine = savedCh?.id
@@ -28,7 +29,7 @@ function buildHelpCard(pfx, savedCh) {
     );
 }
 
-async function sendAudioModePrompt({ Dinz, m, pfx, chInfo, botname, Reply }) {
+async function sendAudioModePrompt({ masdo, m, pfx, chInfo, botname, Reply }) {
     const bodyText =
         `\`🎵 PILIH VERSI KIRIM AUDIO KE CH\`\n` +
         `> ◦ *Tujuan CH :* ${chInfo.name}\n` +
@@ -76,7 +77,7 @@ async function sendAudioModePrompt({ Dinz, m, pfx, chInfo, botname, Reply }) {
                 }
             }
         }, { quoted: m });
-        await Dinz.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
+        await masdo.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
         return true;
     } catch (_) {
         await Reply(
@@ -90,13 +91,13 @@ async function sendAudioModePrompt({ Dinz, m, pfx, chInfo, botname, Reply }) {
     }
 }
 
-module.exports = {
+export default {
     name: 'kirimch',
     category: 'owner',
     commands: ['kirimch', 'kelola-kirimch', 'ow-kirimch', 'fwdch', 'kelola-fwdch', 'ow-fwdch'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, text, quoted, mime, isCreator, Reply, usedPrefix, botCtx, getSenderNumber } = ctx;
+        const { masdo, m, command, args, text, quoted, mime, isCreator, Reply, usedPrefix, botCtx, getSenderNumber } = ctx;
         const pfx = usedPrefix || '.';
 
         if (!isCreator) return Reply(global.mess.owner);
@@ -104,30 +105,30 @@ module.exports = {
         const senderNum = getSenderNumber(m) || String(m.sender || '').split('@')[0];
         const cmd = String(command || '').toLowerCase();
         const sub = String(args[0] || '').trim().toLowerCase();
-        const identity = botCtx?.getBotIdentity ? botCtx.getBotIdentity(Dinz) : {};
+        const identity = botCtx?.getBotIdentity ? botCtx.getBotIdentity(masdo) : {};
         const botname = identity.botname || global.botname || 'Lincyung Tech';
 
         // Handle internal callback buttons for interactive audio draft
         if (sub === '_cancel') {
-            chSender.clearDraft(Dinz, m.chat, senderNum);
+            chSender.clearDraft(masdo, m.chat, senderNum);
             return Reply('❌ Pengiriman audio ke saluran dibatalkan.');
         }
 
         if (sub === '_sendbiasa') {
-            const draft = chSender.getDraft(Dinz, m.chat, senderNum);
+            const draft = chSender.getDraft(masdo, m.chat, senderNum);
             if (!draft || !draft.mediaPath || !fs.existsSync(draft.mediaPath)) {
                 return Reply(`❌ Draft audio sudah kadaluarsa. Silakan reply audio lagi lalu ketik \`${pfx}kirimch <link_ch>\`.`);
             }
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             try {
                 const buf = fs.readFileSync(draft.mediaPath);
-                await chSender.sendAudioToChannel(Dinz, draft.chInfo.id, buf, {
+                await chSender.sendAudioToChannel(masdo, draft.chInfo.id, buf, {
                     mode: 'biasa',
                     asFileMp3: draft.asFileMp3,
                     extHint: draft.extHint || 'mp3'
                 });
-                chSender.clearDraft(Dinz, m.chat, senderNum);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                chSender.clearDraft(masdo, m.chat, senderNum);
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(
                     `\`✅ AUDIO BERHASIL DIKIRIM KE CH\`\n` +
                     `> ◦ *Saluran :* ${draft.chInfo.name}\n` +
@@ -135,17 +136,17 @@ module.exports = {
                     `> ◦ *ID CH :* \`${draft.chInfo.id}\``
                 );
             } catch (err) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal kirim audio biasa ke CH: ${err?.message || err}`);
             }
         }
 
         if (sub === '_askfwdname') {
-            const draft = chSender.getDraft(Dinz, m.chat, senderNum);
+            const draft = chSender.getDraft(masdo, m.chat, senderNum);
             if (!draft || !draft.mediaPath || !fs.existsSync(draft.mediaPath)) {
                 return Reply(`❌ Draft audio sudah kadaluarsa. Silakan reply audio lagi lalu ketik \`${pfx}kirimch <link_ch>\`.`);
             }
-            chSender.saveDraft(Dinz, m.chat, senderNum, {
+            chSender.saveDraft(masdo, m.chat, senderNum, {
                 ...draft,
                 step: 'wait_ch_name',
                 lastMsgId: m.key.id
@@ -163,12 +164,12 @@ module.exports = {
         if (sub === 'setch') {
             const target = chSender.extractChannelTarget(text);
             if (!target) return Reply(`📌 Contoh: \`${pfx}kirimch setch https://whatsapp.com/channel/0029Vb...\``);
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             try {
-                const info = await chSender.resolveChannelMetadata(Dinz, target);
+                const info = await chSender.resolveChannelMetadata(masdo, target);
                 if (!global.db.settings) global.db.settings = {};
                 global.db.settings.defaultChannel = { id: info.id, name: info.name };
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 const warnAdmin = info.isConfirmedNotAdmin
                     ? `\n⚠️ *Peringatan:* Status bot saat ini masih *${info.role}* (belum Admin). Jadikan nomor bot sebagai Admin di saluran ini agar bisa mengirim pesan!`
                     : `\n⚠️ *Pastikan nomor bot sudah menjadi Admin* di saluran ini sebelum mengirim pesan.`;
@@ -179,7 +180,7 @@ module.exports = {
                     `> ◦ *Role Bot :* ${info.role}${warnAdmin}`
                 );
             } catch (err) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ ${err?.message || err}`);
             }
         }
@@ -256,18 +257,18 @@ module.exports = {
 
         const extraText = rightPart || leftoverWords.join(' ').trim();
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         let chInfo;
         try {
-            chInfo = await chSender.resolveChannelMetadata(Dinz, chTarget);
+            chInfo = await chSender.resolveChannelMetadata(masdo, chTarget);
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ ${err?.message || err}`);
         }
 
         if (chInfo.isConfirmedNotAdmin) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(
                 `\`⚠️ BOT BELUM JADI ADMIN DI CH\`\n` +
                 `> ◦ *Saluran :* ${chInfo.name}\n` +
@@ -288,16 +289,16 @@ module.exports = {
         if (!src) {
             const postText = extraText || m.quoted?.text || m.quoted?.body || '';
             if (!postText) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Reply media (audio/PTV/video/foto/stiker/dokumen) atau sertakan teks setelah \`|\`!\n\n${buildHelpCard(pfx, savedCh)}`);
             }
             try {
                 await Reply(`⏳ Mengirim teks ke saluran *${chInfo.name}*...\n_⚠️ Pastikan nomor bot sudah jadi Admin di saluran tersebut._`);
-                await chSender.sendMediaOrTextToChannel(Dinz, chInfo.id, { kind: 'text', caption: postText });
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await chSender.sendMediaOrTextToChannel(masdo, chInfo.id, { kind: 'text', caption: postText });
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(`✅ Teks berhasil dikirim ke saluran *${chInfo.name}*!`);
             } catch (err) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal mengirim ke saluran *${chInfo.name}*: ${err?.message || err}\n\n⚠️ *Pastikan nomor bot sudah menjadi Admin di saluran tersebut!*`);
             }
         }
@@ -305,10 +306,10 @@ module.exports = {
         // Download media buffer
         let mediaBuf;
         try {
-            mediaBuf = typeof src.download === 'function' ? await src.download() : await Dinz.downloadMediaMessage(src);
+            mediaBuf = typeof src.download === 'function' ? await src.download() : await masdo.downloadMediaMessage(src);
             if (!Buffer.isBuffer(mediaBuf) || mediaBuf.length === 0) throw new Error('Media kosong.');
         } catch (dlErr) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengunduh media yang di-reply: ${dlErr?.message || dlErr}`);
         }
 
@@ -328,7 +329,7 @@ module.exports = {
                 chSender.ensureTmpDir();
                 const tmpPath = path.join(chSender.TMP_DIR, `draft_${Date.now()}_${crypto.randomBytes(4).toString('hex')}.${extHint}`);
                 fs.writeFileSync(tmpPath, mediaBuf);
-                chSender.saveDraft(Dinz, m.chat, senderNum, {
+                chSender.saveDraft(masdo, m.chat, senderNum, {
                     step: 'choose_mode',
                     chInfo,
                     mediaPath: tmpPath,
@@ -336,8 +337,8 @@ module.exports = {
                     asFileMp3,
                     lastMsgId: m.key.id
                 });
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
-                return sendAudioModePrompt({ Dinz, m, pfx, chInfo, botname, Reply });
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                return sendAudioModePrompt({ masdo, m, pfx, chInfo, botname, Reply });
             }
 
             // Jika explicit forward tapi belum ada custom nama CH -> minta ketik nama CH custom dulu!
@@ -345,7 +346,7 @@ module.exports = {
                 chSender.ensureTmpDir();
                 const tmpPath = path.join(chSender.TMP_DIR, `draft_${Date.now()}_${crypto.randomBytes(4).toString('hex')}.${extHint}`);
                 fs.writeFileSync(tmpPath, mediaBuf);
-                chSender.saveDraft(Dinz, m.chat, senderNum, {
+                chSender.saveDraft(masdo, m.chat, senderNum, {
                     step: 'wait_ch_name',
                     chInfo,
                     mediaPath: tmpPath,
@@ -353,7 +354,7 @@ module.exports = {
                     asFileMp3,
                     lastMsgId: m.key.id
                 });
-                await Dinz.sendMessage(m.chat, { react: { text: '✏️', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✏️', key: m.key } }).catch(() => {});
                 return Reply(
                     `\`✏️ EDIT NAMA CH FORWARD\`\n` +
                     `> ◦ *Tujuan CH :* ${chInfo.name}\n` +
@@ -369,13 +370,13 @@ module.exports = {
                     `⏳ Mengirim audio (${explicitAudioMode === 'forward' ? `Forward CH: *${extraText}*` : 'Audio Biasa'}) ke saluran *${chInfo.name}*...\n` +
                     `_⚠️ Pastikan nomor bot sudah jadi Admin di saluran tersebut._`
                 );
-                await chSender.sendAudioToChannel(Dinz, chInfo.id, mediaBuf, {
+                await chSender.sendAudioToChannel(masdo, chInfo.id, mediaBuf, {
                     mode: explicitAudioMode,
                     customChName: extraText || chInfo.name,
                     asFileMp3,
                     extHint
                 });
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(
                     `\`✅ AUDIO BERHASIL DIKIRIM KE CH\`\n` +
                     `> ◦ *Saluran :* ${chInfo.name}\n` +
@@ -383,7 +384,7 @@ module.exports = {
                     `> ◦ *Format :* ${asFileMp3 ? 'Audio MP3' : 'Voice Note (Opus)'}`
                 );
             } catch (err) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal kirim audio ke saluran *${chInfo.name}*: ${err?.message || err}\n\n⚠️ *Pastikan nomor bot sudah menjadi Admin di saluran tersebut!*`);
             }
         }
@@ -396,14 +397,14 @@ module.exports = {
 
         try {
             await Reply(`⏳ Mengirim *${kindLabels[mediaKind]}* ke saluran *${chInfo.name}*...\n_⚠️ Pastikan nomor bot sudah jadi Admin di saluran tersebut._`);
-            await chSender.sendMediaOrTextToChannel(Dinz, chInfo.id, {
+            await chSender.sendMediaOrTextToChannel(masdo, chInfo.id, {
                 kind: mediaKind,
                 buffer: mediaBuf,
                 caption: fallbackCaption,
                 mimetype: srcMime,
                 fileName: docFileName
             });
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(
                 `\`✅ BERHASIL DIKIRIM KE CH\`\n` +
                 `> ◦ *Saluran :* ${chInfo.name}\n` +
@@ -411,7 +412,7 @@ module.exports = {
                 `> ◦ *ID CH :* \`${chInfo.id}\``
             );
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal kirim ${kindLabels[mediaKind]} ke saluran *${chInfo.name}*: ${err?.message || err}\n\n⚠️ *Pastikan nomor bot sudah menjadi Admin di saluran tersebut!*`);
         }
     }

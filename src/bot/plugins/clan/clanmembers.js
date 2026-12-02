@@ -1,13 +1,14 @@
-const { formatCard, MAX_MEMBERS, cleanNum, getUser } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, MAX_MEMBERS, cleanNum, getUser } = __imp0;
 
-module.exports = {
+export default {
     name: 'clanmembers',
     category: 'clan',
     commands: ['clanmembers', 'kelolaklan-clanmembers', 'cl-claeers'],
 
     async execute(ctx) {
-        const { Dinz, m, Reply, botCtx } = ctx;
-        const clans = botCtx.getSection('clans', Dinz) || {};
+        const { masdo, m, Reply, botCtx } = ctx;
+        const clans = botCtx.getSection('clans', masdo) || {};
         const user = getUser(m.sender);
 
         if (!user.clanId || !clans[user.clanId]) return Reply('❌ Kamu belum bergabung di clan.');

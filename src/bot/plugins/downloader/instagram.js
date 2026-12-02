@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'instagram',
     category: 'downloader',
     commands: ['ig', 'unduh-ig', 'dl-ig'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -14,13 +14,13 @@ module.exports = {
             return Reply(example("https://www.instagram.com/reel/xxxx/"));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
             let result = null;
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
 
             try {
                 const apiUrl = `${baseUrl}/download/instagram?apikey=${apiKey}&url=${encodeURIComponent(targetUrl)}`;
@@ -55,7 +55,7 @@ module.exports = {
             }
 
             if (!result || !result.data || result.data.length === 0) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply("❌ Gagal mengunduh konten Instagram. Pastikan akun tidak privat dan link valid.");
             }
 
@@ -82,18 +82,18 @@ module.exports = {
                         };
                     }
                 });
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     albumMessage: albumItems
                 }, { quoted: m });
             } else if (mediaList.length === 1) {
                 const item = mediaList[0];
                 if (item.type === 'video') {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         video: { url: item.url },
                         caption: captionText
                     }, { quoted: m });
                 } else {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         image: { url: item.url },
                         caption: captionText
                     }, { quoted: m });
@@ -101,10 +101,10 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('instagram dl error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             const errorMsg = err?.response?.data?.error || err?.response?.data?.message || err?.message || 'Terjadi kesalahan sistem';
             return Reply(`❌ Terjadi kesalahan saat mengunduh Instagram: ${errorMsg}`);
         }

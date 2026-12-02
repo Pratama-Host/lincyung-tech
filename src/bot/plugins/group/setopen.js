@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setopen',
     category: 'group',
     commands: ['setopen', 'setbuka', 'gr-setopen'],

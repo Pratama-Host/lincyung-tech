@@ -1,15 +1,21 @@
-require('../../../settings');
-require('./menu');
-const fs = require('fs');
-const path = require('path');
-const { exec } = require('child_process');
-const chalk = require('chalk');
-const moment = require("moment-timezone");
-const axios = require("axios");
-const botCtx = require('../../core/context');
-const { gamesConfig, startGame, handleGameAnswer } = require('../../services/game');
-const { handleExtraGameMessage } = require('../../services/games-extra');
-const { getBratBuffer, getBratVidBuffer, renderBratCanvas, renderBratHD, renderBratGura } = require('../../services/brat');
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+import '../../../settings.js';
+import './menu.js';
+import fs from 'fs';
+import path from 'path';
+import __imp0 from 'child_process';
+const { exec } = __imp0;
+import chalk from 'chalk';
+import moment from 'moment-timezone';
+import axios from 'axios';
+import botCtx from '../../core/context.js';
+import __imp1 from '../../services/game.js';
+const { gamesConfig, startGame, handleGameAnswer } = __imp1;
+import __imp2 from '../../services/games-extra.js';
+const { handleExtraGameMessage } = __imp2;
+import __imp3 from '../../services/brat.js';
+const { getBratBuffer, getBratVidBuffer, renderBratCanvas, renderBratHD, renderBratGura } = __imp3;
 const {
     checkLimit,
     addLimit,
@@ -21,33 +27,45 @@ const {
     resetAllLimitUsage,
     getUserLimitInfo
 } = require('../../services/limit');
-const primbon = require('../../services/primbon');
-const { upscaleImage, removeBackground } = require('../../services/image-editor');
-const { downloadCapcut } = require('../../services/capcut');
-const { downloadFacebook } = require('../../services/facebook');
-const { downloadSpotify } = require('../../services/spotify');
-const { setAfk } = require('../../services/afk');
-const { ISLAMIC_ENGINE } = require('../../services/islamic');
-const { toVideo, toAudio, toPTT, toImage, toVideoFromSticker, toGif } = require('../../utils/converter');
-const { uploadTop4Top, uploadCatbox, uploadQuax, uploadUguu, uploadPixhost, uploadUniversalTourl, getMimeExt } = require('../../services/uploader');
-const { formatFancyFont, getAllFancyFonts, FONT_MAPS } = require('../../services/fancy-fonts');
-const { addPremiumUser, delPremiumUser, isPremiumUser, getPremiumList, formatRemainingTime } = require('../../services/premium');
-const amRoles = require('../../services/amroles');
+import primbon from '../../services/primbon.js';
+import __imp4 from '../../services/image-editor.js';
+const { upscaleImage, removeBackground } = __imp4;
+import __imp5 from '../../services/capcut.js';
+const { downloadCapcut } = __imp5;
+import __imp6 from '../../services/facebook.js';
+const { downloadFacebook } = __imp6;
+import __imp7 from '../../services/spotify.js';
+const { downloadSpotify } = __imp7;
+import __imp8 from '../../services/afk.js';
+const { setAfk } = __imp8;
+import __imp9 from '../../services/islamic.js';
+const { ISLAMIC_ENGINE } = __imp9;
+import __imp10 from '../../utils/converter.js';
+const { toVideo, toAudio, toPTT, toImage, toVideoFromSticker, toGif } = __imp10;
+import __imp11 from '../../services/uploader.js';
+const { uploadTop4Top, uploadCatbox, uploadQuax, uploadUguu, uploadPixhost, uploadUniversalTourl, getMimeExt } = __imp11;
+import __imp12 from '../../services/fancy-fonts.js';
+const { formatFancyFont, getAllFancyFonts, FONT_MAPS } = __imp12;
+import __imp13 from '../../services/premium.js';
+const { addPremiumUser, delPremiumUser, isPremiumUser, getPremiumList, formatRemainingTime } = __imp13;
+import amRoles from '../../services/amroles.js';
 
-const { LoadDataBase } = require('../../core/message');
-const DataBase = require('../../core/database');
+import __imp14 from '../../core/message.js';
+const { LoadDataBase } = __imp14;
+import DataBase from '../../core/database.js';
 const database = new DataBase();
-const jadibotMgr = require('./jadibot');
-const pluginLoader = require('../../core/plugins');
-const prefixMgr = require('../../core/prefix');
-const menuRenderer = require('../../services/menu-renderer');
-const customReactSvc = require('../../services/custom-react');
-const elsyaaGames = require('../plugins/game/elsyaa-games');
-const groupExtra = require('../plugins/group/group-extra');
-const { toBoldSans, toSmallCaps, toMono } = require('../../utils/formatter');
-const loadOwners = (Dinz) => {
+import jadibotMgr from './jadibot.js';
+import pluginLoader from '../../core/plugins.js';
+import prefixMgr from '../../core/prefix.js';
+import menuRenderer from '../../services/menu-renderer.js';
+import customReactSvc from '../../services/custom-react.js';
+import elsyaaGames from '../plugins/game/elsyaa-games.js';
+import groupExtra from '../plugins/group/group-extra.js';
+import __imp15 from '../../utils/formatter.js';
+const { toBoldSans, toSmallCaps, toMono } = __imp15;
+const loadOwners = (masdo) => {
     try {
-        const owners = botCtx.getSection("owner", Dinz);
+        const owners = botCtx.getSection("owner", masdo);
         return Array.isArray(owners) ? owners : [];
     } catch {
         return [];
@@ -110,39 +128,39 @@ async function uploadToCDN(buffer, mimeType) {
     }
 }
 
-function loadBadwords(Dinz) {
+function loadBadwords(masdo) {
     try {
-        const data = botCtx.getSection('badwords', Dinz);
+        const data = botCtx.getSection('badwords', masdo);
         return (data && Array.isArray(data.words)) ? data : { words: [] };
     } catch (e) {
         return { words: [] };
     }
 }
 
-function saveBadwords(data, Dinz) {
-    botCtx.setSection('badwords', data, Dinz);
+function saveBadwords(data, masdo) {
+    botCtx.setSection('badwords', data, masdo);
 }
 
-function getSewaNotified(Dinz) {
+function getSewaNotified(masdo) {
     try {
-        const data = botCtx.getSection('sewa_notified', Dinz);
+        const data = botCtx.getSection('sewa_notified', masdo);
         return data && typeof data === 'object' ? data : {};
     } catch (e) {
         return {};
     }
 }
 
-function saveSewaNotified(data, Dinz) {
+function saveSewaNotified(data, masdo) {
     try {
-        botCtx.setSection('sewa_notified', data, Dinz);
+        botCtx.setSection('sewa_notified', data, masdo);
     } catch (e) {}
 }
 
 const getValidCommands = () => pluginLoader.getValidCommands();
 const getValidCommandsSet = () => (pluginLoader.getValidCommandsSet ? pluginLoader.getValidCommandsSet() : new Set(pluginLoader.getValidCommands()));
-const limitSvcCached = require('../../services/limit');
-const chessPvpCached = require('../../services/chess-pvp');
-const stlyModCached = require('../../services/stickerly');
+import limitSvcCached from '../../services/limit.js';
+import chessPvpCached from '../../services/chess-pvp.js';
+import stlyModCached from '../../services/stickerly.js';
 const FREE_LIMIT_CMDS = new Set([
     'menu', 'allmenu', 'listmenu', 'help', 'limit', 'ceklimit', 'claim',
     'buylimit', 'belilimit', 'shoplimit', 'shop', 'me',
@@ -153,11 +171,11 @@ const FREE_LIMIT_CMDS = new Set([
     'mulung', 'beg', 'nabung', 'tarik', 'atm', 'setblog', 'setam'
 ]);
 
-const handler = async (Dinz, m, chatUpdate, store) => {
-    return botCtx.runWithBotContext(Dinz, async () => {
+const handler = async (masdo, m, chatUpdate, store) => {
+    return botCtx.runWithBotContext(masdo, async () => {
     try {
-        await LoadDataBase(Dinz, m)
-        const botNumber = await Dinz.decodeJid(Dinz.user.id)
+        await LoadDataBase(masdo, m)
+        const botNumber = await masdo.decodeJid(masdo.user.id)
 		const body = ((m.type === 'conversation') ? m.message.conversation :
 		(m.type == 'imageMessage') ? m.message.imageMessage.caption :
 		(m.type == 'videoMessage') ? m.message.videoMessage.caption :
@@ -179,11 +197,11 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 		const quoted = (getQuoted.type == 'buttonsMessage') ? getQuoted[Object.keys(getQuoted)[1]] : (getQuoted.type == 'templateMessage') ? getQuoted.hydratedTemplate[Object.keys(getQuoted.hydratedTemplate)[1]] : (getQuoted.type == 'product') ? getQuoted[Object.keys(getQuoted)[0]] : m.quoted ? m.quoted : m
 		const senderNumber = (m.sender || '').split(':')[0].replace(/[^0-9]/g, '')
 		const botNumberOnly = botNumber.split(':')[0].replace(/[^0-9]/g, '')
-		const botLidOnly = Dinz?.user?.lid ? Dinz.decodeJid(Dinz.user.lid).split(':')[0].replace(/[^0-9]/g, '') : ''
+		const botLidOnly = masdo?.user?.lid ? masdo.decodeJid(masdo.user.lid).split(':')[0].replace(/[^0-9]/g, '') : ''
 		const ownerNumbers = [global.owner, ...(loadOwners() || [])].map(v => String(v).replace(/[^0-9]/g, '')).filter(Boolean)
-		if (Dinz.isJadibot) {
-			const jNum = Dinz.jadibotNumber || '';
-			const jOwner = Dinz.jadibotConfig?.owner ? String(Dinz.jadibotConfig.owner).replace(/[^0-9]/g, '') : '';
+		if (masdo.isJadibot) {
+			const jNum = masdo.jadibotNumber || '';
+			const jOwner = masdo.jadibotConfig?.owner ? String(masdo.jadibotConfig.owner).replace(/[^0-9]/g, '') : '';
 			if (jOwner && !ownerNumbers.includes(jOwner)) ownerNumbers.push(jOwner);
 			try {
 				const jOwners = jadibotMgr.getJadibotOwners(jNum) || [];
@@ -212,7 +230,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
         const usedPrefix = parsedCmd.usedPrefix || prefixMgr.getDisplayPrefix(global.db?.settings);
 
         if (!isCmd && m.type === 'stickerMessage' && !m.isBaileys) {
-            const mappedStickerCmd = groupExtra.resolveIncomingStickerCommand(Dinz, m, botCtx);
+            const mappedStickerCmd = groupExtra.resolveIncomingStickerCommand(masdo, m, botCtx);
             if (mappedStickerCmd) {
                 const parts = String(mappedStickerCmd).trim().split(/\s+/);
                 const candidate = (parts[0] || '').toLowerCase();
@@ -239,7 +257,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 				return [String(botCtx.getMainOwner() || '').replace(/[^0-9]/g, '')].filter(Boolean);
 			}
 		})();
-		const isMainOwner = (!Dinz.isJadibot && isBotSender) || mainOwnersList.includes(senderNumber) || m.isDeveloper || (mappedSenderNum && mainOwnersList.includes(mappedSenderNum));
+		const isMainOwner = (!masdo.isJadibot && isBotSender) || mainOwnersList.includes(senderNumber) || m.isDeveloper || (mappedSenderNum && mainOwnersList.includes(mappedSenderNum));
 		const isPrem = isPremiumUser(m.sender, isCreator);
 		const text = q = args.join(' ')
 		const mime = (quoted.msg || quoted).mimetype || ''
@@ -254,12 +272,12 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 			if (Array.isArray(mentions) && mentions.length > 0) {
 				payload.contextInfo = { mentionedJid: mentions };
 			}
-			return Dinz.sendMessage(m.chat, payload, { quoted: m });
+			return masdo.sendMessage(m.chat, payload, { quoted: m });
 		}
 
-		if (isCmd && jadibotMgr.isSensitiveBlocked(Dinz, m, command)) {
+		if (isCmd && jadibotMgr.isSensitiveBlocked(masdo, m, command)) {
 			const blockMsg = typeof jadibotMgr.getSensitiveBlockMessage === 'function'
-				? jadibotMgr.getSensitiveBlockMessage(Dinz, m, command)
+				? jadibotMgr.getSensitiveBlockMessage(masdo, m, command)
 				: '🔒 Fitur ini tidak tersedia untuk jadibot';
 			return Reply(blockMsg || '🔒 Fitur ini tidak tersedia untuk jadibot');
 		}
@@ -280,8 +298,8 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 			}
 		}
 
-		if (isCmd && Dinz.isJadibot && typeof jadibotMgr.checkClonerBroadcastCooldown === 'function') {
-			const cdCheck = jadibotMgr.checkClonerBroadcastCooldown(Dinz, command);
+		if (isCmd && masdo.isJadibot && typeof jadibotMgr.checkClonerBroadcastCooldown === 'function') {
+			const cdCheck = jadibotMgr.checkClonerBroadcastCooldown(masdo, command);
 			if (cdCheck && cdCheck.blocked) {
 				return Reply(cdCheck.message);
 			}
@@ -320,16 +338,16 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 		}
 
         if (body && typeof body === 'string' && body.trim().length > 0 && !m.isBaileys) {
-            const isChessHandled = !isCmd ? await chessPvpCached.handleQuickChessMove(Dinz, m, body, botCtx.getBotIdentity(Dinz).botname || global.botname) : false;
+            const isChessHandled = !isCmd ? await chessPvpCached.handleQuickChessMove(masdo, m, body, botCtx.getBotIdentity(masdo).botname || global.botname) : false;
             if (isChessHandled) return;
-            const isExtraGameHandled = !isCmd ? await handleExtraGameMessage(Dinz, m, body) : false;
+            const isExtraGameHandled = !isCmd ? await handleExtraGameMessage(masdo, m, body) : false;
             if (isExtraGameHandled) return;
-            const isGameHandled = await handleGameAnswer(Dinz, m, body, isCmd, command);
+            const isGameHandled = await handleGameAnswer(masdo, m, body, isCmd, command);
             if (isGameHandled) return;
         }
 
         if (!isCmd && m.isGroup && body && typeof body === 'string' && body.trim().length > 0 && !m.isBaileys) {
-          const autoReplied = await groupExtra.handleGroupAutoReply(Dinz, m, body, botCtx);
+          const autoReplied = await groupExtra.handleGroupAutoReply(masdo, m, body, botCtx);
           if (autoReplied) return;
         }
 
@@ -340,7 +358,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 
         const menureply = async (categoryTeks = '', options = {}) => {
             return menuRenderer.sendStyledMenu({
-                Dinz,
+                masdo,
                 m,
                 botCtx,
                 prefixMgr,
@@ -364,7 +382,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                     return;
                 }
 
-                const primaryDir = botCtx.getAudioMenuDir(Dinz);
+                const primaryDir = botCtx.getAudioMenuDir(masdo);
                 const fallbackDir = path.join(process.cwd(), 'assets', 'media');
                 const candidates = ['menu.ogg', 'menu.mp3', 'menu.m4a'];
 
@@ -416,14 +434,14 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                 let sent = false;
                 if (m && m.key && !m.key.fromMe) {
                     try {
-                        await Dinz.sendMessage(m.chat, audioPayload, { quoted: m });
+                        await masdo.sendMessage(m.chat, audioPayload, { quoted: m });
                         sent = true;
                     } catch (quoteErr) {
                         console.log('[AudioMenu] Quoted send failed, retrying unquoted:', quoteErr.message);
                     }
                 }
                 if (!sent) {
-                    await Dinz.sendMessage(m.chat, audioPayload).catch((e) => {
+                    await masdo.sendMessage(m.chat, audioPayload).catch((e) => {
                         console.log('[AudioMenu] Unquoted send error:', e.message);
                     });
                 }
@@ -436,7 +454,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
         const replyWithImageMenu = menureply;
 
         const sendSelectList = async ({ title, buttonTitle, captionText, rows, headerImage }) => {
-            const identity = botCtx.getBotIdentity(Dinz);
+            const identity = botCtx.getBotIdentity(masdo);
             const imageUrl = headerImage || identity.image?.menu || global.image?.menu || 'https://image2url.com/r2/default/images/1773625179709-bccac35a-f5a7-4722-88a3-d2fe955d8526.jpg';
             const senderJid = String(m.sender || '').replace(/:\d+@/, '@');
             const senderTag = senderJid.split('@')[0].split(':')[0];
@@ -471,8 +489,8 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                     console.log('sendSelectList image download error:', e?.message || e);
                 }
                 let media = imageBuffer
-                    ? await prepareWAMessageMedia({ image: imageBuffer }, { upload: Dinz.waUploadToServer })
-                    : await prepareWAMessageMedia({ image: { url: imageUrl } }, { upload: Dinz.waUploadToServer });
+                    ? await prepareWAMessageMedia({ image: imageBuffer }, { upload: masdo.waUploadToServer })
+                    : await prepareWAMessageMedia({ image: { url: imageUrl } }, { upload: masdo.waUploadToServer });
                 let msg = await generateWAMessageFromContent(m.chat, {
                     viewOnceMessage: {
                         message: {
@@ -503,7 +521,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                         }
                     }
                 }, { quoted: m });
-                await Dinz.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
+                await masdo.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
             } catch (err) {
                 console.log('sendSelectList error:', err?.message || err);
                 try {
@@ -523,13 +541,13 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                     } catch (e) {}
                     const fallbackCtx = selectMentions.length ? { contextInfo: { mentionedJid: selectMentions } } : {};
                     if (imageBuffer) {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             image: imageBuffer,
                             caption: fullCaption,
                             ...fallbackCtx
                         }, { quoted: m });
                     } else {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             image: { url: imageUrl },
                             caption: fullCaption,
                             ...fallbackCtx
@@ -537,7 +555,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                     }
                 } catch (err2) {
                     const fallbackCtx = selectMentions.length ? { contextInfo: { mentionedJid: selectMentions } } : {};
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         text: fullCaption,
                         ...fallbackCtx
                     }, { quoted: m });
@@ -547,7 +565,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 
         const pendingJbPrompt = jadibotMgr.getPendingJadibotPrompt(m.chat, senderNumber);
         if (pendingJbPrompt && pendingJbPrompt.step === 'wait_botname' && pendingJbPrompt.lastMsgId !== m.key.id && !isCmd && body && typeof body === 'string' && body.trim().length > 0 && !m.isBaileys) {
-            if (Dinz.isJadibot) await new Promise(r => setTimeout(r, 150));
+            if (masdo.isJadibot) await new Promise(r => setTimeout(r, 150));
             if (!jadibotMgr.claimCommandExecution(m.key.id)) return;
             jadibotMgr.clearPendingJadibotPrompt(m.chat, senderNumber);
             const inputName = body.trim();
@@ -593,29 +611,29 @@ const handler = async (Dinz, m, chatUpdate, store) => {
         if (!isCmd && isCreator) {
             try {
                 const chSender = require('../../services/channel-sender');
-                const chDraft = chSender.getDraft(Dinz, m.chat, senderNumber);
+                const chDraft = chSender.getDraft(masdo, m.chat, senderNumber);
                 if (chDraft && chDraft.step === 'wait_ch_name' && chDraft.lastMsgId !== m.key.id && body && typeof body === 'string' && body.trim().length > 0 && !m.isBaileys) {
                     const inputName = body.trim();
                     if (['batal', 'cancel'].includes(inputName.toLowerCase())) {
-                        chSender.clearDraft(Dinz, m.chat, senderNumber);
+                        chSender.clearDraft(masdo, m.chat, senderNumber);
                         return Reply('❌ Pengiriman audio forward ke saluran dibatalkan.');
                     }
                     if (!chDraft.mediaPath || !fs.existsSync(chDraft.mediaPath)) {
-                        chSender.clearDraft(Dinz, m.chat, senderNumber);
+                        chSender.clearDraft(masdo, m.chat, senderNumber);
                         return Reply('❌ Draft audio sudah kadaluarsa. Silakan ulangi perintah kirimch.');
                     }
-                    await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                     await Reply(`⏳ Mengirim audio forward dengan nama CH *"${inputName}"* ke saluran *${chDraft.chInfo.name}*...\n_⚠️ Pastikan nomor bot sudah jadi Admin di saluran tersebut._`);
                     try {
                         const buf = fs.readFileSync(chDraft.mediaPath);
-                        await chSender.sendAudioToChannel(Dinz, chDraft.chInfo.id, buf, {
+                        await chSender.sendAudioToChannel(masdo, chDraft.chInfo.id, buf, {
                             mode: 'forward',
                             customChName: inputName,
                             asFileMp3: chDraft.asFileMp3,
                             extHint: chDraft.extHint || 'mp3'
                         });
-                        chSender.clearDraft(Dinz, m.chat, senderNumber);
-                        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                        chSender.clearDraft(masdo, m.chat, senderNumber);
+                        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                         return Reply(
                             `\`✅ AUDIO FORWARD CH TERKIRIM\`\n` +
                             `> ◦ *Saluran Tujuan :* ${chDraft.chInfo.name}\n` +
@@ -623,8 +641,8 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                             `> ◦ *Format :* ${chDraft.asFileMp3 ? 'Audio MP3' : 'Voice Note (Opus)'}`
                         );
                     } catch (chErr) {
-                        chSender.clearDraft(Dinz, m.chat, senderNumber);
-                        await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                        chSender.clearDraft(masdo, m.chat, senderNumber);
+                        await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                         return Reply(`❌ Gagal mengirim audio ke saluran *${chDraft.chInfo.name}*: ${chErr?.message || chErr}\n\n⚠️ *Pastikan nomor bot sudah menjadi Admin di saluran tersebut!*`);
                     }
                 }
@@ -642,12 +660,12 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                     if (isMedia && qmsg.download) {
                         const buf = await qmsg.download();
                         if (/image/.test(mime)) {
-                            await Dinz.sendMessage(targetJid, { image: buf, caption: broadcastText });
+                            await masdo.sendMessage(targetJid, { image: buf, caption: broadcastText });
                         } else {
-                            await Dinz.sendMessage(targetJid, { video: buf, caption: broadcastText, mimetype: mime });
+                            await masdo.sendMessage(targetJid, { video: buf, caption: broadcastText, mimetype: mime });
                         }
                     } else {
-                        await Dinz.sendMessage(targetJid, { text: broadcastText });
+                        await masdo.sendMessage(targetJid, { text: broadcastText });
                     }
                     return Reply(`\`⌜ JPM Berhasil ⌟\`\n> ◦ Terkirim ke : *${groupSubject}*\n> ◦ Pesan : *${broadcastText || '[Media]'}*`);
                 } catch (e) {
@@ -692,12 +710,12 @@ const handler = async (Dinz, m, chatUpdate, store) => {
                         if (isMedia && qmsg.download) {
                             const buf = await qmsg.download();
                             if (/image/.test(mime)) {
-                                await Dinz.sendMessage(g.id, { image: buf, caption: pesanJpm });
+                                await masdo.sendMessage(g.id, { image: buf, caption: pesanJpm });
                             } else {
-                                await Dinz.sendMessage(g.id, { video: buf, caption: pesanJpm, mimetype: mime });
+                                await masdo.sendMessage(g.id, { video: buf, caption: pesanJpm, mimetype: mime });
                             }
                         } else {
-                            await Dinz.sendMessage(g.id, { text: pesanJpm });
+                            await masdo.sendMessage(g.id, { text: pesanJpm });
                         }
                         count++;
                     } catch (e) {
@@ -726,7 +744,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 
                 for (let g of selected) {
                     try {
-                        await Dinz.groupLeave(g.id);
+                        await masdo.groupLeave(g.id);
                         count++;
                     } catch (e) {}
                     await new Promise(r => setTimeout(r, 1500));
@@ -788,7 +806,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
 
         let quickPickText = null;
         if (!isCmd && !m.isBaileys && body && /^\d{1,2}(\s+(?:single|satuan|pisah))?$/i.test(body.trim())) {
-            const stlySession = stlyModCached.getSearchSession(Dinz, m.chat, m.sender);
+            const stlySession = stlyModCached.getSearchSession(masdo, m.chat, m.sender);
             if (stlySession && stlySession.lastMsgId !== m.key.id) {
                 const numPick = parseInt(body.trim().split(/\s+/)[0], 10);
                 if (numPick >= 1 && numPick <= (stlySession.items || []).length) {
@@ -801,7 +819,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
         }
 
         if (!isCmd && !m.isBaileys && body) {
-            const handledMiniGame = await elsyaaGames.handleElsyaaGameReply(Dinz, m, body, Reply).catch(() => false);
+            const handledMiniGame = await elsyaaGames.handleElsyaaGameReply(masdo, m, body, Reply).catch(() => false);
             if (handledMiniGame) return;
         }
 
@@ -819,7 +837,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
             }
 
             // Fire-and-forget Custom Auto-React (stiker associationType 11 / emoji / multi-react 1-5x)
-            try { customReactSvc.triggerCustomReact(Dinz, m, cmdLower); } catch (_) {}
+            try { customReactSvc.triggerCustomReact(masdo, m, cmdLower); } catch (_) {}
 
             let pluginDeductedLimit = false;
             const trackedAddLimit = (jid, creatorFlag, amt) => {
@@ -828,7 +846,7 @@ const handler = async (Dinz, m, chatUpdate, store) => {
             };
 
             const ctx = {
-                Dinz, m, chatUpdate, store, command, args,
+                masdo, m, chatUpdate, store, command, args,
                 text: quickPickText !== null ? quickPickText : text,
                 q: quickPickText !== null ? quickPickText : q,
                 body,
@@ -873,7 +891,7 @@ Object.defineProperty(handler, "validCommands", {
     enumerable: true
 });
 
-module.exports = handler;
+export default handler;
 
 let file = require.resolve(__filename);
 fs.unwatchFile(file);

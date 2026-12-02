@@ -1,19 +1,20 @@
-const { formatCard, loadScraper, getQuotedText } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, loadScraper, getQuotedText } = __imp0;
 
-module.exports = {
+export default {
     name: 'ringkas',
     category: 'extras',
     commands: ['ringkas', 'summarize', 'ex-ringkas'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, example } = ctx;
+        const { masdo, m, text, body, Reply, example } = ctx;
 
         const sourceText = text.trim() || getQuotedText(m);
         if (!sourceText || sourceText.length < 40) {
             return Reply(example('<teks panjang minimal 40 karakter>\n> Atau reply pesan panjang dengan perintah ini.'));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '📝', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📝', key: m.key } }).catch(() => {});
         try {
             const sum = await loadScraper('summarizerorg.mjs');
             const res = await sum.summarize(sourceText);

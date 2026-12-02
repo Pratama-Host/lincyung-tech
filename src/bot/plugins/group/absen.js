@@ -1,6 +1,7 @@
-const { formatCard, cleanNum, getGroupObj } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, cleanNum, getGroupObj } = __imp0;
 
-module.exports = {
+export default {
     name: 'absen',
     category: 'group',
     commands: ['absen', 'kelolagrup-absen', 'gr-absen'],

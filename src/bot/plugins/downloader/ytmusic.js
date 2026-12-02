@@ -1,13 +1,14 @@
-const youtubeGist = require('../../../services/youtube');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import youtubeGist from '../../../services/youtube.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans } = __imp0;
 
-module.exports = {
+export default {
     name: 'ytmusic',
     category: 'downloader',
     commands: ['ytmusic', 'unduh-ytmusic', 'dl-ytmusic'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -16,7 +17,7 @@ module.exports = {
             return Reply(example("Linkin Park Numb atau link https://music.youtube.com/watch?v=..."));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🎵', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎵', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -41,7 +42,7 @@ module.exports = {
             });
 
             if (ytm.thumbnailBuffer) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     image: ytm.thumbnailBuffer,
                     caption: captionInfo
                 }, { quoted: m }).catch(() => Reply(captionInfo));
@@ -49,7 +50,7 @@ module.exports = {
                 await Reply(captionInfo);
             }
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 audio: ytm.buffer || { url: ytm.downloadUrl },
                 mimetype: ytm.mimeType || 'audio/mpeg',
                 ptt: false,
@@ -57,10 +58,10 @@ module.exports = {
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('ytmusic error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengambil audio YouTube Music: ${err?.message || err}`);
         }
         return true;

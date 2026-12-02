@@ -1,7 +1,7 @@
 'use strict';
 
-const test = require('node:test');
-const assert = require('node:assert/strict');
+import test from 'node:test';
+import assert from 'node:assert/strict';
 const {
     normalizeCommand,
     extractLiteralCases,
@@ -24,7 +24,7 @@ test('commands are normalized and constrained to safe command tokens', () => {
 
 test('plugin contract accepts current runtime command metadata and builds stable ID', () => {
     const result = inspectPluginDefinition({ name: 'Example', category: 'tools', commands: ['Ping', 'pong', 'pg'], execute }, {
-        source: 'Dinz.sendMessage(m.chat, { text: "ok" });',
+        source: 'masdo.sendMessage(m.chat, { text: "ok" });',
         fileName: 'tools/example.js',
         folder: 'tools'
     });
@@ -54,7 +54,7 @@ test('plugins without detectable command metadata remain visible but unregistere
 });
 
 test('declared capabilities override inferred labels and static imports are detected', () => {
-    const features = detectFeatures('Dinz.sendMessage(m.chat, {});', { manifest: { features: ['custom.render'] } });
+    const features = detectFeatures('masdo.sendMessage(m.chat, {});', { manifest: { features: ['custom.render'] } });
     assert.deepEqual(features.map((feature) => feature.id).sort(), ['custom.render', 'message.send']);
     assert.equal(features.find((feature) => feature.id === 'custom.render').source, 'declared');
     assert.deepEqual(extractStaticDependencies("const fs = require('fs'); const axios = require('axios');"), ['axios', 'fs']);

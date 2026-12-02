@@ -1,12 +1,12 @@
-module.exports = {
+export default {
     name: 'listplugin',
     category: 'owner',
     commands: ['listplugin', 'kelola-listplugin', 'ow-lislgin'],
 
     async execute(ctx) {
-        const { Dinz, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;
+        const { masdo, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;
 
-        if (Dinz.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
+        if (masdo.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
         if (!isCreator) return Reply(global.mess.owner);
 
         try {

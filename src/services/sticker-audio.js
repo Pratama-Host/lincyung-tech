@@ -1,14 +1,16 @@
-const fs = require('fs');
-const path = require('path');
-const { randomBytes, createHash } = require('crypto');
-const { spawn, execSync } = require('child_process');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from 'crypto';
+const { randomBytes, createHash } = __imp0;
+import __imp1 from 'child_process';
+const { spawn, execSync } = __imp1;
 const {
     proto,
     downloadContentFromMessage,
     prepareWAMessageMedia,
     normalizeMessageContent
 } = require('@whiskeysockets/baileys');
-const exifUtil = require('../utils/exif');
+import exifUtil from '../utils/exif.js';
 
 let sharp = null;
 try { sharp = require('sharp'); } catch (_) {}
@@ -863,7 +865,7 @@ function hasNativeAudioStickerProto(MessageProto) {
     );
 }
 
-async function sendStickerAudio(Dinz, jid, audioBuf, visualBuf, opts = {}) {
+async function sendStickerAudio(masdo, jid, audioBuf, visualBuf, opts = {}) {
     const MessageProto = proto?.Message;
     if (!MessageProto?.AudioMessage || !MessageProto?.StickerMessage) {
         throw new Error('Encoder AudioMessage/StickerMessage tidak ditemukan di Baileys WAProto.');
@@ -885,11 +887,11 @@ async function sendStickerAudio(Dinz, jid, audioBuf, visualBuf, opts = {}) {
     const [upAudio, upSticker] = await Promise.all([
         prepareWAMessageMedia(
             { audio: opus.buf, mimetype: opus.mimetype, seconds: opus.seconds, ptt: false },
-            { upload: Dinz.waUploadToServer }
+            { upload: masdo.waUploadToServer }
         ),
         prepareWAMessageMedia(
             { sticker: stickerBuf, mimetype: 'image/webp' },
-            { upload: Dinz.waUploadToServer }
+            { upload: masdo.waUploadToServer }
         )
     ]);
 
@@ -963,7 +965,7 @@ async function sendStickerAudio(Dinz, jid, audioBuf, visualBuf, opts = {}) {
                 messageSecret: randomBytes(32)
             }
         };
-        sentRes = await Dinz.relayMessage(jid, nativePayload, { AI: false });
+        sentRes = await masdo.relayMessage(jid, nativePayload, { AI: false });
     } else {
         // Fallback jika Baileys belum ter-upgrade: tetap kirim sebagai type="media" + mediatype="sticker"!
         const audioBytes = Buffer.concat([
@@ -1019,7 +1021,7 @@ async function sendStickerAudio(Dinz, jid, audioBuf, visualBuf, opts = {}) {
         installEncodeHook(MessageProto);
         pendingEncodes.set(secretHex, { futureProofBody, rawField134 });
         try {
-            sentRes = await Dinz.relayMessage(jid, payload, { AI: false });
+            sentRes = await masdo.relayMessage(jid, payload, { AI: false });
         } finally {
             pendingEncodes.delete(secretHex);
             uninstallEncodeHookIfIdle(MessageProto);
@@ -1036,7 +1038,7 @@ async function sendStickerAudio(Dinz, jid, audioBuf, visualBuf, opts = {}) {
     return sentRes;
 }
 
-module.exports = {
+export default {
     extractMediaFromRawMessage,
     getQuotedRawMessage,
     getSession,

@@ -1,16 +1,17 @@
-const { formatDurationSec, formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatDurationSec, formatCard, loadScraper, fetchImageBufferSafe } = __imp0;
 
-module.exports = {
+export default {
     name: 'joox',
     category: 'extras',
     commands: ['joox', 'info-joox', 'ex-joox'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, Reply, example, usedPrefix } = ctx;
+        const { masdo, m, text, quoted, Reply, example, usedPrefix } = ctx;
         const pref = usedPrefix || '';
 
         if (!text) return Reply(example('Komang Raim Laode'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🎵', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎵', key: m.key } }).catch(() => {});
         try {
             const joox = await loadScraper('joox.mjs');
             const results = await joox.search(text.trim());
@@ -38,13 +39,13 @@ module.exports = {
 
             const coverBuf = await fetchImageBufferSafe(coverUrl);
             if (coverBuf) {
-                await Dinz.sendMessage(m.chat, { image: coverBuf, caption }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: coverBuf, caption }, { quoted: m });
             } else {
                 await Reply(caption);
             }
 
             if (streamUrl && typeof streamUrl === 'string' && streamUrl.startsWith('http')) {
-                await Dinz.sendMessage(
+                await masdo.sendMessage(
                     m.chat,
                     {
                         audio: { url: streamUrl },

@@ -1,6 +1,7 @@
-const { formatCard, toMono, requireMainSetupAccess } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, toMono, requireMainSetupAccess } = __imp0;
 
-module.exports = {
+export default {
     name: 'ceksetup',
     category: 'setup',
     commands: ['ceksetup', 'infobot', 'st-ceketup'],

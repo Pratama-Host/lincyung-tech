@@ -1,6 +1,7 @@
-const { runEphotoEffect } = require('./_helper');
+import __imp0 from './_helper.js';
+const { runEphotoEffect } = __imp0;
 
-module.exports = {
+export default {
     name: 'freecreate',
     category: 'ephoto',
     commands: ['freecreate', 'buatfoto-freecreate', 'ep-frerate'],

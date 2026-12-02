@@ -1,12 +1,12 @@
-const stickerly = require('../../../services/stickerly');
+import stickerly from '../../../services/stickerly.js';
 
-module.exports = {
+export default {
     name: 'stikerlydl',
     category: 'sticker',
     commands: ['stikerlydl', 'buatstiker-stikerlydl', 'sk-stirydl'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, isCreator, Reply, example, checkLimit, addLimit, usedPrefix } = ctx;
+        const { masdo, m, args, text, isCreator, Reply, example, checkLimit, addLimit, usedPrefix } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -22,7 +22,7 @@ module.exports = {
 
         if (/^\d{1,2}$/.test(firstArg)) {
             const idx = parseInt(firstArg, 10);
-            const session = stickerly.getSearchSession(Dinz, m.chat, m.sender);
+            const session = stickerly.getSearchSession(masdo, m.chat, m.sender);
             if (!session || !Array.isArray(session.items) || idx < 1 || idx > session.items.length) {
                 return Reply(`❌ Nomor *${idx}* tidak ditemukan di sesi pencarian terakhir.\n> ◦ Cari dulu dengan \`${usedPrefix}stikerly <kata kunci>\` lalu pilih nomornya.`);
             }
@@ -36,7 +36,7 @@ module.exports = {
             }
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         await Reply(
             `\`⌜ Mengunduh Sticker Pack ⌟\`\n` +
             `> ◦ *Pack :* ${previewName || targetUrl}\n` +
@@ -49,13 +49,13 @@ module.exports = {
 
             if (!forceSingle) {
                 try {
-                    const packRes = await stickerly.sendNativeStickerPack(Dinz, m.chat, packData, m, {
+                    const packRes = await stickerly.sendNativeStickerPack(masdo, m.chat, packData, m, {
                         packname: packData.name || global.packname,
                         author: packData.author || global.namaOwner
                     });
 
                     addLimit(m.sender, isCreator);
-                    await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                     await Reply(
                         `\`⌜ Sticker Pack Terkirim 📦 ⌟\`\n` +
                         `> ◦ *Nama Pack :* ${packRes.name}\n` +
@@ -75,7 +75,7 @@ module.exports = {
             let sent = 0;
             for (let i = 0; i < maxSingle; i++) {
                 try {
-                    await Dinz.sendAsSticker(m.chat, packData.stickers[i], m, {
+                    await masdo.sendAsSticker(m.chat, packData.stickers[i], m, {
                         packname: packData.name || global.packname,
                         author: packData.author || global.namaOwner
                     });
@@ -86,10 +86,10 @@ module.exports = {
 
             if (sent === 0) throw new Error('Semua stiker gagal dikirim.');
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             await Reply(`✅ Selesai mengirim *${sent}/${packData.stickers.length}* stiker dari pack *${packData.name}*.`);
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengunduh pack Sticker.ly: ${err.message}`);
         }
         return true;

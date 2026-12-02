@@ -1,14 +1,15 @@
-const youtubeGist = require('../../../services/youtube');
-const ytdlp = require('../../../services/ytdlp');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import youtubeGist from '../../../services/youtube.js';
+import ytdlp from '../../../services/ytdlp.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans } = __imp0;
 
-module.exports = {
+export default {
     name: 'ytmp3',
     category: 'downloader',
     commands: ['ytmp3', 'unduh-ytmp3', 'dl-ytmp3'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -24,7 +25,7 @@ module.exports = {
         if (cntMatch) cleanedUrlInput = cleanedUrlInput.replace(cntMatch[0], ' ').trim();
         const cleanUrl = cleanedUrlInput || targetUrl.trim();
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         if (ytdlp.isPlaylistUrl(cleanUrl, { allowWatchWithList: explicitPlaylist })) {
             let zipPath = '';
@@ -57,7 +58,7 @@ module.exports = {
                     ? `\n\n⚠️ *Gagal (${zipRes.failedItems.length}):* ${zipRes.failedItems.map((f) => `#${f.index}`).join(', ')}`
                     : '';
 
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     document: { url: zipRes.zipPath },
                     mimetype: 'application/zip',
                     fileName: zipRes.fileName,
@@ -70,10 +71,10 @@ module.exports = {
                 }, { quoted: m });
 
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             } catch (plErr) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal mengunduh playlist MP3: ${plErr?.message || plErr}`);
             } finally {
                 if (zipPath) ytdlp.cleanupFile(zipPath);
@@ -82,8 +83,8 @@ module.exports = {
 
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             let result = null;
@@ -108,13 +109,13 @@ module.exports = {
                     });
 
                     if (result.thumbnailBuffer) {
-                        await Dinz.sendMessage(m.chat, { image: result.thumbnailBuffer, caption: captionInfo }, { quoted: m }).catch(() => {});
+                        await masdo.sendMessage(m.chat, { image: result.thumbnailBuffer, caption: captionInfo }, { quoted: m }).catch(() => {});
                     } else {
                         await Reply(captionInfo);
                     }
 
                     if (result.filePath && !result.buffer) {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             document: { url: result.filePath },
                             mimetype: 'audio/mpeg',
                             fileName: result.filename || `${result.title || 'youtube'}.mp3`
@@ -130,7 +131,7 @@ module.exports = {
                             }
                         }
 
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             audio: audioPayload,
                             mimetype: result.mimeType || 'audio/mpeg',
                             ptt: false,
@@ -139,7 +140,7 @@ module.exports = {
                     }
 
                     addLimit(m.sender, isCreator);
-                    return await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                    return await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 } finally {
                     if (result.filePath) ytdlp.cleanupFile(result.filePath);
                 }
@@ -161,20 +162,20 @@ module.exports = {
 
             if (data.thumbnail) {
                 try {
-                    await Dinz.sendMessage(m.chat, { image: { url: data.thumbnail }, caption: captionInfo }, { quoted: m });
+                    await masdo.sendMessage(m.chat, { image: { url: data.thumbnail }, caption: captionInfo }, { quoted: m });
                 } catch (e) {}
             }
 
             const audioUrl = data.audio || data.download;
             try {
                 const aRes = await axios.get(audioUrl, { responseType: 'arraybuffer', timeout: 60000 });
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     audio: Buffer.from(aRes.data),
                     mimetype: 'audio/mpeg',
                     fileName: `${data.title || 'youtube'}.mp3`
                 }, { quoted: m });
             } catch (eDl) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     audio: { url: audioUrl },
                     mimetype: 'audio/mpeg',
                     fileName: `${data.title || 'youtube'}.mp3`
@@ -182,10 +183,10 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('ytmp3 error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengunduh YouTube MP3: ${err?.message || err}`);
         }
         return true;

@@ -1,6 +1,7 @@
-const { runEphotoEffect } = require('./_helper');
+import __imp0 from './_helper.js';
+const { runEphotoEffect } = __imp0;
 
-module.exports = {
+export default {
     name: '1917style',
     category: 'ephoto',
     commands: ['1917style', 'buatfoto-1917style', 'ep-191syle'],

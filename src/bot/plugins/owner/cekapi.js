@@ -1,6 +1,7 @@
-const mongoStore = require('../../../core/mongo');
-const scheduler = require('../../../core/scheduler');
-const { formatCard } = require('../../../utils/formatter');
+import mongoStore from '../../../core/mongo.js';
+import scheduler from '../../../core/scheduler.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
 async function probeEndpoint(axios, url) {
     if (!url || !/^https?:\/\//i.test(url)) {
@@ -36,22 +37,22 @@ async function probeMongo() {
     }
 }
 
-module.exports = {
+export default {
     name: 'cekapi',
     category: 'owner',
     commands: ['cekapi', 'healthcheck', 'ow-cekapi'],
 
     async execute(ctx) {
-        const { Dinz, m, isCreator, isMainOwner, Reply, axios, pluginLoader, botCtx, jadibotMgr } = ctx;
+        const { masdo, m, isCreator, isMainOwner, Reply, axios, pluginLoader, botCtx, jadibotMgr } = ctx;
 
-        if (Dinz.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
+        if (masdo.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
         if (!isCreator) return Reply(global.mess.owner);
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
-        const [mongoRes, apiDinzRes, amApiRes] = await Promise.all([
+        const [mongoRes, apiMasdoRes, amApiRes] = await Promise.all([
             probeMongo(),
-            probeEndpoint(axios, global.apiDinz),
+            probeEndpoint(axios, global.apiMasdo),
             probeEndpoint(axios, global.amApiBase)
         ]);
 
@@ -64,14 +65,14 @@ module.exports = {
         const backupCfg = scheduler.getAutoBackupConfig();
         const clonerStats = jadibotMgr.getClonerStats();
 
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
 
         return Reply(formatCard({
             icon: '🩺',
             title: 'HEALTH CHECK API & SISTEM',
             rows: [
                 { label: 'MongoDB Cloud', value: `${mongoRes.ok ? '🟢' : '🟡'} ${mongoRes.label}` },
-                { label: 'API Dinz', value: `${apiDinzRes.ok ? '🟢' : '🔴'} ${apiDinzRes.label}` },
+                { label: 'API masdo', value: `${apiMasdoRes.ok ? '🟢' : '🔴'} ${apiMasdoRes.label}` },
                 { label: 'API AM (Morastore)', value: `${amApiRes.ok ? '🟢' : '🔴'} ${amApiRes.label}` },
                 { label: 'Auto-Backup DB', value: backupCfg.enabled ? `🟢 ON (${backupCfg.intervalLabel})` : '⚪ OFF' },
                 { label: 'Cloner Aktif', value: `${clonerStats.activeCount} / ${clonerStats.limits.maxCloner || '∞'}` },

@@ -1,15 +1,16 @@
-const fs = require('fs');
-const path = require('path');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
-const antiDelCall = require('../../../services/antidelete-anticall');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans } = __imp0;
+import antiDelCall from '../../../services/antidelete-anticall.js';
 
-module.exports = {
+export default {
     name: 'antidelete-anticall-cmd',
     category: 'owner',
     commands: ['antidelete', 'kelola-antidelete', 'ow-anteete', 'anticall', 'kelola-anticall', 'ow-antcall', 'autobio', 'kelola-autobio', 'ow-autobio', 'autoreactsw', 'kelola-autoreactsw', 'ow-autetsw', 'clearcache', 'kelola-clearcache', 'ow-clecche', 'clearsessions', 'kelola-clearsessions', 'ow-cleeons', 'buatgrup', 'creategc', 'ow-buagrup', 'ban', 'kelola-ban', 'ow-ban', 'unban', 'kelola-unban', 'ow-unban', 'listban', 'kelola-listban', 'ow-listban', 'bcpc', 'kelola-bcpc', 'ow-bcpc', 'bcgc', 'kelola-bcgc', 'ow-bcgc'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, args, isCreator, Reply, botCtx, usedPrefix } = ctx;
+        const { masdo, m, command, text, args, isCreator, Reply, botCtx, usedPrefix } = ctx;
         if (!isCreator) return Reply(global.mess.owner);
 
         const pfx = usedPrefix || '.';
@@ -142,7 +143,7 @@ module.exports = {
         }
 
         if (cmd === 'clearsessions') {
-            if (Dinz.isJadibot) return Reply('🔒 Khusus Owner Bot Utama.');
+            if (masdo.isJadibot) return Reply('🔒 Khusus Owner Bot Utama.');
             const sessDir = path.join(process.cwd(), 'session');
             let removed = 0;
             if (fs.existsSync(sessDir)) {
@@ -164,8 +165,8 @@ module.exports = {
         if (cmd === 'buatgrup' || cmd === 'creategc') {
             const title = String(text || '').trim();
             if (!title) return Reply(`👥 Contoh: \`${pfx}buatgrup Grup Diskusi Lincyung\``);
-            const created = await Dinz.groupCreate(title, [m.sender]);
-            const code = await Dinz.groupInviteCode(created.id).catch(() => '');
+            const created = await masdo.groupCreate(title, [m.sender]);
+            const code = await masdo.groupInviteCode(created.id).catch(() => '');
             return Reply(
                 `✅ *Grup berhasil dibuat!*\n` +
                 `> ◦ *Nama :* ${title}\n` +
@@ -209,14 +210,14 @@ module.exports = {
             if (cmd === 'bcpc') {
                 targets = Object.keys(global.db?.users || {}).filter((j) => j.endsWith('@s.whatsapp.net')).slice(0, 150);
             } else {
-                const groups = await Dinz.groupFetchAllParticipating().catch(() => ({}));
+                const groups = await masdo.groupFetchAllParticipating().catch(() => ({}));
                 targets = Object.keys(groups);
             }
             await Reply(`⏳ Mengirim broadcast ke *${targets.length}* ${cmd === 'bcpc' ? 'chat pribadi' : 'grup'}...`);
             let ok = 0;
             for (const jid of targets) {
                 try {
-                    await Dinz.sendMessage(jid, { text: `\`📢 BROADCAST OWNER\`\n\n${msgText}` });
+                    await masdo.sendMessage(jid, { text: `\`📢 BROADCAST OWNER\`\n\n${msgText}` });
                     ok++;
                 } catch (_) {}
                 await new Promise((r) => setTimeout(r, 1500));

@@ -1,14 +1,15 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'vtubernews',
     category: 'extras',
     commands: ['vtubernews', 'info-vtubernews', 'ex-vturews'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply } = ctx;
+        const { masdo, m, text, body, Reply } = ctx;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '📰', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📰', key: m.key } }).catch(() => {});
         try {
             const vt = await loadScraper('vtuberspace.mjs');
             const res = await vt.getLatestNews(6);

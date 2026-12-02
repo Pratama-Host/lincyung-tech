@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'cekjoin',
     category: 'broadcast',
     commands: ['cekjoin', 'joincek', 'bc-cekjoin'],

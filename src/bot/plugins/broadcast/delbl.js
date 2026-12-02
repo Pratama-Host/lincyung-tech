@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'delbl',
     category: 'broadcast',
     commands: ['delbl', 'hapusbl', 'bc-delbl'],
 
     async execute(ctx) {
-        const { Dinz, m, args, isCreator, Reply, example } = ctx;
+        const { masdo, m, args, isCreator, Reply, example } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         const targetJid = args[0] ? (args[0].endsWith('@g.us') ? args[0] : args[0] + '@g.us') : (m.isGroup ? m.chat : '');
@@ -16,7 +16,7 @@ module.exports = {
 
         let groupSubject = targetJid;
         try {
-            const meta = await Dinz.groupMetadata(targetJid);
+            const meta = await masdo.groupMetadata(targetJid);
             groupSubject = meta.subject || targetJid;
         } catch (e) {}
 

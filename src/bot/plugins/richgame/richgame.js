@@ -1,6 +1,7 @@
-const { formatCard, YOUHU_GAMES } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, YOUHU_GAMES } = __imp0;
 
-module.exports = {
+export default {
     name: 'richgame',
     category: 'richgame',
     commands: ['richgame', 'main-richgame', 'rg-ricgame'],

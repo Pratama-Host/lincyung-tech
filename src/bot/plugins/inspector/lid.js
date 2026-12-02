@@ -1,20 +1,21 @@
-const { formatCard, resolveFullIdentity } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, resolveFullIdentity } = __imp0;
 
-module.exports = {
+export default {
     name: 'lid',
     category: 'inspector',
     commands: ['lid', 'periksa-lid', 'in-lid'],
 
     async execute(ctx) {
         const {
-            Dinz, m, store, text, quoted, isCreator, Reply, loadOwners, botCtx, usedPrefix,
+            masdo, m, store, text, quoted, isCreator, Reply, loadOwners, botCtx, usedPrefix,
             isPremiumUser
         } = ctx;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
         try {
             const info = await resolveFullIdentity({
-                Dinz,
+                masdo,
                 m,
                 store,
                 rawInput: text,
@@ -52,10 +53,10 @@ module.exports = {
             });
 
             const mentions = info.jid ? [info.jid] : [];
-            await Dinz.sendMessage(m.chat, { text: card, mentions }, { quoted: m });
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { text: card, mentions }, { quoted: m });
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal memeriksa LID/JID: ${err.message}`);
         }
         return true;

@@ -1,15 +1,16 @@
-const { formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'tempmail',
     category: 'extras',
     commands: ['tempmail', 'info-tempmail', 'ex-temmail'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, database, usedPrefix } = ctx;
+        const { masdo, m, text, body, Reply, database, usedPrefix } = ctx;
         const pref = usedPrefix || '';
 
-        await Dinz.sendMessage(m.chat, { react: { text: '📧', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📧', key: m.key } }).catch(() => {});
         try {
             const tm = await loadScraper('tempmail.mjs');
             const mb = await tm.createMailbox();

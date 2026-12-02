@@ -1,12 +1,12 @@
-module.exports = {
+export default {
     name: 'tebakgame',
     category: 'game',
     commands: ['tebakgame', 'main-tebakgame', 'gm-tebkame'],
 
     async execute(ctx) {
-        const { Dinz, m, command, startGame } = ctx;
+        const { masdo, m, command, startGame } = ctx;
 
-        await startGame(Dinz, m, command);
+        await startGame(masdo, m, command);
         return true;
     }
 };

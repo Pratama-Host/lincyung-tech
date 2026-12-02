@@ -1,19 +1,19 @@
-module.exports = {
+export default {
     name: 'ffstalk',
     category: 'stalk',
     commands: ['ffstalk', 'lacak-ffstalk', 'lk-ffstalk'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         if (!text || text.trim().length === 0) {
             return Reply(`\`⌜ Free Fire Stalk ⌟\`\n> ◦ *Format :* ${command} <id_ff>\n> ◦ *Contoh :* ${command} 12345678`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "🔍", key: m.key } }).catch(() => {});
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        await masdo.sendMessage(m.chat, { react: { text: "🔍", key: m.key } }).catch(() => {});
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/stalk/ff?apikey=${apiKey}&id=${encodeURIComponent(text.trim())}`);
@@ -37,9 +37,9 @@ module.exports = {
 
             await Reply(resultTxt);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ ${e.response?.data?.error || e.message}`);
         }
         return true;

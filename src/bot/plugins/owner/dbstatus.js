@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'dbstatus',
     category: 'owner',
     commands: ['dbstatus', 'kelola-dbstatus', 'ow-dbsatus'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, fs, botCtx, pluginLoader, prefixMgr } = ctx;
+        const { masdo, m, text, isCreator, Reply, fs, botCtx, pluginLoader, prefixMgr } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         try {
@@ -38,7 +38,7 @@ module.exports = {
                     ? 'Tanpa Prefix'
                     : `Multi (. ! / # $ & tanpa prefix)`;
 
-            await Dinz.sendMessage(m.chat, { react: { text: '🗄️', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '🗄️', key: m.key } }).catch(() => {});
             return Reply(
                 `\`⌜ Status Database ⌟\`\n` +
                 `> ◦ *Mode Database :* ${isMongo ? '🟢 MongoDB Cloud + Cache Lokal' : '🟡 Lokal JSON (data/database.json)'}\n` +

@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'fakewa',
     category: 'maker',
     commands: ['fakewa', 'buat-fakewa', 'mk-fakewa'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, isCreator, Reply, uploadToCDN, axios, checkLimit,
+            masdo, m, command, text, quoted, isCreator, Reply, uploadToCDN, axios, checkLimit,
             addLimit
         } = ctx;
 
@@ -49,7 +49,7 @@ module.exports = {
             }
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -59,8 +59,8 @@ module.exports = {
             const avatarUrl = await uploadToCDN(imgBuf, mimeType || 'image/jpeg');
             if (!avatarUrl) throw new Error("Gagal mengunggah foto ke server CDN.");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
 
             const params = {
                 apikey: apiKey,
@@ -82,16 +82,16 @@ module.exports = {
                 timeout: 45000
             });
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: Buffer.from(res.data),
                 caption: `\`⌜ Fake WhatsApp Chat ⌟\`\n> ◦ *User :* ${username}\n> ◦ *Nomor :* ${phone}\n> ◦ *Pesan :* ${chatText}`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
             console.error('[FAKEWA ERROR]', e);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal membuat fake WA: ${e.response?.data?.error || e.message}`);
         }
         return true;

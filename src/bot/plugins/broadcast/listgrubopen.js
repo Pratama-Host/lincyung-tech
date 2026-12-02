@@ -1,16 +1,16 @@
-module.exports = {
+export default {
     name: 'listgrubopen',
     category: 'broadcast',
     commands: ['listgrubopen', 'siarkan-listgrubopen', 'bc-lisupen'],
 
     async execute(ctx) {
-        const { Dinz, isCreator, Reply } = ctx;
+        const { masdo, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         Reply(global.mess.wait);
 
         try {
-            const allGrup = await Dinz.groupFetchAllParticipating();
+            const allGrup = await masdo.groupFetchAllParticipating();
             const openGrup = Object.entries(allGrup).filter(([, meta]) => !meta.announce);
 
             if (openGrup.length === 0) return Reply("❌ Tidak ada grup yang berstatus open.");

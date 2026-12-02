@@ -1,16 +1,17 @@
-const { MAX_MEMBERS, cleanNum, getUser } = require('./_helper');
+import __imp0 from './_helper.js';
+const { MAX_MEMBERS, cleanNum, getUser } = __imp0;
 
-module.exports = {
+export default {
     name: 'clanjoin',
     category: 'clan',
     commands: ['clanjoin', 'kelolaklan-clanjoin', 'cl-clajoin'],
 
     async execute(ctx) {
-        const { Dinz, m, text, Reply, botCtx, usedPrefix } = ctx;
-        const clans = botCtx.getSection('clans', Dinz) || {};
-        const invites = botCtx.getSection('clan_invites', Dinz) || {};
-        const saveClans = () => botCtx.setSection('clans', clans, Dinz);
-        const saveInvites = () => botCtx.setSection('clan_invites', invites, Dinz);
+        const { masdo, m, text, Reply, botCtx, usedPrefix } = ctx;
+        const clans = botCtx.getSection('clans', masdo) || {};
+        const invites = botCtx.getSection('clan_invites', masdo) || {};
+        const saveClans = () => botCtx.setSection('clans', clans, masdo);
+        const saveInvites = () => botCtx.setSection('clan_invites', invites, masdo);
         const user = getUser(m.sender);
 
         if (user.clanId && clans[user.clanId]) {

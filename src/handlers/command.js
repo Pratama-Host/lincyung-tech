@@ -1,2 +1,2 @@
 'use strict';
-module.exports = require('../bot/handlers/command');
+export default require('../bot/handlers/command');

@@ -1,5 +1,5 @@
-const axios = require('axios');
-const moment = require('moment-timezone');
+import axios from 'axios';
+import moment from 'moment-timezone';
 
 let createCanvas = null, loadImage = null;
 try { ({ createCanvas, loadImage } = require('canvas')); } catch (_) {}
@@ -31,17 +31,17 @@ function wrapText(ctx, text, maxW) {
 }
 
 async function getInputImageBuffer(ctx) {
-    const { Dinz, m, quoted, qmsg, mime } = ctx;
+    const { masdo, m, quoted, qmsg, mime } = ctx;
     const isImg = /image/i.test(mime || '') || m.quoted?.type === 'imageMessage' || m.type === 'imageMessage';
     if (!isImg) return null;
     if (typeof qmsg?.download === 'function') return qmsg.download();
     if (typeof quoted?.download === 'function') return quoted.download();
-    return Dinz.downloadMediaMessage(quoted || m);
+    return masdo.downloadMediaMessage(quoted || m);
 }
 
-async function getAvatarBuffer(Dinz, jid) {
+async function getAvatarBuffer(masdo, jid) {
     try {
-        const url = await Dinz.profilePictureUrl(jid, 'image');
+        const url = await masdo.profilePictureUrl(jid, 'image');
         if (!url) return null;
         const res = await axios.get(url, { responseType: 'arraybuffer', timeout: 10000 });
         return Buffer.from(res.data);
@@ -50,13 +50,13 @@ async function getAvatarBuffer(Dinz, jid) {
     }
 }
 
-module.exports = {
+export default {
     name: 'elsyaa-makers',
     category: 'maker',
     commands: ['musiccard', 'buat-musiccard', 'mk-muscard', 'mcard', 'buat-mcard', 'mk-mcard', 'fakespotify', 'buat-fakespotify', 'mk-fakpify', 'topixel', 'buat-topixel', 'mk-topixel', 'darkness', 'buat-darkness', 'mk-darness', 'kalender', 'buat-kalender', 'mk-kalnder', 'fakefbkomen', 'buat-fakefbkomen', 'mk-fakbmen'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, args, isCreator, Reply, checkLimit, addLimit, usedPrefix, uploadUniversalTourl } = ctx;
+        const { masdo, m, command, text, args, isCreator, Reply, checkLimit, addLimit, usedPrefix, uploadUniversalTourl } = ctx;
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
         const pfx = usedPrefix || '.';
@@ -73,9 +73,9 @@ module.exports = {
                 const judul = (judulRaw || 'Untitled').trim();
                 const artis = (artisRaw || m.pushName || 'Unknown Artist').trim();
 
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 let coverBuf = await getInputImageBuffer(ctx);
-                if (!coverBuf) coverBuf = await getAvatarBuffer(Dinz, m.sender);
+                if (!coverBuf) coverBuf = await getAvatarBuffer(masdo, m.sender);
 
                 // Coba API nexray live-verified dulu jika ada uploader
                 if (cmd !== 'fakespotify' && coverBuf && typeof uploadUniversalTourl === 'function') {
@@ -88,9 +88,9 @@ module.exports = {
                                 { responseType: 'arraybuffer', timeout: 15000 }
                             );
                             if (apiRes.status === 200 && apiRes.data?.byteLength > 2000) {
-                                await Dinz.sendMessage(m.chat, { image: Buffer.from(apiRes.data), caption: `🎵 *${judul}* — ${artis}` }, { quoted: m });
+                                await masdo.sendMessage(m.chat, { image: Buffer.from(apiRes.data), caption: `🎵 *${judul}* — ${artis}` }, { quoted: m });
                                 addLimit(m.sender, isCreator);
-                                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                                 return true;
                             }
                         }
@@ -154,9 +154,9 @@ module.exports = {
                 c.textAlign = 'right';
                 c.fillText('03:45', 832, 280);
 
-                await Dinz.sendMessage(m.chat, { image: canvas.toBuffer('image/png'), caption: `🎵 *${judul}* — ${artis}` }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: canvas.toBuffer('image/png'), caption: `🎵 *${judul}* — ${artis}` }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -164,7 +164,7 @@ module.exports = {
             if (cmd === 'topixel') {
                 const imgBuf = await getInputImageBuffer(ctx);
                 if (!imgBuf) return Reply(`🟦 Reply/kirim foto lalu ketik \`${pfx}topixel [ukuran 8-32]\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const block = Math.max(6, Math.min(40, parseInt(args[0], 10) || 16));
 
                 let outBuf = null;
@@ -190,9 +190,9 @@ module.exports = {
                 }
                 if (!outBuf) return Reply('❌ Fitur `topixel` memerlukan `sharp` atau `canvas`.');
 
-                await Dinz.sendMessage(m.chat, { image: outBuf, caption: `🟦 *Pixel Art* (block ${block}px)` }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: outBuf, caption: `🟦 *Pixel Art* (block ${block}px)` }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -200,7 +200,7 @@ module.exports = {
             if (cmd === 'darkness') {
                 const imgBuf = await getInputImageBuffer(ctx);
                 if (!imgBuf) return Reply(`🌑 Reply/kirim foto lalu ketik \`${pfx}darkness [10-90]\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const level = Math.max(10, Math.min(90, parseInt(args[0], 10) || 55));
 
                 let outBuf = null;
@@ -217,9 +217,9 @@ module.exports = {
                 }
                 if (!outBuf) return Reply('❌ Fitur `darkness` memerlukan `sharp` atau `canvas`.');
 
-                await Dinz.sendMessage(m.chat, { image: outBuf, caption: `🌑 *Darkness* (${level}%)` }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: outBuf, caption: `🌑 *Darkness* (${level}%)` }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -277,7 +277,7 @@ module.exports = {
                         if (col > 6) { col = 0; row++; }
                     }
 
-                    await Dinz.sendMessage(m.chat, { image: canvas.toBuffer('image/png'), caption: `📅 *Kalender ${monthNames[month - 1]} ${year}*` }, { quoted: m });
+                    await masdo.sendMessage(m.chat, { image: canvas.toBuffer('image/png'), caption: `📅 *Kalender ${monthNames[month - 1]} ${year}*` }, { quoted: m });
                 } else {
                     let grid = 'Min Sen Sel Rab Kam Jum Sab\n' + '    '.repeat(firstDay);
                     let col = firstDay;
@@ -302,9 +302,9 @@ module.exports = {
                 const author = (parts.length >= 2 ? parts[0] : (m.pushName || 'User')).trim();
                 const comment = (parts.length >= 2 ? parts.slice(1).join('|') : parts[0]).trim();
 
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 let avBuf = await getInputImageBuffer(ctx);
-                if (!avBuf) avBuf = await getAvatarBuffer(Dinz, m.quoted?.sender || m.sender);
+                if (!avBuf) avBuf = await getAvatarBuffer(masdo, m.quoted?.sender || m.sender);
 
                 const W = 820;
                 const tmp = createCanvas(W, 200).getContext('2d');
@@ -355,13 +355,13 @@ module.exports = {
                 c.font = 'bold 20px sans-serif';
                 c.fillText('Baru saja   ·   Suka   ·   Balas', 136, bubbleH + 56);
 
-                await Dinz.sendMessage(m.chat, { image: canvas.toBuffer('image/png') }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: canvas.toBuffer('image/png') }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal memproses \`${pfx}${cmd}\`: ${err?.message || err}`);
         }
         return true;

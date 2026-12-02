@@ -1,13 +1,14 @@
-const { formatCard, requireMainSetupAccess, updateSettingsScalar } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, requireMainSetupAccess, updateSettingsScalar } = __imp0;
 
-module.exports = {
+export default {
     name: 'setascii',
     category: 'setup',
     commands: ['setascii', 'setasciiname', 'st-setscii'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;
-        const { Dinz, m, args, text, Reply, usedPrefix } = ctx;
+        const { masdo, m, args, text, Reply, usedPrefix } = ctx;
 
         const raw = (text || '').trim();
         if (!raw) {
@@ -30,7 +31,7 @@ module.exports = {
             if (!newFont) return Reply(`📌 Contoh: \`${usedPrefix}setascii font ANSI Shadow\``);
             const oldFont = global._mainConfig?.asciiFont || global.asciiFont || 'ANSI Shadow';
             updateSettingsScalar('asciiFont', newFont);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(formatCard({
                 icon: '🖥️',
                 title: 'ASCII FONT BOT UTAMA DIUBAH',
@@ -48,7 +49,7 @@ module.exports = {
 
         const oldAscii = global._mainConfig?.asciiName || global.asciiName || '-';
         updateSettingsScalar('asciiName', raw);
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
 
         return Reply(formatCard({
             icon: '🖥️',

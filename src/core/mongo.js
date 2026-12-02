@@ -1,6 +1,6 @@
-const fs = require('fs');
-const path = require('path');
-const chalk = require('chalk');
+import fs from 'fs';
+import path from 'path';
+import chalk from 'chalk';
 
 const COLLECTION_NAME = 'bot_state';
 
@@ -175,7 +175,7 @@ async function close() {
     connectPromise = null;
 }
 
-module.exports = {
+export default {
     isConfigured,
     isReadyForSync,
     setActiveBotNumber,

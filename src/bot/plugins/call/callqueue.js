@@ -1,6 +1,7 @@
-const { callEngine, formatCard, toMono, toSmallCaps } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, formatCard, toMono, toSmallCaps } = __imp0;
 
-module.exports = {
+export default {
     name: 'callqueue',
     category: 'call',
     commands: ['callqueue', 'panggil-callqueue', 'ca-calqeue'],

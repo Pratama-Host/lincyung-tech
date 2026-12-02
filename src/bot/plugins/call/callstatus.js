@@ -1,6 +1,7 @@
-const { callEngine, formatCard, toMono, getSavedDefaultQuality, getSavedDefaultAudioQuality } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, formatCard, toMono, getSavedDefaultQuality, getSavedDefaultAudioQuality } = __imp0;
 
-module.exports = {
+export default {
     name: 'callstatus',
     category: 'call',
     commands: ['callstatus', 'panggil-callstatus', 'ca-calttus'],

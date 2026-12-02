@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'delsewa',
     category: 'group',
     commands: ['delsewa', 'hapussewa', 'gr-delsewa'],
 
     async execute(ctx) {
-        const { Dinz, text, isCreator, Reply, example, getSewaNotified, saveSewaNotified, botCtx } = ctx;
+        const { masdo, text, isCreator, Reply, example, getSewaNotified, saveSewaNotified, botCtx } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         if (!text) return Reply(example("<jid/link gc>"));
@@ -14,7 +14,7 @@ module.exports = {
         if (text.includes('chat.whatsapp.com')) {
             try {
                 const groupInviteCode = text.split('/').pop().split('?')[0];
-                const info = await Dinz.groupGetInviteInfo(groupInviteCode);
+                const info = await masdo.groupGetInviteInfo(groupInviteCode);
                 targetJid = info.id;
             } catch (e) {
                 return Reply(`❌ Link grup tidak valid.`);
@@ -26,7 +26,7 @@ module.exports = {
             }
         }
 
-        let sewagrup = Array.isArray(botCtx.getSection('sewagrup', Dinz)) ? [...botCtx.getSection('sewagrup', Dinz)] : [];
+        let sewagrup = Array.isArray(botCtx.getSection('sewagrup', masdo)) ? [...botCtx.getSection('sewagrup', masdo)] : [];
         const initialLength = sewagrup.length;
 
         sewagrup = sewagrup.filter(v => v.jid !== targetJid);
@@ -35,19 +35,19 @@ module.exports = {
             return Reply(`❌ Grup dengan ID tersebut tidak ditemukan dalam database sewa.`);
         }
 
-        botCtx.setSection('sewagrup', sewagrup, Dinz);
+        botCtx.setSection('sewagrup', sewagrup, masdo);
 
         try {
-            const notified = getSewaNotified(Dinz);
+            const notified = getSewaNotified(masdo);
             if (notified[targetJid]) {
                 delete notified[targetJid];
-                saveSewaNotified(notified, Dinz);
+                saveSewaNotified(notified, masdo);
             }
         } catch (e) {}
 
         let groupName = targetJid;
         try {
-            const groupMetadata = await Dinz.groupMetadata(targetJid);
+            const groupMetadata = await masdo.groupMetadata(targetJid);
             groupName = groupMetadata.subject || targetJid;
         } catch (e) {}
 

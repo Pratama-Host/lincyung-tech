@@ -123,7 +123,7 @@ function addAuditLog(center, action, actor, details = {}, now = Date.now()) {
     if (center.auditLogs.length > MAX_AUDIT_LOGS) center.auditLogs.length = MAX_AUDIT_LOGS;
 }
 
-module.exports = {
+export default {
     MAX_TEMPLATE_LENGTH,
     ensureCommunicationCenter,
     normalizeJid,

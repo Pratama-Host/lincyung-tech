@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'playch',
     category: 'downloader',
     commands: ['playch', 'unduh-playch', 'dl-playch'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, fs, path, axios } = ctx;
+        const { masdo, m, text, isCreator, Reply, fs, path, axios } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
@@ -56,11 +56,11 @@ module.exports = {
         try {
             if (targetChannel.endsWith('@newsletter')) {
                 CH_ID = targetChannel;
-                channelInfo = await Dinz.newsletterMetadata('jid', CH_ID).catch(() => ({ id: CH_ID, name: 'Saluran WhatsApp' }));
+                channelInfo = await masdo.newsletterMetadata('jid', CH_ID).catch(() => ({ id: CH_ID, name: 'Saluran WhatsApp' }));
             } else if (targetChannel.includes('whatsapp.com/channel/')) {
                 const inviteCode = targetChannel.split('https://whatsapp.com/channel/')[1]?.split(/[?&/]/)[0];
                 if (!inviteCode) return Reply("❌ Link channel tidak valid!");
-                channelInfo = await Dinz.newsletterMetadata("invite", inviteCode).catch(() => null);
+                channelInfo = await masdo.newsletterMetadata("invite", inviteCode).catch(() => null);
                 if (!channelInfo) return Reply("❌ Gagal mengambil data channel!");
                 CH_ID = channelInfo.id;
             } else {
@@ -72,7 +72,7 @@ module.exports = {
 
         if (!CH_ID) return Reply("❌ ID channel tidak ditemukan!");
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         const { promisify } = require("util");
@@ -93,8 +93,8 @@ module.exports = {
             let trackThumbnail = null;
             let audioBuffer = null;
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
 
             try {
                 const playRes = await axios.get(`${baseUrl}/download/play?apikey=${apiKey}&query=${encodeURIComponent(songTitle)}`, { timeout: 35000 });
@@ -110,7 +110,7 @@ module.exports = {
                     audioBuffer = Buffer.from(dlRes.data);
                 }
             } catch (playErr) {
-                console.error('[Playch Dinz Play Error]:', playErr.message);
+                console.error('[Playch masdo Play Error]:', playErr.message);
             }
 
             if (!audioBuffer) {
@@ -127,12 +127,12 @@ module.exports = {
                         audioBuffer = Buffer.from(dlRes.data);
                     }
                 } catch (scErr) {
-                    console.error('[Playch Dinz SC Error]:', scErr.message);
+                    console.error('[Playch masdo SC Error]:', scErr.message);
                 }
             }
 
             if (!audioBuffer) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Lagu "${songTitle}" tidak ditemukan.`);
             }
 
@@ -150,7 +150,7 @@ module.exports = {
                 finalBuffer = audioBuffer;
             }
 
-            await Dinz.sendMessage(CH_ID, {
+            await masdo.sendMessage(CH_ID, {
                 audio: finalBuffer,
                 mimetype: isOpus ? "audio/ogg; codecs=opus" : "audio/mp4",
                 ptt: true,
@@ -321,7 +321,7 @@ module.exports = {
 > ◦ *Durasi :* ${trackDuration}
 > ◦ *Saluran :* ${channelInfo?.name || 'Saluran WhatsApp'}`;
 
-                await Dinz.sendMessage(CH_ID, {
+                await masdo.sendMessage(CH_ID, {
                     image: cardBuffer,
                     caption: infoCaption
                 });
@@ -334,7 +334,7 @@ module.exports = {
                 try { if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath); } catch(e) {}
             }, 3000);
 
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             Reply(
                 `\`⌜ Play Channel Berhasil ✅ ⌟\`\n> ◦ *Saluran :* ${channelInfo?.name || 'Saluran WhatsApp'}\n> ◦ *Judul :* ${trackTitle}\n> ◦ *Artis :* ${trackArtist}\n> ◦ *Durasi :* ${trackDuration}\n> ◦ *PTT :* True (Voice Note)`
             );
@@ -345,7 +345,7 @@ module.exports = {
                 try { if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath); } catch(err) {}
             }, 2000);
 
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal memutar musik ke channel: ${e?.message || e}`);
         }
         return true;

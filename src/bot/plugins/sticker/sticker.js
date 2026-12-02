@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'sticker',
     category: 'sticker',
     commands: ['s', 'buatstiker-s', 'sk-s'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, mime, qmsg, isCreator, Reply, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, mime, qmsg, isCreator, Reply, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -22,7 +22,7 @@ module.exports = {
             }
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         try {
             let mediaBuffer = null;
@@ -33,19 +33,19 @@ module.exports = {
             } else if (typeof m.download === 'function') {
                 mediaBuffer = await m.download();
             } else {
-                mediaBuffer = await Dinz.downloadMediaMessage(quoted || m);
+                mediaBuffer = await masdo.downloadMediaMessage(quoted || m);
             }
 
             if (!mediaBuffer || mediaBuffer.length === 0) {
                 throw new Error("Gagal mengunduh media dari pesan.");
             }
 
-            await Dinz.sendAsSticker(m.chat, mediaBuffer, m, { packname: global.packname, author: global.namaOwner });
+            await masdo.sendAsSticker(m.chat, mediaBuffer, m, { packname: global.packname, author: global.namaOwner });
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('sticker maker error:', err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal membuat stiker: ${err.message}`);
         }
         return true;

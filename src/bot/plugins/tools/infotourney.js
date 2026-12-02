@@ -1,15 +1,16 @@
-const cheerio = require('cheerio');
-const { formatCard } = require('../../../utils/formatter');
+import cheerio from 'cheerio';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'infotourney',
     category: 'tools',
     commands: ['infotourney', 'olah-infotourney', 'tl-infoney'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, moment, axios } = ctx;
+        const { masdo, m, text, body, Reply, moment, axios } = ctx;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🏆', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🏆', key: m.key } }).catch(() => {});
         try {
             const url = 'https://infotourney.com/tournament/mobile-legends';
             const { data } = await axios.get(url, {
@@ -35,7 +36,7 @@ module.exports = {
             if (!items.length) return Reply('❌ Tidak ada daftar turnamen yang ditemukan.');
             const body = items.map((t, i) => `${i + 1}. *${t.title}*\n   📅 ${t.date}\n   🔗 ${t.link}`).join('\n\n');
             await Reply(formatCard({ icon: '🏆', title: 'INFO TURNAMEN MLBB', body, footer: 'Sumber: infotourney.com' }));
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
             return Reply(`❌ Gagal mengambil info turnamen: ${e.message}`);
         }

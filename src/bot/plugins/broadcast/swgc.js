@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'swgc',
     category: 'broadcast',
     commands: ['swgc', 'siarkan-swgc', 'bc-swgc'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, example } = ctx;
+        const { masdo, m, text, isCreator, Reply, example } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
@@ -19,18 +19,18 @@ module.exports = {
             Reply(global.mess.wait);
             if (/image/.test(mimeSwgc)) {
                 const buf = await qSwgc.download();
-                await Dinz.sendMessage(jidSwgc, { groupStatusMessage: { image: buf, caption: captionSwgc } });
+                await masdo.sendMessage(jidSwgc, { groupStatusMessage: { image: buf, caption: captionSwgc } });
                 Reply(global.mess.done);
             } else if (/video/.test(mimeSwgc)) {
                 const buf = await qSwgc.download();
-                await Dinz.sendMessage(jidSwgc, { groupStatusMessage: { video: buf, caption: captionSwgc } });
+                await masdo.sendMessage(jidSwgc, { groupStatusMessage: { video: buf, caption: captionSwgc } });
                 Reply(global.mess.done);
             } else if (/audio/.test(mimeSwgc)) {
                 const buf = await qSwgc.download();
-                await Dinz.sendMessage(jidSwgc, { groupStatusMessage: { audio: buf } });
+                await masdo.sendMessage(jidSwgc, { groupStatusMessage: { audio: buf } });
                 Reply(global.mess.done);
             } else if (captionSwgc) {
-                await Dinz.sendMessage(jidSwgc, { groupStatusMessage: { text: captionSwgc } });
+                await masdo.sendMessage(jidSwgc, { groupStatusMessage: { text: captionSwgc } });
                 Reply(global.mess.done);
             } else {
                 Reply("❌ Kirim teks atau reply media untuk SWGC.");

@@ -1,14 +1,15 @@
-const { handleDungeonCmd } = require('../../../services/games-extra');
+import __imp0 from '../../../services/games-extra.js';
+const { handleDungeonCmd } = __imp0;
 
-module.exports = {
+export default {
     name: 'dungeon',
     category: 'game',
     commands: ['dungeon', 'main-dungeon', 'gm-dungeon'],
 
     async execute(ctx) {
-        const { Dinz, m, args, usedPrefix } = ctx;
+        const { masdo, m, args, usedPrefix } = ctx;
 
-        await handleDungeonCmd(Dinz, m, args, usedPrefix);
+        await handleDungeonCmd(masdo, m, args, usedPrefix);
         return true;
     }
 };

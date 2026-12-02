@@ -124,7 +124,7 @@ function getLiveOnlineMembers(sock, chatId, participants = []) {
     return [...results.values()].sort((a, b) => (b.priority - a.priority) || (b.ts - a.ts));
 }
 
-module.exports = {
+export default {
     attachPresenceListener,
     recordPresence,
     probeGroupPresence,

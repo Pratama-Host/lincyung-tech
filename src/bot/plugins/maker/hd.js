@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'hd',
     category: 'maker',
     commands: ['hd', 'buat-hd', 'mk-hd'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, quoted, isCreator, Reply, checkLimit, addLimit, upscaleImage } = ctx;
+        const { masdo, m, args, text, quoted, isCreator, Reply, checkLimit, addLimit, upscaleImage } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -15,7 +15,7 @@ module.exports = {
             return Reply("📸 Balas / kirim foto dengan caption *hd* atau *remini* untuk meningkatkan kualitas gambar menjadi HD.");
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -25,16 +25,16 @@ module.exports = {
             const multiplier = (args[0] === '4' || args[0] === '4x') ? 4 : 2;
             const upscaledBuffer = await upscaleImage(userImageBuffer, multiplier);
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: upscaledBuffer,
                 caption: `\`⌜ AI Image Upscaler (HD) ⌟\`\n> ◦ *Status :* Sukses Ditingkatkan\n> ◦ *Skala :* ${multiplier}x AI Super Resolution`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('HD Upscale Error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal meningkatkan kualitas gambar: ${err?.message || err}`);
         }
         return true;

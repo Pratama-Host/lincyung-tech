@@ -1,8 +1,9 @@
 'use strict';
 
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { initRpgUser } = require('../src/services/progression');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import __imp0 from '../src/services/progression.js';
+const { initRpgUser } = __imp0;
 
 test('legacy user initializer preserves RPG economy and inventory defaults only', () => {
     const user = {

@@ -1,6 +1,7 @@
 'use strict';
 
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
 const STATUS_LABELS = {
     ready: 'SIAP',
@@ -34,14 +35,14 @@ function renderPlugin(plugin) {
     ].join('\n');
 }
 
-module.exports = {
+export default {
     name: 'pluginhealth',
     category: 'owner',
     commands: ['pluginhealth', 'kelola-pluginhealth', 'ow-pluhlth'],
 
     async execute(ctx) {
-        const { Dinz, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;
-        if (Dinz.isJadibot || !isMainOwner || !isCreator) return Reply(global.mess.owner);
+        const { masdo, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;
+        if (masdo.isJadibot || !isMainOwner || !isCreator) return Reply(global.mess.owner);
 
         try {
             const disabled = botCtx.getRootDb()?.settings?.disabledCommands || [];

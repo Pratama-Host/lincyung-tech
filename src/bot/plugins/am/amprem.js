@@ -1,16 +1,17 @@
-const amEngine = require('../../../services/am-engine');
-const { formatCard } = require('../../../utils/formatter');
+import amEngine from '../../../services/am-engine.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'amprem',
     category: 'am',
     commands: ['amprem', 'kelolaam-amprem', 'am-amprem'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, isPrem, Reply, getSenderNumber, amRoles, usedPrefix } = ctx;
+        const { masdo, m, command, text, isCreator, isPrem, Reply, getSenderNumber, amRoles, usedPrefix } = ctx;
 
         const senderNum = getSenderNumber(m);
-        const access = amEngine.checkAmAccess({ Dinz, feature: 'amprem', senderNum, isCreator, isPrem, amRoles });
+        const access = amEngine.checkAmAccess({ masdo, feature: 'amprem', senderNum, isCreator, isPrem, amRoles });
         if (!access.allowed) return Reply(access.reason);
 
         const raw = String(text || '').trim();
@@ -26,14 +27,14 @@ module.exports = {
         }
 
         if (raw.toLowerCase() === 'auto' || raw.toLowerCase() === 'temp') {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             await Reply('⏳ *Memproses AM Auto...*\n> ◦ 1. Scrape email sementara (`generator.email`)\n> ◦ 2. Mengirim link verifikasi Alight Motion\n> ◦ 3. Menunggu inbox & verifikasi otomatis (±10–45 detik)...');
 
             try {
                 const res = await amEngine.createSingleAutoAmAccount();
                 if (res.ok) {
                     if (access.role === 'reseller') amRoles.useQuota(senderNum);
-                    await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                     return Reply(formatCard({
                         icon: '✅',
                         title: 'AM PREMIUM AUTO BERHASIL',
@@ -46,7 +47,7 @@ module.exports = {
                         footer: 'Buka URL Inbox Mail untuk login ulang kapan saja.'
                     }));
                 }
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(
                     `\`⌜ AM Auto Gagal ❌ ⌟\`\n` +
                     `> ◦ *Email :* ${res.email || '-'}\n` +
@@ -54,7 +55,7 @@ module.exports = {
                     `> ◦ *Alasan :* ${res.reason}`
                 );
             } catch (err) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal memproses AM Auto: ${err.message}`);
             }
         }
@@ -64,7 +65,7 @@ module.exports = {
         }
 
         const email = raw.split(/\s+/)[0];
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         try {
             const sendRes = await amEngine.sendAmVerification(email);
@@ -77,7 +78,7 @@ module.exports = {
                     lastMsgId: m.key.id,
                     at: Date.now()
                 };
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(
                     `\`⌜ AM Verification Terkirim ✅ ⌟\`\n` +
                     `> ◦ *Email :* ${email}\n` +
@@ -87,10 +88,10 @@ module.exports = {
                     `Cek kotak masuk email kamu, salin *link login/verifikasi Alight Motion*, lalu kirim langsung ke chat ini!`
                 );
             }
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengirim verifikasi ke *${email}*: ${sendRes.message}`);
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Error API AM: ${err.message}`);
         }
     }

@@ -1,13 +1,13 @@
-module.exports = {
+export default {
     name: 'outpilih',
     category: 'broadcast',
     commands: ['outpilih', 'siarkan-outpilih', 'bc-outilih'],
 
     async execute(ctx) {
-        const { Dinz, isCreator, Reply, sendSelectList } = ctx;
+        const { masdo, isCreator, Reply, sendSelectList } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
-        const allGrup = await Dinz.groupFetchAllParticipating();
+        const allGrup = await masdo.groupFetchAllParticipating();
         const grupArr = Object.values(allGrup);
         if (grupArr.length === 0) return Reply("❌ Bot tidak berada di grup manapun.");
 

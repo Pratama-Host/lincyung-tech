@@ -1,11 +1,15 @@
 #!/usr/bin/env node
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-const Module = require('module');
-const { detectFeatures, extractStaticDependencies } = require('../src/utils/plugin-inspector');
+import fs from 'fs';
+import path from 'path';
+import vm from 'vm';
+import Module from 'module';
+import __imp0 from '../src/utils/plugin-inspector.js';
+const { detectFeatures, extractStaticDependencies } = __imp0;
 
 const ROOT = path.resolve(__dirname, '..');
 const PLUGINS_DIR = path.join(ROOT, 'src', 'bot', 'plugins');

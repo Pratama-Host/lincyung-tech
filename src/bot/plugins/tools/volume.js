@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'volume',
     category: 'tools',
     commands: ['volume', 'vol', 'tl-volume'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, mime, qmsg, isCreator, Reply, fs, path, checkLimit,
+            masdo, m, command, text, quoted, mime, qmsg, isCreator, Reply, fs, path, checkLimit,
             addLimit
         } = ctx;
 
@@ -26,7 +26,7 @@ module.exports = {
             }
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -38,7 +38,7 @@ module.exports = {
             } else if (typeof m.download === 'function') {
                 mediaBuffer = await m.download();
             } else {
-                mediaBuffer = await Dinz.downloadMediaMessage(quoted || m);
+                mediaBuffer = await masdo.downloadMediaMessage(quoted || m);
             }
 
             if (!mediaBuffer || mediaBuffer.length === 0) {
@@ -57,7 +57,7 @@ module.exports = {
                 fs.writeFileSync(tmpIn, mediaBuffer);
                 execSync(`ffmpeg -y -i "${tmpIn}" -c:v copy -filter:a "volume=${volFactor}" -c:a aac -b:a 128k -movflags +faststart "${tmpOut}"`);
                 const boostedBuf = fs.readFileSync(tmpOut);
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     video: boostedBuf,
                     caption: `\`⌜ Volume Boosted ⌟\`\n> ◦ *Tingkat Volume :* ${volPercent}%\n> ◦ *Tipe :* Video`,
                     mimetype: 'video/mp4'
@@ -71,7 +71,7 @@ module.exports = {
                 execSync(`ffmpeg -y -i "${tmpIn}" -filter:a "volume=${volFactor}" -c:a libmp3lame -b:a 128k "${tmpOut}"`);
                 const boostedBuf = fs.readFileSync(tmpOut);
                 const isPtt = Boolean(qmsg.ptt || (quoted.msg && quoted.msg.ptt));
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     audio: boostedBuf,
                     mimetype: 'audio/mp4',
                     ptt: isPtt
@@ -81,10 +81,10 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('Volume boost error:', err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal memperbesar volume: ${err.message}`);
         }
         return true;

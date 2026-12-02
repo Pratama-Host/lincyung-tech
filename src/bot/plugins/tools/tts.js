@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'tts',
     category: 'tools',
     commands: ['tts', 'olah-tts', 'tl-tts'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, isCreator, Reply, fs, path, axios, checkLimit,
+            masdo, m, command, text, quoted, isCreator, Reply, fs, path, axios, checkLimit,
             addLimit
         } = ctx;
 
@@ -16,7 +16,7 @@ module.exports = {
             return Reply(`\`⌜ Text To Speech ⌟\`\n> ◦ *Format :* ${command} teks`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         let targetText = rawText.trim();
         let volPercent = 100;
@@ -42,8 +42,8 @@ module.exports = {
             return Reply("❌ Teks untuk TTS tidak boleh kosong.");
         }
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/tools/text-to-speech?apikey=${apiKey}&text=${encodeURIComponent(targetText)}&lang=${lang}`, {
@@ -71,17 +71,17 @@ module.exports = {
                 try { fs.unlinkSync(tmpIn); } catch(e) {}
             }
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 audio: audioBuffer,
                 mimetype: 'audio/mp4',
                 ptt: true
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('TTS error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal TTS: ${err.message}`);
         }
         return true;

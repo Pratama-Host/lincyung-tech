@@ -1,15 +1,16 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'kahootans',
     category: 'extras',
     commands: ['kahootans', 'info-kahootans', 'ex-kahoans'],
 
     async execute(ctx) {
-        const { Dinz, m, text, q, body, Reply, example } = ctx;
+        const { masdo, m, text, q, body, Reply, example } = ctx;
 
         if (!text) return Reply(example('<uuid_atau_link_kahoot>'));
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         try {
             const kh = await loadScraper('kahoot.mjs');
             const res = await kh.getQuizAnswers(text.trim());

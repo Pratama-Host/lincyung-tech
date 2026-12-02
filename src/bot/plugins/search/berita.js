@@ -1,16 +1,16 @@
-module.exports = {
+export default {
     name: 'berita',
     category: 'search',
     commands: ['berita', 'news', 'sr-berita'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
-        await Dinz.sendMessage(m.chat, { react: { text: '📰', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📰', key: m.key } }).catch(() => {});
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/news/terkini?apikey=${apiKey}&category=terkini`, { timeout: 30000 });
@@ -24,9 +24,9 @@ ${newsList}`;
 
             await Reply(resultTxt);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             Reply(`❌ Berita Error: ${e.response?.data?.error || e.message}`);
         }
         return true;

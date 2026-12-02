@@ -1,16 +1,16 @@
-module.exports = {
+export default {
     name: 'listgrub',
     category: 'broadcast',
     commands: ['listgrub', 'siarkan-listgrub', 'bc-lisgrub'],
 
     async execute(ctx) {
-        const { Dinz, isCreator, Reply } = ctx;
+        const { masdo, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         Reply(global.mess.wait);
 
         try {
-            const allGrup = await Dinz.groupFetchAllParticipating();
+            const allGrup = await masdo.groupFetchAllParticipating();
             const grupArr = Object.entries(allGrup);
 
             if (grupArr.length === 0) return Reply("❌ Bot tidak berada di grup manapun.");

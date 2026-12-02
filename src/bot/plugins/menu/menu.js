@@ -1,5 +1,5 @@
-const customReact = require('../../../services/custom-react');
-const menuRegistry = require('../../../services/menu-registry');
+import customReact from '../../../services/custom-react.js';
+import menuRegistry from '../../../services/menu-registry.js';
 
 // Indonesian / colloquial synonyms → the canonical category key understood by menu-registry.
 // Anything not listed here is resolved directly by the registry (folder name, `menu-xxx` command,
@@ -34,17 +34,17 @@ const SUB_ALIASES = {
     semua: 'all', allmenu: 'all', full: 'all'
 };
 
-module.exports = {
+export default {
     name: 'menu',
     category: 'menu',
     commands: ['menu', 'listmenu', 'mn-menu'],
 
     async execute(ctx) {
-        const { Dinz, m, args, command, Reply, menureply, sendMenuAudio, formatWithPrefix } = ctx;
-        const hasCustomReact = customReact.hasCustomReactFor(Dinz, command || 'menu');
+        const { masdo, m, args, command, Reply, menureply, sendMenuAudio, formatWithPrefix } = ctx;
+        const hasCustomReact = customReact.hasCustomReactFor(masdo, command || 'menu');
 
         if (!hasCustomReact) {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         }
         try {
             const sub = (args[0] || '').trim().toLowerCase();
@@ -61,14 +61,14 @@ module.exports = {
             }
 
             if (!hasCustomReact) {
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             }
         } catch (err) {
             console.log('menu error:', err.message);
             await Reply(formatWithPrefix(global.mainmenu || global.allmenu));
             await sendMenuAudio();
             if (!hasCustomReact) {
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             }
         }
         return true;

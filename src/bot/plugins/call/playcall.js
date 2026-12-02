@@ -1,13 +1,14 @@
-const { callEngine, youtubeService, formatCard, toMono, toSmallCaps, normalizeDigits, getSavedDefaultQuality, getSavedDefaultAudioQuality, parsePlayCallFlags, extractGroupTargets, buildNotReadyGuide } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, youtubeService, formatCard, toMono, toSmallCaps, normalizeDigits, getSavedDefaultQuality, getSavedDefaultAudioQuality, parsePlayCallFlags, extractGroupTargets, buildNotReadyGuide } = __imp0;
 
-module.exports = {
+export default {
     name: 'playcall',
     category: 'call',
     commands: ['playcall', 'panggil-playcall', 'ca-placall', 'vcplay', 'panggil-vcplay', 'ca-vcplay'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, args, text, body, mime, qmsg, isCreator, Reply, getSenderNumber,
+            masdo, m, command, args, text, body, mime, qmsg, isCreator, Reply, getSenderNumber,
             resolveTargetNumber, prefixMgr, usedPrefix, checkLimit, addLimit
         } = ctx;
         const pfx = prefixMgr ? prefixMgr.getDisplayPrefix(global.db?.settings) : (usedPrefix || '.');
@@ -88,7 +89,7 @@ module.exports = {
             }
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         const existingActive = Array.isArray(health?.activeCalls) && health.activeCalls.length > 0 ? health.activeCalls[0] : null;
         const isPrimaryStarter = !existingActive && callEngine.claimPrimarySlot();
@@ -155,7 +156,7 @@ module.exports = {
                     ? m.sender
                     : (senderNum && global.phoneToLidMap?.[senderNum] ? `${global.phoneToLidMap[senderNum]}@lid` : '');
                 const groupTargets = callType === 'group'
-                    ? await extractGroupTargets(Dinz, m, senderNum, health?.jid || '', resolveTargetNumber)
+                    ? await extractGroupTargets(masdo, m, senderNum, health?.jid || '', resolveTargetNumber)
                     : [];
 
                 const started = await callEngine.startPlayCall({
@@ -178,9 +179,9 @@ module.exports = {
                 return { queued: false, started };
             });
 
-            callEngine.startQueueWatcher(Dinz);
+            callEngine.startQueueWatcher(masdo);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
 
             if (dispatchResult.queued) {
                 const enq = dispatchResult.enq;
@@ -233,7 +234,7 @@ module.exports = {
             if (mediaAsset) {
                 callEngine.cleanupPaths([mediaAsset.h264Path, mediaAsset.audioPath]);
             }
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal memulai ${mode} call: ${err.message}`);
         } finally {
             if (isPrimaryStarter) {

@@ -1,18 +1,19 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'yttranscript',
     category: 'extras',
     commands: ['yttranscript', 'info-yttranscript', 'ex-yttsipt'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, example } = ctx;
+        const { masdo, m, text, body, Reply, example } = ctx;
 
         if (!text || !/youtu\.?be/i.test(text)) {
             return Reply(example('https://youtu.be/dQw4w9WgXcQ'));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '📜', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📜', key: m.key } }).catch(() => {});
         try {
             const tt = await loadScraper('transcribetube.mjs');
             const res = await tt.transcript(text.trim());

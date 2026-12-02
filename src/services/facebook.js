@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 async function downloadFacebook(url) {
     if (!url || typeof url !== 'string') {
@@ -8,8 +8,8 @@ async function downloadFacebook(url) {
     const match = url.match(/https?:\/\/(?:www\.|web\.|m\.|mobile\.)?(?:facebook\.com|fb\.watch|fb\.me)[^\s]+/i);
     const targetUrl = match ? match[0] : url.trim();
 
-    const baseUrl = global.apiDinz;
-    const apiKey = global.ApikeyDinz;
+    const baseUrl = global.apiMasdo;
+    const apiKey = global.ApikeyMasdo;
 
     try {
         const res = await axios.get(`${baseUrl}/download/facebook?apikey=${apiKey}&url=${encodeURIComponent(targetUrl)}`, {
@@ -48,6 +48,6 @@ async function downloadFacebook(url) {
     }
 }
 
-module.exports = {
+export default {
     downloadFacebook
 };

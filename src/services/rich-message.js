@@ -1,10 +1,11 @@
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
-const crypto = require('crypto');
-const axios = require('axios');
-const baileys = require('@whiskeysockets/baileys');
-const { formatCard } = require('../utils/formatter');
+import fs from 'fs';
+import path from 'path';
+import os from 'os';
+import crypto from 'crypto';
+import axios from 'axios';
+import baileys from '@whiskeysockets/baileys';
+import __imp0 from '../utils/formatter.js';
+const { formatCard } = __imp0;
 
 const RAW_BASE = 'https://raw.githubusercontent.com/noxXza/data/refs/heads/main';
 const CERT_URL = `${RAW_BASE}/certificate.json`;
@@ -231,14 +232,14 @@ async function fetchCached(key, url, parseJson = false) {
     return data;
 }
 
-async function relayRichContent(Dinz, jid, rawMessageObj, { bypassDownload = true } = {}) {
+async function relayRichContent(masdo, jid, rawMessageObj, { bypassDownload = true } = {}) {
     let msgToSend = rawMessageObj;
     let msgId = makeMessageId();
 
     if (typeof baileys.generateWAMessageFromContent === 'function') {
         const built = baileys.generateWAMessageFromContent(jid, rawMessageObj, {
             messageId: msgId,
-            userJid: Dinz.user?.id
+            userJid: masdo.user?.id
         });
         if (built?.message) {
             msgToSend = built.message;
@@ -246,7 +247,7 @@ async function relayRichContent(Dinz, jid, rawMessageObj, { bypassDownload = tru
         }
     }
 
-    await Dinz.relayMessage(jid, msgToSend, {
+    await masdo.relayMessage(jid, msgToSend, {
         messageId: msgId
     });
 
@@ -266,10 +267,10 @@ async function relayRichContent(Dinz, jid, rawMessageObj, { bypassDownload = tru
                         }
                     }
                 },
-                { messageId: editId, userJid: Dinz.user?.id }
+                { messageId: editId, userJid: masdo.user?.id }
             );
             if (editBuilt?.message) {
-                await Dinz.relayMessage(jid, editBuilt.message, {
+                await masdo.relayMessage(jid, editBuilt.message, {
                     messageId: editBuilt.key?.id || editId
                 });
             }
@@ -358,7 +359,7 @@ function loadLocalHtml(filename) {
     return html;
 }
 
-async function sendYouhuRichGame(Dinz, m, gameKey) {
+async function sendYouhuRichGame(masdo, m, gameKey) {
     const game = YOUHU_GAMES[gameKey];
     if (!game) throw new Error(`Rich game "${gameKey}" tidak ditemukan`);
 
@@ -377,11 +378,11 @@ async function sendYouhuRichGame(Dinz, m, gameKey) {
         certChain
     });
 
-    await relayRichContent(Dinz, m.chat, payload, { bypassDownload: true });
+    await relayRichContent(masdo, m.chat, payload, { bypassDownload: true });
     return game;
 }
 
-async function sendRichPingDashboard(Dinz, m, latencyMs = 15) {
+async function sendRichPingDashboard(masdo, m, latencyMs = 15) {
     const [certChain, rawHtml] = await Promise.all([
         fetchCached('cert', CERT_URL, true).catch(() => null),
         fetchCached('html_ping', `${RAW_BASE}/ping.html`, false)
@@ -413,7 +414,7 @@ async function sendRichPingDashboard(Dinz, m, latencyMs = 15) {
         certChain
     });
 
-    await relayRichContent(Dinz, m.chat, payload, { bypassDownload: true });
+    await relayRichContent(masdo, m.chat, payload, { bypassDownload: true });
 }
 
 function tokenizeCode(code, lang = 'javascript') {
@@ -540,7 +541,7 @@ async function sendNativeAIRich(rich, jid, quoted) {
     });
 }
 
-async function sendRichTable(Dinz, m, { title = 'Tabel Data', headers = [], rows = [], intro = '', footer = '' }) {
+async function sendRichTable(masdo, m, { title = 'Tabel Data', headers = [], rows = [], intro = '', footer = '' }) {
     const colCount = Math.max(headers.length, ...rows.map((r) => r.length), 1);
     const padRow = (r) => {
         const arr = r.map((c) => String(c ?? ''));
@@ -552,8 +553,8 @@ async function sendRichTable(Dinz, m, { title = 'Tabel Data', headers = [], rows
     const normRows = rows.map(padRow);
 
     try {
-        if (typeof Dinz.AIRich === 'function') {
-            const rich = new Dinz.AIRich({ unsupportedTypeAlert: false });
+        if (typeof masdo.AIRich === 'function') {
+            const rich = new masdo.AIRich({ unsupportedTypeAlert: false });
             if (title) rich.setTitle(title);
             if (intro) rich.addText(intro);
             rich.addTable([normHeader, ...normRows]);
@@ -599,7 +600,7 @@ async function sendRichTable(Dinz, m, { title = 'Tabel Data', headers = [], rows
         }
 
         const payload = buildRichWrapper({ title, submessages, sections, quoted: m });
-        await relayRichContent(Dinz, m.chat, payload, { bypassDownload: true });
+        await relayRichContent(masdo, m.chat, payload, { bypassDownload: true });
         return { rich: true };
     } catch (err) {
         console.error('[RichMessage] sendRichTable error:', err?.message || err);
@@ -608,16 +609,16 @@ async function sendRichTable(Dinz, m, { title = 'Tabel Data', headers = [], rows
             ...normRows.map((r) => `◦ ${r.join(' | ')}`)
         ].join('\n');
         const text = formatCard({ icon: '📊', title, body: `${intro ? intro + '\n\n' : ''}${fallbackBody}`, footer });
-        await Dinz.sendMessage(m.chat, { text }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text }, { quoted: m });
         return { rich: false };
     }
 }
 
-async function sendRichCode(Dinz, m, { language = 'javascript', title = 'Code Snippet', code = '', intro = '', footer = '' }) {
+async function sendRichCode(masdo, m, { language = 'javascript', title = 'Code Snippet', code = '', intro = '', footer = '' }) {
     const cleanLang = String(language || 'javascript').toLowerCase();
     try {
-        if (typeof Dinz.AIRich === 'function') {
-            const rich = new Dinz.AIRich({ unsupportedTypeAlert: false });
+        if (typeof masdo.AIRich === 'function') {
+            const rich = new masdo.AIRich({ unsupportedTypeAlert: false });
             if (title) rich.setTitle(title);
             if (intro) rich.addText(intro);
             rich.addCode(cleanLang, code);
@@ -658,20 +659,20 @@ async function sendRichCode(Dinz, m, { language = 'javascript', title = 'Code Sn
         }
 
         const payload = buildRichWrapper({ title, submessages, sections, quoted: m });
-        await relayRichContent(Dinz, m.chat, payload, { bypassDownload: true });
+        await relayRichContent(masdo, m.chat, payload, { bypassDownload: true });
         return { rich: true };
     } catch (err) {
         console.error('[RichMessage] sendRichCode error:', err?.message || err);
         const text = `${intro ? intro + '\n\n' : ''}\`\`\`${cleanLang}\n${code}\n\`\`\`${footer ? `\n_${footer}_` : ''}`;
-        await Dinz.sendMessage(m.chat, { text }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text }, { quoted: m });
         return { rich: false };
     }
 }
 
-async function sendRichCard(Dinz, m, { title = 'Rich Info', text = '', suggestions = [], footer = '' }) {
+async function sendRichCard(masdo, m, { title = 'Rich Info', text = '', suggestions = [], footer = '' }) {
     try {
-        if (typeof Dinz.AIRich === 'function') {
-            const rich = new Dinz.AIRich({ unsupportedTypeAlert: false });
+        if (typeof masdo.AIRich === 'function') {
+            const rich = new masdo.AIRich({ unsupportedTypeAlert: false });
             if (title) rich.setTitle(title);
             rich.addText(text);
             if (Array.isArray(suggestions) && suggestions.length > 0) {
@@ -717,17 +718,17 @@ async function sendRichCard(Dinz, m, { title = 'Rich Info', text = '', suggestio
         }
 
         const payload = buildRichWrapper({ title, submessages, sections, quoted: m });
-        await relayRichContent(Dinz, m.chat, payload, { bypassDownload: true });
+        await relayRichContent(masdo, m.chat, payload, { bypassDownload: true });
         return { rich: true };
     } catch (err) {
         console.error('[RichMessage] sendRichCard error:', err?.message || err);
         const card = formatCard({ icon: '✨', title, body: text, footer });
-        await Dinz.sendMessage(m.chat, { text: card }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: card }, { quoted: m });
         return { rich: false };
     }
 }
 
-async function sendRichHtmlToJid(Dinz, jid, { title, htmlPayload, trustedSources = ['nox.dev'], bypassDownload = true }) {
+async function sendRichHtmlToJid(masdo, jid, { title, htmlPayload, trustedSources = ['nox.dev'], bypassDownload = true }) {
     const certChain = await fetchCached('cert', CERT_URL, true).catch(() => null);
     const activeBotName = global.botname || 'Lincyung Tech';
     const payload = buildHtmlRichPayload({
@@ -736,14 +737,14 @@ async function sendRichHtmlToJid(Dinz, jid, { title, htmlPayload, trustedSources
         trustedSources,
         certChain
     });
-    return relayRichContent(Dinz, jid, payload, { bypassDownload });
+    return relayRichContent(masdo, jid, payload, { bypassDownload });
 }
 
-async function sendRichHtml(Dinz, m, { title, htmlPayload, trustedSources = ['nox.dev'], bypassDownload = true }) {
-    return sendRichHtmlToJid(Dinz, m.chat, { title, htmlPayload, trustedSources, bypassDownload });
+async function sendRichHtml(masdo, m, { title, htmlPayload, trustedSources = ['nox.dev'], bypassDownload = true }) {
+    return sendRichHtmlToJid(masdo, m.chat, { title, htmlPayload, trustedSources, bypassDownload });
 }
 
-module.exports = {
+export default {
     YOUHU_GAMES,
     sendYouhuRichGame,
     sendRichPingDashboard,

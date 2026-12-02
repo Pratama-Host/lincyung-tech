@@ -1,13 +1,13 @@
-const stickerly = require('../../../services/stickerly');
-const richMessage = require('../../../services/rich-message');
+import stickerly from '../../../services/stickerly.js';
+import richMessage from '../../../services/rich-message.js';
 
-module.exports = {
+export default {
     name: 'stikerly',
     category: 'sticker',
     commands: ['stikerly', 'buatstiker-stikerly', 'sk-stierly'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, example, botCtx, checkLimit, addLimit, usedPrefix, sendSelectList } = ctx;
+        const { masdo, m, text, isCreator, Reply, example, botCtx, checkLimit, addLimit, usedPrefix, sendSelectList } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         const query = String(text || '').trim();
@@ -20,18 +20,18 @@ module.exports = {
             return dlPlugin.execute({ ...ctx, text: query, args: [query] });
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         try {
             const items = await stickerly.searchStickerly(query, 8);
             if (!items || items.length === 0) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Tidak ditemukan pack stiker untuk kata kunci *"${query}"*.`);
             }
 
-            stickerly.saveSearchSession(Dinz, m.chat, m.sender, query, items, m.key?.id || '');
+            stickerly.saveSearchSession(masdo, m.chat, m.sender, query, items, m.key?.id || '');
 
-            const identity = botCtx.getBotIdentity(Dinz);
+            const identity = botCtx.getBotIdentity(masdo);
             const botname = identity.botname || global.botname || 'Lincyung Tech';
             const htmlPayload = await stickerly.buildStickerlyPreviewHtml({
                 query,
@@ -42,7 +42,7 @@ module.exports = {
 
             let richSent = false;
             try {
-                await richMessage.sendRichHtml(Dinz, m, {
+                await richMessage.sendRichHtml(masdo, m, {
                     title: `Sticker.ly: ${query}`,
                     htmlPayload,
                     trustedSources: ['nox.dev', 'stickerly.pstatic.net']
@@ -85,9 +85,9 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mencari di Sticker.ly: ${err.message}`);
         }
         return true;

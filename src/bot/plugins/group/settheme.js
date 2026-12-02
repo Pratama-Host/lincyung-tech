@@ -1,13 +1,14 @@
-const chatTheme = require('../../../services/chat-theme');
-const { formatCard } = require('../../../utils/formatter');
+import chatTheme from '../../../services/chat-theme.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'settheme',
     category: 'group',
     commands: ['settheme', 'chattheme', 'gr-setheme'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, isCreator, Reply, usedPrefix, sendSelectList } = ctx;
+        const { masdo, m, args, text, isCreator, Reply, usedPrefix, sendSelectList } = ctx;
 
         if (m.isGroup && !m.isAdmin && !isCreator) {
             return Reply(global.mess.admin);
@@ -61,12 +62,12 @@ module.exports = {
             return Reply(captionText);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         try {
             if (['reset', 'clear', 'hapus', 'default'].includes(sub)) {
-                await chatTheme.clearChatTheme(Dinz, m.chat);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await chatTheme.clearChatTheme(masdo, m.chat);
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(formatCard({
                     icon: '♻️',
                     title: 'TEMA CHAT DIRESET',
@@ -99,7 +100,7 @@ module.exports = {
                 }
 
                 if (parsedColors.length === 0) {
-                    await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                     return Reply(
                         `❌ Warna tidak valid.\n` +
                         `> ◦ Contoh hex: \`${usedPrefix}settheme color #FF0000\`\n` +
@@ -111,13 +112,13 @@ module.exports = {
                 const lightCol = parsedColors[0];
                 const darkCol = parsedColors[1] || parsedColors[0];
 
-                await chatTheme.setChatThemeColor(Dinz, m.chat, {
+                await chatTheme.setChatThemeColor(masdo, m.chat, {
                     backgroundLightArgb: lightCol.argb,
                     backgroundDarkArgb: darkCol.argb,
                     isDoodleEnabled
                 });
 
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(formatCard({
                     icon: '🎨',
                     title: 'WARNA TEMA CHAT DIUBAH',
@@ -135,12 +136,12 @@ module.exports = {
             if (!preset) {
                 const maybeColor = chatTheme.parseArgbColor(raw);
                 if (maybeColor) {
-                    await chatTheme.setChatThemeColor(Dinz, m.chat, {
+                    await chatTheme.setChatThemeColor(masdo, m.chat, {
                         backgroundLightArgb: maybeColor.argb,
                         backgroundDarkArgb: maybeColor.argb,
                         isDoodleEnabled: false
                     });
-                    await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                     return Reply(formatCard({
                         icon: '🎨',
                         title: 'WARNA TEMA CHAT DIUBAH',
@@ -152,12 +153,12 @@ module.exports = {
                     }));
                 }
 
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Tema *"${raw}"* tidak dikenali.\n> ◦ Ketik \`${usedPrefix}settheme\` untuk melihat daftar 9 preset tema & cara atur warna custom.`);
             }
 
-            await chatTheme.setChatTheme(Dinz, m.chat, preset.id);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await chatTheme.setChatTheme(masdo, m.chat, preset.id);
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(formatCard({
                 icon: preset.emoji,
                 title: 'TEMA CHAT BERHASIL DIUBAH',
@@ -169,7 +170,7 @@ module.exports = {
                 footer: `Warna custom: ${usedPrefix}settheme color #FF0000 • Reset: ${usedPrefix}settheme reset`
             }));
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengubah tema chat: ${err?.message || err}`);
         }
     }

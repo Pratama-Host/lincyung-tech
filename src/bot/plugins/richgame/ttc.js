@@ -1,6 +1,7 @@
-const { runRichGame } = require('./_helper');
+import __imp0 from './_helper.js';
+const { runRichGame } = __imp0;
 
-module.exports = {
+export default {
     name: 'ttc',
     category: 'richgame',
     commands: ['ttc', 'main-ttc', 'rg-ttc'],

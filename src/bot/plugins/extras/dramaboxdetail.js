@@ -1,15 +1,16 @@
-const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = __imp0;
 
-module.exports = {
+export default {
     name: 'dramaboxdetail',
     category: 'extras',
     commands: ['dramaboxdetail', 'info-dramaboxdetail', 'ex-draxail'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, quoted, Reply, example } = ctx;
+        const { masdo, m, text, body, quoted, Reply, example } = ctx;
 
         if (!text) return Reply(example('42000033112'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🎞️', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎞️', key: m.key } }).catch(() => {});
         try {
             const dbx = await loadScraper('dramabox.mjs');
             const res = await dbx.detail({ bookId: text.trim(), lang: 'in' });
@@ -32,7 +33,7 @@ module.exports = {
 
             const cover = await fetchImageBufferSafe(b.cover);
             if (cover) {
-                await Dinz.sendMessage(m.chat, { image: cover, caption }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: cover, caption }, { quoted: m });
             } else {
                 await Reply(caption);
             }

@@ -112,7 +112,7 @@ function parseCommand(body, validCommands, settings = {}, allowOwnerBypass = fal
     return tryNoPrefix() || empty;
 }
 
-module.exports = {
+export default {
     MULTI_PREFIXES,
     getPrefixConfig,
     getDisplayPrefix,

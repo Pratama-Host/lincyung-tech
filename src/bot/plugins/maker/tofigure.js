@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'tofigure',
     category: 'maker',
     commands: ['tofigure', 'buat-tofigure', 'mk-tofgure'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, isCreator, isPrem, Reply, example, uploadToCDN, axios,
+            masdo, m, text, quoted, isCreator, isPrem, Reply, example, uploadToCDN, axios,
             checkLimit, addLimit
         } = ctx;
 
@@ -17,7 +17,7 @@ module.exports = {
 
         if (!/image/i.test(mime)) return Reply(example("dengan reply gambar"));
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏰", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏰", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         const PROMPT_FIGURE = `Using the nano-banana model, a commercial 1/7 scale figurine of the character in the picture was created, depicting a realistic style and a realistic environment. The figurine is placed on a computer desk with a round transparent acrylic base. There is no text on the base. The computer screen shows the Zbrush modeling process of the figurine. Next to the computer screen is a BANDAI-style toy box with the original painting printed on it.`;
@@ -29,8 +29,8 @@ module.exports = {
             const userImageUrl = await uploadToCDN(userImageBuffer, mime);
             if (!userImageUrl) throw new Error("Gagal upload gambar ke server");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const apiUrl = `${baseUrl}/imagecreator/bananaai?apikey=${apiKey}&url=${encodeURIComponent(userImageUrl)}&prompt=${encodeURIComponent(PROMPT_FIGURE)}`;
 
             const response = await axios.get(apiUrl, {
@@ -41,17 +41,17 @@ module.exports = {
 
             const hasilBuffer = Buffer.from(response.data);
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: hasilBuffer,
                 caption: `\`⌜ 3D Action Figure Maker ⌟\`\n> ◦ *Status :* Sukses Dibuat\n> ◦ *Model :* 1/7 Scale PVC Figurine`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
 
         } catch (e) {
             console.error('[TOFIGURE ERROR]', e);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal membuat figure: ${e.message}`);
         }
         return true;

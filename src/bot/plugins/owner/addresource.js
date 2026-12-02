@@ -91,7 +91,7 @@ function isPhoneToken(tok) {
     return /^62\d{8,14}$/.test(clean) || /^08\d{8,12}$/.test(clean);
 }
 
-module.exports = {
+export default {
     name: 'addresource',
     category: 'owner',
     commands: ['additem', 'tambahitem', 'ow-additem', 'delitem', 'hapusitem', 'ow-delitem', 'setitem', 'aturitem', 'ow-setitem'],

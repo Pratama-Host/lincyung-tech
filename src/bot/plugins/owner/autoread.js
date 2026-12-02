@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'autoread',
     category: 'owner',
     commands: ['autoread', 'kelola-autoread', 'ow-autread', 'autotyping', 'kelola-autotyping', 'ow-autying', 'readsw', 'kelola-readsw', 'ow-readsw', 'autoreadsw', 'kelola-autoreadsw', 'ow-autedsw'],

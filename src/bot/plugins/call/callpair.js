@@ -1,12 +1,13 @@
-const { callEngine, formatCard, toMono, toBoldSans, normalizeDigits } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, formatCard, toMono, toBoldSans, normalizeDigits } = __imp0;
 
-module.exports = {
+export default {
     name: 'callpair',
     category: 'call',
     commands: ['callpair', 'panggil-callpair', 'ca-calpair'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, body, isCreator, Reply, example, prefixMgr, usedPrefix } = ctx;
+        const { masdo, m, args, text, body, isCreator, Reply, example, prefixMgr, usedPrefix } = ctx;
         const pfx = prefixMgr ? prefixMgr.getDisplayPrefix(global.db?.settings) : (usedPrefix || '.');
 
         if (!isCreator) return Reply(global.mess.owner);
@@ -15,10 +16,10 @@ module.exports = {
             return Reply(example('6281234567890'));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         try {
             const res = await callEngine.requestPair(rawPhone);
-            await Dinz.sendMessage(m.chat, { react: { text: '🔑', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '🔑', key: m.key } }).catch(() => {});
             return Reply(formatCard({
                 icon: '🔑',
                 title: 'PAIRING CODE MEOWCALLER',
@@ -35,7 +36,7 @@ module.exports = {
                 footer: 'bisa memakai nomor yang sama dengan bot (multi-device) atau nomor cadangan'
             }));
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal pairing caller: ${err.message}`);
         }
         return true;

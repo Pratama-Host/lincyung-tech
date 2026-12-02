@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'kick',
     category: 'group',
     commands: ['kick', 'keluarkan', 'gr-kick'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, botNumber, isCreator, Reply, example, resolveTargetNumber,
+            masdo, m, text, botNumber, isCreator, Reply, example, resolveTargetNumber,
             loadOwners
         } = ctx;
 
@@ -26,7 +26,7 @@ module.exports = {
 
         const userJid = targetNumber + '@s.whatsapp.net';
         try {
-            await Dinz.groupParticipantsUpdate(m.chat, [userJid], 'remove');
+            await masdo.groupParticipantsUpdate(m.chat, [userJid], 'remove');
             Reply(`\`⌜ Member Kicked ⌟\`\n> ◦ Target : *@${targetNumber}*\n> ◦ Status : *Berhasil Dikeluarkan*`, [userJid]);
         } catch (e) {
             Reply("❌ Gagal mengeluarkan anggota. Pastikan bot memiliki hak admin yang cukup.");

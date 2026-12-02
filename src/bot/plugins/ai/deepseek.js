@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'deepseek',
     category: 'ai',
     commands: ['deepseek', 'info-deepseek', 'ai-deeseek'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         let q = text || m.quoted?.text || m.quoted?.conversation || '';
@@ -12,11 +12,11 @@ module.exports = {
             return Reply(`\`⌜ DeepSeek AI ⌟\`\n> ◦ *Format :* ${command} pertanyaan`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🤖', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🤖', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/ai/deepseek?apikey=${apiKey}&text=${encodeURIComponent(q.trim())}`, { timeout: 45000 });
@@ -25,9 +25,9 @@ module.exports = {
 
             await Reply(result);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             Reply(`❌ DeepSeek Error: ${e.response?.data?.error || e.message}`);
         }
         return true;

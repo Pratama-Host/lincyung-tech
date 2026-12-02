@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'delbl_action',
     category: 'broadcast',
     commands: ['delbl_action', 'hapusbl_action', 'bc-delaion'],
 
     async execute(ctx) {
-        const { Dinz, args, isCreator, Reply } = ctx;
+        const { masdo, args, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         const targetJid = args[0] ? (args[0].endsWith('@g.us') ? args[0] : args[0] + '@g.us') : '';
@@ -15,7 +15,7 @@ module.exports = {
         }
         let groupSubject = targetJid;
         try {
-            const meta = await Dinz.groupMetadata(targetJid);
+            const meta = await masdo.groupMetadata(targetJid);
             groupSubject = meta.subject || targetJid;
         } catch (e) {}
 

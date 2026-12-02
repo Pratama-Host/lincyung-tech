@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setdelayjpm',
     category: 'broadcast',
     commands: ['setdelayjpm', 'aturdelayjpm', 'bc-setljpm'],

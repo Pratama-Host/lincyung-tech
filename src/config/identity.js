@@ -38,4 +38,4 @@ function deepFreeze(value) {
     return value;
 }
 
-module.exports = deepFreeze(identity);
+export default deepFreeze(identity);

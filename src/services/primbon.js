@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 let createCanvas;
 try { ({ createCanvas } = require('canvas')); } catch (e) {}
 
@@ -211,8 +211,8 @@ async function renderPrimbonCard(title, subtitle, badge, details) {
 
 function getApiConfig() {
     return {
-        baseUrl: global.apiDinz || 'https://docs.lamora.my.id',
-        apiKey: global.ApikeyDinz || 'alipaiapikeybaru'
+        baseUrl: global.apiMasdo || 'https://docs.lamora.my.id',
+        apiKey: global.ApikeyMasdo || 'alipaiapikeybaru'
     };
 }
 
@@ -521,7 +521,7 @@ async function ramalanCinta(nama = 'User') {
     return { text: `\`⌜ Ramalan Cinta & Asmara Hari Ini ⌟\`\n> ◦ *Nama :* ${nama}\n> ◦ *Indeks Asmara :* *${rate}%*\n\n*Prediksi :*\n${desc}`, card };
 }
 
-module.exports = {
+export default {
     renderPrimbonCard,
     artiNama,
     artiMimpi,

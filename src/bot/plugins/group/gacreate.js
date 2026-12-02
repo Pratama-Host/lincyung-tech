@@ -1,12 +1,13 @@
-const { formatCard, parseDurationMs, genGiveawayId } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, parseDurationMs, genGiveawayId } = __imp0;
 
-module.exports = {
+export default {
     name: 'gacreate',
     category: 'group',
     commands: ['gacreate', 'kelolagrup-gacreate', 'gr-gaceate'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, isCreator, Reply, moment, botCtx, usedPrefix } = ctx;
+        const { masdo, m, text, body, isCreator, Reply, moment, botCtx, usedPrefix } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
         if (!m.isAdmin && !isCreator) return Reply(global.mess.admin);
@@ -20,7 +21,7 @@ module.exports = {
         if (!durMs || durMs < 10000) return Reply('❌ Durasi tidak valid. Gunakan format seperti `30s`, `15m`, `2h`, atau `1d`.');
         if (!winners || winners < 1 || winners > 20) return Reply('❌ Jumlah pemenang harus 1 sampai 20.');
 
-        const giveaways = botCtx.getSection('giveaways', Dinz) || {};
+        const giveaways = botCtx.getSection('giveaways', masdo) || {};
         const id = genGiveawayId();
         const endTime = Date.now() + durMs;
         giveaways[id] = {
@@ -36,7 +37,7 @@ module.exports = {
             createdBy: m.sender,
             createdAt: Date.now()
         };
-        botCtx.setSection('giveaways', giveaways, Dinz);
+        botCtx.setSection('giveaways', giveaways, masdo);
 
         return Reply(formatCard({
             icon: '🎉',

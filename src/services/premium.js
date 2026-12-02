@@ -1,4 +1,4 @@
-const botCtx = require('../core/context');
+import botCtx from '../core/context.js';
 
 function loadPremiumUsers() {
     try {
@@ -109,7 +109,7 @@ function getPremiumList() {
     }));
 }
 
-module.exports = {
+export default {
     addPremiumUser,
     delPremiumUser,
     isPremiumUser,

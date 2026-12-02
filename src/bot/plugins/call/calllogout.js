@@ -1,6 +1,7 @@
-const { callEngine } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine } = __imp0;
 
-module.exports = {
+export default {
     name: 'calllogout',
     category: 'call',
     commands: ['calllogout', 'panggil-calllogout', 'ca-caloout'],

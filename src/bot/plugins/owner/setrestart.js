@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setrestart',
     category: 'owner',
     commands: ['setrestart', 'restart', 'ow-setsart'],

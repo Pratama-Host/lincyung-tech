@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'settimezone',
     category: 'owner',
     commands: ['settimezone', 'timezone', 'ow-setmone'],

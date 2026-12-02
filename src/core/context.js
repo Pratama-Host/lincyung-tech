@@ -1,8 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const { AsyncLocalStorage } = require('async_hooks');
-const mongo = require('./mongo');
-const lincyungIdentity = require('../config/identity');
+import fs from 'node:fs';
+import path from 'node:path';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import * as mongo from './mongo.js';
+import lincyungIdentity from '../config/identity.js';
 
 const als = new AsyncLocalStorage();
 
@@ -867,7 +867,7 @@ function installGlobalContextProps() {
 
 installGlobalContextProps();
 
-module.exports = {
+export {
     als,
     DATA_DIR,
     MAIN_MEDIA_DIR,

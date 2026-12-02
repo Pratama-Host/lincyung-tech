@@ -1,6 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const chalk = require('chalk');
+import fs from 'node:fs';
+import path from 'node:path';
+import chalk from 'chalk';
+import { MongoClient } from 'mongodb';
 
 const COLLECTION_NAME = 'bot_state';
 
@@ -74,10 +75,7 @@ async function getDb() {
     if (connectPromise) return connectPromise;
 
     connectPromise = (async () => {
-        let MongoClient;
         try {
-            ({ MongoClient } = require('mongodb'));
-        } catch (_) {
             if (!warnedMissingDriver) {
                 warnedMissingDriver = true;
                 console.warn(
@@ -175,7 +173,7 @@ async function close() {
     connectPromise = null;
 }
 
-module.exports = {
+export {
     isConfigured,
     isReadyForSync,
     setActiveBotNumber,

@@ -1,7 +1,4 @@
-require('../../settings');
-const fs = require('fs');
-const chalk = require('chalk');
-const botCtx = require('./context');
+import * as botCtx from './context.js';
 
 class DataBase {
     getFile = () => {
@@ -32,13 +29,4 @@ class DataBase {
     }
 }
 
-module.exports = DataBase;
-
-let file = require.resolve(__filename);
-fs.unwatchFile(file);
-fs.watchFile(file, () => {
-    fs.unwatchFile(file);
-    console.log(chalk.redBright(`Update ${__filename}`));
-    delete require.cache[file];
-    require(file);
-});
+export default DataBase;

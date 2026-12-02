@@ -1,6 +1,6 @@
-const fs = require('fs');
-const path = require('path');
-const chalk = require('chalk');
+import fs from 'node:fs';
+import path from 'node:path';
+import chalk from 'chalk';
 
 function cleaningSession(sessionDir = './session', label = 'Main') {
     if (!fs.existsSync(sessionDir)) return 0;
@@ -80,4 +80,4 @@ function cleanTempFiles() {
     });
 }
 
-module.exports = { cleaningSession, cleaningAllJadibotSessions, cleanTempFiles };
+export { cleaningSession, cleaningAllJadibotSessions, cleanTempFiles };

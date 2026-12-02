@@ -10,7 +10,7 @@ const OPTIONAL_NATIVE_MODULES = new Set([
 function getMissingRequiredModules() {
     const fs = require('fs');
     const path = require('path');
-    let requiredModules = ['chalk', 'axios', 'pino', '@whiskeysockets/baileys'];
+    let requiredModules = ['chalk', 'axios', 'pino', '@zervonexx/baileys'];
     try {
         const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
         if (pkg && pkg.dependencies && typeof pkg.dependencies === 'object') {
@@ -64,7 +64,7 @@ function runNpmInstallWithRetry(argsStr = '', maxAttempts = 3) {
         if (stillMissing.length) {
             console.log(`[Startup] Masih kurang ${stillMissing.length} modul (${stillMissing.join(', ')}), mencoba install satuan...`);
             const targets = stillMissing
-                .map((m) => (m === '@whiskeysockets/baileys' ? 'https://github.com/dinzid04/hutao-baileys.git' : m))
+                .map((m) => (m === '@zervonexx/baileys' ? 'https://github.com/dinzid04/hutao-baileys.git' : m))
                 .join(' ');
             runNpmInstallWithRetry(targets, 2);
         }
@@ -1298,7 +1298,7 @@ function tryAutoInstallMissingModule(err) {
         }
         _autoHealHistory.set(pkgName, { count: (now - prev.ts < 120000 ? prev.count : 0) + 1, ts: now });
         console.log(`[Auto-Heal] Modul '${pkgName}' belum terpasang — menginstal otomatis...`);
-        const target = pkgName === '@whiskeysockets/baileys'
+        const target = pkgName === '@zervonexx/baileys'
             ? 'https://github.com/dinzid04/hutao-baileys.git'
             : pkgName;
         const ok = runNpmInstallWithRetry(target, 2);

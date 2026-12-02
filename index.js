@@ -1,3 +1,6 @@
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
 const OPTIONAL_NATIVE_MODULES = new Set([
     'sharp',
     'canvas',
@@ -1321,9 +1324,10 @@ process.on('unhandledRejection', (err) => {
     tryAutoInstallMissingModule(err);
 });
 
-require('./settings');
-const chalk = require('chalk');
-const { startBot } = require('./src/core/bot');
+import './settings.js';
+import chalk from 'chalk';
+import __imp0 from './src/core/bot.js';
+const { startBot } = __imp0;
 
 // Healthcheck HTTP server otomatis untuk platform PaaS seperti Railway / Render / Fly.io
 // (Hanya aktif jika env PORT diset — 0 overhead di Pterodactyl & Termux)

@@ -1,17 +1,18 @@
-const { trimText, formatCard, loadScraper, getQuotedText } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper, getQuotedText } = __imp0;
 
-module.exports = {
+export default {
     name: 'deepchat',
     category: 'extras',
     commands: ['deepchat', 'info-deepchat', 'ex-deechat'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, example } = ctx;
+        const { masdo, m, text, body, Reply, example } = ctx;
 
         const prompt = text.trim() || getQuotedText(m);
         if (!prompt) return Reply(example('Jelaskan cara kerja black hole secara singkat'));
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🤖', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🤖', key: m.key } }).catch(() => {});
         try {
             const dc = await loadScraper('deepchat.mjs');
             const res = await dc.chat(prompt);

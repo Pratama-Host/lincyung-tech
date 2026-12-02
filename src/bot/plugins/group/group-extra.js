@@ -1,5 +1,6 @@
-const crypto = require('crypto');
-const { formatCard, toMono } = require('../../../utils/formatter');
+import crypto from 'crypto';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono } = __imp0;
 
 function getStickerHashFromMsg(msgObj) {
     if (!msgObj) return '';
@@ -11,21 +12,21 @@ function getStickerHashFromMsg(msgObj) {
     return '';
 }
 
-function getStickerCmdMap(Dinz, botCtx) {
-    const raw = botCtx.getSection('cmd_stickers', Dinz);
+function getStickerCmdMap(masdo, botCtx) {
+    const raw = botCtx.getSection('cmd_stickers', masdo);
     return raw && typeof raw === 'object' ? raw : {};
 }
 
-function saveStickerCmdMap(Dinz, botCtx, data) {
-    botCtx.setSection('cmd_stickers', data, Dinz);
+function saveStickerCmdMap(masdo, botCtx, data) {
+    botCtx.setSection('cmd_stickers', data, masdo);
 }
 
-function resolveIncomingStickerCommand(Dinz, m, botCtx) {
+function resolveIncomingStickerCommand(masdo, m, botCtx) {
     try {
         if (!m || m.type !== 'stickerMessage') return null;
         const hash = getStickerHashFromMsg(m.message?.stickerMessage);
         if (!hash) return null;
-        const map = getStickerCmdMap(Dinz, botCtx);
+        const map = getStickerCmdMap(masdo, botCtx);
         return map[hash]?.command || null;
     } catch (_) {
         return null;
@@ -38,7 +39,7 @@ function isGroupSelfMuted(m, isCreator) {
     return Boolean(grp && grp.selfThisGc === true);
 }
 
-async function handleGroupAutoReply(Dinz, m, body, botCtx) {
+async function handleGroupAutoReply(masdo, m, body, botCtx) {
     try {
         if (!m?.isGroup || m.fromMe || !body) return false;
         const grp = global.db?.groups?.[m.chat];
@@ -46,14 +47,14 @@ async function handleGroupAutoReply(Dinz, m, body, botCtx) {
         const key = String(body).trim().toLowerCase();
         const resp = grp.autoReplies[key];
         if (!resp) return false;
-        await Dinz.sendMessage(m.chat, { text: resp }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: resp }, { quoted: m });
         return true;
     } catch (_) {
         return false;
     }
 }
 
-module.exports = {
+export default {
     name: 'group-extra',
     category: 'group',
     commands: ['acc', 'kelolagrup-acc', 'gr-acc', 'approve', 'setujui', 'gr-approve', 'setppgc', 'aturppgc', 'gr-setppgc', 'delppgc', 'hapusppgc', 'gr-delppgc', 'getppgc', 'kelolagrup-getppgc', 'gr-getppgc', 'pinchat', 'kelolagrup-pinchat', 'gr-pinchat', 'unpinchat', 'kelolagrup-unpinchat', 'gr-unpnhat', 'autoreply', 'kelolagrup-autoreply', 'gr-autrply', 'addcmdsticker', 'tambahcmdsticker', 'gr-addsker', 'delcmdsticker', 'hapuscmdsticker', 'gr-delsker', 'listcmdsticker', 'kelolagrup-listcmdsticker', 'gr-lissker', 'cekidgc', 'idgccek', 'gr-cekidgc', 'selfthisgc', 'kelolagrup-selfthisgc', 'gr-selhsgc', 'publicthisgc', 'kelolagrup-publicthisgc', 'gr-pubtsgc'],
@@ -62,13 +63,13 @@ module.exports = {
     handleGroupAutoReply,
 
     async execute(ctx) {
-        const { Dinz, m, command, text, args, quoted, mime, isCreator, Reply, botCtx, pluginLoader, usedPrefix } = ctx;
+        const { masdo, m, command, text, args, quoted, mime, isCreator, Reply, botCtx, pluginLoader, usedPrefix } = ctx;
         const pfx = usedPrefix || '.';
         const cmd = String(command || '').toLowerCase();
 
         // 1. STICKER TO COMMAND (works in group & private for Owner/Admin)
         if (cmd === 'addcmdsticker' || cmd === 'delcmdsticker' || cmd === 'listcmdsticker') {
-            const map = getStickerCmdMap(Dinz, botCtx);
+            const map = getStickerCmdMap(masdo, botCtx);
 
             if (cmd === 'listcmdsticker') {
                 const entries = Object.entries(map);
@@ -88,14 +89,14 @@ module.exports = {
                 if (hash && map[hash]) {
                     const old = map[hash].command;
                     delete map[hash];
-                    saveStickerCmdMap(Dinz, botCtx, map);
+                    saveStickerCmdMap(masdo, botCtx, map);
                     return Reply(`🗑️ Shortcut stiker untuk \`${pfx}${old}\` berhasil dihapus.`);
                 }
                 const targetCmd = String(args[0] || '').toLowerCase().replace(/^\./, '');
                 const found = Object.keys(map).find((k) => map[k]?.command === targetCmd);
                 if (!found) return Reply(`⚠️ Reply stiker shortcut atau ketik \`${pfx}delcmdsticker <nama_command>\`.`);
                 delete map[found];
-                saveStickerCmdMap(Dinz, botCtx, map);
+                saveStickerCmdMap(masdo, botCtx, map);
                 return Reply(`🗑️ Shortcut stiker untuk \`${pfx}${targetCmd}\` berhasil dihapus.`);
             }
 
@@ -113,7 +114,7 @@ module.exports = {
                 by: m.sender,
                 at: Date.now()
             };
-            saveStickerCmdMap(Dinz, botCtx, map);
+            saveStickerCmdMap(masdo, botCtx, map);
             return Reply(`✅ *Sticker Command Aktif!*\n> 🖼️ Kirim stiker tersebut kapan saja untuk menjalankan \`${pfx}${map[hash].command}\`.`);
         }
 
@@ -135,9 +136,9 @@ module.exports = {
         }
 
         if (cmd === 'getppgc') {
-            const url = await Dinz.profilePictureUrl(m.chat, 'image').catch(() => null);
+            const url = await masdo.profilePictureUrl(m.chat, 'image').catch(() => null);
             if (!url) return Reply('❌ Grup ini belum memasang foto profil.');
-            await Dinz.sendMessage(m.chat, { image: { url }, caption: `🖼️ *Foto Profil Grup:* ${m.metadata?.subject || ''}` }, { quoted: m });
+            await masdo.sendMessage(m.chat, { image: { url }, caption: `🖼️ *Foto Profil Grup:* ${m.metadata?.subject || ''}` }, { quoted: m });
             return true;
         }
 
@@ -207,7 +208,7 @@ module.exports = {
                 );
             }
 
-            const pending = await Dinz.groupRequestParticipantsList(m.chat).catch(() => []);
+            const pending = await masdo.groupRequestParticipantsList(m.chat).catch(() => []);
             if (!pending || !pending.length) return Reply('📭 Tidak ada permintaan bergabung yang tertunda di grup ini.');
 
             if (sub === 'list') {
@@ -228,7 +229,7 @@ module.exports = {
             }
             if (!targets.length) return Reply(`❌ Pilih nomor valid dari \`${pfx}acc list\` atau gunakan \`all\`.`);
 
-            const res = await Dinz.groupRequestParticipantsUpdate(m.chat, targets, sub);
+            const res = await masdo.groupRequestParticipantsUpdate(m.chat, targets, sub);
             const okCount = Array.isArray(res) ? res.filter((x) => !x.status || String(x.status) === '200').length : targets.length;
             return Reply(`✅ Berhasil *${sub === 'approve' ? 'menerima' : 'menolak'}* *${okCount}/${targets.length}* permintaan masuk grup!`);
         }
@@ -236,19 +237,19 @@ module.exports = {
         if (cmd === 'setppgc') {
             if (!/image/.test(mime)) return Reply(`🖼️ Reply atau kirim foto dengan caption \`${pfx}setppgc\`.`);
             const buf = await quoted.download();
-            await Dinz.updateProfilePicture(m.chat, buf);
+            await masdo.updateProfilePicture(m.chat, buf);
             return Reply('✅ Foto profil grup berhasil diperbarui!');
         }
 
         if (cmd === 'delppgc') {
-            await Dinz.removeProfilePicture(m.chat);
+            await masdo.removeProfilePicture(m.chat);
             return Reply('🗑️ Foto profil grup berhasil dihapus.');
         }
 
         if (cmd === 'pinchat' || cmd === 'unpinchat') {
             if (!m.quoted?.key) return Reply(`📌 Reply pesan yang ingin di-${cmd === 'pinchat' ? 'pin' : 'unpin'}!`);
             const typeVal = cmd === 'pinchat' ? 1 : 2;
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 pin: m.quoted.key,
                 type: typeVal,
                 time: 604800 // 7 hari

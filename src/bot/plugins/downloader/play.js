@@ -1,14 +1,15 @@
-const youtubeGist = require('../../../services/youtube');
-const ytdlp = require('../../../services/ytdlp');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import youtubeGist from '../../../services/youtube.js';
+import ytdlp from '../../../services/ytdlp.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans } = __imp0;
 
-module.exports = {
+export default {
     name: 'play',
     category: 'downloader',
     commands: ['play', 'putar', 'dl-play'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -17,11 +18,11 @@ module.exports = {
         }
 
         const query = text.trim();
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             try {
@@ -41,7 +42,7 @@ module.exports = {
                         });
 
                         if (ytmRes.thumbnailBuffer) {
-                            await Dinz.sendMessage(m.chat, {
+                            await masdo.sendMessage(m.chat, {
                                 image: ytmRes.thumbnailBuffer,
                                 caption: captionInfo
                             }, { quoted: m }).catch(() => Reply(captionInfo));
@@ -50,13 +51,13 @@ module.exports = {
                         }
 
                         if (ytmRes.filePath && !ytmRes.buffer) {
-                            await Dinz.sendMessage(m.chat, {
+                            await masdo.sendMessage(m.chat, {
                                 document: { url: ytmRes.filePath },
                                 mimetype: 'audio/mpeg',
                                 fileName: ytmRes.filename || `${ytmRes.title || 'music'}.mp3`
                             }, { quoted: m });
                         } else {
-                            await Dinz.sendMessage(m.chat, {
+                            await masdo.sendMessage(m.chat, {
                                 audio: ytmRes.buffer || { url: ytmRes.downloadUrl },
                                 mimetype: ytmRes.mimeType || 'audio/mpeg',
                                 ptt: false,
@@ -65,7 +66,7 @@ module.exports = {
                         }
 
                         addLimit(m.sender, isCreator);
-                        return await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                        return await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                     } finally {
                         if (ytmRes.filePath) ytdlp.cleanupFile(ytmRes.filePath);
                     }
@@ -94,7 +95,7 @@ module.exports = {
 > ◦ *Diunggah :* ${playData.ago || '-'}`;
 
                 if (playData.thumbnail) {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         image: { url: playData.thumbnail },
                         caption: captionInfo
                     }, { quoted: m });
@@ -105,13 +106,13 @@ module.exports = {
                 const audioUrl = playData.audio || playData.download;
                 try {
                     const aRes = await axios.get(audioUrl, { responseType: 'arraybuffer', timeout: 30000 });
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         audio: Buffer.from(aRes.data),
                         mimetype: 'audio/mpeg',
                         fileName: `${playData.title || 'music'}.mp3`
                     }, { quoted: m });
                 } catch (errAudio) {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         audio: { url: audioUrl },
                         mimetype: 'audio/mpeg',
                         fileName: `${playData.title || 'music'}.mp3`
@@ -119,7 +120,7 @@ module.exports = {
                 }
 
                 addLimit(m.sender, isCreator);
-                return await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                return await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             }
 
             const initRes = await axios.get(`https://anabot.my.id/api/download/playmusic?query=${encodeURIComponent(query)}&apikey=freeApikey`, {
@@ -128,7 +129,7 @@ module.exports = {
 
             const taskId = initRes.data?.data?.taskId;
             if (!initRes.data?.success || !taskId) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply("❌ Gagal memulai proses pencarian musik.");
             }
 
@@ -145,7 +146,7 @@ module.exports = {
             }
 
             if (!completedData || !completedData.urls) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Lagu "${query}" tidak ditemukan atau proses unduhan timeout.`);
             }
 
@@ -164,7 +165,7 @@ module.exports = {
 > ◦ *Views :* ${metadata.view_count ? Number(metadata.view_count).toLocaleString('id-ID') : '-'}`;
 
             if (metadata.thumbnail) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     image: { url: metadata.thumbnail },
                     caption: captionInfo
                 }, { quoted: m });
@@ -173,17 +174,17 @@ module.exports = {
             }
 
             const aRes = await axios.get(completedData.urls, { responseType: 'arraybuffer', timeout: 30000 });
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 audio: Buffer.from(aRes.data),
                 mimetype: 'audio/mpeg',
                 fileName: `${metadata.title || 'music'}.mp3`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('play music error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Terjadi kesalahan saat memutar musik: ${err?.message}`);
         }
         return true;

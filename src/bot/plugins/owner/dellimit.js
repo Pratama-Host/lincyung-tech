@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'dellimit',
     category: 'owner',
     commands: ['dellimit', 'hapuslimit', 'ow-delimit'],

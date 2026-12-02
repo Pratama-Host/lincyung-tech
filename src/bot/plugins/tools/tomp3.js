@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'tomp3',
     category: 'tools',
     commands: ['tomp3', 'olah-tomp3', 'tl-tomp3'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
+            masdo, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
             toAudio
         } = ctx;
 
@@ -16,7 +16,7 @@ module.exports = {
 
         if (!isVideo && !isAudio) return Reply(example("video atau audio"));
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         try {
             let buffer = null;
@@ -28,23 +28,23 @@ module.exports = {
                 buffer = await quoted.download();
             } else if (typeof m.download === 'function') {
                 buffer = await m.download();
-            } else if (typeof Dinz.downloadMediaMessage === 'function') {
-                buffer = await Dinz.downloadMediaMessage(m.quoted || quoted || m);
+            } else if (typeof masdo.downloadMediaMessage === 'function') {
+                buffer = await masdo.downloadMediaMessage(m.quoted || quoted || m);
             }
 
             if (!buffer) throw new Error("Gagal mengunduh media.");
 
             const audioBuffer = await toAudio(buffer, isVideo ? 'mp4' : 'ogg');
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 audio: audioBuffer,
                 mimetype: 'audio/mp4',
                 ptt: false
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengubah ke MP3: ${e.message}`);
         }
         return true;

@@ -1,12 +1,13 @@
-const { formatCard, toMono, toBoldSans, toSmallCaps } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans, toSmallCaps } = __imp0;
 
-module.exports = {
+export default {
     name: 'viewonce-spoiler',
     category: 'tools',
     commands: ['viewonce', 'olah-viewonce', 'tl-vieonce', 'viewoncev2', 'olah-viewoncev2', 'tl-vienev2', 'viewoncev2ext', 'olah-viewoncev2ext', 'tl-viecext', 'blur', 'olah-blur', 'tl-blur'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, qmsg, mime, isCreator, Reply, prefixMgr, usedPrefix, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, qmsg, mime, isCreator, Reply, prefixMgr, usedPrefix, checkLimit, addLimit } = ctx;
         const pfx = prefixMgr ? prefixMgr.getDisplayPrefix(global.db?.settings) : usedPrefix;
         const cmd = String(command || '').toLowerCase();
 
@@ -23,7 +24,7 @@ module.exports = {
         if (!isImage && !isVideo && !isAudio) {
             if (isSpoiler && captionText) {
                 if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
-                await Dinz.sendMessage(m.chat, { text: captionText, spoiler: true }, { quoted: m });
+                await masdo.sendMessage(m.chat, { text: captionText, spoiler: true }, { quoted: m });
                 addLimit(m.sender, isCreator);
                 return true;
             }
@@ -41,14 +42,14 @@ module.exports = {
         }
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         try {
             let mediaBuffer = null;
             if (typeof qmsg?.download === 'function') mediaBuffer = await qmsg.download();
             else if (typeof quoted?.download === 'function') mediaBuffer = await quoted.download();
             else if (typeof m.download === 'function') mediaBuffer = await m.download();
-            else mediaBuffer = await Dinz.downloadMediaMessage(quoted || m);
+            else mediaBuffer = await masdo.downloadMediaMessage(quoted || m);
 
             if (!mediaBuffer || !mediaBuffer.length) {
                 throw new Error('Gagal mengunduh media dari pesan.');
@@ -76,11 +77,11 @@ module.exports = {
                     ? { video: mediaBuffer, caption: captionText || defaultCap, ...flag }
                     : { audio: mediaBuffer, mimetype: mime || 'audio/ogg; codecs=opus', ptt: true, ...flag };
 
-            await Dinz.sendMessage(m.chat, payload, { quoted: m });
+            await masdo.sendMessage(m.chat, payload, { quoted: m });
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengirim pesan: ${err?.message || err}`);
         }
         return true;

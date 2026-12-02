@@ -1,12 +1,13 @@
-const { formatCard, sendRichCard } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, sendRichCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'richcard',
     category: 'richgame',
     commands: ['richcard', 'main-richcard', 'rg-riccard'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, botCtx, usedPrefix } = ctx;
+        const { masdo, m, text, body, Reply, botCtx, usedPrefix } = ctx;
 
         if (!text) {
             return Reply(formatCard({
@@ -16,15 +17,15 @@ module.exports = {
             }));
         }
         const parts = text.split('|').map((s) => s.trim());
-        const title = parts.length >= 2 ? parts[0] : (botCtx.getBotIdentity(Dinz).botname || global.botname || 'Lincyung Tech');
+        const title = parts.length >= 2 ? parts[0] : (botCtx.getBotIdentity(masdo).botname || global.botname || 'Lincyung Tech');
         const bodyText = parts.length >= 2 ? parts[1] : parts[0];
         const suggestions = parts[2] ? parts[2].split(',').map((s) => s.trim()).filter(Boolean) : [];
 
-        await sendRichCard(Dinz, m, {
+        await sendRichCard(masdo, m, {
             title,
             text: bodyText,
             suggestions,
-            footer: `© ${botCtx.getBotIdentity(Dinz).botname}`
+            footer: `© ${botCtx.getBotIdentity(masdo).botname}`
         });
         return true;
     }

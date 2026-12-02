@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'jpmtag',
     category: 'broadcast',
     commands: ['jpmtag', 'siarkan-jpmtag', 'bc-jpmtag'],
 
     async execute(ctx) {
-        const { Dinz, text, mime, qmsg, isCreator, Reply } = ctx;
+        const { masdo, text, mime, qmsg, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
@@ -13,7 +13,7 @@ module.exports = {
 
         if (!teks && !isMedia) return Reply(`\`⌜ JPM Tag ⌟\`\n> ◦ Format salah!\n\n📌 *Contoh:*\n> 1. jpmtag pesan broadcast\n> 2. Reply media + caption jpmtag pesan`);
 
-        const allGrup = await Dinz.groupFetchAllParticipating();
+        const allGrup = await masdo.groupFetchAllParticipating();
         const res = Object.keys(allGrup);
         let count = 0;
         const delayJpm = global.db.settings.delayJpm || 3000;
@@ -29,12 +29,12 @@ module.exports = {
         for (let i of res) {
             if (global.db.groups[i]?.blacklistjpm === true) continue;
             try {
-                const meta = await Dinz.groupMetadata(i).catch(() => null);
+                const meta = await masdo.groupMetadata(i).catch(() => null);
                 const participants = meta ? meta.participants.map(p => p.id) : [];
                 if (isMedia) {
-                    await Dinz.sendMessage(i, { [mime.split('/')[0]]: mediaPath, caption: teks, mentions: participants });
+                    await masdo.sendMessage(i, { [mime.split('/')[0]]: mediaPath, caption: teks, mentions: participants });
                 } else {
-                    await Dinz.sendMessage(i, { text: teks, mentions: participants });
+                    await masdo.sendMessage(i, { text: teks, mentions: participants });
                 }
                 count++;
             } catch (e) {

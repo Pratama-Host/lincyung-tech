@@ -1,4 +1,5 @@
-const { prepareWAMessageMedia } = require('@whiskeysockets/baileys');
+import __imp0 from '@whiskeysockets/baileys';
+const { prepareWAMessageMedia } = __imp0;
 
 const DEFAULT_LOTTIE_STICKER = {
     url: 'https://mmg.whatsapp.net/v/t62.15575-24/818766779_1129097639778153_6590267083545743956_n.enc?ccb=11-4&oh=01_Q5Aa5gHNe2HdbLE-cWkJXND2kbQ-dPCK_OUE8yMZftwYLe7BsQ&oe=6ADAC196&_nc_sid=5e03e0&mms3=true',
@@ -52,13 +53,13 @@ function buildParentKey(m) {
     return m.key;
 }
 
-module.exports = {
+export default {
     name: 'sreact',
     category: 'sticker',
     commands: ['sreact', 'buatstiker-sreact', 'sk-sreact'],
 
     async execute(ctx) {
-        const { Dinz, m, args, quoted, mime, qmsg, isCreator, Reply, botCtx, checkLimit, addLimit, usedPrefix } = ctx;
+        const { masdo, m, args, quoted, mime, qmsg, isCreator, Reply, botCtx, checkLimit, addLimit, usedPrefix } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -76,7 +77,7 @@ module.exports = {
 
         if (sub === 'reset') {
             if (!isCreator) return Reply(global.mess.owner);
-            botCtx.setSection('sreact_custom', {}, Dinz);
+            botCtx.setSection('sreact_custom', {}, masdo);
             return Reply('✅ Sticker reaction dikembalikan ke stiker Lottie bawaan.');
         }
 
@@ -89,9 +90,9 @@ module.exports = {
                 try {
                     const buf = typeof qmsg?.download === 'function'
                         ? await qmsg.download()
-                        : await Dinz.downloadMediaMessage(quoted || m);
-                    if (buf && buf.length && typeof prepareWAMessageMedia === 'function' && Dinz.waUploadToServer) {
-                        const uploaded = await prepareWAMessageMedia({ sticker: buf }, { upload: Dinz.waUploadToServer });
+                        : await masdo.downloadMediaMessage(quoted || m);
+                    if (buf && buf.length && typeof prepareWAMessageMedia === 'function' && masdo.waUploadToServer) {
+                        const uploaded = await prepareWAMessageMedia({ sticker: buf }, { upload: masdo.waUploadToServer });
                         stickerPayload = extractStickerPayload(uploaded);
                     }
                 } catch (_) {}
@@ -101,7 +102,7 @@ module.exports = {
                 return Reply(`❌ Reply sebuah *stiker* lalu ketik \`${usedPrefix}sreact set\` untuk menyimpannya sebagai sticker reaction.`);
             }
 
-            botCtx.setSection('sreact_custom', stickerPayload, Dinz);
+            botCtx.setSection('sreact_custom', stickerPayload, masdo);
             return Reply('✅ Stiker custom untuk *Sticker Reaction* berhasil disimpan!');
         }
 
@@ -111,7 +112,7 @@ module.exports = {
                 const selfSt = extractStickerPayload(m.quoted.msg);
                 if (selfSt) stickerPayload = selfSt;
             } else {
-                const saved = botCtx.getSection('sreact_custom', Dinz);
+                const saved = botCtx.getSection('sreact_custom', masdo);
                 if (saved && (saved.url || saved.directPath)) {
                     stickerPayload = saved;
                 }
@@ -124,7 +125,7 @@ module.exports = {
         }
 
         try {
-            await Dinz.relayMessage(
+            await masdo.relayMessage(
                 m.chat,
                 {
                     messageContextInfo: {

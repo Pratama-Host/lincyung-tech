@@ -1,16 +1,17 @@
-const { generateWAMessageFromContent, proto } = require('@whiskeysockets/baileys');
-const limitSvc = require('../../../services/limit');
-const scheduler = require('../../../core/scheduler');
-const jagaGrup = require('../group/jagagrup');
-const customReactSvc = require('../../../services/custom-react');
+import __imp0 from '@whiskeysockets/baileys';
+const { generateWAMessageFromContent, proto } = __imp0;
+import limitSvc from '../../../services/limit.js';
+import scheduler from '../../../core/scheduler.js';
+import jagaGrup from '../group/jagagrup.js';
+import customReactSvc from '../../../services/custom-react.js';
 
-module.exports = {
+export default {
     name: 'cekonoff',
     category: 'owner',
     commands: ['cekonoff', 'statusonoff', 'ow-ceknoff'],
 
     async execute(ctx) {
-        const { Dinz, m, isCreator, Reply, botCtx, usedPrefix } = ctx;
+        const { masdo, m, isCreator, Reply, botCtx, usedPrefix } = ctx;
         const pfx = usedPrefix || '.';
 
         if (!isCreator && !(m.isGroup && m.isAdmin)) {
@@ -24,7 +25,7 @@ module.exports = {
         const groupDropdownSections = [];
 
         if (isCreator) {
-            const sewaCfg = botCtx.getSection('sistemsewa', Dinz);
+            const sewaCfg = botCtx.getSection('sistemsewa', masdo);
             const sewaOn = Boolean(sewaCfg && sewaCfg.enabled === true && sewaCfg.explicit === true);
             const limitOn = limitSvc.isLimitEnabled();
             const backupCfg = scheduler.getAutoBackupConfig ? scheduler.getAutoBackupConfig() : { enabled: false };
@@ -61,7 +62,7 @@ module.exports = {
                     toggleCmd: `${pfx}autoreactsw ${settings.autoreactsw ? 'off' : 'on'}`
                 },
                 (() => {
-                    const cr = customReactSvc.getConfig(Dinz);
+                    const cr = customReactSvc.getConfig(masdo);
                     const ruleCnt = Object.keys(cr.rules || {}).length;
                     return { name: 'Custom Auto-React', val: cr.enabled === true, custom: cr.enabled ? `🟢 ON (${ruleCnt} cmd)` : `🔴 OFF (${ruleCnt} cmd)`, toggleCmd: `${pfx}customreact ${cr.enabled ? 'off' : 'on'}` };
                 })()
@@ -170,7 +171,7 @@ module.exports = {
 
         if (buttons.length > 0) {
             try {
-                const identity = botCtx?.getBotIdentity ? botCtx.getBotIdentity(Dinz) : {};
+                const identity = botCtx?.getBotIdentity ? botCtx.getBotIdentity(masdo) : {};
                 const botname = identity.botname || global.botname || 'Lincyung Tech';
                 const msg = await generateWAMessageFromContent(m.chat, {
                     viewOnceMessage: {
@@ -185,7 +186,7 @@ module.exports = {
                         }
                     }
                 }, { quoted: m });
-                await Dinz.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
+                await masdo.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
                 return true;
             } catch (_) {}
         }

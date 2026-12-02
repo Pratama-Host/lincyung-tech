@@ -163,7 +163,7 @@ function attachChatThemeHelpers(sock) {
     return sock;
 }
 
-module.exports = {
+export default {
     CHAT_THEMES,
     NAMED_COLORS,
     resolveTheme,

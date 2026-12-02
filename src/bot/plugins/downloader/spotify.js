@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'spotify',
     category: 'downloader',
     commands: ['spotify', 'spotdl', 'dl-spotify'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit,
+            masdo, m, text, quoted, isCreator, Reply, example, checkLimit, addLimit,
             downloadSpotify
         } = ctx;
 
@@ -16,7 +16,7 @@ module.exports = {
             return Reply(example("https://open.spotify.com/track/3JkDuxcnIzBUngCk6peKZi..."));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -25,7 +25,7 @@ module.exports = {
 
             if (result.image) {
                 try {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         image: { url: result.image },
                         caption: captionText
                     }, { quoted: m });
@@ -33,13 +33,13 @@ module.exports = {
             }
 
             if (result.buffer) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     audio: result.buffer,
                     mimetype: 'audio/mpeg',
                     fileName: `${result.title || 'spotify'}.mp3`
                 }, { quoted: m });
             } else if (result.download) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     audio: { url: result.download },
                     mimetype: 'audio/mpeg',
                     fileName: `${result.title || 'spotify'}.mp3`
@@ -49,10 +49,10 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('Spotify dl error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Terjadi kesalahan saat mengunduh Spotify: ${err?.message || err}`);
         }
         return true;

@@ -1,18 +1,18 @@
-module.exports = {
+export default {
     name: 'delowner',
     category: 'owner',
     commands: ['delowner', 'hapusowner', 'ow-delwner'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, example, getTargetNumber, botCtx, jadibotMgr } = ctx;
+        const { masdo, m, text, isCreator, Reply, example, getTargetNumber, botCtx, jadibotMgr } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
         const delNum = getTargetNumber(m, text);
         if (!delNum || delNum.length < 5) return Reply(example("@tag / reply / nomor"));
 
-        if (Dinz.isJadibot) {
-            const res = jadibotMgr.delJadibotOwner(Dinz.jadibotNumber, delNum);
+        if (masdo.isJadibot) {
+            const res = jadibotMgr.delJadibotOwner(masdo.jadibotNumber, delNum);
             if (!res.ok) return Reply(`❌ ${res.message}`);
             return Reply(`\`⌜ Del Owner ⌟\`\n> ◦ Nomor : *${delNum}*\n> ◦ Status : *Berhasil Dihapus dari owner jadibot*`, [delNum + '@s.whatsapp.net']);
         }

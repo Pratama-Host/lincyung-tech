@@ -1,13 +1,14 @@
-const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
+import __imp0 from './_helper.js';
+const { downloadToolMediaSafely, resolveToolMediaMeta } = __imp0;
 
-module.exports = {
+export default {
     name: 'top4top',
     category: 'tools',
     commands: ['top4top', 'olah-top4top', 'tl-top4top'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
+            masdo, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
             uploadTop4Top, getMimeExt
         } = ctx;
 
@@ -15,10 +16,10 @@ module.exports = {
         const { hasMedia, mimeType, fileName } = resolveToolMediaMeta(m, qmsg, quoted, mime);
         if (!hasMedia) return Reply(example("gambar / video / audio / stiker"));
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         try {
-            const buffer = await downloadToolMediaSafely(Dinz, m, qmsg, quoted);
+            const buffer = await downloadToolMediaSafely(masdo, m, qmsg, quoted);
             if (!buffer) throw new Error("Gagal mengunduh media.");
             const ext = getMimeExt(mimeType, fileName, buffer);
             const url = (await uploadTop4Top(buffer, mimeType, (mt) => `upload_${Date.now()}.${getMimeExt(mt, fileName, buffer)}`))?.downloadUrl;
@@ -29,9 +30,9 @@ module.exports = {
 
             await Reply(`\`⌜ Top4top Uploader ⌟\`\n> ◦ *File Size :* ${sizeStr}\n> ◦ *Format :* ${ext.toUpperCase()}\n> ◦ *Direct URL :* ${url}`);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal upload ke Top4top: ${e.message}`);
         }
         return true;

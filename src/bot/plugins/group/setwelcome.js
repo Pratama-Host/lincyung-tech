@@ -1,15 +1,15 @@
-module.exports = {
+export default {
     name: 'setwelcome',
     category: 'group',
     commands: ['setwelcome', 'aturwelcome', 'gr-setlome'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, uploadToCDN, moment, botCtx } = ctx;
+        const { masdo, m, text, isCreator, Reply, uploadToCDN, moment, botCtx } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
         if (!m.isAdmin && !isCreator) return Reply(global.mess.admin);
 
-        const welcomeDB = botCtx.getSection('welcome', Dinz) || {};
+        const welcomeDB = botCtx.getSection('welcome', masdo) || {};
 
         const q = m.quoted ? m.quoted : m;
         const mime = (q.msg || q).mimetype || '';
@@ -28,7 +28,7 @@ module.exports = {
                 if (text) {
                     welcomeDB[m.chat].welcomeText = text;
                 }
-                botCtx.setSection('welcome', welcomeDB, Dinz);
+                botCtx.setSection('welcome', welcomeDB, masdo);
 
                 return Reply(`\`⌜ Welcome Settings ⌟\`\n> ◦ Status : *Berhasil*\n> ◦ URL : *${cdnUrl}*\n> ◦ Info : *Foto welcome berhasil disimpan ke CDN*`);
             } catch (e) {
@@ -39,7 +39,7 @@ module.exports = {
         if (text && (text.toLowerCase() === 'reset' || text.toLowerCase() === 'delete')) {
             if (welcomeDB[m.chat]?.welcomeImage) {
                 delete welcomeDB[m.chat].welcomeImage;
-                botCtx.setSection('welcome', welcomeDB, Dinz);
+                botCtx.setSection('welcome', welcomeDB, masdo);
                 return Reply(`\`⌜ Welcome Settings ⌟\`\n> ◦ Status : *Berhasil*\n> ◦ Info : *Foto welcome berhasil di-reset ke default*`);
             } else {
                 return Reply(`⚠️ Grup ini tidak memiliki foto welcome kustom.`);
@@ -53,7 +53,7 @@ module.exports = {
         if (!welcomeDB[m.chat]) welcomeDB[m.chat] = {};
         welcomeDB[m.chat].welcomeText = text;
 
-        botCtx.setSection('welcome', welcomeDB, Dinz);
+        botCtx.setSection('welcome', welcomeDB, masdo);
         const previewDate = moment().tz('Asia/Jakarta').format('dddd, DD MMMM YYYY HH:mm:ss [WIB]');
         const previewText = text
             .replace(/@user/g, `@${m.sender.split('@')[0]}`)

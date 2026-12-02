@@ -1,9 +1,12 @@
-const crypto = require('crypto');
-const https = require('https');
-const botCtx = require('../core/context');
-const { grantRandomGameReward } = require('./game');
-const { sendRichHtmlToJid } = require('./rich-message');
-const { formatCard } = require('../utils/formatter');
+import crypto from 'crypto';
+import https from 'https';
+import botCtx from '../core/context.js';
+import __imp0 from './game.js';
+const { grantRandomGameReward } = __imp0;
+import __imp1 from './rich-message.js';
+const { sendRichHtmlToJid } = __imp1;
+import __imp2 from '../utils/formatter.js';
+const { formatCard } = __imp2;
 
 const rooms = (global._chessPvpRooms = global._chessPvpRooms || new Map());
 const watchers = (global._chessPvpWatchers = global._chessPvpWatchers || new Map());
@@ -834,8 +837,8 @@ connectLive();
 </html>`;
 }
 
-function getBotKey(Dinz) {
-    return Dinz?.isJadibot && Dinz?.jadibotNumber ? Dinz.jadibotNumber : 'main';
+function getBotKey(masdo) {
+    return masdo?.isJadibot && masdo?.jadibotNumber ? masdo.jadibotNumber : 'main';
 }
 
 function cleanNum(jid) {
@@ -888,7 +891,7 @@ function stopRoomRelayWatcher(room) {
     watchers.delete(key);
 }
 
-function startRoomRelayWatcher(Dinz, room, botname = 'Lincyung Tech') {
+function startRoomRelayWatcher(masdo, room, botname = 'Lincyung Tech') {
     if (!room || !room.topic) return;
     const key = getRoomKey(room);
     if (watchers.has(key)) return;
@@ -912,7 +915,7 @@ function startRoomRelayWatcher(Dinz, room, botname = 'Lincyung Tech') {
         if (winnerColor) {
             winnerJid = winnerColor === 'w' ? currentRoom.whiteJid : currentRoom.blackJid;
             if (winnerJid) {
-                const reward = botCtx.runWithBotContext(Dinz, () => grantRandomGameReward(winnerJid, 1.5));
+                const reward = botCtx.runWithBotContext(masdo, () => grantRandomGameReward(winnerJid, 1.5));
                 rewardLine = `\n> ◦ *Pemenang :* @${cleanNum(winnerJid)} (${winnerColor === 'w' ? 'Putih ⬜' : 'Hitam ⬛'})\n> ◦ *Hadiah Random :*\n> ◦ ${reward.summary}`;
             } else {
                 rewardLine = `\n> ◦ *Pemenang :* ${winnerColor === 'w' ? 'Putih ⬜' : 'Hitam ⬛'}`;
@@ -925,7 +928,7 @@ function startRoomRelayWatcher(Dinz, room, botname = 'Lincyung Tech') {
         const mentions = [currentRoom.whiteJid, currentRoom.blackJid].filter(Boolean);
         const targets = [...new Set([currentRoom.whiteChat, currentRoom.blackChat].filter(Boolean))];
         for (const jid of targets) {
-            await Dinz.sendMessage(jid, {
+            await masdo.sendMessage(jid, {
                 text: msg,
                 contextInfo: mentions.length ? { mentionedJid: mentions } : undefined
             }).catch(() => {});
@@ -1023,8 +1026,8 @@ function startRoomRelayWatcher(Dinz, room, botname = 'Lincyung Tech') {
     connect();
 }
 
-function findActiveRoomForPlayer(Dinz, senderJid, chatId) {
-    const botKey = getBotKey(Dinz);
+function findActiveRoomForPlayer(masdo, senderJid, chatId) {
+    const botKey = getBotKey(masdo);
     const sNum = cleanNum(senderJid);
     for (const room of rooms.values()) {
         if (room.botKey !== botKey) continue;
@@ -1037,8 +1040,8 @@ function findActiveRoomForPlayer(Dinz, senderJid, chatId) {
     return null;
 }
 
-function findWaitingRoomInChat(Dinz, chatId) {
-    const botKey = getBotKey(Dinz);
+function findWaitingRoomInChat(masdo, chatId) {
+    const botKey = getBotKey(masdo);
     for (const room of rooms.values()) {
         if (room.botKey === botKey && room.status === 'waiting' && room.whiteChat === chatId) {
             return room;
@@ -1047,8 +1050,8 @@ function findWaitingRoomInChat(Dinz, chatId) {
     return null;
 }
 
-function createChessRoom(Dinz, { whiteJid, whiteName, whiteChat, invitedBlackJid = '' }) {
-    const botKey = getBotKey(Dinz);
+function createChessRoom(masdo, { whiteJid, whiteName, whiteChat, invitedBlackJid = '' }) {
+    const botKey = getBotKey(masdo);
     const code = `CH-${Math.floor(1000 + Math.random() * 9000)}`;
     const topic = `htc_${crypto.randomBytes(8).toString('hex')}`;
     const room = {
@@ -1084,36 +1087,36 @@ function deleteChessRoom(room) {
     rooms.delete(`${room.botKey}_${room.code}`);
 }
 
-function getRoomByCode(Dinz, rawCode) {
-    const botKey = getBotKey(Dinz);
+function getRoomByCode(masdo, rawCode) {
+    const botKey = getBotKey(masdo);
     const c = String(rawCode || '').trim().toUpperCase();
     const norm = c.startsWith('CH-') ? c : `CH-${c.replace(/[^0-9]/g, '')}`;
     return rooms.get(`${botKey}_${norm}`) || null;
 }
 
-async function sendRichBoardToChat(Dinz, jid, room, { role = 'auto', botname = 'Lincyung Tech' } = {}) {
+async function sendRichBoardToChat(masdo, jid, room, { role = 'auto', botname = 'Lincyung Tech' } = {}) {
     const htmlPayload = buildRichChessHtml(room, { role, botname });
-    return sendRichHtmlToJid(Dinz, jid, {
+    return sendRichHtmlToJid(masdo, jid, {
         title: `♟️ Chess Co-op ${room.code} - ${botname}`,
         htmlPayload,
         trustedSources: [RELAY_HOST, 'nox.dev']
     });
 }
 
-async function broadcastBoard(Dinz, room, caption, mentions = [], quoted = null, botname = 'Lincyung Tech') {
+async function broadcastBoard(masdo, room, caption, mentions = [], quoted = null, botname = 'Lincyung Tech') {
     const sameChat = Boolean(room.whiteChat && room.blackChat && room.whiteChat === room.blackChat);
     const targets = [...new Set([room.whiteChat, room.blackChat].filter(Boolean))];
 
     for (const jid of targets) {
         const role = sameChat ? 'auto' : (jid === room.whiteChat ? 'w' : 'b');
         try {
-            await sendRichBoardToChat(Dinz, jid, room, { role, botname });
+            await sendRichBoardToChat(masdo, jid, room, { role, botname });
         } catch (err) {
             console.error('[ChessRich] sendRichBoardToChat error:', err?.message || err);
         }
         if (caption) {
             const opts = quoted && jid === quoted.chat ? { quoted } : {};
-            await Dinz.sendMessage(jid, {
+            await masdo.sendMessage(jid, {
                 text: caption,
                 contextInfo: mentions.length ? { mentionedJid: mentions } : undefined
             }, opts).catch(() => {});
@@ -1121,26 +1124,26 @@ async function broadcastBoard(Dinz, room, caption, mentions = [], quoted = null,
     }
 }
 
-async function handleQuickChessMove(Dinz, m, body, botname = 'Lincyung Tech') {
+async function handleQuickChessMove(masdo, m, body, botname = 'Lincyung Tech') {
     const text = String(body || '').trim();
     if (!text) return false;
     const isMovePattern = /^([a-h][1-8]\s*-?\s*[a-h][1-8][qrbn]?|o-o(-o)?|0-0(-0)?|[KQRBN][a-h]?[1-8]?x?[a-h][1-8](=?[QRBN])?[+#]?)$/i.test(text);
     if (!isMovePattern) return false;
 
-    const room = findActiveRoomForPlayer(Dinz, m.sender, m.chat);
+    const room = findActiveRoomForPlayer(masdo, m.sender, m.chat);
     if (!room || room.status !== 'playing') return false;
 
     const sNum = cleanNum(m.sender);
     const playerColor = cleanNum(room.whiteJid) === sNum ? 'w' : (cleanNum(room.blackJid) === sNum ? 'b' : null);
     if (!playerColor) return false;
     if (room.turn !== playerColor) {
-        await Dinz.sendMessage(m.chat, { text: `⏳ Bukan giliran kamu! Sekarang giliran *${room.turn === 'w' ? 'Putih' : 'Hitam'}*.` }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: `⏳ Bukan giliran kamu! Sekarang giliran *${room.turn === 'w' ? 'Putih' : 'Hitam'}*.` }, { quoted: m });
         return true;
     }
 
     const res = executeChessMove(room, text);
     if (!res.ok) {
-        await Dinz.sendMessage(m.chat, { text: `❌ ${res.reason}` }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: `❌ ${res.reason}` }, { quoted: m });
         return true;
     }
 
@@ -1165,7 +1168,7 @@ async function handleQuickChessMove(Dinz, m, body, botname = 'Lincyung Tech') {
             `> ◦ *Pemenang :* @${cleanNum(winnerJid)} (${res.winnerColor === 'w' ? 'Putih' : 'Hitam'})\n` +
             `> ◦ *Hadiah Random :*\n` +
             `> ◦ ${reward.summary}`;
-        await broadcastBoard(Dinz, room, cap, mentions, m, botname);
+        await broadcastBoard(masdo, room, cap, mentions, m, botname);
         deleteChessRoom(room);
         return true;
     }
@@ -1175,7 +1178,7 @@ async function handleQuickChessMove(Dinz, m, body, botname = 'Lincyung Tech') {
             `\`⌜ ♟️ CATUR RICH SERI (DRAW) 🤝 ⌟\`\n` +
             `> ◦ *Langkah Terakhir :* ${res.notation}\n` +
             `> ◦ *Status :* ${res.outcome === 'stalemate' ? 'Stalemate (Buntu)' : 'Seri'}`;
-        await broadcastBoard(Dinz, room, cap, mentions, m, botname);
+        await broadcastBoard(masdo, room, cap, mentions, m, botname);
         deleteChessRoom(room);
         return true;
     }
@@ -1185,11 +1188,11 @@ async function handleQuickChessMove(Dinz, m, body, botname = 'Lincyung Tech') {
         `> ◦ *Langkah :* *${res.notation}*${res.inCheck ? '  ⚠️ *SKAK!*' : ''}\n` +
         `> ◦ *Giliran :* ${nextColorLabel} (@${cleanNum(nextJid)})\n` +
         `> ◦ *Main :* Sentuh langsung papan Rich HTML di atas (atau ketik \`e7e5\`)`;
-    await broadcastBoard(Dinz, room, cap, mentions, m, botname);
+    await broadcastBoard(masdo, room, cap, mentions, m, botname);
     return true;
 }
 
-module.exports = {
+export default {
     rooms,
     createChessRoom,
     deleteChessRoom,

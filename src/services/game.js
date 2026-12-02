@@ -1,7 +1,10 @@
-const axios = require('axios');
-const { addBonusLimit } = require('./limit');
-const { getRandomQuizItem } = require('./quiz-bank');
-const { initRpgUser, HITORI_RPG } = require('./progression');
+import axios from 'axios';
+import __imp0 from './limit.js';
+const { addBonusLimit } = __imp0;
+import __imp1 from './quiz-bank.js';
+const { getRandomQuizItem } = __imp1;
+import __imp2 from './progression.js';
+const { initRpgUser, HITORI_RPG } = __imp2;
 
 function randInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -126,25 +129,25 @@ const similarity = (s1, s2) => {
     return 1 - (distance / Math.max(s1.length, s2.length));
 };
 
-const getGameSessionKey = (Dinz, chatId) => {
-    const prefix = (Dinz && Dinz.isJadibot && Dinz.jadibotNumber) ? `jb_${Dinz.jadibotNumber}_` : 'main_';
+const getGameSessionKey = (masdo, chatId) => {
+    const prefix = (masdo && masdo.isJadibot && masdo.jadibotNumber) ? `jb_${masdo.jadibotNumber}_` : 'main_';
     return `${prefix}${chatId}`;
 };
 
-const startGame = async (Dinz, m, gameKey) => {
+const startGame = async (masdo, m, gameKey) => {
     const config = gamesConfig[gameKey];
     if (!config) return;
 
     const chatId = m.chat;
-    const sessionKey = getGameSessionKey(Dinz, chatId);
+    const sessionKey = getGameSessionKey(masdo, chatId);
     if (global.gameSessions[sessionKey]) {
-        return Dinz.sendMessage(chatId, {
+        return masdo.sendMessage(chatId, {
             text: `\`⌜ Game Sedang Berjalan ⌟\`\n> ◦ Masih ada sesi game *${global.gameSessions[sessionKey].title}* yang belum selesai!\n> ◦ Ketik jawabannya langsung di chat, ketik *clue* untuk bantuan, atau ketik *nyerah* untuk menyerah.`
         }, { quoted: m });
     }
 
-    const baseUrl = global.apiDinz;
-    const apiKey = global.ApikeyDinz;
+    const baseUrl = global.apiMasdo;
+    const apiKey = global.ApikeyMasdo;
 
     let randomItem = null;
     if (config.offlineOnly) {
@@ -162,7 +165,7 @@ const startGame = async (Dinz, m, gameKey) => {
     }
 
     if (!randomItem) {
-        return Dinz.sendMessage(chatId, { text: `❌ Gagal mengambil soal game *${config.title}* dari server API.` }, { quoted: m });
+        return masdo.sendMessage(chatId, { text: `❌ Gagal mengambil soal game *${config.title}* dari server API.` }, { quoted: m });
     }
 
     let soal = randomItem.soal || randomItem.pertanyaan || '';
@@ -205,7 +208,7 @@ const startGame = async (Dinz, m, gameKey) => {
                 endMsg += `\n> ◦ *Penjelasan :* ${currentSession.deskripsi}`;
             }
             endMsg += `\n\n💡 *Ketik ${gameKey} untuk bermain kembali*`;
-            await Dinz.sendMessage(chatId, { text: endMsg }).catch(() => {});
+            await masdo.sendMessage(chatId, { text: endMsg }).catch(() => {});
         }
     }, timeoutSec * 1000);
 
@@ -218,21 +221,21 @@ const startGame = async (Dinz, m, gameKey) => {
 
     if (config.type === 'family100') {
         const textMsg = `${header}\n> ◦ *Soal :* ${soal}\n> ◦ *Tersedia :* ${jawaban.length} Jawaban\n> ◦ *Waktu :* ${timeoutSec} Detik${petunjukFooter}`;
-        sentMsg = await Dinz.sendMessage(chatId, { text: textMsg }, { quoted: m });
+        sentMsg = await masdo.sendMessage(chatId, { text: textMsg }, { quoted: m });
     } else if (config.type === 'image' && imageUrl) {
         const captionMsg = `${header}\n> ◦ *Soal :* ${soal || 'Tebak gambar di atas'}${extraInfo}\n> ◦ *Clue :* \`${clueText}\`\n> ◦ *Waktu :* ${timeoutSec} Detik${petunjukFooter}`;
         try {
-            sentMsg = await Dinz.sendMessage(chatId, { image: { url: imageUrl }, caption: captionMsg }, { quoted: m });
+            sentMsg = await masdo.sendMessage(chatId, { image: { url: imageUrl }, caption: captionMsg }, { quoted: m });
         } catch (e) {
-            sentMsg = await Dinz.sendMessage(chatId, { text: captionMsg }, { quoted: m });
+            sentMsg = await masdo.sendMessage(chatId, { text: captionMsg }, { quoted: m });
         }
     } else if (config.type === 'audio' && audioUrl) {
         const captionMsg = `${header}\n> ◦ *Soal :* Dengarkan audio di bawah ini!${extraInfo}\n> ◦ *Clue :* \`${clueText}\`\n> ◦ *Waktu :* ${timeoutSec} Detik${petunjukFooter}`;
-        await Dinz.sendMessage(chatId, { text: captionMsg }, { quoted: m });
-        sentMsg = await Dinz.sendMessage(chatId, { audio: { url: audioUrl }, mimetype: 'audio/mpeg', ptt: false }, { quoted: m });
+        await masdo.sendMessage(chatId, { text: captionMsg }, { quoted: m });
+        sentMsg = await masdo.sendMessage(chatId, { audio: { url: audioUrl }, mimetype: 'audio/mpeg', ptt: false }, { quoted: m });
     } else {
         const textMsg = `${header}\n> ◦ *Soal :* ${soal}${extraInfo}\n> ◦ *Clue :* \`${clueText}\`\n> ◦ *Waktu :* ${timeoutSec} Detik${petunjukFooter}`;
-        sentMsg = await Dinz.sendMessage(chatId, { text: textMsg }, { quoted: m });
+        sentMsg = await masdo.sendMessage(chatId, { text: textMsg }, { quoted: m });
     }
 
     if (sentMsg && sentMsg.key) {
@@ -241,9 +244,9 @@ const startGame = async (Dinz, m, gameKey) => {
     return sentMsg;
 };
 
-const handleGameAnswer = async (Dinz, m, bodyText, isCmd = false, command = '') => {
+const handleGameAnswer = async (masdo, m, bodyText, isCmd = false, command = '') => {
     if (!m.chat || !bodyText) return false;
-    const sessionKey = getGameSessionKey(Dinz, m.chat);
+    const sessionKey = getGameSessionKey(masdo, m.chat);
     const session = global.gameSessions[sessionKey];
     if (!session) return false;
 
@@ -264,18 +267,18 @@ const handleGameAnswer = async (Dinz, m, bodyText, isCmd = false, command = '') 
             surrenderMsg += `\n> ◦ *Penjelasan :* ${session.deskripsi}`;
         }
         surrenderMsg += `\n\n💡 *Ketik ${session.key} untuk bermain lagi*`;
-        await Dinz.sendMessage(m.chat, { text: surrenderMsg }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: surrenderMsg }, { quoted: m });
         return true;
     }
 
     if (trimmed === 'clue' || trimmed === 'bantuan') {
         if (Array.isArray(session.jawaban)) {
             const remaining = session.jawaban.filter(j => !session.answeredList.includes(j.toLowerCase()));
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 text: `\`⌜ Clue Family 100 ⌟\`\n> ◦ *Tersisa ${remaining.length} Jawaban:*\n> ◦ ${remaining.map(r => makeClue(r)).join('\n> ◦ ')}`
             }, { quoted: m });
         } else {
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 text: `\`⌜ Clue Bantuan ⌟\`\n> ◦ *Clue :* \`${makeClue(session.jawaban)}\``
             }, { quoted: m });
         }
@@ -317,11 +320,11 @@ const handleGameAnswer = async (Dinz, m, bodyText, isCmd = false, command = '') 
                 const finalReward = grantRandomGameReward(m.sender, 1.5);
 
                 let finishMsg = `\`⌜ Family 100 Selesai! 🎉 ⌟\`\n> ◦ *Hebat! Semua jawaban berhasil ditebak!*\n> ◦ Penebak Terakhir : *@${m.sender.split('@')[0]}*\n> ◦ *Hadiah Bonus Random :*\n> ◦ ${finalReward.summary}\n\n> ◦ *Semua Jawaban:*\n${session.jawaban.map((j, i) => `> ${i + 1}. ${j}`).join('\n')}`;
-                await Dinz.sendMessage(m.chat, { text: finishMsg, mentions: [m.sender] }, { quoted: m });
+                await masdo.sendMessage(m.chat, { text: finishMsg, mentions: [m.sender] }, { quoted: m });
                 return true;
             } else {
                 let correctMsg = `\`⌜ Jawaban Benar! ✨ ⌟\`\n> ◦ *@${m.sender.split('@')[0]}* berhasil menebak: *${matchedAnswer}*\n> ◦ *Hadiah :* +Rp ${stepReward.money.toLocaleString('id-ID')} | +${stepReward.exp} EXP | +${stepReward.limit} Limit\n> ◦ Tersisa *${remaining}* jawaban lagi!\n\n> ◦ *Terjawab:* ${session.answeredList.join(', ')}`;
-                await Dinz.sendMessage(m.chat, { text: correctMsg, mentions: [m.sender] }, { quoted: m });
+                await masdo.sendMessage(m.chat, { text: correctMsg, mentions: [m.sender] }, { quoted: m });
                 return true;
             }
         }
@@ -348,17 +351,17 @@ const handleGameAnswer = async (Dinz, m, bodyText, isCmd = false, command = '') 
         }
         winMsg += `\n\n💡 *Ketik ${session.key} untuk bermain lagi*`;
 
-        await Dinz.sendMessage(m.chat, { text: winMsg, mentions: [m.sender] }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: winMsg, mentions: [m.sender] }, { quoted: m });
         return true;
     } else if (score >= 0.70) {
-        await Dinz.sendMessage(m.chat, { text: `\`⌜ Dikit Lagi! 🤏 ⌟\`\n> ◦ Jawabanmu sudah hampir benar, coba lagi!` }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: `\`⌜ Dikit Lagi! 🤏 ⌟\`\n> ◦ Jawabanmu sudah hampir benar, coba lagi!` }, { quoted: m });
         return true;
     }
 
     return false;
 };
 
-module.exports = {
+export default {
     gamesConfig,
     startGame,
     handleGameAnswer,

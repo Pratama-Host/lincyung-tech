@@ -1,9 +1,12 @@
 #!/usr/bin/env node
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTRACT_PATH = path.join(ROOT, 'docs', 'connection-invariants.json');

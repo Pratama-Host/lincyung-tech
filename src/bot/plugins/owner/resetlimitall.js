@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'resetlimitall',
     category: 'owner',
     commands: ['resetlimitall', 'kelola-resetlimitall', 'ow-resiall'],

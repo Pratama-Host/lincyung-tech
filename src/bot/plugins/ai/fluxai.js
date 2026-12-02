@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'fluxai',
     category: 'ai',
     commands: ['fluxai', 'info-fluxai', 'ai-fluxai'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -31,11 +31,11 @@ module.exports = {
             return Reply(`\`⌜ Ai Flux ⌟\`\n> ◦ *Format :* ${command} prompt`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🎨', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎨', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/ai/flux?apikey=${apiKey}&prompt=${encodeURIComponent(targetPrompt)}&aspect_ratio=${ratio}`, {
@@ -52,22 +52,22 @@ module.exports = {
 
             try {
                 const imgRes = await axios.get(imgUrl, { responseType: 'arraybuffer', timeout: 45000 });
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     image: Buffer.from(imgRes.data),
                     caption: captionTxt
                 }, { quoted: m });
             } catch (eDl) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     image: { url: imgUrl },
                     caption: captionTxt
                 }, { quoted: m });
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('Flux AI error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             Reply(`❌ Gagal menghasilkan gambar: ${err.response?.data?.error || err.message}`);
         }
         return true;

@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'pinterest',
     category: 'search',
     commands: ['pinterest', 'cari-pinterest', 'sr-pineest'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -12,24 +12,24 @@ module.exports = {
             return Reply(example("anime aesthetic"));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🔎', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔎', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const apiUrl = `${baseUrl}/search/pinterest?apikey=${apiKey}&q=${encodeURIComponent(text.trim())}`;
             const response = await axios.get(apiUrl, { timeout: 25000 });
             const json = response.data;
 
             if (!json.status || !Array.isArray(json.result) || json.result.length === 0) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Tidak ditemukan gambar Pinterest untuk kata kunci "${text.trim()}".`);
             }
 
             const validImages = json.result.filter(u => typeof u === 'string' && u.startsWith('http'));
             if (validImages.length === 0) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal memuat gambar dari Pinterest.`);
             }
 
@@ -42,21 +42,21 @@ module.exports = {
                     ...(idx === 0 ? { caption: captionText } : {})
                 }));
 
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     albumMessage: albumItems
                 }, { quoted: m });
             } else {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     image: { url: selectedImages[0] },
                     caption: captionText
                 }, { quoted: m });
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('pinterest error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Terjadi kesalahan saat mencari di Pinterest: ${err?.message}`);
         }
         return true;

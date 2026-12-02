@@ -1,5 +1,6 @@
-const PhoneNumber = require('awesome-phonenumber');
-const { formatCard, toBoldSans } = require('../../../utils/formatter');
+import PhoneNumber from 'awesome-phonenumber';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toBoldSans } = __imp0;
 const {
     recordLidMapping,
     recordLidPair,
@@ -34,8 +35,8 @@ function formatIntlPhone(digits) {
     }
 }
 
-async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPremiumUser, loadOwners, botCtx }) {
-    hydrateLidCache(Dinz);
+async function resolveFullIdentity({ masdo, m, store, rawInput, isCreator, isPremiumUser, loadOwners, botCtx }) {
+    hydrateLidCache(masdo);
 
     let inputType = 'Self';
     let targetRaw = m.sender;
@@ -72,7 +73,7 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
 
     const findInParticipants = (meta) => {
         if (!meta?.participants?.length) return null;
-        recordLidMapping(meta.participants, meta, Dinz);
+        recordLidMapping(meta.participants, meta, masdo);
         return meta.participants.find((p) => {
             const fields = [p.id, p.jid, p.lid, p.phoneNumber].filter(Boolean).map(cleanDigits);
             return fields.includes(rawDigits);
@@ -83,7 +84,7 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
         participant = findInParticipants(metadata);
         if (!participant) {
             try {
-                const freshMeta = await Dinz.groupMetadata(m.chat);
+                const freshMeta = await masdo.groupMetadata(m.chat);
                 if (freshMeta?.participants) {
                     metadata = freshMeta;
                     participant = findInParticipants(freshMeta);
@@ -139,7 +140,7 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
     }
 
     try {
-        const repo = Dinz.signalRepository || Dinz.repository;
+        const repo = masdo.signalRepository || masdo.repository;
         if (repo?.lidMapping) {
             if (!phoneNum && lidNum && typeof repo.lidMapping.getPNForLID === 'function') {
                 const pn = await repo.lidMapping.getPNForLID(`${lidNum}@lid`);
@@ -169,12 +170,12 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
             displayName = m.pushName;
         }
     }
-    const botPhone = cleanDigits(Dinz.user?.id);
-    const botLid = cleanDigits(Dinz.user?.lid);
+    const botPhone = cleanDigits(masdo.user?.id);
+    const botLid = cleanDigits(masdo.user?.lid);
     if ((phoneNum && phoneNum === botPhone) || (lidNum && lidNum === botLid)) {
         if (botPhone) phoneNum = botPhone;
         if (botLid) lidNum = botLid;
-        if (!displayName) displayName = Dinz.user?.name || global.botname || 'Bot';
+        if (!displayName) displayName = masdo.user?.name || global.botname || 'Bot';
         sources.add('Bot Session');
     }
 
@@ -207,9 +208,9 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
     }
 
     let waExists = null;
-    if (phoneNum && typeof Dinz.onWhatsApp === 'function') {
+    if (phoneNum && typeof masdo.onWhatsApp === 'function') {
         try {
-            const check = await Dinz.onWhatsApp(`${phoneNum}@s.whatsapp.net`);
+            const check = await masdo.onWhatsApp(`${phoneNum}@s.whatsapp.net`);
             const first = Array.isArray(check) ? check[0] : null;
             if (first) {
                 waExists = Boolean(first.exists);
@@ -232,9 +233,9 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
             || (lidNum && global.lidNames?.[lidNum])
             || '';
     }
-    if (!displayName && jid && typeof Dinz.getName === 'function') {
+    if (!displayName && jid && typeof masdo.getName === 'function') {
         try {
-            const fetched = await Dinz.getName(jid);
+            const fetched = await masdo.getName(jid);
             if (fetched && cleanDigits(fetched) !== phoneNum) displayName = fetched;
         } catch (_) {}
     }
@@ -244,7 +245,7 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
     if (!displayName) displayName = 'Tidak Diketahui';
 
     if (lidNum && phoneNum) {
-        recordLidPair(lidNum, phoneNum, displayName !== 'Tidak Diketahui' ? displayName : '', Dinz);
+        recordLidPair(lidNum, phoneNum, displayName !== 'Tidak Diketahui' ? displayName : '', masdo);
     }
 
     const groupRole = (() => {
@@ -257,7 +258,7 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
 
     const ownerNums = [
         String(global.owner || '').replace(/[^0-9]/g, ''),
-        ...(loadOwners(Dinz) || []).map((v) => String(v).replace(/[^0-9]/g, ''))
+        ...(loadOwners(masdo) || []).map((v) => String(v).replace(/[^0-9]/g, ''))
     ].filter(Boolean);
     const isTargetOwner = Boolean((phoneNum && ownerNums.includes(phoneNum)) || (phoneNum && phoneNum === botPhone));
     const isTargetPrem = jid ? isPremiumUser(jid, isTargetOwner) : false;
@@ -282,7 +283,7 @@ async function resolveFullIdentity({ Dinz, m, store, rawInput, isCreator, isPrem
     };
 }
 
-module.exports = {
+export default {
     PhoneNumber,
     formatCard,
     toBoldSans,

@@ -1,16 +1,17 @@
-const { formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, loadScraper, fetchImageBufferSafe } = __imp0;
 
-module.exports = {
+export default {
     name: 'dramabox',
     category: 'extras',
     commands: ['dramabox', 'info-dramabox', 'ex-draabox'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, quoted, Reply, example, usedPrefix } = ctx;
+        const { masdo, m, text, body, quoted, Reply, example, usedPrefix } = ctx;
         const pref = usedPrefix || '';
 
         if (!text) return Reply(example('CEO'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🎬', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎬', key: m.key } }).catch(() => {});
         try {
             const dbx = await loadScraper('dramabox.mjs');
             const res = await dbx.search({ keyword: text.trim(), lang: 'in' });
@@ -36,7 +37,7 @@ module.exports = {
 
             const cover = await fetchImageBufferSafe(top.cover);
             if (cover) {
-                await Dinz.sendMessage(m.chat, { image: cover, caption }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: cover, caption }, { quoted: m });
             } else {
                 await Reply(caption);
             }

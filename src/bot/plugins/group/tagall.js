@@ -1,16 +1,17 @@
-const { formatCard, cleanNum } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, cleanNum } = __imp0;
 
-module.exports = {
+export default {
     name: 'tagall',
     category: 'group',
     commands: ['tagall', 'kelolagrup-tagall', 'gr-tagall'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, isCreator, Reply } = ctx;
+        const { masdo, m, text, body, isCreator, Reply } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
         if (!m.isAdmin && !isCreator) return Reply(global.mess.admin);
-        const meta = await Dinz.groupMetadata(m.chat).catch(() => m.metadata);
+        const meta = await masdo.groupMetadata(m.chat).catch(() => m.metadata);
         const parts = meta?.participants || [];
         const mentions = parts.map((p) => p.jid || p.id);
         const msg = text.trim() || 'Perhatian untuk seluruh member grup!';

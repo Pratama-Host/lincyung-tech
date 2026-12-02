@@ -1,6 +1,7 @@
-const { formatCard, formatNumber, cleanNum, getGroupObj } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, formatNumber, cleanNum, getGroupObj } = __imp0;
 
-module.exports = {
+export default {
     name: 'topchat',
     category: 'group',
     commands: ['topchat', 'kelolagrup-topchat', 'gr-topchat'],

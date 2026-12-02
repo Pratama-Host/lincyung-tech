@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'tempo',
     category: 'tools',
     commands: ['tempo', 'olah-tempo', 'tl-tempo'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, qmsg, isCreator, isPrem, Reply, fs, path,
+            masdo, m, command, text, quoted, qmsg, isCreator, isPrem, Reply, fs, path,
             checkLimit, addLimit
         } = ctx;
 
@@ -25,7 +25,7 @@ module.exports = {
             return Reply("❌ Kecepatan harus antara 0.5 dan 2.0 untuk menjaga kualitas audio!");
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         const tempDir = path.join(process.cwd(), 'tmp');
@@ -43,7 +43,7 @@ module.exports = {
             } else if (typeof qmsg.download === 'function') {
                 buffer = await qmsg.download();
             } else {
-                buffer = await Dinz.downloadMediaMessage(q);
+                buffer = await masdo.downloadMediaMessage(q);
             }
 
             if (!buffer || buffer.length === 0) {
@@ -55,7 +55,7 @@ module.exports = {
             execSync(`ffmpeg -y -i "${inputPath}" -filter:a "asetrate=48000*${speed},aresample=48000" -c:a libmp3lame -b:a 128k "${outputPath}"`);
 
             const isPtt = Boolean(q.msg?.ptt || (q.quoted && q.quoted.msg?.ptt));
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 audio: fs.readFileSync(outputPath),
                 mimetype: 'audio/mpeg',
                 fileName: `tempo_${speed}x.mp3`,
@@ -63,10 +63,10 @@ module.exports = {
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (error) {
             console.error('Tempo Error:', error);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal mengubah tempo audio: ${error.message}`);
         } finally {
             try { if (fs.existsSync(inputPath)) fs.unlinkSync(inputPath); } catch (e) {}

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'delptam',
     category: 'am',
     commands: ['delptam', 'hapusptam', 'am-delptam'],

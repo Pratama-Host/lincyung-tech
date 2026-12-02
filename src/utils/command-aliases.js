@@ -153,7 +153,7 @@ function commandGroups(source,commands) {
     if(tokens.length>1)for(let i=1;i<tokens.length;i++)uf.join(tokens[0],tokens[i]);
   }
   // Beyond literal comparisons, a plugin dispatches per command when the invoked command value is
-  //   1. forwarded as an argument to another handler: `handleX(Dinz, m, command, ...)`
+  //   1. forwarded as an argument to another handler: `handleX(masdo, m, command, ...)`
   //   2. normalised then used as an object/array key: `const k = String(command).toLowerCase(); MAP[k]`
   //   3. transformed inline: `command.toLowerCase()`, `command.slice(...)`, ...
   // In each case every declared name is an independent dispatch target even without a `===`.
@@ -307,7 +307,7 @@ function chunkCommands(commands) {
   }
   return actions;
 }
-module.exports={
+export default{
   NAMES_PER_ACTION,
   normalize,
   extractDeclaredCommands,

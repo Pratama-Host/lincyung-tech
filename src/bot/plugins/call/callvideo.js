@@ -1,13 +1,14 @@
-const { callEngine, youtubeService, formatCard, toMono, normalizeDigits, isLikelyPhoneArg, getSavedDefaultQuality, getSavedDefaultAudioQuality, buildNotReadyGuide } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, youtubeService, formatCard, toMono, normalizeDigits, isLikelyPhoneArg, getSavedDefaultQuality, getSavedDefaultAudioQuality, buildNotReadyGuide } = __imp0;
 
-module.exports = {
+export default {
     name: 'callvideo',
     category: 'call',
     commands: ['callvideo', 'panggil-callvideo', 'ca-calvdeo', 'callaudio', 'panggil-callaudio', 'ca-caladio'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, args, text, mime, qmsg, isCreator, Reply, example,
+            masdo, m, command, args, text, mime, qmsg, isCreator, Reply, example,
             getTargetNumber, getSenderNumber, prefixMgr, usedPrefix, checkLimit, addLimit
         } = ctx;
         const pfx = prefixMgr ? prefixMgr.getDisplayPrefix(global.db?.settings) : (usedPrefix || '.');
@@ -62,7 +63,7 @@ module.exports = {
             return Reply(buildNotReadyGuide(pfx, err.message));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         let mediaAsset = null;
         try {
@@ -124,9 +125,9 @@ module.exports = {
                 return { queued: false };
             });
 
-            callEngine.startQueueWatcher(Dinz);
+            callEngine.startQueueWatcher(masdo);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
 
             if (directResult.queued) {
                 return Reply(
@@ -151,7 +152,7 @@ module.exports = {
             if (mediaAsset) {
                 callEngine.cleanupPaths([mediaAsset.h264Path, mediaAsset.audioPath]);
             }
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal melakukan direct ${mode} call: ${err.message}`);
         }
         return true;

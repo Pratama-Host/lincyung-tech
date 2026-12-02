@@ -1,6 +1,7 @@
-const { cleanNum, getGroupObj, resolveTargetJid: _resolveTargetJid } = require('./_helper');
+import __imp0 from './_helper.js';
+const { cleanNum, getGroupObj, resolveTargetJid: _resolveTargetJid } = __imp0;
 
-module.exports = {
+export default {
     name: 'unmutemember',
     category: 'group',
     commands: ['unmutemember', 'kelolagrup-unmutemember', 'gr-unmmber'],

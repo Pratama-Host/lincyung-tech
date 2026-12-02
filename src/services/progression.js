@@ -106,4 +106,4 @@ function initRpgUser(user) {
     return user;
 }
 
-module.exports = { initRpgUser };
+export default { initRpgUser };

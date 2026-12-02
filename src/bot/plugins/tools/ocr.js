@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'ocr',
     category: 'tools',
     commands: ['ocr', 'olah-ocr', 'tl-ocr'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, mime, qmsg, isCreator, Reply, uploadToCDN, axios,
+            masdo, m, command, text, quoted, mime, qmsg, isCreator, Reply, uploadToCDN, axios,
             checkLimit, addLimit
         } = ctx;
 
@@ -16,7 +16,7 @@ module.exports = {
             return Reply(`\`⌜ Scan OCR ⌟\`\n> ◦ *Format :* reply foto dengan ${command}`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -28,7 +28,7 @@ module.exports = {
             } else if (typeof m.download === 'function') {
                 mediaBuffer = await m.download();
             } else {
-                mediaBuffer = await Dinz.downloadMediaMessage(quoted || m);
+                mediaBuffer = await masdo.downloadMediaMessage(quoted || m);
             }
 
             if (!mediaBuffer || mediaBuffer.length === 0) {
@@ -38,8 +38,8 @@ module.exports = {
             const cdnUrl = await uploadToCDN(mediaBuffer, mime || 'image/jpeg');
             if (!cdnUrl) throw new Error("Gagal mengupload gambar ke CDN");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
 
             const res = await axios.get(`${baseUrl}/tools/ocr?apikey=${apiKey}&url=${encodeURIComponent(cdnUrl)}`, {
                 timeout: 35000
@@ -53,10 +53,10 @@ module.exports = {
             const replyMsg = `\`⌜ Hasil Scan OCR ⌟\`\n\n${ocrResult.trim()}`;
             await Reply(replyMsg);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('OCR Error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal OCR: ${err.response?.data?.error || err.message}`);
         }
         return true;

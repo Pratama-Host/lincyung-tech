@@ -1,14 +1,14 @@
 'use strict';
 
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const plugin = require('../src/bot/plugins/owner/communication-center');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import plugin from '../src/bot/plugins/owner/communication-center.js';
 
 function makeContext(overrides = {}) {
     const replies = [];
     const writes = [];
     const context = {
-        Dinz: { isJadibot: false, sendMessage: async (...args) => writes.push(args) },
+        masdo: { isJadibot: false, sendMessage: async (...args) => writes.push(args) },
         m: { isGroup: false, sender: '628123456789@s.whatsapp.net', chat: '628123456789@s.whatsapp.net' },
         text: '',
         command: 'commstatus',
@@ -49,7 +49,7 @@ test('opt-in, template, preview, explicit confirmation and delivery work end-to-
     const confirm = makeContext({
         command: 'campaign',
         text: `confirm ${id}`,
-        Dinz: { isJadibot: false, sendMessage: async (jid, payload) => sent.push({ jid, payload }) }
+        masdo: { isJadibot: false, sendMessage: async (jid, payload) => sent.push({ jid, payload }) }
     });
     await plugin.execute(confirm.context);
     assert.match(confirm.replies[0], /dikonfirmasi/);
@@ -114,7 +114,7 @@ test('pause stops the next recipient and explicit resume continues from saved cu
     const confirm = makeContext({
         command: 'campaign',
         text: `confirm ${id}`,
-        Dinz: {
+        masdo: {
             isJadibot: false,
             sendMessage: async (jid, payload) => {
                 sent.push({ jid, payload });
@@ -146,7 +146,7 @@ test('pause stops the next recipient and explicit resume continues from saved cu
     const resume = makeContext({
         command: 'campaign',
         text: `resume ${id}`,
-        Dinz: { isJadibot: false, sendMessage: async (jid, payload) => sent.push({ jid, payload }) }
+        masdo: { isJadibot: false, sendMessage: async (jid, payload) => sent.push({ jid, payload }) }
     });
     await plugin.execute(resume.context);
     for (let i = 0; i < 50; i++) {
@@ -183,7 +183,7 @@ test('stale running campaign is marked interrupted and pending delivery is never
     const status = makeContext({
         command: 'campaign',
         text: `status ${id}`,
-        Dinz: { isJadibot: false, sendMessage: async (...args) => sent.push(args) }
+        masdo: { isJadibot: false, sendMessage: async (...args) => sent.push(args) }
     });
     await plugin.execute(status.context);
     const campaign = global.db.database.communicationCenter.campaigns[0];

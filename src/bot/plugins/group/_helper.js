@@ -1,4 +1,5 @@
-const { formatCard, formatNumber } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, formatNumber } = __imp0;
 
 function cleanNum(jid) {
     return String(jid || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
@@ -26,8 +27,8 @@ function genGiveawayId() {
     return out;
 }
 
-async function finalizeGiveaway(Dinz, botCtx, gaId, reroll = false) {
-    const giveaways = botCtx.getSection('giveaways', Dinz) || {};
+async function finalizeGiveaway(masdo, botCtx, gaId, reroll = false) {
+    const giveaways = botCtx.getSection('giveaways', masdo) || {};
     const ga = giveaways[gaId];
     if (!ga) return null;
     if (!reroll && ga.ended) return ga;
@@ -36,8 +37,8 @@ async function finalizeGiveaway(Dinz, botCtx, gaId, reroll = false) {
     const pool = Array.isArray(ga.participants) ? [...ga.participants] : [];
     if (pool.length === 0) {
         ga.winnerList = [];
-        botCtx.setSection('giveaways', giveaways, Dinz);
-        await Dinz.sendMessage(ga.chatId, {
+        botCtx.setSection('giveaways', giveaways, masdo);
+        await masdo.sendMessage(ga.chatId, {
             text: formatCard({
                 icon: '🎁',
                 title: 'GIVEAWAY BERAKHIR',
@@ -57,7 +58,7 @@ async function finalizeGiveaway(Dinz, botCtx, gaId, reroll = false) {
     }
     const count = Math.min(ga.winners || 1, pool.length);
     ga.winnerList = pool.slice(0, count);
-    botCtx.setSection('giveaways', giveaways, Dinz);
+    botCtx.setSection('giveaways', giveaways, masdo);
 
     const winnersTxt = ga.winnerList.map((w, i) => `${i + 1}. @${cleanNum(w)}`).join('\n');
     const card = formatCard({
@@ -71,7 +72,7 @@ async function finalizeGiveaway(Dinz, botCtx, gaId, reroll = false) {
         ],
         body: `*Selamat kepada pemenang:*\n${winnersTxt}`
     });
-    await Dinz.sendMessage(ga.chatId, { text: card, mentions: ga.winnerList }).catch(() => {});
+    await masdo.sendMessage(ga.chatId, { text: card, mentions: ga.winnerList }).catch(() => {});
     return ga;
 }
 
@@ -104,7 +105,7 @@ function resolveTargetJid(m, args) {
     return '';
 }
 
-module.exports = {
+export default {
     formatCard,
     formatNumber,
     cleanNum,

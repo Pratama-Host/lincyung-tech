@@ -1,15 +1,16 @@
-const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = __imp0;
 
-module.exports = {
+export default {
     name: 'vtuber',
     category: 'extras',
     commands: ['vtuber', 'info-vtuber', 'ex-vtuber'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, quoted, Reply, example } = ctx;
+        const { masdo, m, text, body, quoted, Reply, example } = ctx;
 
         if (!text) return Reply(example('Kobo Kanaeru'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🌟', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🌟', key: m.key } }).catch(() => {});
         try {
             const vt = await loadScraper('vtuberspace.mjs');
             const res = await vt.searchVtuber(text.trim(), 5);
@@ -37,7 +38,7 @@ module.exports = {
 
             const avatar = await fetchImageBufferSafe(v.avatar);
             if (avatar) {
-                await Dinz.sendMessage(m.chat, { image: avatar, caption }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: avatar, caption }, { quoted: m });
             } else {
                 await Reply(caption);
             }

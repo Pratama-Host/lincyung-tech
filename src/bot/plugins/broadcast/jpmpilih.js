@@ -1,13 +1,13 @@
-module.exports = {
+export default {
     name: 'jpmpilih',
     category: 'broadcast',
     commands: ['jpmpilih', 'siarkan-jpmpilih', 'bc-jpmilih'],
 
     async execute(ctx) {
-        const { Dinz, m, text, mime, qmsg, isCreator, Reply, sendSelectList } = ctx;
+        const { masdo, m, text, mime, qmsg, isCreator, Reply, sendSelectList } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
-        const allGrup = await Dinz.groupFetchAllParticipating();
+        const allGrup = await masdo.groupFetchAllParticipating();
         const grupArr = Object.values(allGrup);
         if (grupArr.length === 0) return Reply("❌ Bot tidak berada di grup manapun.");
 

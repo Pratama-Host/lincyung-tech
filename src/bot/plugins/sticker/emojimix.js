@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'emojimix',
     category: 'sticker',
     commands: ['emojimix', 'buatstiker-emojimix', 'sk-emoimix'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -50,11 +50,11 @@ module.exports = {
             return Reply(`❌ Masukkan minimal 2 emoji yang ingin digabungkan!\nContoh: *emojimix 😎+😂*`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/tools/emojimix?apikey=${apiKey}&emoji1=${encodeURIComponent(emoji1)}&emoji2=${encodeURIComponent(emoji2)}`, {
@@ -67,12 +67,12 @@ module.exports = {
                 throw new Error("Gagal membuat sticker emojimix");
             }
 
-            await Dinz.sendAsSticker(m.chat, imgBuffer, m, { packname: global.packname, author: global.namaOwner });
+            await masdo.sendAsSticker(m.chat, imgBuffer, m, { packname: global.packname, author: global.namaOwner });
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('emojimix error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal menggabungkan emoji: Kombinasi *${emoji1}* + *${emoji2}* tidak didukung oleh database emoji.`);
         }
         return true;

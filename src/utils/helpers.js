@@ -1,12 +1,14 @@
-const fs = require('fs');
-const util = require('util');
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+import fs from 'fs';
+import util from 'util';
 let sharp = null;
 try { sharp = require('sharp'); } catch (_) {}
-const axios = require('axios');
-const chalk = require('chalk');
-const crypto = require('crypto');
-const FileType = require('file-type');
-const moment = require('moment-timezone');
+import axios from 'axios';
+import chalk from 'chalk';
+import crypto from 'crypto';
+import FileType from 'file-type';
+import moment from 'moment-timezone';
 const pool = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890'.split('');
 
 const unixTimestampSeconds = (date = new Date()) => Math.floor(date.getTime() / 1000);
@@ -285,7 +287,7 @@ async function getAllHTML(urls) {
     }
 }
 
-module.exports = {
+export default {
     unixTimestampSeconds, generateMessageTag, processTime, webApi, getRandom, getBuffer, fetchJson,
     runtime, clockString, sleep, isUrl, getTime, formatDate, tanggal, formatp, jsonformat,
     reSize, toHD, logic, generateProfilePicture, bytesToSize, getSizeMedia, parseMention,

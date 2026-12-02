@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'stopjoin',
     category: 'broadcast',
     commands: ['stopjoin', 'siarkan-stopjoin', 'bc-stojoin'],

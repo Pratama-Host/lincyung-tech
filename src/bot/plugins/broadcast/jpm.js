@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'jpm',
     category: 'broadcast',
     commands: ['jpm', 'siarkan-jpm', 'bc-jpm'],
 
     async execute(ctx) {
-        const { Dinz, text, mime, qmsg, isCreator, Reply } = ctx;
+        const { masdo, text, mime, qmsg, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
@@ -13,7 +13,7 @@ module.exports = {
 
         if (!teks && !isMedia) return Reply(`\`⌜ JPM ⌟\`\n> ◦ Format salah!\n\n📌 *Contoh:*\n> 1. jpm pesan broadcast\n> 2. Reply media + caption jpm pesan`);
 
-        const allGrup = await Dinz.groupFetchAllParticipating();
+        const allGrup = await masdo.groupFetchAllParticipating();
         const res = Object.keys(allGrup);
         let count = 0;
         const delayJpm = global.db.settings.delayJpm || 3000;
@@ -30,9 +30,9 @@ module.exports = {
             if (global.db.groups[i]?.blacklistjpm === true) continue;
             try {
                 if (isMedia) {
-                    await Dinz.sendMessage(i, { [mime.split('/')[0]]: mediaPath, caption: teks });
+                    await masdo.sendMessage(i, { [mime.split('/')[0]]: mediaPath, caption: teks });
                 } else {
-                    await Dinz.sendMessage(i, { text: teks });
+                    await masdo.sendMessage(i, { text: teks });
                 }
                 count++;
             } catch (e) {

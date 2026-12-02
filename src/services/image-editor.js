@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 async function uploadToCDN(buffer, mimeType = 'image/png') {
     try {
@@ -14,8 +14,8 @@ async function uploadToCDN(buffer, mimeType = 'image/png') {
 async function upscaleImage(imageBuffer, multiplier = 2) {
     if (!Buffer.isBuffer(imageBuffer)) throw new Error("Input harus berupa Buffer gambar.");
 
-    const baseUrl = global.apiDinz;
-    const apiKey = global.ApikeyDinz;
+    const baseUrl = global.apiMasdo;
+    const apiKey = global.ApikeyMasdo;
 
     try {
         const cdnUrl = await uploadToCDN(imageBuffer, 'image/png');
@@ -36,8 +36,8 @@ async function upscaleImage(imageBuffer, multiplier = 2) {
 async function removeBackground(imageBuffer) {
     if (!Buffer.isBuffer(imageBuffer)) throw new Error("Input harus berupa Buffer gambar.");
 
-    const baseUrl = global.apiDinz;
-    const apiKey = global.ApikeyDinz;
+    const baseUrl = global.apiMasdo;
+    const apiKey = global.ApikeyMasdo;
 
     try {
         const cdnUrl = await uploadToCDN(imageBuffer, 'image/png');
@@ -54,7 +54,7 @@ async function removeBackground(imageBuffer) {
     }
 }
 
-module.exports = {
+export default {
     upscaleImage,
     removeBackground
 };

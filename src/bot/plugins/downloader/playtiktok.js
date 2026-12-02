@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'playtiktok',
     category: 'downloader',
     commands: ['playtiktok', 'unduh-playtiktok', 'dl-plaitok', 'ptv', 'unduh-ptv', 'dl-ptv'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, isCreator, Reply, example, axios, checkLimit,
+            masdo, m, command, text, quoted, isCreator, Reply, example, axios, checkLimit,
             addLimit
         } = ctx;
 
@@ -17,19 +17,19 @@ module.exports = {
 
         const isPTVMode = command === 'ptv' || command === 'ptvtiktok' || command === 'tiktokptv';
         const query = text.trim();
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
 
             const searchUrl = `${baseUrl}/search/tiktok?apikey=${apiKey}&q=${encodeURIComponent(query)}`;
             const searchRes = await axios.get(searchUrl, { timeout: 25000 });
             const topVideo = searchRes.data?.result?.[0];
 
             if (!searchRes.data?.status || !topVideo || !topVideo.url) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Tidak ditemukan video TikTok untuk query "${query}".`);
             }
 
@@ -111,11 +111,11 @@ module.exports = {
                         image: { url: p.url },
                         ...(idx === 0 ? { caption: captionText } : {})
                     }));
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         albumMessage: albumItems
                     }, { quoted: m });
                 } else if (photos.length === 1) {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         image: { url: photos[0].url },
                         caption: captionText
                     }, { quoted: m });
@@ -145,28 +145,28 @@ module.exports = {
                     } catch (vErr) {}
 
                     if (isPTVMode) {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             video: videoBuf ? videoBuf : { url: videoUrl },
                             ptv: true,
                             mimetype: 'video/mp4'
                         }, { quoted: m });
                     } else {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             video: videoBuf ? videoBuf : { url: videoUrl },
                             caption: captionText
                         }, { quoted: m });
                     }
                 } else {
-                    await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                     return Reply("❌ Gagal mengunduh video TikTok.");
                 }
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('playtiktok error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Terjadi kesalahan saat memutar TikTok: ${err?.message}`);
         }
         return true;

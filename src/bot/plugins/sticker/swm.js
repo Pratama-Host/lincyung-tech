@@ -1,12 +1,12 @@
-const stickerAudio = require('../../../services/sticker-audio');
+import stickerAudio from '../../../services/sticker-audio.js';
 
-module.exports = {
+export default {
     name: 'swm',
     category: 'sticker',
     commands: ['swm', 'buatstiker-swm', 'sk-swm'],
 
     async execute(ctx) {
-        const { Dinz, m, store, botCtx, command, text, quoted, mime, qmsg, isCreator, Reply, checkLimit, addLimit } = ctx;
+        const { masdo, m, store, botCtx, command, text, quoted, mime, qmsg, isCreator, Reply, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -28,7 +28,7 @@ module.exports = {
             }
         }
 
-        const identity = botCtx && typeof botCtx.getBotIdentity === 'function' ? botCtx.getBotIdentity(Dinz) : {};
+        const identity = botCtx && typeof botCtx.getBotIdentity === 'function' ? botCtx.getBotIdentity(masdo) : {};
         let pack = identity.packname || global.packname;
         let aut = identity.namaOwner || global.namaOwner || global.author;
 
@@ -43,7 +43,7 @@ module.exports = {
             }
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         try {
             let mediaBuffer = null;
@@ -54,7 +54,7 @@ module.exports = {
             } else if (typeof m.download === 'function') {
                 mediaBuffer = await m.download();
             } else {
-                mediaBuffer = await Dinz.downloadMediaMessage(quoted || m);
+                mediaBuffer = await masdo.downloadMediaMessage(quoted || m);
             }
 
             if (!mediaBuffer || mediaBuffer.length === 0) {
@@ -65,23 +65,23 @@ module.exports = {
             if (isSticker) {
                 const foundAudio = await stickerAudio.findAudioForQuotedSticker(m, store).catch(() => null);
                 if (foundAudio && Buffer.isBuffer(foundAudio.audioBuf) && foundAudio.audioBuf.length > 64) {
-                    await stickerAudio.sendStickerAudio(Dinz, m.chat, foundAudio.audioBuf, mediaBuffer, {
+                    await stickerAudio.sendStickerAudio(masdo, m.chat, foundAudio.audioBuf, mediaBuffer, {
                         packname: pack,
                         author: aut,
                         maxAudioDuration: 20
                     });
                     addLimit(m.sender, isCreator);
-                    await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
                     return true;
                 }
             }
 
-            await Dinz.sendAsSticker(m.chat, mediaBuffer, m, { packname: pack, author: aut });
+            await masdo.sendAsSticker(m.chat, mediaBuffer, m, { packname: pack, author: aut });
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('swm error:', err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal mengubah watermark stiker: ${err.message}`);
         }
         return true;

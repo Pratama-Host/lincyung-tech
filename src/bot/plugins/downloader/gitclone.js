@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'gitclone',
     category: 'downloader',
     commands: ['gitclone', 'unduh-gitclone', 'dl-gitlone'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         let targetUrl = text || m.quoted?.text || m.quoted?.conversation || '';
@@ -12,11 +12,11 @@ module.exports = {
             return Reply(`\`⌜ GitClone ⌟\`\n> ◦ *Format :* ${command} url_repo`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/download/github?apikey=${apiKey}&url=${encodeURIComponent(targetUrl.trim())}`, { timeout: 45000 });
@@ -27,7 +27,7 @@ module.exports = {
 > ◦ *Repo :* ${data.repo || 'Repository'}
 > ◦ *Author :* ${data.user || '-'}`;
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 document: { url: data.download },
                 fileName: `${data.repo || 'repository'}.zip`,
                 mimetype: 'application/zip',
@@ -35,9 +35,9 @@ module.exports = {
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             Reply(`❌ Gagal clone repository: ${e.response?.data?.error || e.message}`);
         }
         return true;

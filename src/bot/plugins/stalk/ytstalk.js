@@ -1,23 +1,23 @@
-const yts = require('yt-search');
+import yts from 'yt-search';
 
-module.exports = {
+export default {
     name: 'ytstalk',
     category: 'stalk',
     commands: ['ytstalk', 'lacak-ytstalk', 'lk-ytstalk'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;
+        const { masdo, m, text, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
         const q = String(text || '').trim().replace(/^@/, '');
         if (!q) return Reply(`▶️ Masukkan nama/handle channel YouTube!\n> Contoh: \`${usedPrefix || '.'}ytstalk MrBeast\``);
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🔎', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔎', key: m.key } }).catch(() => {});
         try {
             const res = await yts(q);
             const ch = res?.channels?.[0];
             if (!ch) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Channel YouTube *${q}* tidak ditemukan.`);
             }
 
@@ -32,18 +32,18 @@ module.exports = {
             if (thumb) {
                 const fullThumb = thumb.startsWith('//') ? `https:${thumb}` : thumb;
                 try {
-                    await Dinz.sendMessage(m.chat, { image: { url: fullThumb }, caption }, { quoted: m });
+                    await masdo.sendMessage(m.chat, { image: { url: fullThumb }, caption }, { quoted: m });
                     addLimit(m.sender, isCreator);
-                    await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                     return true;
                 } catch (_) {}
             }
 
             await Reply(caption);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal stalk YouTube: ${err?.message || err}`);
         }
         return true;

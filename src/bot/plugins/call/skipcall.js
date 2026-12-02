@@ -1,14 +1,15 @@
-const { callEngine, toMono } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, toMono } = __imp0;
 
-module.exports = {
+export default {
     name: 'skipcall',
     category: 'call',
     commands: ['skipcall', 'panggil-skipcall', 'ca-skicall'],
 
     async execute(ctx) {
-        const { Dinz, m, text, Reply } = ctx;
+        const { masdo, m, text, Reply } = ctx;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏭️', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏭️', key: m.key } }).catch(() => {});
         try {
             const res = await callEngine.skipCallTrack();
             if (!res?.skipped) {

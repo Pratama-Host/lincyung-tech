@@ -1,7 +1,8 @@
 'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { renderMessage } = require('../src/utils/message-catalog');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import __imp0 from '../src/utils/message-catalog.js';
+const { renderMessage } = __imp0;
 
 test('message catalog renders Indonesian success and error templates', () => {
     assert.match(renderMessage('success', { title: 'Selesai', detail: 'Data disimpan.' }), /LINCYUNG TECH \/ SELESAI/);

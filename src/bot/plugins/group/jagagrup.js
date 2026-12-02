@@ -1,4 +1,5 @@
-const { generateWAMessageFromContent, proto } = require('@whiskeysockets/baileys');
+import __imp0 from '@whiskeysockets/baileys';
+const { generateWAMessageFromContent, proto } = __imp0;
 
 const GUARD_CATEGORIES = [
     {
@@ -72,7 +73,7 @@ function setFlagValue(group, key, enabled) {
     }
 }
 
-async function sendGuardInteractivePanel({ Dinz, m, group, pfx, botname, Reply }) {
+async function sendGuardInteractivePanel({ masdo, m, group, pfx, botname, Reply }) {
     const groupName = m.metadata?.subject || 'Grup Ini';
     const totalCount = FLAT_ITEMS.length;
     const activeCount = FLAT_ITEMS.filter((it) => isFlagActive(group, it.key)).length;
@@ -150,7 +151,7 @@ async function sendGuardInteractivePanel({ Dinz, m, group, pfx, botname, Reply }
             }
         }, { quoted: m });
 
-        await Dinz.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
+        await masdo.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
         return true;
     } catch (err) {
         console.log('[JagaGrup Interactive Fallback]:', err?.message || err);
@@ -159,7 +160,7 @@ async function sendGuardInteractivePanel({ Dinz, m, group, pfx, botname, Reply }
     }
 }
 
-module.exports = {
+export default {
     name: 'jagagrup',
     category: 'group',
     commands: ['jagagrup', 'kelolagrup-jagagrup', 'gr-jaggrup', 'antilink', 'kelolagrup-antilink', 'gr-antlink', 'antilink2', 'kelolagrup-antilink2', 'gr-antlnk2', 'antilinkwa', 'kelolagrup-antilinkwa', 'gr-antikwa', 'antilinkall', 'kelolagrup-antilinkall', 'gr-antiall', 'antihidetag', 'kelolagrup-antihidetag', 'gr-antitag', 'antibadword', 'kelolagrup-antibadword', 'gr-antaord', 'antitoxic', 'kelolagrup-antitoxic', 'gr-anttxic', 'antiswgc', 'kelolagrup-antiswgc', 'gr-antswgc', 'antiswgckick', 'kelolagrup-antiswgckick', 'gr-antgick', 'antitagsw', 'kelolagrup-antitagsw', 'gr-anttgsw', 'antitagswkick', 'kelolagrup-antitagswkick', 'cmd-antitagswkick-8us7', 'antisticker', 'kelolagrup-antisticker', 'gr-anttker', 'antidocument', 'kelolagrup-antidocument', 'gr-antcent', 'antivirtex', 'kelolagrup-antivirtex', 'gr-antitex', 'antispam', 'kelolagrup-antispam', 'gr-antspam', 'antijudol', 'kelolagrup-antijudol', 'gr-antjdol', 'antiphising', 'kelolagrup-antiphising', 'gr-anthing', 'welcome', 'kelolagrup-welcome', 'gr-welcome', 'left', 'kelolagrup-left', 'gr-left', 'levelupgrup', 'kelolagrup-levelupgrup', 'gr-levurup', 'mutegrup', 'kelolagrup-mutegrup', 'gr-mutgrup'],
@@ -167,7 +168,7 @@ module.exports = {
     isFlagActive,
 
     async execute(ctx) {
-        const { Dinz, m, command, args, isCreator, Reply, usedPrefix, botCtx } = ctx;
+        const { masdo, m, command, args, isCreator, Reply, usedPrefix, botCtx } = ctx;
         const pfx = usedPrefix || '.';
 
         if (!m.isGroup) return Reply(global.mess.group);
@@ -177,17 +178,17 @@ module.exports = {
         if (!global.db.groups[m.chat]) global.db.groups[m.chat] = {};
         const group = global.db.groups[m.chat];
         const cmd = String(command || '').toLowerCase();
-        const identity = botCtx?.getBotIdentity ? botCtx.getBotIdentity(Dinz) : {};
+        const identity = botCtx?.getBotIdentity ? botCtx.getBotIdentity(masdo) : {};
         const botname = identity.botname || global.botname || 'Lincyung Tech';
 
         // Panel interaktif utama
         if (['jagagrup', 'panelgrup', 'pengamanangrup', 'antipanel', 'settinggrup', 'fiturgrup'].includes(cmd)) {
-            return sendGuardInteractivePanel({ Dinz, m, group, pfx, botname, Reply });
+            return sendGuardInteractivePanel({ masdo, m, group, pfx, botname, Reply });
         }
 
         // Direct toggle command (misal: .antilink on / .antilink off / .antilink)
         const item = CMD_TO_ITEM[cmd];
-        if (!item) return sendGuardInteractivePanel({ Dinz, m, group, pfx, botname, Reply });
+        if (!item) return sendGuardInteractivePanel({ masdo, m, group, pfx, botname, Reply });
 
         const sub = String(args[0] || '').trim().toLowerCase();
         const curState = isFlagActive(group, item.key);

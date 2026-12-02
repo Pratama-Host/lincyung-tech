@@ -1,6 +1,7 @@
-const https = require('https');
-const { generateWAMessageFromContent, proto, prepareWAMessageMedia } = require('@whiskeysockets/baileys');
-const richMessage = require('../../../services/rich-message');
+import https from 'https';
+import __imp0 from '@whiskeysockets/baileys';
+const { generateWAMessageFromContent, proto, prepareWAMessageMedia } = __imp0;
+import richMessage from '../../../services/rich-message.js';
 
 function escapeHtml(s) {
     return String(s || '')
@@ -11,14 +12,14 @@ function escapeHtml(s) {
         .replace(/'/g, '&#39;');
 }
 
-async function fetchOwnerPhotoBuffer(Dinz, axios, customUrl, ownerJid) {
+async function fetchOwnerPhotoBuffer(masdo, axios, customUrl, ownerJid) {
     const httpsAgent = new https.Agent({ rejectUnauthorized: false });
     const urls = [];
     if (customUrl && /^https?:\/\//i.test(customUrl)) urls.push(customUrl);
-    if (typeof Dinz?.profilePictureUrl === 'function' && ownerJid) {
+    if (typeof masdo?.profilePictureUrl === 'function' && ownerJid) {
         try {
             const pp = await Promise.race([
-                Dinz.profilePictureUrl(ownerJid, 'image'),
+                masdo.profilePictureUrl(ownerJid, 'image'),
                 new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000))
             ]);
             if (pp) urls.push(pp);
@@ -101,27 +102,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 </html>`;
 }
 
-module.exports = {
+export default {
     name: 'developer',
     category: 'owner',
     commands: ['developer', 'kelola-developer', 'ow-devlper'],
 
     async execute(ctx) {
-        const { Dinz, m, Reply, axios, botCtx } = ctx;
+        const { masdo, m, Reply, axios, botCtx } = ctx;
 
-        const identity = botCtx.getBotIdentity(Dinz);
-        const blogCfg = botCtx.getSection('owner_blog', Dinz) || {};
+        const identity = botCtx.getBotIdentity(masdo);
+        const blogCfg = botCtx.getSection('owner_blog', masdo) || {};
 
         const ownerNum = String(blogCfg.wa || identity.owner || global.owner || '').replace(/[^0-9]/g, '');
         const ownerName = identity.namaOwner || global.namaOwner || 'Owner';
         const botname = identity.botname || global.botname || 'Lincyung Tech';
         const slogan = blogCfg.slogan || `Building smart automation & digital services with ${botname}.`;
-        const email = blogCfg.email || (!Dinz.isJadibot ? (global.cpanelEmail?.defaultEmail || '') : '');
+        const email = blogCfg.email || (!masdo.isJadibot ? (global.cpanelEmail?.defaultEmail || '') : '');
         const igRaw = String(blogCfg.ig || '').trim();
         const igUser = igRaw.replace(/^https?:\/\/(?:www\.)?instagram\.com\//i, '').replace(/\/.*$/, '').replace(/^@/, '');
         const igUrl = igUser ? `https://instagram.com/${igUser}` : '';
 
-        const photoRes = await fetchOwnerPhotoBuffer(Dinz, axios, blogCfg.photo, ownerNum ? `${ownerNum}@s.whatsapp.net` : '');
+        const photoRes = await fetchOwnerPhotoBuffer(masdo, axios, blogCfg.photo, ownerNum ? `${ownerNum}@s.whatsapp.net` : '');
         let photoDataUri = '';
         if (photoRes.buffer) {
             try {
@@ -149,7 +150,7 @@ module.exports = {
         });
 
         try {
-            await richMessage.sendRichHtml(Dinz, m, {
+            await richMessage.sendRichHtml(masdo, m, {
                 title: `Owner Blog — ${ownerName}`,
                 htmlPayload,
                 trustedSources: ['nox.dev']
@@ -207,8 +208,8 @@ module.exports = {
         if (buttons.length > 0 && typeof generateWAMessageFromContent === 'function' && proto?.Message?.InteractiveMessage) {
             try {
                 let headerObj = { title: ownerName, hasMediaAttachment: false };
-                if (photoRes.buffer && typeof prepareWAMessageMedia === 'function' && Dinz.waUploadToServer) {
-                    const media = await prepareWAMessageMedia({ image: photoRes.buffer }, { upload: Dinz.waUploadToServer });
+                if (photoRes.buffer && typeof prepareWAMessageMedia === 'function' && masdo.waUploadToServer) {
+                    const media = await prepareWAMessageMedia({ image: photoRes.buffer }, { upload: masdo.waUploadToServer });
                     if (media?.imageMessage) {
                         headerObj = { hasMediaAttachment: true, imageMessage: media.imageMessage };
                     }
@@ -225,14 +226,14 @@ module.exports = {
                         }
                     }
                 }, { quoted: m });
-                await Dinz.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
+                await masdo.relayMessage(m.chat, msg.message, { messageId: msg.key.id, AI: false });
                 interactiveSent = true;
             } catch (_) {}
         }
 
         if (!interactiveSent) {
             if (photoRes.buffer) {
-                await Dinz.sendMessage(m.chat, { image: photoRes.buffer, caption: cardBody }, { quoted: m }).catch(() => Reply(cardBody));
+                await masdo.sendMessage(m.chat, { image: photoRes.buffer, caption: cardBody }, { quoted: m }).catch(() => Reply(cardBody));
             } else {
                 await Reply(cardBody);
             }

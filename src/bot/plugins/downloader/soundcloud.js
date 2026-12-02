@@ -1,21 +1,21 @@
-module.exports = {
+export default {
     name: 'soundcloud',
     category: 'downloader',
     commands: ['soundcloud', 'unduh-soundcloud', 'dl-soucoud'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         if (!text || text.trim().length === 0) {
             return Reply(`\`⌜ SoundCloud ⌟\`\n> ◦ *Format :* ${command} judul_lagu`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🎧', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎧', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/download/soundcloudplay?apikey=${apiKey}&query=${encodeURIComponent(text.trim())}`, { timeout: 45000 });
@@ -29,21 +29,21 @@ module.exports = {
 
             if (data.thumbnail || data.image) {
                 try {
-                    await Dinz.sendMessage(m.chat, { image: { url: data.thumbnail || data.image }, caption: captionTxt }, { quoted: m });
+                    await masdo.sendMessage(m.chat, { image: { url: data.thumbnail || data.image }, caption: captionTxt }, { quoted: m });
                 } catch (eImg) {}
             }
 
             const aRes = await axios.get(audioUrl, { responseType: 'arraybuffer', timeout: 45000 });
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 audio: Buffer.from(aRes.data),
                 mimetype: 'audio/mpeg',
                 fileName: `${data.title || 'soundcloud'}.mp3`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             Reply(`❌ Gagal memutar SoundCloud: ${e.response?.data?.error || e.message}`);
         }
         return true;

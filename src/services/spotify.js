@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 async function downloadSpotify(url) {
     if (!url || typeof url !== 'string') {
@@ -8,8 +8,8 @@ async function downloadSpotify(url) {
     const match = url.match(/https?:\/\/(?:open\.)?spotify\.com\/track\/[a-zA-Z0-9]+[^\s]*/i) || url.match(/https?:\/\/spotify\.link\/[a-zA-Z0-9]+/i);
     const targetUrl = match ? match[0] : url.trim();
 
-    const apiKey = global.ApikeyDinz;
-    const baseUrl = global.apiDinz;
+    const apiKey = global.ApikeyMasdo;
+    const baseUrl = global.apiMasdo;
 
     try {
         const res = await axios.get(`${baseUrl}/download/spotify?apikey=${apiKey}&url=${encodeURIComponent(targetUrl)}`, {
@@ -70,6 +70,6 @@ async function downloadSpotify(url) {
     throw new Error("Gagal mengunduh musik Spotify. Pastikan link track lagu publik dan valid.");
 }
 
-module.exports = {
+export default {
     downloadSpotify
 };

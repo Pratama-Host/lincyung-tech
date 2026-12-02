@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'toimg',
     category: 'tools',
     commands: ['toimg', 'olah-toimg', 'tl-toimg'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
+            masdo, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
             toImage
         } = ctx;
 
@@ -14,7 +14,7 @@ module.exports = {
         const isSticker = /webp/i.test(mime) || /sticker/i.test(targetType);
         if (!isSticker) return Reply(example("stiker (Reply stiker yang ingin diubah ke foto)"));
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         try {
             let buffer = null;
@@ -26,22 +26,22 @@ module.exports = {
                 buffer = await quoted.download();
             } else if (typeof m.download === 'function') {
                 buffer = await m.download();
-            } else if (typeof Dinz.downloadMediaMessage === 'function') {
-                buffer = await Dinz.downloadMediaMessage(m.quoted || quoted || m);
+            } else if (typeof masdo.downloadMediaMessage === 'function') {
+                buffer = await masdo.downloadMediaMessage(m.quoted || quoted || m);
             }
 
             if (!buffer) throw new Error("Gagal mengunduh stiker.");
 
             const pngBuffer = await toImage(buffer);
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: pngBuffer,
                 caption: `\`⌜ Sticker To Image ⌟\`\n> ◦ *Status :* Berhasil diubah ke foto`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengubah stiker ke foto: ${e.message}`);
         }
         return true;

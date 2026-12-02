@@ -3,18 +3,18 @@
   "version": "1.6.3",
   "description": "Lincyung Tech — WhatsApp Multi-Device Bot (Komunikasi source)",
   "main": "index.js",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
     "start": "node index.js --pairing-code",
     "prestart": "node -e \"const fs=require('fs'),cp=require('child_process');const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));const miss=Object.keys(pkg.dependencies||{}).filter(m=>{try{require.resolve(m);return false;}catch{return true;}});if(miss.length){console.log('[Prestart] Modul belum lengkap ('+miss.join(', ')+'), menjalankan npm install...');cp.execSync('npm install --allow-git=all --no-audit --no-fund --fetch-retries=5',{stdio:'inherit'});}\"",
     "install-deps": "npm install --allow-git=all --no-audit --no-fund --fetch-retries=5"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "keywords": [
     "baileys",
-    "whiskeysockets/baileys",
+    "zervonexx/baileys",
     "lincyung-tech",
     "whatsapp-bot",
     "multi-device",
@@ -24,7 +24,7 @@
   "license": "MIT",
   "dependencies": {
     "@hapi/boom": "^10.0.0",
-    "@whiskeysockets/baileys": "https://github.com/dinzid04/hutao-baileys.git",
+    "@zervonexx/baileys": "^5.0.8",
     "awesome-phonenumber": "^4.4.0",
     "axios": "^1.19.0",
     "big-integer": "^1.6.52",

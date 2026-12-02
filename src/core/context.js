@@ -1,8 +1,9 @@
-const fs = require('fs');
-const path = require('path');
-const { AsyncLocalStorage } = require('async_hooks');
-const mongo = require('./mongo');
-const lincyungIdentity = require('../config/identity');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from 'async_hooks';
+const { AsyncLocalStorage } = __imp0;
+import mongo from './mongo.js';
+import lincyungIdentity from '../config/identity.js';
 
 const als = new AsyncLocalStorage();
 
@@ -485,50 +486,50 @@ function normalizeNumber(raw) {
     return String(raw || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
 }
 
-function getActiveStore(Dinz) {
-    if (Dinz && typeof Dinz === 'object' && Dinz.isJadibot && Dinz.jadibotNumber) {
-        return { isJadibot: true, number: normalizeNumber(Dinz.jadibotNumber), Dinz };
+function getActiveStore(masdo) {
+    if (masdo && typeof masdo === 'object' && masdo.isJadibot && masdo.jadibotNumber) {
+        return { isJadibot: true, number: normalizeNumber(masdo.jadibotNumber), masdo };
     }
-    if (Dinz && typeof Dinz === 'string') {
-        const asNum = normalizeNumber(Dinz);
+    if (masdo && typeof masdo === 'string') {
+        const asNum = normalizeNumber(masdo);
         if (asNum && asNum.length >= 8) {
-            return { isJadibot: true, number: asNum, Dinz: null };
+            return { isJadibot: true, number: asNum, masdo: null };
         }
     }
-    if (Dinz && typeof Dinz === 'object' && Dinz.jadibotNumber) {
-        return { isJadibot: true, number: normalizeNumber(Dinz.jadibotNumber), Dinz };
+    if (masdo && typeof masdo === 'object' && masdo.jadibotNumber) {
+        return { isJadibot: true, number: normalizeNumber(masdo.jadibotNumber), masdo };
     }
     const store = als.getStore();
     if (store && store.isJadibot && store.number) {
         return store;
     }
-    return { isJadibot: false, number: null, Dinz: Dinz || store?.Dinz || null };
+    return { isJadibot: false, number: null, masdo: masdo || store?.masdo || null };
 }
 
-function isJadibotContext(Dinz) {
-    return getActiveStore(Dinz).isJadibot;
+function isJadibotContext(masdo) {
+    return getActiveStore(masdo).isJadibot;
 }
 
-function getJadibotNumber(Dinz) {
-    return getActiveStore(Dinz).number;
+function getJadibotNumber(masdo) {
+    return getActiveStore(masdo).number;
 }
 
 function normalizeSectionName(name) {
     return String(name || '').replace(/\.json$/i, '').trim();
 }
 
-function getTargetBotData(Dinz) {
-    const ctx = getActiveStore(Dinz);
+function getTargetBotData(masdo) {
+    const ctx = getActiveStore(masdo);
     if (ctx.isJadibot && ctx.number) {
         return ensureJadibotData(ctx.number);
     }
     return getRootDb();
 }
 
-function getSection(sectionName, Dinz) {
+function getSection(sectionName, masdo) {
     const key = normalizeSectionName(sectionName);
-    const ctx = getActiveStore(Dinz);
-    const target = getTargetBotData(Dinz);
+    const ctx = getActiveStore(masdo);
+    const target = getTargetBotData(masdo);
     if (!target.store) {
         target.store = createDefaultStore(ctx.isJadibot);
     }
@@ -539,10 +540,10 @@ function getSection(sectionName, Dinz) {
     return target.store[key];
 }
 
-function setSection(sectionName, data, Dinz) {
+function setSection(sectionName, data, masdo) {
     const key = normalizeSectionName(sectionName);
-    const ctx = getActiveStore(Dinz);
-    const target = getTargetBotData(Dinz);
+    const ctx = getActiveStore(masdo);
+    const target = getTargetBotData(masdo);
     if (!target.store) {
         target.store = createDefaultStore(ctx.isJadibot);
     }
@@ -697,8 +698,8 @@ function deleteJadibotData(number) {
     } catch (e) {}
 }
 
-function getAudioMenuDir(Dinz) {
-    const ctx = getActiveStore(Dinz);
+function getAudioMenuDir(masdo) {
+    const ctx = getActiveStore(masdo);
     if (ctx.isJadibot && ctx.number) {
         const dir = path.join(getJadibotMediaDir(ctx.number), 'media');
         if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -774,8 +775,8 @@ function getJadibotIdentity(number) {
     };
 }
 
-function getBotIdentity(Dinz) {
-    const ctx = getActiveStore(Dinz);
+function getBotIdentity(masdo) {
+    const ctx = getActiveStore(masdo);
     if (ctx.isJadibot && ctx.number) {
         return getJadibotIdentity(ctx.number);
     }
@@ -803,12 +804,12 @@ function getMainConfig() {
     return global._mainConfig;
 }
 
-function runWithBotContext(Dinz, fn) {
-    if (Dinz && Dinz.isJadibot && Dinz.jadibotNumber) {
-        const number = normalizeNumber(Dinz.jadibotNumber);
-        return als.run({ isJadibot: true, number, Dinz }, fn);
+function runWithBotContext(masdo, fn) {
+    if (masdo && masdo.isJadibot && masdo.jadibotNumber) {
+        const number = normalizeNumber(masdo.jadibotNumber);
+        return als.run({ isJadibot: true, number, masdo }, fn);
     }
-    return als.run({ isJadibot: false, number: null, Dinz }, fn);
+    return als.run({ isJadibot: false, number: null, masdo }, fn);
 }
 
 function installGlobalContextProps() {
@@ -867,7 +868,7 @@ function installGlobalContextProps() {
 
 installGlobalContextProps();
 
-module.exports = {
+export default {
     als,
     DATA_DIR,
     MAIN_MEDIA_DIR,

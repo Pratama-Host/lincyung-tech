@@ -111,7 +111,7 @@ function generateMath(level = 'medium') {
     return { expr: `${a} ${op} ${b}`, ans, reward: lvl === 'easy' ? 1200 : 2500, lvl };
 }
 
-async function handleElsyaaGameReply(Dinz, m, body, Reply) {
+async function handleElsyaaGameReply(masdo, m, body, Reply) {
     const s = activeGames.get(m.chat);
     if (!s || m.isBaileys || !body) return false;
     const raw = String(body).trim();
@@ -233,14 +233,14 @@ async function handleElsyaaGameReply(Dinz, m, body, Reply) {
     return false;
 }
 
-module.exports = {
+export default {
     name: 'elsyaa-games',
     category: 'game',
     commands: ['bomb', 'main-bomb', 'gm-bomb', 'hangman', 'main-hangman', 'gm-hangman', 'mathquiz', 'main-mathquiz', 'gm-matquiz', 'tebakangka', 'main-tebakangka', 'gm-tebagka', 'tebakemoji', 'main-tebakemoji', 'gm-tebeoji', 'stopgame', 'main-stopgame', 'gm-stogame'],
     handleElsyaaGameReply,
 
     async execute(ctx) {
-        const { Dinz, m, command, args, Reply, usedPrefix } = ctx;
+        const { masdo, m, command, args, Reply, usedPrefix } = ctx;
         const pfx = usedPrefix || '.';
         const cmd = String(command || '').toLowerCase();
 
@@ -260,14 +260,14 @@ module.exports = {
 
         if (cmd === 'bomb' || cmd === 'tebakbom') {
             const session = { type: 'bomb', bombIndex: Math.floor(Math.random() * 9), opened: new Set(), pot: 0 };
-            setGame(m.chat, session, 120000, () => Dinz.sendMessage(m.chat, { text: '⏰ Waktu *Tebak Bom* habis!' }).catch(() => {}));
+            setGame(m.chat, session, 120000, () => masdo.sendMessage(m.chat, { text: '⏰ Waktu *Tebak Bom* habis!' }).catch(() => {}));
             return Reply(renderBombBoard(session));
         }
 
         if (cmd === 'hangman') {
             const pick = HANGMAN_WORDS[Math.floor(Math.random() * HANGMAN_WORDS.length)];
             const session = { type: 'hangman', word: pick.word, hint: pick.hint, guessed: new Set(), lives: 6 };
-            setGame(m.chat, session, 120000, () => Dinz.sendMessage(m.chat, { text: `⏰ Waktu *Hangman* habis! Jawabannya: *${pick.word}*` }).catch(() => {}));
+            setGame(m.chat, session, 120000, () => masdo.sendMessage(m.chat, { text: `⏰ Waktu *Hangman* habis! Jawabannya: *${pick.word}*` }).catch(() => {}));
             return Reply(renderHangman(session));
         }
 
@@ -275,7 +275,7 @@ module.exports = {
             const lvl = (args[0] || 'medium').toLowerCase();
             const q = generateMath(lvl);
             const session = { type: 'mathquiz', ...q };
-            setGame(m.chat, session, 45000, () => Dinz.sendMessage(m.chat, { text: `⏰ Waktu *Math Quiz* habis! Jawabannya: *${q.ans}*` }).catch(() => {}));
+            setGame(m.chat, session, 45000, () => masdo.sendMessage(m.chat, { text: `⏰ Waktu *Math Quiz* habis! Jawabannya: *${q.ans}*` }).catch(() => {}));
             return Reply(
                 `\`🧮 MATH QUIZ (${q.lvl.toUpperCase()})\`\n` +
                 `> ◦ Hitung cepat: *${q.expr} = ?*\n` +
@@ -287,7 +287,7 @@ module.exports = {
         if (cmd === 'tebakangka') {
             const secret = Math.floor(Math.random() * 100) + 1;
             const session = { type: 'tebakangka', secret, tries: 0 };
-            setGame(m.chat, session, 120000, () => Dinz.sendMessage(m.chat, { text: `⏰ Waktu *Tebak Angka* habis! Angkanya: *${secret}*` }).catch(() => {}));
+            setGame(m.chat, session, 120000, () => masdo.sendMessage(m.chat, { text: `⏰ Waktu *Tebak Angka* habis! Angkanya: *${secret}*` }).catch(() => {}));
             return Reply(
                 `\`🎯 TEBAK ANGKA (1–100)\`\n` +
                 `> ◦ Aku memikirkan satu angka rahasia dari *1* sampai *100*!\n` +
@@ -299,7 +299,7 @@ module.exports = {
         if (cmd === 'tebakemoji') {
             const pick = EMOJI_QUIZZES[Math.floor(Math.random() * EMOJI_QUIZZES.length)];
             const session = { type: 'tebakemoji', ...pick };
-            setGame(m.chat, session, 60000, () => Dinz.sendMessage(m.chat, { text: `⏰ Waktu *Tebak Emoji* habis! Jawabannya: *${pick.answer.toUpperCase()}*` }).catch(() => {}));
+            setGame(m.chat, session, 60000, () => masdo.sendMessage(m.chat, { text: `⏰ Waktu *Tebak Emoji* habis! Jawabannya: *${pick.answer.toUpperCase()}*` }).catch(() => {}));
             return Reply(
                 `\`🧩 TEBAK EMOJI\`\n` +
                 `> ◦ Emoji : ${pick.emoji}\n` +

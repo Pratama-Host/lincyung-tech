@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'autojpmtag',
     category: 'broadcast',
     commands: ['autojpmtag', 'siarkan-autojpmtag', 'bc-autptag'],
 
     async execute(ctx) {
-        const { Dinz, args, text, mime, qmsg, isCreator, Reply, example } = ctx;
+        const { masdo, args, text, mime, qmsg, isCreator, Reply, example } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
@@ -31,7 +31,7 @@ module.exports = {
 
         global._autoJpmTagInterval = setInterval(async () => {
             try {
-                const allGrup = await Dinz.groupFetchAllParticipating();
+                const allGrup = await masdo.groupFetchAllParticipating();
                 const grupEntries = Object.entries(allGrup);
                 for (let [id, meta] of grupEntries) {
                     if (global.db.groups[id]?.blacklistjpm === true) continue;
@@ -41,12 +41,12 @@ module.exports = {
                         const pesanTag = `${teks}\n${tag}`;
                         if (mediaBuf) {
                             if (/image/.test(mediaMime)) {
-                                await Dinz.sendMessage(id, { image: mediaBuf, caption: pesanTag, mentions: members });
+                                await masdo.sendMessage(id, { image: mediaBuf, caption: pesanTag, mentions: members });
                             } else if (/video/.test(mediaMime)) {
-                                await Dinz.sendMessage(id, { video: mediaBuf, caption: pesanTag, mentions: members, mimetype: mediaMime });
+                                await masdo.sendMessage(id, { video: mediaBuf, caption: pesanTag, mentions: members, mimetype: mediaMime });
                             }
                         } else {
-                            await Dinz.sendMessage(id, { text: pesanTag, mentions: members });
+                            await masdo.sendMessage(id, { text: pesanTag, mentions: members });
                         }
                     } catch (e) {}
                     await new Promise(r => setTimeout(r, delayAutoTag));

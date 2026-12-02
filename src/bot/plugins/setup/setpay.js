@@ -6,21 +6,21 @@ const {
     uploadImageToCdn
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'setpay',
     category: 'setup',
     commands: ['setpay', 'setpayment', 'st-setpay', 'setqris', 'aturqris', 'st-setqris'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;
-        const { Dinz, m, command, args, text, Reply, example, uploadToCDN, usedPrefix } = ctx;
+        const { masdo, m, command, args, text, Reply, example, uploadToCDN, usedPrefix } = ctx;
 
         const qMsg = m.quoted ? m.quoted : m;
         const mimeType = (qMsg.msg || qMsg).mimetype || '';
         const isImg = /image/.test(mimeType);
 
         if (isImg) {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             Reply(global.mess.wait);
             try {
                 const buffer = await qMsg.download();
@@ -29,7 +29,7 @@ module.exports = {
                     return Reply('❌ Gagal mengunggah foto QRIS ke CDN. Pastikan server CDN aktif.');
                 }
                 updateSettingsPayment({ qris: cdnUrl });
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return Reply(formatCard({
                     icon: '💳',
                     title: 'QRIS BOT UTAMA DIUBAH',
@@ -46,7 +46,7 @@ module.exports = {
         if (command === 'setqris' && text && /^https?:\/\//i.test(text.trim())) {
             const newUrl = text.trim();
             updateSettingsPayment({ qris: newUrl });
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(formatCard({
                 icon: '💳',
                 title: 'QRIS BOT UTAMA DIUBAH',

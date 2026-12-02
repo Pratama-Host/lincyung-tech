@@ -1,19 +1,19 @@
-module.exports = {
+export default {
     name: 'tiktokstalk',
     category: 'stalk',
     commands: ['tiktokstalk', 'lacak-tiktokstalk', 'lk-tikkalk'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         if (!text || text.trim().length === 0) {
             return Reply(`\`⌜ TikTok Stalk ⌟\`\n> ◦ *Format :* ${command} <username>\n> ◦ *Contoh :* ${command} tiktok`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "🔍", key: m.key } }).catch(() => {});
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        await masdo.sendMessage(m.chat, { react: { text: "🔍", key: m.key } }).catch(() => {});
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/stalk/tiktok?apikey=${apiKey}&username=${encodeURIComponent(text.trim().replace(/^@/, ''))}`);
@@ -31,7 +31,7 @@ module.exports = {
             if (data.avatar || data.avatarLarger) {
                 try {
                     const imgRes = await axios.get(data.avatarLarger || data.avatar, { responseType: 'arraybuffer', timeout: 25000 });
-                    await Dinz.sendMessage(m.chat, { image: Buffer.from(imgRes.data), caption: captionTxt }, { quoted: m });
+                    await masdo.sendMessage(m.chat, { image: Buffer.from(imgRes.data), caption: captionTxt }, { quoted: m });
                 } catch (eImg) {
                     await Reply(captionTxt);
                 }
@@ -40,9 +40,9 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ ${e.response?.data?.error || e.message}`);
         }
         return true;

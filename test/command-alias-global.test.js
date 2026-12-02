@@ -1,9 +1,13 @@
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
 'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('fs');
-const path = require('path');
-const { extractDeclaredCommands, chunkCommands, NAMES_PER_ACTION } = require('../src/utils/command-aliases');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'fs';
+import path from 'path';
+import __imp0 from '../src/utils/command-aliases.js';
+const { extractDeclaredCommands, chunkCommands, NAMES_PER_ACTION } = __imp0;
 
 const ROOT = path.resolve(__dirname, '..');
 const PLUGINS = path.join(ROOT, 'src', 'bot', 'plugins');

@@ -1,4 +1,5 @@
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
 const PROTECTED_COMMANDS = new Set([
     'togglefitur', 'offfitur', 'onfitur', 'disablefitur', 'enablefitur', 'listoff',
@@ -23,15 +24,15 @@ function saveDisabledSet(botCtx, set) {
     botCtx.saveRootDb();
 }
 
-module.exports = {
+export default {
     name: 'togglefitur',
     category: 'owner',
     commands: ['togglefitur', 'kelola-togglefitur', 'ow-togetur', 'offfitur', 'kelola-offfitur', 'ow-offitur', 'onfitur', 'kelola-onfitur', 'ow-onfitur', 'listoff', 'kelola-listoff', 'ow-listoff'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;
+        const { masdo, m, command, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;
 
-        if (Dinz.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
+        if (masdo.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
         if (!isCreator) return Reply(global.mess.owner);
 
         const disabledSet = getDisabledSet(botCtx);
@@ -107,7 +108,7 @@ module.exports = {
         }
         saveDisabledSet(botCtx, disabledSet);
 
-        await Dinz.sendMessage(m.chat, { react: { text: action === 'off' ? '⛔' : '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: action === 'off' ? '⛔' : '✅', key: m.key } }).catch(() => {});
         return Reply(formatCard({
             icon: action === 'off' ? '⛔' : '✅',
             title: action === 'off' ? 'FITUR DINONAKTIFKAN' : 'FITUR DIAKTIFKAN KEMBALI',

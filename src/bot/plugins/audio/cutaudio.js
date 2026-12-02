@@ -1,6 +1,7 @@
-const { processAudioFilter, parseTimestampSec, formatTimestamp } = require('./_helper');
+import __imp0 from './_helper.js';
+const { processAudioFilter, parseTimestampSec, formatTimestamp } = __imp0;
 
-module.exports = {
+export default {
     name: 'cutaudio',
     category: 'audio',
     commands: ['cutaudio', 'olahaudio-cutaudio', 'au-cutudio'],

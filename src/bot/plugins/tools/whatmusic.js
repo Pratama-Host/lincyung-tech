@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'whatmusic',
     category: 'tools',
     commands: ['whatmusic', 'olah-whatmusic', 'tl-whamsic'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, uploadToCDN, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, uploadToCDN, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         const q = m.quoted ? m.quoted : m;
@@ -13,7 +13,7 @@ module.exports = {
             return Reply(`\`⌜ WhatMusic (Shazam) ⌟\`\n> ◦ Kirim/reply cuplikan lagu (Audio/Video/VN) dengan ketik *${command}*`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "🎵", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "🎵", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -23,8 +23,8 @@ module.exports = {
             const cdnUrl = await uploadToCDN(audioBuffer, mime || 'audio/mp3');
             if (!cdnUrl) throw new Error("Gagal mengunggah audio ke CDN");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const res = await axios.get(`${baseUrl}/tools/whatmusik?apikey=${apiKey}&url=${encodeURIComponent(cdnUrl)}`, { timeout: 45000 });
             const data = res.data?.result;
             if (!data || !data.title) throw new Error("Musik tidak berhasil diidentifikasi.");
@@ -38,9 +38,9 @@ module.exports = {
 
             await Reply(resultTxt);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ ${e.response?.data?.error || e.message}`);
         }
         return true;

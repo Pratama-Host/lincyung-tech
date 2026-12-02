@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'autoswgc',
     category: 'broadcast',
     commands: ['autoswgc', 'siarkan-autoswgc', 'bc-autswgc'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, example } = ctx;
+        const { masdo, m, text, isCreator, Reply, example } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
@@ -33,14 +33,14 @@ module.exports = {
             try {
                 if (swgcBuf) {
                     if (/image/.test(mimeAutoSwgc)) {
-                        await Dinz.sendMessage(jidSwgcAuto, { groupStatusMessage: { image: swgcBuf, caption: captionAutoSwgc } });
+                        await masdo.sendMessage(jidSwgcAuto, { groupStatusMessage: { image: swgcBuf, caption: captionAutoSwgc } });
                     } else if (/video/.test(mimeAutoSwgc)) {
-                        await Dinz.sendMessage(jidSwgcAuto, { groupStatusMessage: { video: swgcBuf, caption: captionAutoSwgc } });
+                        await masdo.sendMessage(jidSwgcAuto, { groupStatusMessage: { video: swgcBuf, caption: captionAutoSwgc } });
                     } else if (/audio/.test(mimeAutoSwgc)) {
-                        await Dinz.sendMessage(jidSwgcAuto, { groupStatusMessage: { audio: swgcBuf } });
+                        await masdo.sendMessage(jidSwgcAuto, { groupStatusMessage: { audio: swgcBuf } });
                     }
                 } else if (captionAutoSwgc) {
-                    await Dinz.sendMessage(jidSwgcAuto, { groupStatusMessage: { text: captionAutoSwgc } });
+                    await masdo.sendMessage(jidSwgcAuto, { groupStatusMessage: { text: captionAutoSwgc } });
                 }
             } catch (e) { console.error('AutoSWGC error:', e.message); }
         }, delaySwgcAuto);

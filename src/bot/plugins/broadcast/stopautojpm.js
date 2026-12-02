@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'stopautojpm',
     category: 'broadcast',
     commands: ['stopautojpm', 'siarkan-stopautojpm', 'bc-stoujpm'],

@@ -1,13 +1,14 @@
-const { formatCard, formatNumber, calcClanPower } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, formatNumber, calcClanPower } = __imp0;
 
-module.exports = {
+export default {
     name: 'clanleaderboard',
     category: 'clan',
     commands: ['clanleaderboard', 'kelolaklan-clanleaderboard', 'cl-cladard'],
 
     async execute(ctx) {
-        const { Dinz, Reply, botCtx, usedPrefix } = ctx;
-        const clans = botCtx.getSection('clans', Dinz) || {};
+        const { masdo, Reply, botCtx, usedPrefix } = ctx;
+        const clans = botCtx.getSection('clans', masdo) || {};
 
         const list = Object.values(clans);
         if (!list.length) return Reply(`🏆 Belum ada clan yang berdiri. Jadi yang pertama dengan \`${usedPrefix}clancreate <nama>\`!`);

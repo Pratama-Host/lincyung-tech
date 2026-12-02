@@ -1,15 +1,16 @@
-const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = __imp0;
 
-module.exports = {
+export default {
     name: 'bingimg',
     category: 'extras',
     commands: ['bingimg', 'info-bingimg', 'ex-bingimg'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, Reply, example } = ctx;
+        const { masdo, m, text, quoted, Reply, example } = ctx;
 
         if (!text) return Reply(example('cyberpunk anime wallpaper'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🖼️', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🖼️', key: m.key } }).catch(() => {});
         try {
             const bing = await loadScraper('bing.mjs');
             const res = await bing.searchImages(text.trim());
@@ -31,9 +32,9 @@ module.exports = {
             });
 
             if (imgBuf) {
-                await Dinz.sendMessage(m.chat, { image: imgBuf, caption }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: imgBuf, caption }, { quoted: m });
             } else if (imgUrl) {
-                await Dinz.sendMessage(m.chat, { image: { url: imgUrl }, caption }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: { url: imgUrl }, caption }, { quoted: m });
             } else {
                 await Reply('❌ Gagal mengunduh gambar.');
             }

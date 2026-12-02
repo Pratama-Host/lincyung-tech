@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'ht',
     category: 'group',
     commands: ['ht', 'kelolagrup-ht', 'gr-ht'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, isCreator, Reply, validCommands } = ctx;
+        const { masdo, m, text, quoted, isCreator, Reply, validCommands } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
         if (!m.isAdmin && !isCreator) return Reply(global.mess.admin);
@@ -88,9 +88,9 @@ module.exports = {
                 messageOptions.video = mediaBuffer;
             }
 
-            await Dinz.sendMessage(m.chat, messageOptions, { quoted: m });
+            await masdo.sendMessage(m.chat, messageOptions, { quoted: m });
         } else if (captionText) {
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 text: captionText,
                 mentions: members
             }, { quoted: m });

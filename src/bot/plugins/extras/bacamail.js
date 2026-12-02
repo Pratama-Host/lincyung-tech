@@ -1,12 +1,13 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'bacamail',
     category: 'extras',
     commands: ['bacamail', 'info-bacamail', 'ex-bacmail'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, body, Reply, example, usedPrefix } = ctx;
+        const { masdo, m, args, text, body, Reply, example, usedPrefix } = ctx;
         const pref = usedPrefix || '';
 
         const session = global.db.users?.[m.sender]?.tempmail;
@@ -16,7 +17,7 @@ module.exports = {
         const numIdx = parseInt(args[0], 10) - 1;
         if (isNaN(numIdx) || numIdx < 0) return Reply(example('1'));
 
-        await Dinz.sendMessage(m.chat, { react: { text: '📖', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📖', key: m.key } }).catch(() => {});
         try {
             const tm = await loadScraper('tempmail.mjs');
             let list = session.lastMessages;

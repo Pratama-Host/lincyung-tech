@@ -1,16 +1,17 @@
-const moment = require('moment-timezone');
-const sessionSync = require('../../../services/session-sync');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import moment from 'moment-timezone';
+import sessionSync from '../../../services/session-sync.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans } = __imp0;
 
-module.exports = {
+export default {
     name: 'sessionsync',
     category: 'owner',
     commands: ['backupsesi', 'kelola-backupsesi', 'ow-bacpesi', 'restoresesi', 'kelola-restoresesi', 'ow-resresi', 'syncsesi', 'kelola-syncsesi', 'ow-synsesi'],
 
     async execute(ctx) {
-        const { Dinz, m, command, quoted, qmsg, isCreator, isMainOwner, Reply, botCtx, prefixMgr, usedPrefix } = ctx;
+        const { masdo, m, command, quoted, qmsg, isCreator, isMainOwner, Reply, botCtx, prefixMgr, usedPrefix } = ctx;
 
-        if (Dinz.isJadibot || !isMainOwner) {
+        if (masdo.isJadibot || !isMainOwner) {
             return Reply('🔒 Fitur ini khusus Owner Utama bot.');
         }
         if (!isCreator) return Reply(global.mess.owner);
@@ -21,7 +22,7 @@ module.exports = {
 
         if (cmd === 'syncsesi' || cmd === 'ceksesi') {
             const localOk = sessionSync.hasValidLocalSession('./session');
-            const botNum = String(Dinz.user?.id || '').split(':')[0].split('@')[0].replace(/[^0-9]/g, '') || '-';
+            const botNum = String(masdo.user?.id || '').split(':')[0].split('@')[0].replace(/[^0-9]/g, '') || '-';
             return Reply(formatCard({
                 icon: '🔐',
                 title: 'STATUS SESSION WHATSAPP (LOKAL)',
@@ -38,10 +39,10 @@ module.exports = {
         }
 
         if (cmd === 'backupsesi' || cmd === 'backupauth' || cmd === 'savesesi') {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             try {
                 const { buffer, fileCount } = sessionSync.createSessionZipBuffer('./session');
-                const botNum = String(Dinz.user?.id || '').split(':')[0].split('@')[0].replace(/[^0-9]/g, '') || 'bot';
+                const botNum = String(masdo.user?.id || '').split(':')[0].split('@')[0].replace(/[^0-9]/g, '') || 'bot';
                 const stamp = moment().tz(tz).format('YYYYMMDD-HHmm');
                 const fileName = `SessionBackup_${botNum}_${stamp}.zip`;
                 const sizeKb = (buffer.length / 1024).toFixed(1);
@@ -59,7 +60,7 @@ module.exports = {
                     `⚠️ *RAHASIA!* Jangan bagikan file ini ke siapa pun.\n` +
                     `💡 *Pindah Panel:* Selama perangkat belum di-logout di WA, ekstrak ZIP ini ke folder bot (membentuk folder \`session/\`) atau reply ZIP ini dengan \`${pfx}restoresesi\`.`;
 
-                await Dinz.sendMessage(ownerDmJid, {
+                await masdo.sendMessage(ownerDmJid, {
                     document: buffer,
                     mimetype: 'application/zip',
                     fileName,
@@ -69,9 +70,9 @@ module.exports = {
                 if (m.isGroup) {
                     await Reply(`🔐 File backup session (*${sizeKb} KB*, ${fileCount} file) dikirim *secara pribadi ke DM Owner* demi keamanan!`);
                 }
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             } catch (err) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal backup session: ${err?.message || err}`);
             }
             return true;
@@ -82,17 +83,17 @@ module.exports = {
             if (!isDoc) {
                 return Reply(`\`🔐 Restore Session\`\n> ◦ *Format:* reply file \`SessionBackup_*.zip\` dengan \`${pfx}restoresesi\``);
             }
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             try {
                 let zipBuf = null;
                 if (typeof qmsg?.download === 'function') zipBuf = await qmsg.download();
                 else if (typeof quoted?.download === 'function') zipBuf = await quoted.download();
-                else zipBuf = await Dinz.downloadMediaMessage(quoted || m);
+                else zipBuf = await masdo.downloadMediaMessage(quoted || m);
 
                 if (!zipBuf || !zipBuf.length) throw new Error('Gagal mengunduh file ZIP session.');
                 const info = sessionSync.restoreSessionFromZipBuffer(zipBuf, './session');
 
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 await Reply(
                     `✅ *Session berhasil dipulihkan secara lokal!*\n` +
                     `> ◦ Nomor : *+${info.botNumber || '?'}*\n` +
@@ -101,7 +102,7 @@ module.exports = {
                 );
                 setTimeout(() => process.exit(0), 3000);
             } catch (err) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Gagal restore session: ${err?.message || err}`);
             }
             return true;

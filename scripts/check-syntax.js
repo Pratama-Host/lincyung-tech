@@ -1,10 +1,14 @@
 #!/usr/bin/env node
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-const { spawnSync } = require('child_process');
+import fs from 'fs';
+import path from 'path';
+import vm from 'vm';
+import __imp0 from 'child_process';
+const { spawnSync } = __imp0;
 
 const root = path.resolve(__dirname, '..');
 const ignored = new Set(['node_modules', '.git', 'session', 'jadibot-session']);

@@ -1,19 +1,21 @@
-const dns = require('dns').promises;
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from 'dns';
+const dns = __imp0.promises;
+import __imp1 from '../../../utils/formatter.js';
+const { formatCard } = __imp1;
 
-module.exports = {
+export default {
     name: 'dnslookup',
     category: 'tools',
     commands: ['dnslookup', 'olah-dnslookup', 'tl-dnsokup'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, body, Reply, axios, usedPrefix } = ctx;
+        const { masdo, m, args, text, body, Reply, axios, usedPrefix } = ctx;
 
         let domain = (args[0] || '').trim().replace(/^https?:\/\//i, '').split('/')[0];
         if (!domain || !domain.includes('.')) {
             return Reply(`🌐 Masukkan domain yang valid.\nContoh: \`${usedPrefix}dnslookup google.com\``);
         }
-        await Dinz.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
         try {
             let resultText = '';
             try {
@@ -35,7 +37,7 @@ module.exports = {
                 ].join('\n');
             }
             await Reply(formatCard({ icon: '🌐', title: `DNS LOOKUP: ${domain}`, body: resultText }));
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
             return Reply(`❌ Gagal DNS lookup: ${e.message}`);
         }

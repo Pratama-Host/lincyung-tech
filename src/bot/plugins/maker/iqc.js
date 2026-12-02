@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'iqc',
     category: 'maker',
     commands: ['iqc', 'buat-iqc', 'mk-iqc'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, q, quoted, mime, isCreator, Reply, example, uploadToCDN, moment,
+            masdo, m, text, q, quoted, mime, isCreator, Reply, example, uploadToCDN, moment,
             axios, checkLimit, addLimit
         } = ctx;
 
@@ -16,7 +16,7 @@ module.exports = {
             return Reply(example("Halo ini pesan iPhone Quoted"));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -33,8 +33,8 @@ module.exports = {
             }
 
             const timeStr = moment().tz('Asia/Jakarta').format('HH:mm');
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
 
             let apiUrl = `${baseUrl}/imagecreator/iqc?apikey=${apiKey}&time=${encodeURIComponent(timeStr)}&text=${encodeURIComponent(quoteText.trim())}`;
             if (attachImageUrl) {
@@ -59,16 +59,16 @@ module.exports = {
                 }
             }
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: resultBuffer,
                 caption: `\`⌜ iPhone Quoted Maker ⌟\`\n> ◦ *Status :* Sukses Dibuat\n> ◦ *Waktu :* ${timeStr} WIB`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('IQC Error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal membuat iPhone Quoted: ${err?.message || err}`);
         }
         return true;

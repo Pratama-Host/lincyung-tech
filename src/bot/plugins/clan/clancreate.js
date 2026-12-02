@@ -1,14 +1,15 @@
-const { formatCard, formatNumber, CREATE_COST, MAX_MEMBERS, EMBLEMS, cleanNum, getUser, genClanId } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, formatNumber, CREATE_COST, MAX_MEMBERS, EMBLEMS, cleanNum, getUser, genClanId } = __imp0;
 
-module.exports = {
+export default {
     name: 'clancreate',
     category: 'clan',
     commands: ['clancreate', 'kelolaklan-clancreate', 'cl-clarate'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, botCtx, usedPrefix } = ctx;
-        const clans = botCtx.getSection('clans', Dinz) || {};
-        const saveClans = () => botCtx.setSection('clans', clans, Dinz);
+        const { masdo, m, text, body, Reply, botCtx, usedPrefix } = ctx;
+        const clans = botCtx.getSection('clans', masdo) || {};
+        const saveClans = () => botCtx.setSection('clans', clans, masdo);
         const user = getUser(m.sender);
 
         const name = text.trim();

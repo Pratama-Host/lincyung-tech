@@ -1,9 +1,10 @@
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const { spawn } = require('child_process');
-const axios = require('axios');
-const youtubeService = require('./youtube');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import __imp0 from 'child_process';
+const { spawn } = __imp0;
+import axios from 'axios';
+import youtubeService from './youtube.js';
 
 const ROOT_DIR = process.cwd();
 const BIN_NAME = process.platform === 'win32' ? 'meowcaller-bridge.exe' : 'meowcaller-bridge';
@@ -867,7 +868,7 @@ function startQueueWatcher(sock) {
     if (typeof queueWatcherTimer.unref === 'function') queueWatcherTimer.unref();
 }
 
-module.exports = {
+export default {
     BIN_PATH,
     CALL_PORT,
     DEFAULT_VIDEO_FPS,

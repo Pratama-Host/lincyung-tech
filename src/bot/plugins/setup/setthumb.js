@@ -6,14 +6,14 @@ const {
     saveMainLocalMenuImage
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'setthumb',
     category: 'setup',
     commands: ['setthumb', 'setthumbnail', 'st-sethumb'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;
-        const { Dinz, m, text, Reply, axios, uploadToCDN, usedPrefix } = ctx;
+        const { masdo, m, text, Reply, axios, uploadToCDN, usedPrefix } = ctx;
 
         const qMsg = m.quoted ? m.quoted : m;
         const mimeType = (qMsg.msg || qMsg).mimetype || '';
@@ -23,7 +23,7 @@ module.exports = {
         let imgBuffer = null;
 
         if (isImg) {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             Reply(global.mess.wait);
             try {
                 imgBuffer = await qMsg.download();
@@ -55,7 +55,7 @@ module.exports = {
         updateSettingsImage({ menu: newImageUrl });
         await saveMainLocalMenuImage(imgBuffer || newImageUrl, axios);
 
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         return Reply(formatCard({
             icon: '🖼️',
             title: 'THUMBNAIL BOT UTAMA DIUBAH',

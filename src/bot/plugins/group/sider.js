@@ -1,13 +1,14 @@
-const { formatCard, getGroupObj } = require('./_helper');
-const presenceSvc = require('../../../services/presence');
+import __imp0 from './_helper.js';
+const { formatCard, getGroupObj } = __imp0;
+import presenceSvc from '../../../services/presence.js';
 
-module.exports = {
+export default {
     name: 'sider',
     category: 'group',
     commands: ['sider', 'kelolagrup-sider', 'gr-sider', 'kicksider', 'kelolagrup-kicksider', 'gr-kicsder'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, isCreator, Reply, botNumberOnly, usedPrefix } = ctx;
+        const { masdo, m, command, args, isCreator, Reply, botNumberOnly, usedPrefix } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
         const cmd = String(command || '').toLowerCase();
@@ -18,7 +19,7 @@ module.exports = {
 
         let meta;
         try {
-            meta = await (Dinz.safeGroupMetadata ? Dinz.safeGroupMetadata(m.chat) : Dinz.groupMetadata(m.chat));
+            meta = await (masdo.safeGroupMetadata ? masdo.safeGroupMetadata(m.chat) : masdo.groupMetadata(m.chat));
         } catch (err) {
             return Reply(`❌ Gagal membaca daftar member grup: ${err.message}`);
         }
@@ -95,7 +96,7 @@ module.exports = {
             let kicked = 0;
             for (const t of batch) {
                 try {
-                    await Dinz.groupParticipantsUpdate(m.chat, [t.targetId], 'remove');
+                    await masdo.groupParticipantsUpdate(m.chat, [t.targetId], 'remove');
                     kicked++;
                     await new Promise((r) => setTimeout(r, 1800));
                 } catch (_) {}

@@ -1,4 +1,4 @@
-const botCtx = require('../core/context');
+import botCtx from '../core/context.js';
 
 function getWIBTime() {
     const now = new Date();
@@ -227,7 +227,7 @@ function getUserLimitInfo(jid, isCreator) {
     };
 }
 
-module.exports = {
+export default {
     getWIBTime,
     getLimitConfig,
     isLimitEnabled,

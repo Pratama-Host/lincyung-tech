@@ -1,12 +1,13 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper } = __imp0;
 
-module.exports = {
+export default {
     name: 'cekmail',
     category: 'extras',
     commands: ['cekmail', 'inboxmail', 'ex-cekmail'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, usedPrefix } = ctx;
+        const { masdo, m, text, body, Reply, usedPrefix } = ctx;
         const pref = usedPrefix || '';
 
         const session = global.db.users?.[m.sender]?.tempmail;
@@ -14,7 +15,7 @@ module.exports = {
             return Reply(`❌ Kamu belum punya email sementara.\n> Ketik \`${pref}tempmail\` untuk membuat email baru.`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '📬', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📬', key: m.key } }).catch(() => {});
         try {
             const tm = await loadScraper('tempmail.mjs');
             const res = await tm.getMessages(session.token);

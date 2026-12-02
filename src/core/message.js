@@ -1,23 +1,30 @@
-require('../../settings');
-const fs = require('fs');
-const path = require('path');
-const axios = require('axios');
-const chalk = require('chalk');
-const FileType = require('file-type');
-const PhoneNumber = require('awesome-phonenumber');
-const botCtx = require('./context');
-const { parseCommand } = require('./prefix');
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+import '../../settings.js';
+import fs from 'fs';
+import path from 'path';
+import axios from 'axios';
+import chalk from 'chalk';
+import FileType from 'file-type';
+import PhoneNumber from 'awesome-phonenumber';
+import botCtx from './context.js';
+import __imp0 from './prefix.js';
+const { parseCommand } = __imp0;
 
-const { imageToWebp, videoToWebp, writeExif } = require('../utils/exif');
-const { isUrl, getGroupAdmins, generateMessageTag, getBuffer, getSizeMedia } = require('../utils/helpers');
-const { jidNormalizedUser, proto, getBinaryNodeChildren, getBinaryNodeChild, generateWAMessageContent, generateForwardMessageContent, prepareWAMessageMedia, delay, areJidsSameUser, extractMessageContent, generateMessageID, downloadContentFromMessage, generateWAMessageFromContent, jidDecode, generateWAMessage, toBuffer, getContentType, getDevice } = require('@whiskeysockets/baileys');
-const { getAfk, removeAfk, formatDuration: formatAfkDuration } = require('../services/afk');
+import __imp1 from '../utils/exif.js';
+const { imageToWebp, videoToWebp, writeExif } = __imp1;
+import __imp2 from '../utils/helpers.js';
+const { isUrl, getGroupAdmins, generateMessageTag, getBuffer, getSizeMedia } = __imp2;
+import __imp3 from '@whiskeysockets/baileys';
+const { jidNormalizedUser, proto, getBinaryNodeChildren, getBinaryNodeChild, generateWAMessageContent, generateForwardMessageContent, prepareWAMessageMedia, delay, areJidsSameUser, extractMessageContent, generateMessageID, downloadContentFromMessage, generateWAMessageFromContent, jidDecode, generateWAMessage, toBuffer, getContentType, getDevice } = __imp3;
+import __imp4 from '../services/afk.js';
+const { getAfk, removeAfk, formatDuration: formatAfkDuration } = __imp4;
 
-const getOwnerNumbers = (Dinz) => {
+const getOwnerNumbers = (masdo) => {
     try {
-        const fileOwners = botCtx.getSection('owner', Dinz);
+        const fileOwners = botCtx.getSection('owner', masdo);
         const mainFileOwners = botCtx.getMainSection('owner');
-        const id = botCtx.getBotIdentity(Dinz);
+        const id = botCtx.getBotIdentity(masdo);
         const list = [
             id.owner,
             id.number,
@@ -25,10 +32,10 @@ const getOwnerNumbers = (Dinz) => {
             ...(Array.isArray(fileOwners) ? fileOwners : []),
             ...(Array.isArray(mainFileOwners) ? mainFileOwners : [])
         ];
-        if (Dinz?.isJadibot && Dinz?.jadibotNumber) {
+        if (masdo?.isJadibot && masdo?.jadibotNumber) {
             try {
                 const jadibotMgr = require('../handlers/jadibot');
-                const extra = jadibotMgr.getJadibotOwners(Dinz.jadibotNumber);
+                const extra = jadibotMgr.getJadibotOwners(masdo.jadibotNumber);
                 if (Array.isArray(extra)) list.push(...extra);
             } catch (e) {}
         }
@@ -52,7 +59,7 @@ const isLikelyLidNumber = (digits) => {
     return clean.length > 14;
 };
 
-const hydrateLidCache = (Dinz) => {
+const hydrateLidCache = (masdo) => {
     if (_lidCacheHydrated) return;
     _lidCacheHydrated = true;
     try {
@@ -97,8 +104,8 @@ const scheduleLidCacheSave = () => {
     if (_lidSaveTimer.unref) _lidSaveTimer.unref();
 };
 
-const recordLidPair = (rawLid, rawPhone, displayName = '', Dinz = null) => {
-    hydrateLidCache(Dinz);
+const recordLidPair = (rawLid, rawPhone, displayName = '', masdo = null) => {
+    hydrateLidCache(masdo);
     const lid = String(rawLid || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
     const phone = String(rawPhone || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
     let changed = false;
@@ -129,23 +136,23 @@ const recordLidPair = (rawLid, rawPhone, displayName = '', Dinz = null) => {
     if (changed) scheduleLidCacheSave();
 };
 
-const ensureMetadataIndex = (metadata, Dinz = null) => {
+const ensureMetadataIndex = (metadata, masdo = null) => {
     if (!metadata || typeof metadata !== 'object') return null;
     if (_indexedMetadataSet.has(metadata) && metadata._lidIdx) {
         return metadata._lidIdx;
     }
-    hydrateLidCache(Dinz);
+    hydrateLidCache(masdo);
     const phoneToLid = new Map();
     const lidToPhone = new Map();
 
     if (metadata.owner && metadata.ownerLid) {
-        recordLidPair(metadata.ownerLid, metadata.owner, '', Dinz);
+        recordLidPair(metadata.ownerLid, metadata.owner, '', masdo);
     }
     if (metadata.subjectOwner && metadata.subjectOwnerLid) {
-        recordLidPair(metadata.subjectOwnerLid, metadata.subjectOwner, '', Dinz);
+        recordLidPair(metadata.subjectOwnerLid, metadata.subjectOwner, '', masdo);
     }
     if (metadata.descOwner && metadata.descOwnerLid) {
-        recordLidPair(metadata.descOwnerLid, metadata.descOwner, '', Dinz);
+        recordLidPair(metadata.descOwnerLid, metadata.descOwner, '', masdo);
     }
 
     const participants = metadata.participants;
@@ -178,7 +185,7 @@ const ensureMetadataIndex = (metadata, Dinz = null) => {
             }
             const pName = p.notify || p.name || p.verifiedName || '';
             if ((lid && phone) || (pName && (phone || lid))) {
-                recordLidPair(lid, phone, pName, Dinz);
+                recordLidPair(lid, phone, pName, masdo);
             }
         }
     }
@@ -201,13 +208,13 @@ const ensureMetadataIndex = (metadata, Dinz = null) => {
     return idx;
 };
 
-const recordLidMapping = (participants, metadata, Dinz = null) => {
+const recordLidMapping = (participants, metadata, masdo = null) => {
     if (metadata && typeof metadata === 'object') {
-        ensureMetadataIndex(metadata, Dinz);
+        ensureMetadataIndex(metadata, masdo);
         return;
     }
     if (Array.isArray(participants)) {
-        ensureMetadataIndex({ participants }, Dinz);
+        ensureMetadataIndex({ participants }, masdo);
     }
 };
 
@@ -252,14 +259,14 @@ const resolveLidToPhone = (jid, metadata) => {
     return cleanJid;
 };
 
-const isSenderOwner = (m, Dinz) => {
+const isSenderOwner = (m, masdo) => {
     if (!m) return false;
     if (m.key?.fromMe || m.fromMe) return true;
     if (m.isDeveloper) return true;
 
-    const ownerNums = getOwnerNumbers(Dinz);
-    const botNumberOnly = Dinz?.user?.id ? Dinz.decodeJid(Dinz.user.id).split(':')[0].replace(/[^0-9]/g, '') : '';
-    const botLid = Dinz?.user?.lid ? Dinz.decodeJid(Dinz.user.lid).split(':')[0].replace(/[^0-9]/g, '') : '';
+    const ownerNums = getOwnerNumbers(masdo);
+    const botNumberOnly = masdo?.user?.id ? masdo.decodeJid(masdo.user.id).split(':')[0].replace(/[^0-9]/g, '') : '';
+    const botLid = masdo?.user?.lid ? masdo.decodeJid(masdo.user.lid).split(':')[0].replace(/[^0-9]/g, '') : '';
 
     const checkNumber = (raw) => {
         if (!raw) return false;
@@ -293,9 +300,9 @@ const isSenderOwner = (m, Dinz) => {
     return false;
 };
 
-async function LoadDataBase(Dinz, m) {
+async function LoadDataBase(masdo, m) {
 	try {
-		const botNumber = await Dinz.decodeJid(Dinz.user.id);
+		const botNumber = await masdo.decodeJid(masdo.user.id);
 		const isNumber = x => typeof x === 'number' && !isNaN(x)
 		const isBoolean = x => typeof x === 'boolean' && Boolean(x)
 
@@ -401,25 +408,25 @@ if (m.isGroup) {
 	}
 }
 
-async function MessagesUpsert(Dinz, message, store) {
+async function MessagesUpsert(masdo, message, store) {
   const incomingList = Array.isArray(message?.messages) ? message.messages.filter(Boolean) : [];
   if (incomingList.length === 0) return;
   if (incomingList.length === 1) {
-    return processSingleUpsert(Dinz, message, incomingList[0], store);
+    return processSingleUpsert(masdo, message, incomingList[0], store);
   }
-  await Promise.allSettled(incomingList.map((msg) => processSingleUpsert(Dinz, message, msg, store)));
+  await Promise.allSettled(incomingList.map((msg) => processSingleUpsert(masdo, message, msg, store)));
 }
 
-async function processSingleUpsert(Dinz, message, msg, store) {
-  return botCtx.runWithBotContext(Dinz, async () => {
+async function processSingleUpsert(masdo, message, msg, store) {
+  return botCtx.runWithBotContext(masdo, async () => {
   try {
-    let botNumber = await Dinz.decodeJid(Dinz.user.id);
+    let botNumber = await masdo.decodeJid(masdo.user.id);
     if (!msg || !msg.key || !msg.key.remoteJid) return;
     if (global.sentKeys && global.sentKeys.has(msg.key?.id)) return;
     const remoteJid = msg.key.remoteJid;
 
     global._processedMsgIds = global._processedMsgIds || new Set();
-    const dedupKey = `${Dinz?.isJadibot ? Dinz.jadibotNumber : 'main'}:${remoteJid}:${msg.key.id || ''}`;
+    const dedupKey = `${masdo?.isJadibot ? masdo.jadibotNumber : 'main'}:${remoteJid}:${msg.key.id || ''}`;
     if (msg.key.id) {
       if (global._processedMsgIds.has(dedupKey)) return;
       global._processedMsgIds.add(dedupKey);
@@ -434,16 +441,16 @@ async function processSingleUpsert(Dinz, message, msg, store) {
     if (msg.key?.remoteJid === 'status@broadcast') {
         try {
             const statusStore = require('../services/status-store');
-            statusStore.captureStatus(Dinz, msg, store);
+            statusStore.captureStatus(masdo, msg, store);
         } catch (_) {}
         if (global.db.settings.readsw === true) {
-            await Dinz.readMessages([msg.key]).catch(() => {});
+            await masdo.readMessages([msg.key]).catch(() => {});
         }
         if (global.db.settings.autoreactsw && !msg.key.fromMe) {
             const emoji = typeof global.db.settings.autoreactsw === 'string' ? global.db.settings.autoreactsw : '❤️';
             const participant = msg.key.participant || msg.participant;
             if (participant) {
-                await Dinz.sendMessage('status@broadcast', { react: { text: emoji, key: msg.key } }, { statusJidList: [participant, Dinz.user?.id].filter(Boolean) }).catch(() => {});
+                await masdo.sendMessage('status@broadcast', { react: { text: emoji, key: msg.key } }, { statusJidList: [participant, masdo.user?.id].filter(Boolean) }).catch(() => {});
             }
         }
         return;
@@ -451,42 +458,42 @@ async function processSingleUpsert(Dinz, message, msg, store) {
     if (!msg.message) return;
 
     if (global.db.settings.autoread === true && !msg.key.fromMe) {
-      Dinz.readMessages([msg.key]).catch(() => {});
+      masdo.readMessages([msg.key]).catch(() => {});
     }
 
     if (global.db.settings.autotyping === true && !msg.key.fromMe) {
-      Dinz.sendPresenceUpdate('composing', msg.key.remoteJid).catch(() => {});
+      masdo.sendPresenceUpdate('composing', msg.key.remoteJid).catch(() => {});
     }
 
-    const m = await Serialize(Dinz, msg, store);
+    const m = await Serialize(masdo, msg, store);
 
     // AntiDelete: rekam pesan masuk & deteksi penghapusan pesan (berjalan baik di mode Public maupun Self!)
     try {
         const antiDelCall = require('../services/antidelete-anticall');
-        const wasRevoke = await antiDelCall.checkProtocolRevokeOnUpsert(Dinz, msg, m);
+        const wasRevoke = await antiDelCall.checkProtocolRevokeOnUpsert(masdo, msg, m);
         if (wasRevoke) return;
-        antiDelCall.recordIncomingForAntiDelete(Dinz, m, msg);
+        antiDelCall.recordIncomingForAntiDelete(masdo, m, msg);
     } catch (_) {}
 
     // Cek apakah user diban oleh Owner
-    if (m.sender && Array.isArray(global.db?.settings?.bannedUsers) && global.db.settings.bannedUsers.includes(m.sender) && !isSenderOwner(m, Dinz)) {
+    if (m.sender && Array.isArray(global.db?.settings?.bannedUsers) && global.db.settings.bannedUsers.includes(m.sender) && !isSenderOwner(m, masdo)) {
         return;
     }
-    const isOwnerOrBot = isSenderOwner(m, Dinz);
+    const isOwnerOrBot = isSenderOwner(m, masdo);
 
     if (m.isBaileys && !isOwnerOrBot) return;
 
-    if (!Dinz.public && !isOwnerOrBot) {
+    if (!masdo.public && !isOwnerOrBot) {
         return;
     }
 
     if (m.isGroup && !isOwnerOrBot) {
         try {
-            const sistemSewa = botCtx.getSection('sistemsewa', Dinz);
+            const sistemSewa = botCtx.getSection('sistemsewa', masdo);
             const isSewaEnabled = Boolean(sistemSewa && sistemSewa.enabled === true && sistemSewa.explicit === true);
 
             if (isSewaEnabled) {
-                const sewagrup = botCtx.getSection('sewagrup', Dinz);
+                const sewagrup = botCtx.getSection('sewagrup', masdo);
                 const isSewa = Array.isArray(sewagrup) && sewagrup.some(v => v.jid === m.chat && v.expired > Date.now());
                 if (!isSewa) {
                     const pluginLoader = require('./plugins');
@@ -500,13 +507,13 @@ async function processSingleUpsert(Dinz, message, msg, store) {
 
                     if (isCmd) {
                         if (!global.expiredSewaNotify) global.expiredSewaNotify = {};
-                        const notifyKey = `${Dinz?.isJadibot ? Dinz.jadibotNumber : 'main'}_${m.chat}`;
+                        const notifyKey = `${masdo?.isJadibot ? masdo.jadibotNumber : 'main'}_${m.chat}`;
                         const lastNotified = global.expiredSewaNotify[notifyKey] || 0;
                         const now = Date.now();
 
                         if (now - lastNotified > 12 * 60 * 60 * 1000) {
                             global.expiredSewaNotify[notifyKey] = now;
-                            await Dinz.sendMessage(m.chat, {
+                            await masdo.sendMessage(m.chat, {
                                 text: `\`⌜ Verification Group ⌟\`\n> ◦ Status : *Belum Terdaftar Sewa*\n> ◦ Hubungi : *wa.me/${global.owner}*`
                             }, { quoted: m });
                         }
@@ -524,14 +531,14 @@ async function processSingleUpsert(Dinz, message, msg, store) {
         if (!isOwnerOrBot) return;
     }
 
-    if (m.isGroup && global.db.groups[m.chat] && !m.isAdmin && Dinz.user && m.sender !== Dinz.decodeJid(Dinz.user.id) && !m.key.fromMe) {
+    if (m.isGroup && global.db.groups[m.chat] && !m.isAdmin && masdo.user && m.sender !== masdo.decodeJid(masdo.user.id) && !m.key.fromMe) {
         const groupData = global.db.groups[m.chat];
         const isBotAdmin = m.isBotAdmin;
 
         if (isBotAdmin) {
 
             if (groupData.antibadword === true && m.body) {
-                const rawBadwords = botCtx.getSection('badwords', Dinz);
+                const rawBadwords = botCtx.getSection('badwords', masdo);
                 const badwords = (rawBadwords && Array.isArray(rawBadwords.words)) ? rawBadwords : { words: [] };
                 const words = m.body.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/);
                 let isToxic = false;
@@ -544,8 +551,8 @@ async function processSingleUpsert(Dinz, message, msg, store) {
                 }
 
                     if (isToxic) {
-                        await Dinz.sendMessage(m.chat, { delete: m.key });
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, { delete: m.key });
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Kata Kasar Terdeteksi ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Menggunakan kata kasar terlarang\n> ◦ *Tindakan :* Pesan otomatis dihapus`,
                             mentions: [m.sender]
                         });
@@ -562,16 +569,16 @@ async function processSingleUpsert(Dinz, message, msg, store) {
 
                 if (isSwgc) {
                     if (groupData.antiswgc_kick === true || groupData.antiswgc === 'kick') {
-                        await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Anti SWGC (Kick) ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Membagikan Story/Status WA ke Grup\n> ◦ *Tindakan :* Pesan dihapus & Dikeluarkan dari grup`,
                             mentions: [m.sender]
                         }).catch(() => {});
-                        await Dinz.groupParticipantsUpdate(m.chat, [m.sender], 'remove').catch(() => {});
+                        await masdo.groupParticipantsUpdate(m.chat, [m.sender], 'remove').catch(() => {});
                         return;
                     } else if (groupData.antiswgc === true || groupData.antiswgc === 'delete') {
-                        await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Anti SWGC (Delete) ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Membagikan Story/Status WA ke Grup\n> ◦ *Tindakan :* Pesan otomatis dihapus`,
                             mentions: [m.sender]
                         }).catch(() => {});
@@ -585,16 +592,16 @@ async function processSingleUpsert(Dinz, message, msg, store) {
 
                 if (isTagSw) {
                     if (groupData.antitagswkick === true || groupData.antitagsw === 'kick') {
-                        await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Anti Tag SW (Kick) ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Tag / Mention Status WA ke Grup\n> ◦ *Tindakan :* Pesan dihapus & Dikeluarkan dari grup`,
                             mentions: [m.sender]
                         }).catch(() => {});
-                        await Dinz.groupParticipantsUpdate(m.chat, [m.sender], 'remove').catch(() => {});
+                        await masdo.groupParticipantsUpdate(m.chat, [m.sender], 'remove').catch(() => {});
                         return;
                     } else if (groupData.antitagsw === true || groupData.antitagsw === 'delete') {
-                        await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Anti Tag SW (Delete) ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Tag / Mention Status WA ke Grup\n> ◦ *Tindakan :* Pesan otomatis dihapus`,
                             mentions: [m.sender]
                         }).catch(() => {});
@@ -603,8 +610,8 @@ async function processSingleUpsert(Dinz, message, msg, store) {
                 }
 
             if (groupData.antihidetag === true && m.mentionedJid && m.mentionedJid.length > 10) {
-                await Dinz.sendMessage(m.chat, { delete: m.key });
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, { delete: m.key });
+                await masdo.sendMessage(m.chat, {
                     text: `\`⌜ Anti Hidetag ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Hidetag / Tag massal terdeteksi\n> ◦ *Tindakan :* Pesan otomatis dihapus`,
                     mentions: [m.sender]
                 });
@@ -617,7 +624,7 @@ async function processSingleUpsert(Dinz, message, msg, store) {
 
             const isThisGroupLink = async (text, chatId) => {
                 try {
-                    const gclink = `https://chat.whatsapp.com/${await Dinz.groupInviteCode(chatId)}`;
+                    const gclink = `https://chat.whatsapp.com/${await masdo.groupInviteCode(chatId)}`;
                     const isLinkThisGc = new RegExp(gclink, 'i');
                     return isLinkThisGc.test(text);
                 } catch {
@@ -632,44 +639,44 @@ async function processSingleUpsert(Dinz, message, msg, store) {
 
                 if (groupData.antilink === true && hasLink) {
                     if (!(await isThisGroupLink(m.body, m.chat))) {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             text: `🚫 *ANTI LINK AKTIF* 🚫\n@${m.sender.split("@")[0]} link grup lain terdeteksi!\n\nKamu akan dikeluarkan karena admin sudah mengaktifkan fitur antilink.`,
                             mentions: [m.sender]
                         });
-                        await Dinz.sendMessage(m.chat, { delete: m.key });
+                        await masdo.sendMessage(m.chat, { delete: m.key });
                         await new Promise(resolve => setTimeout(resolve, 1000));
-                        await Dinz.groupParticipantsUpdate(m.chat, [m.sender], "remove");
+                        await masdo.groupParticipantsUpdate(m.chat, [m.sender], "remove");
                         return;
                     }
                 }
 
                 if (groupData.antilink2 === true && hasLink) {
                     if (!(await isThisGroupLink(m.body, m.chat))) {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             text: `⚠️ *PERINGATAN LINK TERDETEKSI* ⚠️\n@${m.sender.split("@")[0]} pesan kamu otomatis dihapus karena antilink aktif di grup ini.`,
                             mentions: [m.sender]
                         });
-                        await Dinz.sendMessage(m.chat, { delete: m.key });
+                        await masdo.sendMessage(m.chat, { delete: m.key });
                         return;
                     }
                 }
 
                 if (groupData.antilinkWa === true && hasWaLink) {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         text: `⚠️ *PERINGATAN LINK WA* ⚠️\n@${m.sender.split("@")[0]} pesan kamu otomatis dihapus karena antilink wa aktif di grup ini.`,
                         mentions: [m.sender]
                     });
-                    await Dinz.sendMessage(m.chat, { delete: m.key });
+                    await masdo.sendMessage(m.chat, { delete: m.key });
                     return;
                 }
 
                 if (groupData.antilinkAll === true && hasAllLink) {
                     if (!(await isThisGroupLink(m.body, m.chat))) {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             text: `⚠️ *PERINGATAN LINK* ⚠️\n@${m.sender.split("@")[0]} pesan kamu otomatis dihapus karena antilink all aktif di grup ini.`,
                             mentions: [m.sender]
                         });
-                        await Dinz.sendMessage(m.chat, { delete: m.key });
+                        await masdo.sendMessage(m.chat, { delete: m.key });
                         return;
                     }
                 }
@@ -677,8 +684,8 @@ async function processSingleUpsert(Dinz, message, msg, store) {
                 if (groupData.antijudol === true) {
                     const judolPattern = /\b(slot\s*gacor|maxwin|zeus\s*x?\d+|scatter\s*hitam|depo\s*\d+k|wd\s*cepat|jp\s*paus|situs\s*slot|togel\s*online|bola\s*parlay|agen\s*slot|rtp\s*live|mahjong\s*ways)\b/i;
                     if (judolPattern.test(m.body)) {
-                        await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Anti Judol ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Promosi / konten judi online terdeteksi\n> ◦ *Tindakan :* Pesan otomatis dihapus`,
                             mentions: [m.sender]
                         }).catch(() => {});
@@ -689,8 +696,8 @@ async function processSingleUpsert(Dinz, message, msg, store) {
                 if (groupData.antiphising === true) {
                     const phishPattern = /(dana[\-_.]?kaget[^\s]*\.(xyz|top|club|site|online|vip|icu|buzz|click)|claim[\-_.]?(hadiah|saldo|gratis)|login[\-_.]?wa[\-_.]?web|bit\.ly\/[a-z0-9]*(claim|hadiah|dana|free))/i;
                     if (phishPattern.test(m.body)) {
-                        await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Anti Phising ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Tautan mencurigakan / indikasi phising\n> ◦ *Tindakan :* Pesan otomatis dihapus`,
                             mentions: [m.sender]
                         }).catch(() => {});
@@ -701,8 +708,8 @@ async function processSingleUpsert(Dinz, message, msg, store) {
                 if (groupData.antivirtex === true) {
                     const invisibleCount = (m.body.match(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g) || []).length;
                     if (m.body.length > 4000 || invisibleCount > 80) {
-                        await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Anti Virtex ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Pesan terlalu panjang / karakter virtex terdeteksi\n> ◦ *Tindakan :* Pesan otomatis dihapus`,
                             mentions: [m.sender]
                         }).catch(() => {});
@@ -712,19 +719,19 @@ async function processSingleUpsert(Dinz, message, msg, store) {
             }
 
             if (groupData.antisticker === true && m.type === 'stickerMessage') {
-                await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
                 return;
             }
 
             if (groupData.antidocument === true && (m.type === 'documentMessage' || m.type === 'documentWithCaptionMessage')) {
-                await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
                 return;
             }
 
             if (groupData.mutedMembers && groupData.mutedMembers[m.sender]) {
                 const muteUntil = groupData.mutedMembers[m.sender];
                 if (muteUntil === true || (typeof muteUntil === 'number' && muteUntil > Date.now())) {
-                    await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
                     return;
                 } else {
                     delete groupData.mutedMembers[m.sender];
@@ -737,7 +744,7 @@ async function processSingleUpsert(Dinz, message, msg, store) {
                 const lastTs = global._slowmodeMap[smKey] || 0;
                 const waitMs = Number(groupData.slowmode) * 1000;
                 if (Date.now() - lastTs < waitMs) {
-                    await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
                     return;
                 }
                 global._slowmodeMap[smKey] = Date.now();
@@ -751,9 +758,9 @@ async function processSingleUpsert(Dinz, message, msg, store) {
                 list.push(nowTs);
                 global._spamWindow[spKey] = list;
                 if (list.length >= 6) {
-                    await Dinz.sendMessage(m.chat, { delete: m.key }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { delete: m.key }).catch(() => {});
                     if (list.length === 6) {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             text: `\`⌜ Anti Spam ⌟\`\n> ◦ *User :* @${m.sender.split("@")[0]}\n> ◦ *Pelanggaran :* Mengirim pesan terlalu cepat (spam)\n> ◦ *Tindakan :* Pesan otomatis dihapus`,
                             mentions: [m.sender]
                         }).catch(() => {});
@@ -797,7 +804,7 @@ async function processSingleUpsert(Dinz, message, msg, store) {
             const prevAfk = removeAfk(m.sender);
             if (prevAfk) {
                 const durationStr = formatAfkDuration(Date.now() - prevAfk.time);
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     text: `\`⌜ Berhenti AFK 👋 ⌟\`\n> ◦ *User :* @${m.sender.split('@')[0]}\n> ◦ *Alasan Sebelumnya :* ${prevAfk.reason}\n> ◦ *Durasi AFK :* ${durationStr}\n> ◦ *Status :* Kembali Online`,
                     mentions: [m.sender]
                 }, { quoted: m }).catch(() => {});
@@ -814,7 +821,7 @@ async function processSingleUpsert(Dinz, message, msg, store) {
             const targetAfk = getAfk(jid);
             if (targetAfk) {
                 const durationStr = formatAfkDuration(Date.now() - targetAfk.time);
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     text: `\`⌜ Pengguna Sedang AFK 💤 ⌟\`\n> ◦ *User :* @${jid.split('@')[0]}\n> ◦ *Alasan :* ${targetAfk.reason}\n> ◦ *Sejak :* ${durationStr} yang lalu\n\n> ◦ *Catatan :* Jangan tag dia sampai kembali aktif!`,
                     mentions: [jid]
                 }, { quoted: m }).catch(() => {});
@@ -823,7 +830,7 @@ async function processSingleUpsert(Dinz, message, msg, store) {
         }
     }
 
-    require('../handlers/command')(Dinz, m, message, store);
+    require('../handlers/command')(masdo, m, message, store);
 
     if (type === 'interactiveResponseMessage' && m.quoted && m.quoted.fromMe) {
       try {
@@ -839,11 +846,11 @@ async function processSingleUpsert(Dinz, message, msg, store) {
           let apb = await generateWAMessage(
             m.chat,
             { text: parsedId, mentions: m.mentionedJid },
-            { userJid: Dinz.user.id, quoted: m.quoted }
+            { userJid: masdo.user.id, quoted: m.quoted }
           );
 
           apb.key = msg.key;
-          apb.key.fromMe = areJidsSameUser(m.sender, Dinz.user.id);
+          apb.key.fromMe = areJidsSameUser(m.sender, masdo.user.id);
           if (m.isGroup) apb.participant = m.sender;
 
           let pbr = {
@@ -852,7 +859,7 @@ async function processSingleUpsert(Dinz, message, msg, store) {
             type: 'append'
           };
 
-          Dinz.ev.emit('messages.upsert', pbr);
+          masdo.ev.emit('messages.upsert', pbr);
         }
       } catch (_) {}
     }
@@ -862,11 +869,11 @@ async function processSingleUpsert(Dinz, message, msg, store) {
   });
 }
 
-async function Solving(Dinz, store) {
-    return botCtx.runWithBotContext(Dinz, async () => {
-    Dinz.public = global.db.settings.isPublic;
+async function Solving(masdo, store) {
+    return botCtx.runWithBotContext(masdo, async () => {
+    masdo.public = global.db.settings.isPublic;
 
-	Dinz.decodeJid = (jid) => {
+	masdo.decodeJid = (jid) => {
 		if (!jid) return jid
 		if (/:\d+@/gi.test(jid)) {
 			let decode = jidDecode(jid) || {}
@@ -874,22 +881,22 @@ async function Solving(Dinz, store) {
 		} else return jid
 	}
 
-    if (Dinz.user) {
-        const bPhone = Dinz.user.id ? Dinz.decodeJid(Dinz.user.id).split(':')[0].replace(/[^0-9]/g, '') : '';
-        const bLid = Dinz.user.lid ? Dinz.decodeJid(Dinz.user.lid).split(':')[0].replace(/[^0-9]/g, '') : '';
+    if (masdo.user) {
+        const bPhone = masdo.user.id ? masdo.decodeJid(masdo.user.id).split(':')[0].replace(/[^0-9]/g, '') : '';
+        const bLid = masdo.user.lid ? masdo.decodeJid(masdo.user.lid).split(':')[0].replace(/[^0-9]/g, '') : '';
         if (bPhone && bLid) {
             global.lidMap = global.lidMap || {};
             global.lidMap[bLid] = bPhone;
         }
     }
 
-    Dinz.serializeM = (m) => MessagesUpsert(Dinz, m, store)
+    masdo.serializeM = (m) => MessagesUpsert(masdo, m, store)
 
-	Dinz.getName = async (jid, withoutContact = false) => {
+	masdo.getName = async (jid, withoutContact = false) => {
 		try {
-			const id = Dinz.decodeJid(jid);
+			const id = masdo.decodeJid(jid);
 			if (id.endsWith('@g.us')) {
-				const groupInfo = store.contacts[id] || await Dinz.groupMetadata(id).catch(_ => ({})) || {};
+				const groupInfo = store.contacts[id] || await masdo.groupMetadata(id).catch(_ => ({})) || {};
 				return groupInfo.subject || groupInfo.name || PhoneNumber('+' + id.replace('@g.us', '')).getNumber('international');
 			} else {
 				if (id === '0@s.whatsapp.net') return 'WhatsApp';
@@ -901,9 +908,9 @@ async function Solving(Dinz, store) {
 		}
 	}
 
-	Dinz.sendContactV2 = async (jid, kon, desk = "Developer Bot", quoted = '', opts = {}) => {
+	masdo.sendContactV2 = async (jid, kon, desk = "Developer Bot", quoted = '', opts = {}) => {
 let list = []
-const ownerName = botCtx.getBotIdentity(Dinz).namaOwner || global.namaOwner
+const ownerName = botCtx.getBotIdentity(masdo).namaOwner || global.namaOwner
 for (let i of kon) {
 list.push({
 displayName: ownerName,
@@ -920,23 +927,23 @@ displayName: ownerName,
     'END:VCARD'
 })
 }
-Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contacts: list }, ...opts }, { quoted })
+masdo.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contacts: list }, ...opts }, { quoted })
 }
 
-	Dinz.sendContact = async (jid, kon, quoted = '', opts = {}) => {
+	masdo.sendContact = async (jid, kon, quoted = '', opts = {}) => {
 		let list = []
 		for (let i of kon) {
 			list.push({
-				displayName: await Dinz.getName(i + '@s.whatsapp.net'),
-				vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${await Dinz.getName(i + '@s.whatsapp.net')}\nFN:${await Dinz.getName(i + '@s.whatsapp.net')}\nitem1.TEL;waid=${i}:${i}\nitem1.X-ABLabel:Ponsel\nitem2.ADR:;;Indonesia;;;;\nitem2.X-ABLabel:Region\nEND:VCARD`
+				displayName: await masdo.getName(i + '@s.whatsapp.net'),
+				vcard: `BEGIN:VCARD\nVERSION:3.0\nN:${await masdo.getName(i + '@s.whatsapp.net')}\nFN:${await masdo.getName(i + '@s.whatsapp.net')}\nitem1.TEL;waid=${i}:${i}\nitem1.X-ABLabel:Ponsel\nitem2.ADR:;;Indonesia;;;;\nitem2.X-ABLabel:Region\nEND:VCARD`
 			})
 		}
-		Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contacts: list }, ...opts }, { quoted })
+		masdo.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contacts: list }, ...opts }, { quoted })
 	}
 
-	Dinz.profilePictureUrl = async (jid, type = 'image', timeoutMs) => {
+	masdo.profilePictureUrl = async (jid, type = 'image', timeoutMs) => {
 		try {
-			const result = await Dinz.query({
+			const result = await masdo.query({
 				tag: 'iq',
 				attrs: {
 					target: jidNormalizedUser(jid),
@@ -958,8 +965,8 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 		}
 	}
 
-	Dinz.setStatus = (status) => {
-		Dinz.query({
+	masdo.setStatus = (status) => {
+		masdo.query({
 			tag: 'iq',
 			attrs: {
 				to: '@s.whatsapp.net',
@@ -975,23 +982,23 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 		return status
 	}
 
-	Dinz.sendFileUrl = async (jid, url, caption, quoted, options = {}) => {
+	masdo.sendFileUrl = async (jid, url, caption, quoted, options = {}) => {
 		const quotedOptions = { quoted }
 		async function getFileUrl(res, mime) {
 			if (mime && mime.includes('gif')) {
-				return Dinz.sendMessage(jid, { video: res.data, caption: caption, gifPlayback: true, ...options }, quotedOptions);
+				return masdo.sendMessage(jid, { video: res.data, caption: caption, gifPlayback: true, ...options }, quotedOptions);
 			} else if (mime && mime === 'application/pdf') {
-				return Dinz.sendMessage(jid, { document: res.data, mimetype: 'application/pdf', caption: caption, ...options }, quotedOptions);
+				return masdo.sendMessage(jid, { document: res.data, mimetype: 'application/pdf', caption: caption, ...options }, quotedOptions);
 			} else if (mime && mime.includes('image')) {
-				return Dinz.sendMessage(jid, { image: res.data, caption: caption, ...options }, quotedOptions);
+				return masdo.sendMessage(jid, { image: res.data, caption: caption, ...options }, quotedOptions);
 			} else if (mime && mime.includes('video')) {
-				return Dinz.sendMessage(jid, { video: res.data, caption: caption, mimetype: 'video/mp4', ...options }, quotedOptions);
+				return masdo.sendMessage(jid, { video: res.data, caption: caption, mimetype: 'video/mp4', ...options }, quotedOptions);
 			} else if (mime && mime.includes('webp') && !/.jpg|.jpeg|.png/.test(url)) {
-				return Dinz.sendAsSticker(jid, res.data, quoted, options);
+				return masdo.sendAsSticker(jid, res.data, quoted, options);
 			} else if (mime && mime.includes('audio')) {
-				return Dinz.sendMessage(jid, { audio: res.data, mimetype: 'audio/mpeg', ...options }, quotedOptions);
+				return masdo.sendMessage(jid, { audio: res.data, mimetype: 'audio/mpeg', ...options }, quotedOptions);
 			} else {
-				return Dinz.sendMessage(jid, { document: res.data, mimetype: mime, fileName: url.split('/').pop(), caption: caption, ...options }, quotedOptions);
+				return masdo.sendMessage(jid, { document: res.data, mimetype: mime, fileName: url.split('/').pop(), caption: caption, ...options }, quotedOptions);
 			}
 		}
 
@@ -1009,9 +1016,9 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 		}
 	}
 
-	Dinz.sendTextMentions = async (jid, text, quoted, options = {}) => Dinz.sendMessage(jid, { text: text, mentions: [...text.matchAll(/@(\d{0,16})/g)].map(v => v[1] + '@s.whatsapp.net'), ...options }, { quoted })
+	masdo.sendTextMentions = async (jid, text, quoted, options = {}) => masdo.sendMessage(jid, { text: text, mentions: [...text.matchAll(/@(\d{0,16})/g)].map(v => v[1] + '@s.whatsapp.net'), ...options }, { quoted })
 
-	Dinz.sendAsSticker = async (jid, path, quoted, options = {}) => {
+	masdo.sendAsSticker = async (jid, path, quoted, options = {}) => {
 		const buff = Buffer.isBuffer(path) ? path : /^data:.*?\/.*?;base64,/i.test(path) ? Buffer.from(path.split`,`[1], 'base64') : /^https?:\/\//.test(path) ? await (await getBuffer(path)) : fs.existsSync(path) ? fs.readFileSync(path) : Buffer.alloc(0);
 		let buffer;
 		let isFile = false;
@@ -1021,14 +1028,14 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 		} else {
 			buffer = await videoToWebp(buff);
 		}
-		await Dinz.sendMessage(jid, { sticker: isFile ? { url: buffer } : buffer, ...options }, { quoted });
+		await masdo.sendMessage(jid, { sticker: isFile ? { url: buffer } : buffer, ...options }, { quoted });
 		if (isFile && fs.existsSync(buffer)) {
 			try { await fs.promises.unlink(buffer); } catch (e) {}
 		}
 		return buff;
 	}
 
-	Dinz.downloadMediaMessage = async (message) => {
+	masdo.downloadMediaMessage = async (message) => {
 		try {
 			const msg = message.msg || message;
 			const mime = msg.mimetype || '';
@@ -1044,8 +1051,8 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 		}
 	}
 
-	Dinz.downloadAndSaveMediaMessage = async (message, filename, attachExtension = true) => {
-		const buffer = await Dinz.downloadMediaMessage(message);
+	masdo.downloadAndSaveMediaMessage = async (message, filename, attachExtension = true) => {
+		const buffer = await masdo.downloadMediaMessage(message);
 		const type = await FileType.fromBuffer(buffer) || { ext: 'bin' };
 		const tmpDir = path.join(process.cwd(), 'tmp');
 		if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
@@ -1054,7 +1061,7 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 		return trueFileName;
 	}
 
-	Dinz.getFile = async (PATH, save) => {
+	masdo.getFile = async (PATH, save) => {
 		let res;
 		let filename;
 		let data = Buffer.isBuffer(PATH) ? PATH :
@@ -1077,15 +1084,15 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 		}
 	}
 
-	Dinz.sendMedia = async (jid, path, fileName = '', caption = '', quoted = '', options = {}) => {
-		const { mime, data, filename } = await Dinz.getFile(path, true);
+	masdo.sendMedia = async (jid, path, fileName = '', caption = '', quoted = '', options = {}) => {
+		const { mime, data, filename } = await masdo.getFile(path, true);
 		const isWebpSticker = options.asSticker || /webp/.test(mime);
 		let type = 'document', mimetype = mime, pathFile = filename;
 
 		if (isWebpSticker) {
 			const { writeExif } = require('../utils/exif');
 			const media = { mimetype: mime, data };
-			const id = botCtx.getBotIdentity(Dinz);
+			const id = botCtx.getBotIdentity(masdo);
 			pathFile = await writeExif(media, {
 				packname: options.packname || id.packname || global.packname,
 				author: options.author || id.namaOwner || global.namaOwner,
@@ -1099,39 +1106,39 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 			mimetype = type == 'video' ? 'video/mp4' : type == 'audio' ? 'audio/mpeg' : mime
 		}
 
-		let anu = await Dinz.sendMessage(jid, { [type]: { url: pathFile }, caption, mimetype, fileName, ...options }, { quoted, ...options });
+		let anu = await masdo.sendMessage(jid, { [type]: { url: pathFile }, caption, mimetype, fileName, ...options }, { quoted, ...options });
 		await fs.promises.unlink(pathFile);
 		return anu;
 	}
 
-	Dinz.appendResponseMessage = async (m, text) => {
-		let apb = await generateWAMessage(m.chat, { text, mentions: m.mentionedJid }, { userJid: Dinz.user.id, quoted: m.quoted && m.quoted.fakeObj });
+	masdo.appendResponseMessage = async (m, text) => {
+		let apb = await generateWAMessage(m.chat, { text, mentions: m.mentionedJid }, { userJid: masdo.user.id, quoted: m.quoted && m.quoted.fakeObj });
 		apb.key = m.key
 		apb.key.id = [...Array(32)].map(() => '0123456789ABCDEF'[Math.floor(Math.random() * 16)]).join('');
-		apb.key.fromMe = areJidsSameUser(m.sender, Dinz.user.id);
+		apb.key.fromMe = areJidsSameUser(m.sender, masdo.user.id);
 		if (m.isGroup) apb.participant = m.sender;
-		Dinz.ev.emit('messages.upsert', {
+		masdo.ev.emit('messages.upsert', {
 			...m,
 			messages: [proto.WebMessageInfo.fromObject(apb)],
 			type: 'append'
 		});
 	}
 
-	return Dinz
+	return masdo
     });
 }
 
-async function Serialize(Dinz, msg, store) {
-    const botNumber = Dinz.decodeJid(Dinz.user.id);
+async function Serialize(masdo, msg, store) {
+    const botNumber = masdo.decodeJid(masdo.user.id);
     const botrunning = global.owner + '@s.whatsapp.net';
     if (!msg) return msg
     const m = { ...msg };
 
-    if (Dinz.user) {
-        const bPhone = Dinz.user.id ? Dinz.decodeJid(Dinz.user.id).split(':')[0].replace(/[^0-9]/g, '') : '';
-        const bLid = Dinz.user.lid ? Dinz.decodeJid(Dinz.user.lid).split(':')[0].replace(/[^0-9]/g, '') : '';
+    if (masdo.user) {
+        const bPhone = masdo.user.id ? masdo.decodeJid(masdo.user.id).split(':')[0].replace(/[^0-9]/g, '') : '';
+        const bLid = masdo.user.lid ? masdo.decodeJid(masdo.user.lid).split(':')[0].replace(/[^0-9]/g, '') : '';
         if (bPhone && bLid) {
-            recordLidPair(bLid, bPhone, Dinz.user.name || global.botname || '', Dinz);
+            recordLidPair(bLid, bPhone, masdo.user.name || global.botname || '', masdo);
         }
     }
 
@@ -1144,7 +1151,7 @@ async function Serialize(Dinz, msg, store) {
         m.isBot = ['HSK', 'BAE', 'B1E', '3EB0', 'B24E', 'WA'].some(a => m.id.startsWith(a) && [12, 16, 20, 22, 40].includes(m.id.length)) || /(.)\1{5,}|[^a-zA-Z0-9]|[^0-9A-F]/.test(m.id) || false
 
         m.isGroup = m.chat.endsWith('@g.us')
-        const rawSenderJid = Dinz.decodeJid(m.fromMe && Dinz.user.id || m.key.participant || m.chat || '')
+        const rawSenderJid = masdo.decodeJid(m.fromMe && masdo.user.id || m.key.participant || m.chat || '')
         m.rawSender = rawSenderJid
         m.sender = rawSenderJid
         m.senderLid = rawSenderJid.endsWith('@lid') ? rawSenderJid : ''
@@ -1152,23 +1159,23 @@ async function Serialize(Dinz, msg, store) {
         const altPart = m.key.participantAlt || m.participantPn || m.key.remoteJidAlt || ''
         if (altPart && rawSenderJid) {
             if (rawSenderJid.endsWith('@lid') && altPart.includes('@s.whatsapp.net')) {
-                recordLidPair(rawSenderJid, altPart, m.pushName || '', Dinz);
+                recordLidPair(rawSenderJid, altPart, m.pushName || '', masdo);
                 m.senderLid = rawSenderJid;
             } else if (altPart.endsWith('@lid') && rawSenderJid.includes('@s.whatsapp.net')) {
-                recordLidPair(altPart, rawSenderJid, m.pushName || '', Dinz);
-                m.senderLid = Dinz.decodeJid(altPart);
+                recordLidPair(altPart, rawSenderJid, m.pushName || '', masdo);
+                m.senderLid = masdo.decodeJid(altPart);
             }
         }
 
         if (m.isGroup) {
             try {
-                m.metadata = Dinz.safeGroupMetadata ? await Dinz.safeGroupMetadata(m.chat) : await Dinz.groupMetadata(m.chat);
+                m.metadata = masdo.safeGroupMetadata ? await masdo.safeGroupMetadata(m.chat) : await masdo.groupMetadata(m.chat);
             } catch {
                 m.metadata = {};
             }
 
             if (m.metadata?.participants) {
-                recordLidMapping(m.metadata.participants, m.metadata, Dinz);
+                recordLidMapping(m.metadata.participants, m.metadata, masdo);
             }
 
             if (!m.senderLid) {
@@ -1187,7 +1194,7 @@ async function Serialize(Dinz, msg, store) {
                 m.senderLid = resolvePhoneToLid(m.sender, null);
             }
             const altDm = (m.key?.remoteJidAlt && String(m.key.remoteJidAlt).includes('@s.whatsapp.net'))
-                ? Dinz.decodeJid(m.key.remoteJidAlt)
+                ? masdo.decodeJid(m.key.remoteJidAlt)
                 : '';
             if (m.sender && m.sender.endsWith('@lid')) {
                 const resolvedPm = altDm || resolveLidToPhone(m.sender, null);
@@ -1205,11 +1212,11 @@ async function Serialize(Dinz, msg, store) {
         }
 
         if (m.pushName && m.pushName !== 'User') {
-            recordLidPair(m.senderLid, m.sender, m.pushName, Dinz);
+            recordLidPair(m.senderLid, m.sender, m.pushName, masdo);
         }
 
         if (m.isGroup) {
-            const idx = ensureMetadataIndex(m.metadata, Dinz);
+            const idx = ensureMetadataIndex(m.metadata, masdo);
             const admins = idx?.admins || [];
             m.admins = admins;
             const checkAdmin = (jid, list) =>
@@ -1225,10 +1232,10 @@ async function Serialize(Dinz, msg, store) {
             m.participant = m.key.participant || ""
         }
 
-        const ownerNums = getOwnerNumbers(Dinz);
+        const ownerNums = getOwnerNumbers(masdo);
         const senderNumOnly = (m.sender || '').split(':')[0].replace(/[^0-9]/g, '');
         const botNumOnly = botNumber.split(':')[0].replace(/[^0-9]/g, '');
-        const botLidOnly = Dinz?.user?.lid ? Dinz.decodeJid(Dinz.user.lid).split(':')[0].replace(/[^0-9]/g, '') : '';
+        const botLidOnly = masdo?.user?.lid ? masdo.decodeJid(masdo.user.lid).split(':')[0].replace(/[^0-9]/g, '') : '';
         const mappedSenderNum = global.lidMap ? global.lidMap[senderNumOnly] : null;
         const isBotSender = m.fromMe || m.key.fromMe || (botNumOnly && senderNumOnly === botNumOnly) || (botLidOnly && senderNumOnly === botLidOnly) || (mappedSenderNum && (mappedSenderNum === botNumOnly || mappedSenderNum === botLidOnly));
         m.isDeveloper = isBotSender || ownerNums.includes(senderNumOnly) || (mappedSenderNum && ownerNums.includes(mappedSenderNum)) ? true : false;
@@ -1338,8 +1345,8 @@ async function Serialize(Dinz, msg, store) {
                 ['HSK', 'BAE', 'B1E', '3EB0', 'B24E', 'WA'].some(a => m.quoted.id.startsWith(a) && [12, 16, 20, 22, 40].includes(m.quoted.id.length)) ||
                 /(.)\1{5,}|[^a-zA-Z0-9]|[^0-9A-F]/.test(m.quoted.id) : false
 
-            m.quoted.sender = Dinz.decodeJid(m.msg.contextInfo.participant)
-            m.quoted.fromMe = m.quoted.sender === Dinz.decodeJid(Dinz.user.id)
+            m.quoted.sender = masdo.decodeJid(m.msg.contextInfo.participant)
+            m.quoted.fromMe = m.quoted.sender === masdo.decodeJid(masdo.user.id)
             m.quoted.text = m.quoted.caption || m.quoted.conversation || m.quoted.contentText || m.quoted.selectedDisplayText || m.quoted.title || m.quoted.description || ''
             m.quoted.msg = extractMessageContent(m.quoted.message[m.quoted.type]) || m.quoted.message[m.quoted.type]
             m.quoted.mentionedJid = (m.quoted?.msg?.contextInfo?.mentionedJid || []).map(j => resolveLidToPhone(j, m.metadata))
@@ -1359,14 +1366,14 @@ async function Serialize(Dinz, msg, store) {
 
 			m.getQuotedObj = async () => {
 				if (!m.quoted.id) return false
-				let q = await store.loadMessage(m.chat, m.quoted.id, Dinz)
-				return await Serialize(Dinz, q, store)
+				let q = await store.loadMessage(m.chat, m.quoted.id, masdo)
+				return await Serialize(masdo, q, store)
 			}
 
             m.quoted.key = {
                 remoteJid: m.msg?.contextInfo?.remoteJid || m.chat,
                 participant: m.quoted.sender,
-                fromMe: areJidsSameUser(Dinz.decodeJid(m.msg?.contextInfo?.participant), Dinz.decodeJid(Dinz?.user?.id)),
+                fromMe: areJidsSameUser(masdo.decodeJid(m.msg?.contextInfo?.participant), masdo.decodeJid(masdo?.user?.id)),
                 id: m.msg?.contextInfo?.stanzaId,
             }
 
@@ -1397,9 +1404,9 @@ async function Serialize(Dinz, msg, store) {
                 ...(m.isGroup ? { participant: m.quoted.sender } : {}),
             })
 
-            m.quoted.download = () => Dinz.downloadMediaMessage(m.quoted)
+            m.quoted.download = () => masdo.downloadMediaMessage(m.quoted)
             m.quoted.delete = () => {
-                Dinz.sendMessage(m.quoted.chat, {
+                masdo.sendMessage(m.quoted.chat, {
                     delete: {
                         remoteJid: m.quoted.chat,
                         fromMe: m.isBotAdmin ? false : true,
@@ -1411,40 +1418,40 @@ async function Serialize(Dinz, msg, store) {
         }
     }
 
-    m.download = () => Dinz.downloadMediaMessage(m)
+    m.download = () => masdo.downloadMediaMessage(m)
 
-    m.copy = () => Serialize(Dinz, proto.WebMessageInfo.fromObject(proto.WebMessageInfo.toObject(m)))
+    m.copy = () => Serialize(masdo, proto.WebMessageInfo.fromObject(proto.WebMessageInfo.toObject(m)))
 
-    m.react = (u) => Dinz.sendMessage(m.chat, { react: { text: u, key: m.key }})
+    m.react = (u) => masdo.sendMessage(m.chat, { react: { text: u, key: m.key }})
 
     m.reply = async (content, options = {}) => {
         const { quoted = m, chat = m.chat, caption = '', ...validate } = options;
 
         if (typeof content === 'object') {
-            return Dinz.sendMessage(chat, content, { ...options, quoted })
+            return masdo.sendMessage(chat, content, { ...options, quoted })
         } else if (typeof content === 'string') {
             try {
                 if (/^https?:\/\//.test(content)) {
                     const data = await axios.get(content, { responseType: 'arraybuffer', timeout: 30000 });
                     const mime = data.headers['content-type'] || (await FileType.fromBuffer(data.data))?.mime
                     if (/gif|image|video|audio|pdf/i.test(mime)) {
-                        return Dinz.sendFileUrl(chat, content, caption, quoted, options)
+                        return masdo.sendFileUrl(chat, content, caption, quoted, options)
                     } else {
-                        return Dinz.sendMessage(chat, {
+                        return masdo.sendMessage(chat, {
                             text: content,
                             mentions: [...content.matchAll(/@(\d{0,16})/g)].map(v => v[1] + '@s.whatsapp.net'),
                             ...options
                         }, { quoted })
                     }
                 } else {
-                    return Dinz.sendMessage(chat, {
+                    return masdo.sendMessage(chat, {
                         text: content,
                         mentions: [...content.matchAll(/@(\d{0,16})/g)].map(v => v[1] + '@s.whatsapp.net'),
                         ...options
                     }, { quoted })
                 }
             } catch (e) {
-                return Dinz.sendMessage(chat, {
+                return masdo.sendMessage(chat, {
                     text: content,
                     mentions: [...content.matchAll(/@(\d{0,16})/g)].map(v => v[1] + '@s.whatsapp.net'),
                     ...options
@@ -1458,7 +1465,7 @@ async function Serialize(Dinz, msg, store) {
     return m
 }
 
-module.exports = {
+export default {
     LoadDataBase,
     MessagesUpsert,
     Solving,

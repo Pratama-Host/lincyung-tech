@@ -1,20 +1,20 @@
-const moment = require('moment-timezone');
-const statusStore = require('../../../services/status-store');
+import moment from 'moment-timezone';
+import statusStore from '../../../services/status-store.js';
 
-module.exports = {
+export default {
     name: 'getsw',
     category: 'tools',
     commands: ['getsw', 'olah-getsw', 'tl-getsw', 'listsw', 'olah-listsw', 'tl-listsw'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, isCreator, Reply, usedPrefix, getTargetNumber } = ctx;
+        const { masdo, m, command, args, isCreator, Reply, usedPrefix, getTargetNumber } = ctx;
         const pfx = usedPrefix || '.';
 
         if (!isCreator) return Reply(global.mess.owner);
         const cmd = String(command || '').toLowerCase();
 
         if (['listsw', 'ceksw', 'swlist'].includes(cmd)) {
-            const senders = statusStore.listAvailableSenders(Dinz);
+            const senders = statusStore.listAvailableSenders(masdo);
             if (senders.length === 0) {
                 return Reply(
                     `\`📱 DAFTAR STATUS WA (24 JAM)\`\n` +
@@ -59,7 +59,7 @@ module.exports = {
         }
 
         if (!rawTarget) {
-            const senders = statusStore.listAvailableSenders(Dinz).slice(0, 5);
+            const senders = statusStore.listAvailableSenders(masdo).slice(0, 5);
             const hintList = senders.length > 0
                 ? `\n\n*📋 Kontak Dengan SW Aktif Terbaru:*\n` + senders.map((s, i) => `> ${i + 1}. ${s.name} — \`${pfx}getsw ${s.phone || s.lid}\` (${s.total} SW)`).join('\n')
                 : '';
@@ -73,7 +73,7 @@ module.exports = {
         }
 
         const normNum = statusStore.normalizeDigits(rawTarget);
-        const statuses = statusStore.getStatusesByNumber(Dinz, normNum);
+        const statuses = statusStore.getStatusesByNumber(masdo, normNum);
 
         if (statuses.length === 0) {
             return Reply(
@@ -95,7 +95,7 @@ module.exports = {
             toSend = toSend.slice(-10);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         const contactLabel = statuses[statuses.length - 1]?.name || normNum;
         await Reply(`📥 Mengambil *${toSend.length}* Status WA dari *${contactLabel}* (\`${normNum}\`)...`);
 
@@ -113,7 +113,7 @@ module.exports = {
 
             try {
                 if (st.kind === 'text') {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         text: `${header}\n> ◦ *Tipe :* Teks\n\n${st.text || '(kosong)'}`
                     }, { quoted: m });
                     sent++;
@@ -122,21 +122,21 @@ module.exports = {
                     if (!buf || buf.length < 16) throw new Error('Media status sudah kadaluarsa di server WA');
                     const cap = st.text ? `${header}\n\n${st.text}` : header;
                     if (st.kind === 'image') {
-                        await Dinz.sendMessage(m.chat, { image: buf, caption: cap }, { quoted: m });
+                        await masdo.sendMessage(m.chat, { image: buf, caption: cap }, { quoted: m });
                     } else if (st.kind === 'video') {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             video: buf,
                             mimetype: st.mimetype || 'video/mp4',
                             gifPlayback: Boolean(st.mediaNode?.gifPlayback),
                             caption: cap
                         }, { quoted: m });
                     } else if (st.kind === 'audio') {
-                        await Dinz.sendMessage(m.chat, {
+                        await masdo.sendMessage(m.chat, {
                             audio: buf,
                             mimetype: st.mimetype || 'audio/ogg; codecs=opus',
                             ptt: Boolean(st.mediaNode?.ptt)
                         }, { quoted: m });
-                        await Dinz.sendMessage(m.chat, { text: `${header}\n> ◦ *Tipe :* Audio / Voice Note` }, { quoted: m });
+                        await masdo.sendMessage(m.chat, { text: `${header}\n> ◦ *Tipe :* Audio / Voice Note` }, { quoted: m });
                     }
                     sent++;
                 }
@@ -149,7 +149,7 @@ module.exports = {
             }
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: sent > 0 ? '✅' : '❌', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: sent > 0 ? '✅' : '❌', key: m.key } }).catch(() => {});
         if (sent === 0) {
             return Reply(`❌ Gagal mengunduh media status (mungkin media sudah kadaluarsa atau dihapus oleh pemiliknya).`);
         }

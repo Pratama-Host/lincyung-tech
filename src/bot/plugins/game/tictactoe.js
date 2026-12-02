@@ -1,14 +1,15 @@
-const { handleTicTacToeCmd } = require('../../../services/games-extra');
+import __imp0 from '../../../services/games-extra.js';
+const { handleTicTacToeCmd } = __imp0;
 
-module.exports = {
+export default {
     name: 'tictactoe',
     category: 'game',
     commands: ['tictactoe', 'main-tictactoe', 'gm-ticatoe'],
 
     async execute(ctx) {
-        const { Dinz, m, text, usedPrefix } = ctx;
+        const { masdo, m, text, usedPrefix } = ctx;
 
-        await handleTicTacToeCmd(Dinz, m, text, usedPrefix);
+        await handleTicTacToeCmd(masdo, m, text, usedPrefix);
         return true;
     }
 };

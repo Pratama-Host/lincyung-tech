@@ -1,6 +1,7 @@
-const vm = require('vm');
-const Module = require('module');
-const { formatCard } = require('../../../utils/formatter');
+import vm from 'vm';
+import Module from 'module';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
 const PROTECTED_PLUGINS = new Set([
     'owner/addplugin.js', 'owner/delplugin.js', 'owner/getplugin.js',
@@ -60,15 +61,15 @@ function unwrapCodeBlock(raw) {
     return s;
 }
 
-module.exports = {
+export default {
     name: 'addplugin',
     category: 'owner',
     commands: ['addplugin', 'addfitur', 'addcase'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, isMainOwner, Reply, fs, path, pluginLoader, usedPrefix } = ctx;
+        const { masdo, m, text, isCreator, isMainOwner, Reply, fs, path, pluginLoader, usedPrefix } = ctx;
 
-        if (Dinz.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
+        if (masdo.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
         if (!isCreator) return Reply(global.mess.owner);
 
         const rawText = String(text || '').trim();
@@ -177,7 +178,7 @@ module.exports = {
             }
             const cmds = loadedTarget.commands.join(', ');
 
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(
                 formatCard({
                     icon: '🧩',

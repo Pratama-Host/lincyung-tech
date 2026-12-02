@@ -1,9 +1,13 @@
-const fs = require('fs');
-const path = require('path');
-const zlib = require('zlib');
-const axios = require('axios');
-const { execFileSync, execSync } = require('child_process');
-const botCtx = require('../core/context');
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
+import fs from 'fs';
+import path from 'path';
+import zlib from 'zlib';
+import axios from 'axios';
+import __imp0 from 'child_process';
+const { execFileSync, execSync } = __imp0;
+import botCtx from '../core/context.js';
 
 const ROOT_DIR = process.cwd();
 const DATA_DIR = path.join(ROOT_DIR, 'data');
@@ -15,7 +19,7 @@ const BACKUP_ROOT = path.join(DATA_DIR, 'update-backups');
 const DEFAULT_REPO = 'dinzid04/HuTao-MD';
 const DEFAULT_BRANCH = 'main';
 const UPSTREAM_BRAND_NAME = 'HuTao - MD';
-const UPSTREAM_OWNER_NAME = 'DinzID';
+const UPSTREAM_OWNER_NAME = 'masdo';
 
 const HARD_PROTECTED_ROOTS = new Set([
     'settings.js',
@@ -696,7 +700,7 @@ async function checkAndNotifyOwner(sock) {
     }
 }
 
-module.exports = {
+export default {
     getRepoConfig,
     getUpdateState,
     saveUpdateState,

@@ -1,12 +1,13 @@
-const { callEngine, formatCard, toMono, toBoldSans, toSmallCaps, getSavedDefaultQuality, getSavedDefaultAudioQuality } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, formatCard, toMono, toBoldSans, toSmallCaps, getSavedDefaultQuality, getSavedDefaultAudioQuality } = __imp0;
 
-module.exports = {
+export default {
     name: 'callquality',
     category: 'call',
     commands: ['callquality', 'panggil-callquality', 'ca-caluity', 'callaudioquality', 'panggil-callaudioquality', 'ca-caloity'],
 
     async execute(ctx) {
-        const { Dinz, command, args, text, body, Reply, botCtx, prefixMgr, usedPrefix } = ctx;
+        const { masdo, command, args, text, body, Reply, botCtx, prefixMgr, usedPrefix } = ctx;
         const pfx = prefixMgr ? prefixMgr.getDisplayPrefix(global.db?.settings) : (usedPrefix || '.');
 
         const isAudioOnlyCmd = ['callaudioquality', 'audiocallquality', 'setcallaudio', 'mlowquality'].includes(command);
@@ -71,7 +72,7 @@ module.exports = {
         const finalVid = changedVid || curVid;
         const finalAud = changedAud || curAud;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🎚️', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎚️', key: m.key } }).catch(() => {});
         return Reply(formatCard({
             icon: '🎚️',
             title: 'KUALITAS CALL DIPERBARUI',

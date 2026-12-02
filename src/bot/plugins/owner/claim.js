@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'claim',
     category: 'owner',
     commands: ['claim', 'kelola-claim', 'ow-claim'],

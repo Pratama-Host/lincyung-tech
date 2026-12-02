@@ -1,4 +1,4 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 const remindersByUser = new Map();
 let seqId = 1;
@@ -14,13 +14,13 @@ function parseDurationMs(raw) {
     return 0;
 }
 
-module.exports = {
+export default {
     name: 'reminder',
     category: 'tools',
     commands: ['ingatkan', 'remind', 'tl-ingtkan', 'listingat', 'olah-listingat', 'tl-lisigat', 'delingat', 'hapusingat', 'tl-delngat'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, Reply, usedPrefix } = ctx;
+        const { masdo, m, command, args, Reply, usedPrefix } = ctx;
         const pfx = usedPrefix || '.';
         const cmd = String(command || '').toLowerCase();
         const tz = global.db?.settings?.timezone || global.timezone || 'Asia/Jakarta';
@@ -72,7 +72,7 @@ module.exports = {
             if (next.length) remindersByUser.set(m.sender, next);
             else remindersByUser.delete(m.sender);
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 text: `\`⏰ PENGINGAT WAKTU TIBA!\`\n> ◦ *Untuk :* ${senderTag}\n> ◦ *Pesan :* *${note}*`,
                 mentions: [m.sender]
             }, { quoted: m }).catch(() => {});

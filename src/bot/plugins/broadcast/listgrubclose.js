@@ -1,16 +1,16 @@
-module.exports = {
+export default {
     name: 'listgrubclose',
     category: 'broadcast',
     commands: ['listgrubclose', 'siarkan-listgrubclose', 'bc-lisuose'],
 
     async execute(ctx) {
-        const { Dinz, isCreator, Reply } = ctx;
+        const { masdo, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         Reply(global.mess.wait);
 
         try {
-            const allGrup = await Dinz.groupFetchAllParticipating();
+            const allGrup = await masdo.groupFetchAllParticipating();
             const closeGrup = Object.entries(allGrup).filter(([, meta]) => meta.announce);
 
             if (closeGrup.length === 0) return Reply("❌ Tidak ada grup yang berstatus close.");

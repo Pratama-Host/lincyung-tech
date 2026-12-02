@@ -1,21 +1,22 @@
-const { formatCard, recordLidMapping, resolveLidToPhone, resolvePhoneToLid, isLikelyLidNumber, cleanDigits } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, recordLidMapping, resolveLidToPhone, resolvePhoneToLid, isLikelyLidNumber, cleanDigits } = __imp0;
 
-module.exports = {
+export default {
     name: 'listlid',
     category: 'inspector',
     commands: ['listlid', 'periksa-listlid', 'in-listlid'],
 
     async execute(ctx) {
-        const { Dinz, m, store, args, text, body, quoted, Reply, usedPrefix } = ctx;
+        const { masdo, m, store, args, text, body, quoted, Reply, usedPrefix } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
-        await Dinz.sendMessage(m.chat, { react: { text: '📋', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '📋', key: m.key } }).catch(() => {});
         try {
-            const meta = await Dinz.groupMetadata(m.chat).catch(() => m.metadata);
+            const meta = await masdo.groupMetadata(m.chat).catch(() => m.metadata);
             const participants = meta?.participants || [];
             if (!participants.length) return Reply('❌ Gagal mengambil daftar member grup.');
 
-            recordLidMapping(participants, meta, Dinz);
+            recordLidMapping(participants, meta, masdo);
 
             const pageSize = 20;
             const totalPages = Math.max(1, Math.ceil(participants.length / pageSize));
@@ -87,10 +88,10 @@ module.exports = {
                     : `Menampilkan seluruh ${participants.length} member`
             });
 
-            await Dinz.sendMessage(m.chat, { text: card, mentions }, { quoted: m });
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { text: card, mentions }, { quoted: m });
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengambil daftar LID grup: ${err.message}`);
         }
         return true;

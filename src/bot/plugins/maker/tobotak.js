@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'tobotak',
     category: 'maker',
     commands: ['tobotak', 'buat-tobotak', 'mk-tobotak'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, isCreator, Reply, example, uploadToCDN, axios, checkLimit,
+            masdo, m, text, quoted, isCreator, Reply, example, uploadToCDN, axios, checkLimit,
             addLimit
         } = ctx;
 
@@ -16,7 +16,7 @@ module.exports = {
 
         if (!/image/i.test(mime)) return Reply(example("dengan reply gambar"));
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏰", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏰", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         const PROMPT_BOTAK = `Make the person completely bald, smooth shaved clean scalp, realistic head shape, keep original face, facial features, and expression identical, photorealistic portrait.`;
@@ -28,8 +28,8 @@ module.exports = {
             const userImageUrl = await uploadToCDN(userImageBuffer, mime);
             if (!userImageUrl) throw new Error("Gagal upload gambar ke server");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const apiUrl = `${baseUrl}/imagecreator/bananaai?apikey=${apiKey}&url=${encodeURIComponent(userImageUrl)}&prompt=${encodeURIComponent(PROMPT_BOTAK)}`;
 
             const response = await axios.get(apiUrl, {
@@ -40,17 +40,17 @@ module.exports = {
 
             const hasilBuffer = Buffer.from(response.data);
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: hasilBuffer,
                 caption: `\`⌜ To Botak AI ⌟\`\n> ◦ *Status :* Sukses Dibuat\n> ◦ *Efek :* Kepala Botak Realistis`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
 
         } catch (e) {
             console.error('[TOBOTAK ERROR]', e);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal mengedit foto: ${e.message}`);
         }
         return true;

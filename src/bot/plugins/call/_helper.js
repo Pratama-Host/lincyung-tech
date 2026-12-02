@@ -1,6 +1,7 @@
-const callEngine = require('../../../services/call-engine');
-const youtubeService = require('../../../services/youtube');
-const { formatCard, toMono, toBoldSans, toSmallCaps } = require('../../../utils/formatter');
+import callEngine from '../../../services/call-engine.js';
+import youtubeService from '../../../services/youtube.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans, toSmallCaps } = __imp0;
 
 function normalizeDigits(raw) {
     let digits = String(raw || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
@@ -89,7 +90,7 @@ function parsePlayCallFlags(rawArgs, { defaultMode = 'audio', defaultCallType = 
     };
 }
 
-async function extractGroupTargets(Dinz, m, senderNum, callerJid, resolveTargetNumber) {
+async function extractGroupTargets(masdo, m, senderNum, callerJid, resolveTargetNumber) {
     const MAX_TARGETS = 12;
     const out = [];
     const seen = new Set();
@@ -99,7 +100,7 @@ async function extractGroupTargets(Dinz, m, senderNum, callerJid, resolveTargetN
     let participants = Array.isArray(m.metadata?.participants) ? m.metadata.participants : [];
     if (m.isGroup && participants.length < 3) {
         try {
-            const freshMeta = await Dinz.groupMetadata(m.chat);
+            const freshMeta = await masdo.groupMetadata(m.chat);
             if (Array.isArray(freshMeta?.participants) && freshMeta.participants.length > 0) {
                 participants = freshMeta.participants;
             }
@@ -183,7 +184,7 @@ function buildNotReadyGuide(pfx, reasonMsg) {
     });
 }
 
-module.exports = {
+export default {
     callEngine,
     youtubeService,
     formatCard,

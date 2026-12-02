@@ -1,16 +1,17 @@
-const { toBoldSans, trimText, formatCard, loadScraper, getQuotedText } = require('./_helper');
+import __imp0 from './_helper.js';
+const { toBoldSans, trimText, formatCard, loadScraper, getQuotedText } = __imp0;
 
-module.exports = {
+export default {
     name: 'bingai',
     category: 'extras',
     commands: ['bingai', 'info-bingai', 'ex-bingai'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, example } = ctx;
+        const { masdo, m, text, body, Reply, example } = ctx;
 
         const prompt = text.trim() || getQuotedText(m);
         if (!prompt) return Reply(example('Apa perbedaan RAM dan ROM?'));
-        await Dinz.sendMessage(m.chat, { react: { text: '🧠', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🧠', key: m.key } }).catch(() => {});
         try {
             const bing = await loadScraper('bing.mjs');
             const res = await bing.askAi(prompt);

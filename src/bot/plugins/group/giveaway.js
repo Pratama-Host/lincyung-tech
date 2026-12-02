@@ -1,6 +1,7 @@
-const { formatCard } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'giveaway',
     category: 'group',
     commands: ['giveaway', 'kelolagrup-giveaway', 'gr-givaway'],

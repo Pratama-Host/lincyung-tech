@@ -1,12 +1,13 @@
-const { formatCard, sendRichCode } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, sendRichCode } = __imp0;
 
-module.exports = {
+export default {
     name: 'richcode',
     category: 'richgame',
     commands: ['richcode', 'main-richcode', 'rg-riccode'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, botCtx, usedPrefix } = ctx;
+        const { masdo, m, text, body, Reply, botCtx, usedPrefix } = ctx;
 
         const raw = text || '';
         const pipeIdx = raw.indexOf('|');
@@ -29,12 +30,12 @@ module.exports = {
             }));
         }
 
-        await sendRichCode(Dinz, m, {
+        await sendRichCode(masdo, m, {
             language: lang,
             title: `Code (${lang})`,
             intro: `💻 *Code Snippet (${lang.toUpperCase()})*`,
             code,
-            footer: `© ${botCtx.getBotIdentity(Dinz).botname}`
+            footer: `© ${botCtx.getBotIdentity(masdo).botname}`
         });
         return true;
     }

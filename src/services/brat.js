@@ -1,7 +1,7 @@
-const axios = require('axios');
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
+import axios from 'axios';
+import fs from 'fs';
+import path from 'path';
+import os from 'os';
 let createCanvas, loadImage;
 try { ({ createCanvas, loadImage } = require('canvas')); } catch (e) {}
 
@@ -17,8 +17,8 @@ async function getBratBuffer(text) {
     } catch (e) {}
 
     try {
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
         const res = await axios.get(`${baseUrl}/imagecreator/bratv?apikey=${apiKey}&text=${encodeURIComponent(text.trim())}`, {
             responseType: 'arraybuffer',
             timeout: 25000
@@ -41,8 +41,8 @@ async function getBratVidBuffer(text) {
     } catch (e) {}
 
     try {
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
         const res = await axios.get(`${baseUrl}/imagecreator/bratvid?apikey=${apiKey}&text=${encodeURIComponent(text.trim())}`, {
             responseType: 'arraybuffer',
             timeout: 35000
@@ -257,7 +257,7 @@ async function renderBratGura(text) {
 
 
 
-module.exports = {
+export default {
     getBratBuffer,
     getBratVidBuffer,
     renderBratCanvas,

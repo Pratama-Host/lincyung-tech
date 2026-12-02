@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'shortlink',
     category: 'tools',
     commands: ['shortlink', 'olah-shortlink', 'tl-shotink', 'tinyurl', 'olah-tinyurl', 'tl-tinyurl', 'isgd', 'olah-isgd', 'tl-isgd'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -26,10 +26,10 @@ module.exports = {
             targetUrl = `https://${targetUrl}`;
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/tools/shortlink?apikey=${apiKey}&url=${encodeURIComponent(targetUrl)}&provider=${provider}`, {
@@ -48,10 +48,10 @@ module.exports = {
 
             await Reply(resultTxt);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('Shortlink error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal membuat shortlink: ${err.response?.data?.error || err.message}`);
         }
         return true;

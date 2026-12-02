@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'listbl',
     category: 'broadcast',
     commands: ['listbl', 'siarkan-listbl', 'bc-listbl'],
 
     async execute(ctx) {
-        const { Dinz, isCreator, Reply } = ctx;
+        const { masdo, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         const allGroups = global.db.groups || {};
@@ -17,7 +17,7 @@ module.exports = {
             const jid = blList[i];
             let name = jid;
             try {
-                const meta = await Dinz.groupMetadata(jid);
+                const meta = await masdo.groupMetadata(jid);
                 name = meta.subject || jid;
             } catch (e) {}
             txt += `> ${i + 1}. *${name}*\n>    ID : \`${jid}\`\n\n`;

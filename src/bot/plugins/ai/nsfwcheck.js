@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'nsfwcheck',
     category: 'ai',
     commands: ['nsfwcheck', 'info-nsfwcheck', 'ai-nsfceck'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, uploadToCDN, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, uploadToCDN, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         const q = m.quoted ? m.quoted : m;
@@ -13,7 +13,7 @@ module.exports = {
             return Reply(`\`⌜ AI NSFW Checker ⌟\`\n> ◦ Kirim/reply gambar dengan ketik *${command}*`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🔞', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔞', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -23,8 +23,8 @@ module.exports = {
             const cdnUrl = await uploadToCDN(imgBuf, mime || 'image/jpeg');
             if (!cdnUrl) throw new Error("Gagal upload gambar ke CDN.");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const res = await axios.get(`${baseUrl}/ai/nsfw-check?apikey=${apiKey}&url=${encodeURIComponent(cdnUrl)}`, { timeout: 35000 });
             const data = res.data?.result || res.data;
 
@@ -35,9 +35,9 @@ module.exports = {
 
             await Reply(resultTxt);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             Reply(`❌ NSFW Check Error: ${e.response?.data?.error || e.message}`);
         }
         return true;

@@ -8,14 +8,14 @@ const {
     clearMediaCaches
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'resetsetup',
     category: 'setup',
     commands: ['resetsetup', 'atur-resetsetup', 'st-resstup'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;
-        const { Dinz, m, args, Reply, database, usedPrefix } = ctx;
+        const { masdo, m, args, Reply, database, usedPrefix } = ctx;
 
         const confirm = (args[0] || '').toLowerCase();
         if (confirm !== 'confirm' && confirm !== 'ya' && confirm !== 'yes') {
@@ -42,7 +42,7 @@ module.exports = {
         clearMediaCaches();
         try { await database.write(global.db); } catch (_) {}
 
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         return Reply(formatCard({
             icon: '🔄',
             title: 'CONFIG BOT UTAMA DIRESET',

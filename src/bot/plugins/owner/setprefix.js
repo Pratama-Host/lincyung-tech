@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'setprefix',
     category: 'owner',
     commands: ['setprefix', 'prefix', 'ow-setrfix'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, isCreator, Reply, database, prefixMgr } = ctx;
+        const { masdo, m, args, text, isCreator, Reply, database, prefixMgr } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         if (!global.db.settings) global.db.settings = {};
@@ -33,7 +33,7 @@ module.exports = {
         if (lowerArg === 'multi' || lowerArg === 'all' || lowerArg === 'bebas') {
             global.db.settings.prefixMode = 'multi';
             await database.write(global.db, true);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(
                 `\`⌜ Prefix Diperbarui ⌟\`\n` +
                 `> ◦ *Mode :* 🌐 Multi Prefix\n` +
@@ -45,7 +45,7 @@ module.exports = {
         if (lowerArg === 'noprefix' || lowerArg === 'off' || lowerArg === 'none' || lowerArg === 'tanpa') {
             global.db.settings.prefixMode = 'noprefix';
             await database.write(global.db, true);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(
                 `\`⌜ Prefix Diperbarui ⌟\`\n` +
                 `> ◦ *Mode :* 🔓 Tanpa Prefix\n` +
@@ -61,7 +61,7 @@ module.exports = {
         global.db.settings.prefixMode = 'single';
         global.db.settings.prefix = rawArg;
         await database.write(global.db, true);
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         return Reply(
             `\`⌜ Prefix Diperbarui ⌟\`\n` +
             `> ◦ *Mode :* 🔒 1 Prefix Saja\n` +

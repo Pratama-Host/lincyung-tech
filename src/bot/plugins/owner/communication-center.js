@@ -88,7 +88,7 @@ function reconcileInterruptedCampaigns(center) {
     return changed;
 }
 
-async function runCampaign(Dinz, database, campaignId) {
+async function runCampaign(masdo, database, campaignId) {
     const control = { startedAt: Date.now() };
     activeCampaignRuns.set(campaignId, control);
     markCampaignWorkerActive(campaignId);
@@ -131,7 +131,7 @@ async function runCampaign(Dinz, database, campaignId) {
             await persist(database);
 
             try {
-                await Dinz.sendMessage(jid, { text: renderMessage(campaign.message) });
+                await masdo.sendMessage(jid, { text: renderMessage(campaign.message) });
                 result.status = 'sent';
                 result.finishedAt = Date.now();
                 campaign.sent = (campaign.sent || 0) + 1;
@@ -219,14 +219,14 @@ installPersistentScheduler({
     onDue: (campaignId, socket, database) => runCampaign(socket, database, campaignId)
 });
 
-module.exports = {
+export default {
     name: 'communication-center',
     category: 'owner',
     commands: ['commsubscribe', 'kelola-commsubscribe', 'ow-combibe', 'commsunsubscribe', 'kelola-commsunsubscribe', 'ow-comuibe', 'commstatus', 'kelola-commstatus', 'ow-comttus', 'comtemplate', 'kelola-comtemplate', 'ow-commate', 'campaign', 'kelola-campaign', 'ow-camaign'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, isMainOwner, Reply, database, usedPrefix } = ctx;
-        if (Dinz?.isJadibot) return Reply('Communication Center hanya tersedia pada bot utama.');
+        const { masdo, m, text, isCreator, isMainOwner, Reply, database, usedPrefix } = ctx;
+        if (masdo?.isJadibot) return Reply('Communication Center hanya tersedia pada bot utama.');
 
         const sender = normalizeJid(m && m.sender);
         if (ctx.command === 'commsubscribe' || ctx.command === 'commsunsubscribe') {
@@ -435,7 +435,7 @@ module.exports = {
                 campaign.updatedAt = Date.now();
                 addAuditLog(center, 'campaign-confirmed', sender, { campaignId: campaign.id, recipientCount: recipients.length });
                 await persist(database);
-                void runCampaign(Dinz, database, campaign.id);
+                void runCampaign(masdo, database, campaign.id);
                 return Reply(`✅ Kampanye *${campaign.id}* dikonfirmasi.\nTarget tetap: ${recipients.length} penerima yang sudah opt-in.\nJeda: 2,5 detik per pesan + 15 detik setiap 10 pesan.\nKontrol: ${usedPrefix}campaign pause ${campaign.id} | status | cancel`);
             }
             if (parsed.action === 'pause' || parsed.action === 'jeda') {
@@ -459,7 +459,7 @@ module.exports = {
                 markScheduleStatus(center, campaign.id, 'running', campaign.updatedAt);
                 addAuditLog(center, 'campaign-resumed', sender, { campaignId: campaign.id, fromCursor: campaign.cursor });
                 await persist(database);
-                void runCampaign(Dinz, database, campaign.id);
+                void runCampaign(masdo, database, campaign.id);
                 return Reply(`▶️ Kampanye ${campaign.id} dilanjutkan dari progres ${campaign.cursor}/${(campaign.recipients || []).length}. Penerima dengan status belum pasti tidak dikirim ulang.`);
             }
             if (parsed.action === 'cancel' || parsed.action === 'stop' || parsed.action === 'batal') {

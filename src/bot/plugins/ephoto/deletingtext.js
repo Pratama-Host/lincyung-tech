@@ -1,6 +1,7 @@
-const { runEphotoEffect } = require('./_helper');
+import __imp0 from './_helper.js';
+const { runEphotoEffect } = __imp0;
 
-module.exports = {
+export default {
     name: 'deletingtext',
     category: 'ephoto',
     commands: ['deletingtext', 'hapusetingtext', 'ep-delnext'],

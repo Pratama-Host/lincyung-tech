@@ -1,6 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const { getContentType, downloadContentFromMessage } = require('@whiskeysockets/baileys');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from '@whiskeysockets/baileys';
+const { getContentType, downloadContentFromMessage } = __imp0;
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const CACHE_FILE = path.join(DATA_DIR, 'sw-cache.json');
@@ -13,8 +14,8 @@ let saveTimer = null;
 // Map<botKey, Array<StatusEntry>>
 const memoryStore = (global._swStatusStore = global._swStatusStore || new Map());
 
-function getBotKey(Dinz) {
-    return Dinz?.isJadibot && Dinz?.jadibotNumber ? String(Dinz.jadibotNumber) : 'main';
+function getBotKey(masdo) {
+    return masdo?.isJadibot && masdo?.jadibotNumber ? String(masdo.jadibotNumber) : 'main';
 }
 
 function normalizeDigits(raw) {
@@ -142,13 +143,13 @@ function resolveStatusSender(msg, store) {
     };
 }
 
-function captureStatus(Dinz, msg, store = null) {
+function captureStatus(masdo, msg, store = null) {
     try {
         loadFromDisk();
         if (!msg || msg.key?.remoteJid !== 'status@broadcast') return false;
         if (!msg.message) return false;
 
-        const botKey = getBotKey(Dinz);
+        const botKey = getBotKey(masdo);
         const unwrapped = unwrapStatusMessage(msg.message);
         if (!unwrapped) return false;
 
@@ -255,20 +256,20 @@ function captureStatus(Dinz, msg, store = null) {
     }
 }
 
-function getFreshList(Dinz) {
+function getFreshList(masdo) {
     loadFromDisk();
-    const botKey = getBotKey(Dinz);
+    const botKey = getBotKey(masdo);
     const now = Date.now();
     const list = (memoryStore.get(botKey) || []).filter((e) => e && (now - Number(e.capturedAt || 0)) < TTL_MS);
     memoryStore.set(botKey, list);
     return list;
 }
 
-function getStatusesByNumber(Dinz, rawTarget) {
+function getStatusesByNumber(masdo, rawTarget) {
     const targetPhone = normalizeDigits(rawTarget);
     if (!targetPhone) return [];
     const targetLid = global.phoneToLidMap?.[targetPhone] ? String(global.phoneToLidMap[targetPhone]) : '';
-    const list = getFreshList(Dinz);
+    const list = getFreshList(masdo);
 
     return list.filter((e) => {
         const ePhone = e.phone || (e.lid && global.lidMap?.[e.lid] ? normalizeDigits(global.lidMap[e.lid]) : '');
@@ -279,8 +280,8 @@ function getStatusesByNumber(Dinz, rawTarget) {
     }).sort((a, b) => (a.timestampMs || 0) - (b.timestampMs || 0));
 }
 
-function listAvailableSenders(Dinz) {
-    const list = getFreshList(Dinz);
+function listAvailableSenders(masdo) {
+    const list = getFreshList(masdo);
     const bySender = new Map();
 
     for (const e of list) {
@@ -323,7 +324,7 @@ async function downloadStatusMedia(entry) {
     return Buffer.concat(chunks);
 }
 
-module.exports = {
+export default {
     captureStatus,
     getStatusesByNumber,
     listAvailableSenders,

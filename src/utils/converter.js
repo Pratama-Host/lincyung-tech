@@ -1,9 +1,10 @@
-const fs = require('fs');
-const path = require('path');
-const { spawn, execSync } = require('child_process');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from 'child_process';
+const { spawn, execSync } = __imp0;
 let sharp = null;
 try { sharp = require('sharp'); } catch (e) {}
-const FileType = require('file-type');
+import FileType from 'file-type';
 
 let ffmpegBin = 'ffmpeg';
 try {
@@ -271,7 +272,7 @@ async function toVideo(buffer, ext = 'mp4') {
   ], ext || 'mp4', 'mp4');
 }
 
-module.exports = {
+export default {
   toAudio,
   toPTT,
   toVideo,

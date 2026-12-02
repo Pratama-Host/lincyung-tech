@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'addlimit',
     category: 'owner',
     commands: ['addlimit', 'tambahlimit', 'ow-addimit'],

@@ -1,12 +1,13 @@
-const { formatCard, cleanNum, getGroupObj, resolveTargetJid: _resolveTargetJid } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, cleanNum, getGroupObj, resolveTargetJid: _resolveTargetJid } = __imp0;
 
-module.exports = {
+export default {
     name: 'warn',
     category: 'group',
     commands: ['warn', 'kelolagrup-warn', 'gr-warn'],
 
     async execute(ctx) {
-        const { Dinz, m, args, isCreator, Reply, usedPrefix } = ctx;
+        const { masdo, m, args, isCreator, Reply, usedPrefix } = ctx;
         const resolveTargetJid = () => _resolveTargetJid(m, args);
 
         if (!m.isGroup) return Reply(global.mess.group);
@@ -34,7 +35,7 @@ module.exports = {
                 ]
             }), [target]);
             if (m.isBotAdmin) {
-                await Dinz.groupParticipantsUpdate(m.chat, [target], 'remove').catch(() => {});
+                await masdo.groupParticipantsUpdate(m.chat, [target], 'remove').catch(() => {});
             }
             return;
         }

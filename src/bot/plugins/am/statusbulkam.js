@@ -1,15 +1,15 @@
-const amEngine = require('../../../services/am-engine');
+import amEngine from '../../../services/am-engine.js';
 
-module.exports = {
+export default {
     name: 'statusbulkam',
     category: 'am',
     commands: ['statusbulkam', 'kelolaam-statusbulkam', 'am-stabkam'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, isPrem, Reply, getSenderNumber, amRoles, usedPrefix } = ctx;
+        const { masdo, m, command, text, isCreator, isPrem, Reply, getSenderNumber, amRoles, usedPrefix } = ctx;
 
         const senderNum = getSenderNumber(m);
-        const access = amEngine.checkAmAccess({ Dinz, feature: 'bulkam', senderNum, isCreator, isPrem, amRoles });
+        const access = amEngine.checkAmAccess({ masdo, feature: 'bulkam', senderNum, isCreator, isPrem, amRoles });
         if (!access.allowed) return Reply(access.reason);
 
         const jobId = String(text || '').trim();
@@ -33,7 +33,7 @@ module.exports = {
 
         if (job.status === 'completed') {
             const txt = amEngine.formatBulkJobTxt(job);
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 document: Buffer.from(txt, 'utf8'),
                 mimetype: 'text/plain',
                 fileName: `am-bulk-${job.id}.txt`,

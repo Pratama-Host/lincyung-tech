@@ -1,14 +1,15 @@
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'livescore',
     category: 'tools',
     commands: ['livescore', 'olah-livescore', 'tl-livsore'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, axios } = ctx;
+        const { masdo, m, text, body, Reply, axios } = ctx;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⚽', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⚽', key: m.key } }).catch(() => {});
         try {
             const res = await axios.get('https://www.goal.com/id/livescore', {
                 timeout: 15000,
@@ -49,7 +50,7 @@ module.exports = {
                 body: lines.join('\n').trim(),
                 footer: 'Sumber: Goal.com'
             }));
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
             return Reply(`❌ Gagal mengambil livescore: ${e.message}`);
         }

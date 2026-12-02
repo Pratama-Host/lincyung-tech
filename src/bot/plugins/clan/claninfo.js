@@ -1,13 +1,14 @@
-const { formatCard, formatNumber, MAX_MEMBERS, cleanNum, getUser, calcClanPower } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, formatNumber, MAX_MEMBERS, cleanNum, getUser, calcClanPower } = __imp0;
 
-module.exports = {
+export default {
     name: 'claninfo',
     category: 'clan',
     commands: ['claninfo', 'kelolaklan-claninfo', 'cl-clainfo'],
 
     async execute(ctx) {
-        const { Dinz, m, text, Reply, botCtx, usedPrefix } = ctx;
-        const clans = botCtx.getSection('clans', Dinz) || {};
+        const { masdo, m, text, Reply, botCtx, usedPrefix } = ctx;
+        const clans = botCtx.getSection('clans', masdo) || {};
         const user = getUser(m.sender);
 
         const query = text.trim();

@@ -1,14 +1,15 @@
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'reloadplugin',
     category: 'owner',
     commands: ['reloadplugin', 'kelola-reloadplugin', 'ow-relpgin'],
 
     async execute(ctx) {
-        const { Dinz, m, isCreator, isMainOwner, Reply, pluginLoader } = ctx;
+        const { masdo, m, isCreator, isMainOwner, Reply, pluginLoader } = ctx;
 
-        if (Dinz.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
+        if (masdo.isJadibot || !isMainOwner) return Reply('🔒 Fitur ini khusus owner bot utama.');
         if (!isCreator) return Reply(global.mess.owner);
 
         const startedAt = Date.now();
@@ -16,7 +17,7 @@ module.exports = {
         const elapsedMs = Date.now() - startedAt;
         const errList = Array.isArray(res.errors) ? res.errors : [];
 
-        await Dinz.sendMessage(m.chat, { react: { text: errList.length ? '⚠️' : '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: errList.length ? '⚠️' : '✅', key: m.key } }).catch(() => {});
 
         const rows = [
             { label: 'Total Kategori', value: `${(res.categories || []).length} folder` },

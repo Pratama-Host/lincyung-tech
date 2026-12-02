@@ -1,7 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
-const lincyungIdentity = require('../../../config/identity');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans } = __imp0;
+import lincyungIdentity from '../../../config/identity.js';
 
 const MAIN_DEFAULT_CONFIG = {
     owner: lincyungIdentity.owner.number,
@@ -42,8 +43,8 @@ function escapeDoubleQuote(val) {
 }
 
 function requireMainSetupAccess(ctx) {
-    const { Dinz, isCreator, isMainOwner, Reply } = ctx;
-    if (Dinz && Dinz.isJadibot) {
+    const { masdo, isCreator, isMainOwner, Reply } = ctx;
+    if (masdo && masdo.isJadibot) {
         Reply(
             `🔒 *Fitur Khusus Bot Utama*\n` +
             `> ◦ Perintah ini tidak bisa digunakan di bot clone / jadibot.\n` +
@@ -214,7 +215,7 @@ function normalizeWaNumber(raw) {
     return digits;
 }
 
-module.exports = {
+export default {
     MAIN_DEFAULT_CONFIG,
     formatCard,
     toMono,

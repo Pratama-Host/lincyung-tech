@@ -1,12 +1,13 @@
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'brat',
     category: 'sticker',
     commands: ['brat', 'buatstiker-brat', 'sk-brat'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, example, sendSelectList, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, isCreator, Reply, example, sendSelectList, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -17,7 +18,7 @@ module.exports = {
         const safeText = text.trim();
         if (safeText.length > 100) return Reply("❌ Teks maksimal 100 karakter");
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -44,10 +45,10 @@ module.exports = {
             });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('brat error:', err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal membuat brat: ${err.message}`);
         }
         return true;

@@ -1,13 +1,13 @@
-const youtubeGist = require('../../../services/youtube');
+import youtubeGist from '../../../services/youtube.js';
 
-module.exports = {
+export default {
     name: 'ytmsearch',
     category: 'downloader',
     commands: ['ytmsearch', 'unduh-ytmsearch', 'dl-ytmerch'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, isCreator, Reply, example, sendSelectList, prefixMgr, usedPrefix,
+            masdo, m, text, isCreator, Reply, example, sendSelectList, prefixMgr, usedPrefix,
             checkLimit, addLimit
         } = ctx;
 
@@ -16,11 +16,11 @@ module.exports = {
         const query = (text || '').trim();
         if (!query) return Reply(example("Tulus Hati Hati di Jalan"));
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🔎', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔎', key: m.key } }).catch(() => {});
         try {
             const tracks = await youtubeGist.searchYtMusic(query, 'songs', 8);
             if (!tracks.length) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Lagu "${query}" tidak ditemukan di YouTube Music.`);
             }
 
@@ -48,10 +48,10 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('ytmsearch error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mencari di YouTube Music: ${err?.message || err}`);
         }
         return true;

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'stoppush',
     category: 'broadcast',
     commands: ['stoppush', 'siarkan-stoppush', 'bc-stopush'],

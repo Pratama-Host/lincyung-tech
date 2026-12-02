@@ -1,7 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const { prepareWAMessageMedia } = require('@whiskeysockets/baileys');
-const botCtx = require('../core/context');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from '@whiskeysockets/baileys';
+const { prepareWAMessageMedia } = __imp0;
+import botCtx from '../core/context.js';
 
 const STICKER_DIR = path.join(process.cwd(), 'data', 'custom-react-stickers');
 const MAX_REACT_COUNT = 5;
@@ -44,8 +45,8 @@ function normalizeCmdKey(raw) {
     return clean;
 }
 
-function getConfig(Dinz) {
-    const raw = botCtx.getSection('custom_react', Dinz);
+function getConfig(masdo) {
+    const raw = botCtx.getSection('custom_react', masdo);
     if (!raw || typeof raw !== 'object') {
         return { enabled: false, stickers: {}, rules: {} };
     }
@@ -56,13 +57,13 @@ function getConfig(Dinz) {
     };
 }
 
-function saveConfig(Dinz, cfg) {
+function saveConfig(masdo, cfg) {
     const clean = {
         enabled: cfg?.enabled === true,
         stickers: cfg?.stickers && typeof cfg.stickers === 'object' ? cfg.stickers : {},
         rules: cfg?.rules && typeof cfg.rules === 'object' ? cfg.rules : {}
     };
-    botCtx.setSection('custom_react', clean, Dinz);
+    botCtx.setSection('custom_react', clean, masdo);
     return clean;
 }
 
@@ -77,7 +78,7 @@ function saveLocalStickerBuffer(keyName, buf) {
 }
 
 async function captureStickerFromContext(ctx, labelHint = 'react') {
-    const { Dinz, m, quoted, mime, qmsg } = ctx;
+    const { masdo, m, quoted, mime, qmsg } = ctx;
     const rawSticker =
         m.quoted?.msg?.stickerMessage ||
         (m.quoted?.type === 'stickerMessage' ? m.quoted.msg : null) ||
@@ -99,7 +100,7 @@ async function captureStickerFromContext(ctx, labelHint = 'react') {
         if (typeof qmsg?.download === 'function') rawBuf = await qmsg.download();
         else if (typeof quoted?.download === 'function') rawBuf = await quoted.download();
         else if (typeof m?.download === 'function') rawBuf = await m.download();
-        else rawBuf = await Dinz.downloadMediaMessage(quoted || m);
+        else rawBuf = await masdo.downloadMediaMessage(quoted || m);
     } catch (_) {}
 
     let webpBuf = isSticker ? rawBuf : null;
@@ -107,7 +108,7 @@ async function captureStickerFromContext(ctx, labelHint = 'react') {
     if (!webpBuf && rawBuf && rawBuf.length) {
         try {
             const exif = require('../utils/exif');
-            const identity = botCtx.getBotIdentity ? botCtx.getBotIdentity(Dinz) : {};
+            const identity = botCtx.getBotIdentity ? botCtx.getBotIdentity(masdo) : {};
             const meta = { packname: identity.packname || global.packname || 'Lincyung Tech', author: identity.namaOwner || global.namaOwner || 'Alfredo Philia' };
             if (isImage && typeof exif.writeExifImg === 'function') {
                 const tmpPath = await exif.writeExifImg(rawBuf, meta);
@@ -127,9 +128,9 @@ async function captureStickerFromContext(ctx, labelHint = 'react') {
 
     if (webpBuf && webpBuf.length) {
         localFile = saveLocalStickerBuffer(labelHint, webpBuf);
-        if (!payload && typeof prepareWAMessageMedia === 'function' && Dinz.waUploadToServer) {
+        if (!payload && typeof prepareWAMessageMedia === 'function' && masdo.waUploadToServer) {
             try {
-                const uploaded = await prepareWAMessageMedia({ sticker: webpBuf }, { upload: Dinz.waUploadToServer });
+                const uploaded = await prepareWAMessageMedia({ sticker: webpBuf }, { upload: masdo.waUploadToServer });
                 payload = extractStickerPayload(uploaded);
             } catch (_) {}
         }
@@ -144,15 +145,15 @@ async function captureStickerFromContext(ctx, labelHint = 'react') {
     };
 }
 
-async function resolveStickerPayloadForSend(Dinz, item) {
+async function resolveStickerPayloadForSend(masdo, item) {
     if (item.payload && (item.payload.url || item.payload.directPath)) {
         return item.payload;
     }
     if (item.file) {
         const abs = path.isAbsolute(item.file) ? item.file : path.join(process.cwd(), item.file);
-        if (fs.existsSync(abs) && typeof prepareWAMessageMedia === 'function' && Dinz.waUploadToServer) {
+        if (fs.existsSync(abs) && typeof prepareWAMessageMedia === 'function' && masdo.waUploadToServer) {
             const buf = fs.readFileSync(abs);
-            const uploaded = await prepareWAMessageMedia({ sticker: buf }, { upload: Dinz.waUploadToServer });
+            const uploaded = await prepareWAMessageMedia({ sticker: buf }, { upload: masdo.waUploadToServer });
             const p = extractStickerPayload(uploaded);
             if (p) {
                 item.payload = p;
@@ -163,15 +164,15 @@ async function resolveStickerPayloadForSend(Dinz, item) {
     return null;
 }
 
-async function sendOneReaction(Dinz, m, item) {
+async function sendOneReaction(masdo, m, item) {
     if (!item) return false;
     if (item.type === 'emoji' && item.emoji) {
-        await Dinz.sendMessage(m.chat, { react: { text: item.emoji, key: m.key } });
+        await masdo.sendMessage(m.chat, { react: { text: item.emoji, key: m.key } });
         return true;
     }
     if (item.type === 'sticker') {
         const sendPayload = async (payload) => {
-            await Dinz.relayMessage(
+            await masdo.relayMessage(
                 m.chat,
                 {
                     messageContextInfo: {
@@ -186,7 +187,7 @@ async function sendOneReaction(Dinz, m, item) {
             );
         };
 
-        let payload = await resolveStickerPayloadForSend(Dinz, item);
+        let payload = await resolveStickerPayloadForSend(masdo, item);
         if (!payload) return false;
         try {
             await sendPayload(payload);
@@ -195,9 +196,9 @@ async function sendOneReaction(Dinz, m, item) {
             // Re-upload otomatis dari file .webp lokal jika CDN WA lama kedaluwarsa
             if (item.file) {
                 const abs = path.isAbsolute(item.file) ? item.file : path.join(process.cwd(), item.file);
-                if (fs.existsSync(abs) && typeof prepareWAMessageMedia === 'function' && Dinz.waUploadToServer) {
+                if (fs.existsSync(abs) && typeof prepareWAMessageMedia === 'function' && masdo.waUploadToServer) {
                     const buf = fs.readFileSync(abs);
-                    const uploaded = await prepareWAMessageMedia({ sticker: buf }, { upload: Dinz.waUploadToServer });
+                    const uploaded = await prepareWAMessageMedia({ sticker: buf }, { upload: masdo.waUploadToServer });
                     const refreshed = extractStickerPayload(uploaded);
                     if (refreshed) {
                         item.payload = refreshed;
@@ -211,8 +212,8 @@ async function sendOneReaction(Dinz, m, item) {
     return false;
 }
 
-function getMatchingRule(Dinz, command) {
-    const cfg = getConfig(Dinz);
+function getMatchingRule(masdo, command) {
+    const cfg = getConfig(masdo);
     if (!cfg.enabled) return null;
     const key = normalizeCmdKey(command);
     if (!key) return null;
@@ -228,12 +229,12 @@ function getMatchingRule(Dinz, command) {
     return null;
 }
 
-function hasCustomReactFor(Dinz, command) {
-    return Boolean(getMatchingRule(Dinz, command));
+function hasCustomReactFor(masdo, command) {
+    return Boolean(getMatchingRule(masdo, command));
 }
 
-function triggerCustomReact(Dinz, m, command) {
-    const match = getMatchingRule(Dinz, command);
+function triggerCustomReact(masdo, m, command) {
+    const match = getMatchingRule(masdo, command);
     if (!match) return false;
     const { rule } = match;
     const items = rule.items || [];
@@ -245,7 +246,7 @@ function triggerCustomReact(Dinz, m, command) {
         for (let i = 0; i < count; i++) {
             const item = items[i % items.length];
             try {
-                await sendOneReaction(Dinz, m, item);
+                await sendOneReaction(masdo, m, item);
             } catch (_) {}
             if (i + 1 < count) {
                 await new Promise((r) => setTimeout(r, 380));
@@ -256,7 +257,7 @@ function triggerCustomReact(Dinz, m, command) {
     return true;
 }
 
-module.exports = {
+export default {
     MAX_REACT_COUNT,
     normalizeCmdKey,
     extractStickerPayload,

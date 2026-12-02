@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'mlbbstalk',
     category: 'stalk',
     commands: ['mlbbstalk', 'lacak-mlbbstalk', 'lk-mlbsalk'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         if (!text || text.trim().length === 0) {
@@ -14,9 +14,9 @@ module.exports = {
         let [idML, zoneML] = text.split(/[\s|]+/).map(s => s.trim());
         if (!idML || !zoneML) return Reply(`📌 Masukkan ID dan Zone! Contoh: ${command} 84437096 | 2163`);
 
-        await Dinz.sendMessage(m.chat, { react: { text: "🔍", key: m.key } }).catch(() => {});
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        await masdo.sendMessage(m.chat, { react: { text: "🔍", key: m.key } }).catch(() => {});
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/stalk/mlbb?apikey=${apiKey}&id=${encodeURIComponent(idML)}&zone=${encodeURIComponent(zoneML)}`);
@@ -32,9 +32,9 @@ module.exports = {
 
             await Reply(resultTxt);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ ${e.response?.data?.error || e.message}`);
         }
         return true;

@@ -1,12 +1,13 @@
-const { cleanNum } = require('./_helper');
+import __imp0 from './_helper.js';
+const { cleanNum } = __imp0;
 
-module.exports = {
+export default {
     name: 'pomodoro',
     category: 'tools',
     commands: ['pomodoro', 'olah-pomodoro', 'tl-pomdoro'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, Reply, usedPrefix } = ctx;
+        const { masdo, m, args, text, Reply, usedPrefix } = ctx;
 
         const sub = (args[0] || '').toLowerCase();
         if (sub === 'stop') {
@@ -22,7 +23,7 @@ module.exports = {
         if (global.pomodoroTimers[m.sender]) clearTimeout(global.pomodoroTimers[m.sender]);
         global.pomodoroTimers[m.sender] = setTimeout(() => {
             delete global.pomodoroTimers[m.sender];
-            Dinz.sendMessage(m.chat, {
+            masdo.sendMessage(m.chat, {
                 text: `🍅 *POMODORO SELESAI!*\n@${cleanNum(m.sender)}, waktu fokus *${mins} menit* (${label}) telah berakhir. Saatnya istirahat sejenak!`,
                 mentions: [m.sender]
             }).catch(() => {});

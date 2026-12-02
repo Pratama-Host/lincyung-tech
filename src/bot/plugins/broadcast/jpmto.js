@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'jpmto',
     category: 'broadcast',
     commands: ['jpmto', 'siarkan-jpmto', 'bc-jpmto'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, mime, isCreator, Reply } = ctx;
+        const { masdo, m, args, text, mime, isCreator, Reply } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         const targetJid = args[0] ? (args[0].endsWith('@g.us') ? args[0] : args[0] + '@g.us') : '';
@@ -12,7 +12,7 @@ module.exports = {
 
         let groupSubject = targetJid;
         try {
-            const meta = await Dinz.groupMetadata(targetJid);
+            const meta = await masdo.groupMetadata(targetJid);
             groupSubject = meta.subject || targetJid;
         } catch (e) {}
 
@@ -29,12 +29,12 @@ module.exports = {
             Reply(global.mess.wait);
             if (mediaBuf) {
                 if (/image/.test(mediaMime)) {
-                    await Dinz.sendMessage(targetJid, { image: mediaBuf, caption: msgText });
+                    await masdo.sendMessage(targetJid, { image: mediaBuf, caption: msgText });
                 } else if (/video/.test(mediaMime)) {
-                    await Dinz.sendMessage(targetJid, { video: mediaBuf, caption: msgText, mimetype: mediaMime });
+                    await masdo.sendMessage(targetJid, { video: mediaBuf, caption: msgText, mimetype: mediaMime });
                 }
             } else {
-                await Dinz.sendMessage(targetJid, { text: msgText });
+                await masdo.sendMessage(targetJid, { text: msgText });
             }
             delete global._jpmPilihBroadcast?.[m.sender];
             Reply(`\`⌜ JPM Berhasil ⌟\`\n> ◦ Terkirim ke : *${groupSubject}*\n> ◦ Pesan : *${msgText || '[Media]'}*`);

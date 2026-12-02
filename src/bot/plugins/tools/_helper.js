@@ -1,6 +1,7 @@
-const { downloadContentFromMessage, normalizeMessageContent } = require('@whiskeysockets/baileys');
+import __imp0 from '@whiskeysockets/baileys';
+const { downloadContentFromMessage, normalizeMessageContent } = __imp0;
 
-async function downloadToolMediaSafely(Dinz, m, qmsg, quoted) {
+async function downloadToolMediaSafely(masdo, m, qmsg, quoted) {
     const candidates = [qmsg, m?.quoted, quoted, m];
     for (const c of candidates) {
         if (c && typeof c.download === 'function') {
@@ -10,11 +11,11 @@ async function downloadToolMediaSafely(Dinz, m, qmsg, quoted) {
             } catch (_) {}
         }
     }
-    if (typeof Dinz?.downloadMediaMessage === 'function') {
+    if (typeof masdo?.downloadMediaMessage === 'function') {
         for (const c of [m?.quoted, quoted, m]) {
             if (!c) continue;
             try {
-                const buf = await Dinz.downloadMediaMessage(c);
+                const buf = await masdo.downloadMediaMessage(c);
                 if (Buffer.isBuffer(buf) && buf.length > 0) return buf;
             } catch (_) {}
         }
@@ -155,7 +156,7 @@ function convertEsmToCjs(code) {
         .replace(/export\s+(?:const|let|var)\s+(\w+)\s*=/g, 'exports.$1 =');
 }
 
-module.exports = {
+export default {
     downloadContentFromMessage,
     normalizeMessageContent,
     downloadToolMediaSafely,

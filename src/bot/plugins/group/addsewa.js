@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'addsewa',
     category: 'group',
     commands: ['addsewa', 'renewsewa', 'gr-addsewa'],
 
     async execute(ctx) {
         const {
-            Dinz, m, args, text, isCreator, Reply, example, getSewaNotified, saveSewaNotified,
+            masdo, m, args, text, isCreator, Reply, example, getSewaNotified, saveSewaNotified,
             botCtx
         } = ctx;
 
@@ -25,11 +25,11 @@ module.exports = {
 
             try {
                 try {
-                    const res = await Dinz.groupAcceptInvite(inviteCode);
+                    const res = await masdo.groupAcceptInvite(inviteCode);
                     groupId = res;
                     joinStatus = "✅ Berhasil join via link";
                 } catch (e) {
-                    const meta = await Dinz.groupGetInviteInfo(inviteCode);
+                    const meta = await masdo.groupGetInviteInfo(inviteCode);
                     groupId = meta.id;
                     joinStatus = "⏳ Pending (Tautan valid, bot akan join jika di-approve)";
                 }
@@ -45,13 +45,13 @@ module.exports = {
         }
 
         try {
-            const meta = await Dinz.groupMetadata(groupId);
+            const meta = await masdo.groupMetadata(groupId);
             groupName = meta.subject;
         } catch (e) {
             groupName = "Grup Tidak Dikenal";
         }
 
-        let sewagrup = Array.isArray(botCtx.getSection('sewagrup', Dinz)) ? [...botCtx.getSection('sewagrup', Dinz)] : [];
+        let sewagrup = Array.isArray(botCtx.getSection('sewagrup', masdo)) ? [...botCtx.getSection('sewagrup', masdo)] : [];
         const now = Date.now();
         const durationMs = days * 24 * 60 * 60 * 1000;
 
@@ -75,13 +75,13 @@ module.exports = {
             });
         }
 
-        botCtx.setSection('sewagrup', sewagrup, Dinz);
+        botCtx.setSection('sewagrup', sewagrup, masdo);
 
         try {
-            const notified = getSewaNotified(Dinz);
+            const notified = getSewaNotified(masdo);
             if (notified[groupId]) {
                 delete notified[groupId];
-                saveSewaNotified(notified, Dinz);
+                saveSewaNotified(notified, masdo);
             }
         } catch (e) {}
 

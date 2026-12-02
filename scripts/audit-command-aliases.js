@@ -1,7 +1,11 @@
 #!/usr/bin/env node
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
 'use strict';
 const fs=require('fs'),path=require('path');
-const {extractDeclaredCommands,chunkCommands,NAMES_PER_ACTION}=require('../src/utils/command-aliases');
+import __imp0 from '../src/utils/command-aliases.js';
+const {extractDeclaredCommands,chunkCommands,NAMES_PER_ACTION} = __imp0;
 const ROOT=path.resolve(__dirname,'..'),PLUGINS=path.join(ROOT,'src','bot','plugins');
 function walk(dir,out=[]){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory()){if(!e.name.startsWith('_'))walk(f,out);}else if(e.isFile()&&e.name.endsWith('.js')&&!e.name.startsWith('_'))out.push(f);}return out;}
 const seen=new Map(),issues=[],computed=[],unregistered=[];

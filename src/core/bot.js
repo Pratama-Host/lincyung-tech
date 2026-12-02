@@ -1,13 +1,15 @@
-const fs = require('fs');
-const path = require('path');
-const { execSync } = require('child_process');
-const readline = require('readline');
-const pino = require('pino');
-const chalk = require('chalk');
-const figlet = require('figlet');
-const moment = require('moment-timezone');
-const { Boom } = require('@hapi/boom');
-const NodeCache = require('node-cache');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from 'child_process';
+const { execSync } = __imp0;
+import readline from 'readline';
+import pino from 'pino';
+import chalk from 'chalk';
+import figlet from 'figlet';
+import moment from 'moment-timezone';
+import __imp1 from '@hapi/boom';
+const { Boom } = __imp1;
+import NodeCache from 'node-cache';
 const {
     default: makeWASocket,
     useMultiFileAuthState,
@@ -18,14 +20,18 @@ const {
     delay
 } = require('@whiskeysockets/baileys');
 
-const botCtx = require('./context');
-const DataBase = require('./database');
-const { MessagesUpsert, Solving, recordLidMapping, recordLidPair } = require('./message');
-const { startSchedulers } = require('./scheduler');
-const jadibotMgr = require('../handlers/jadibot');
-const { beautifyLegacyCaption } = require('../utils/formatter');
-const { attachChatThemeHelpers } = require('../services/chat-theme');
-const antiDelCall = require('../services/antidelete-anticall');
+import botCtx from './context.js';
+import DataBase from './database.js';
+import __imp2 from './message.js';
+const { MessagesUpsert, Solving, recordLidMapping, recordLidPair } = __imp2;
+import __imp3 from './scheduler.js';
+const { startSchedulers } = __imp3;
+import jadibotMgr from '../handlers/jadibot.js';
+import __imp4 from '../utils/formatter.js';
+const { beautifyLegacyCaption } = __imp4;
+import __imp5 from '../services/chat-theme.js';
+const { attachChatThemeHelpers } = __imp5;
+import antiDelCall from '../services/antidelete-anticall.js';
 
 chalk.level = 3;
 
@@ -213,7 +219,7 @@ function printBanner() {
         centerBoxRow(gold(fitVisible(botLabel, 18)) + accent(' • ') + tag('Multi-Device Bot'), innerW, border),
         border(`├${rule}┤`),
         infoRow('Engine', 'Baileys Multi-Device'),
-        infoRow('Owner', `${global.namaOwner || 'DinzID'} (${global.owner || '-'})`),
+        infoRow('Owner', `${global.namaOwner || 'masdo'} (${global.owner || '-'})`),
         infoRow('Runtime', `Node ${process.version} • v${global.versi || '1.0.0'}`),
         infoRow('Mode', `${modeLabel} • ${prefixLabel}`),
         infoRow('Storage', dbMode === 'MONGODB' ? 'MongoDB Cloud + JSON' : 'Local JSON'),
@@ -1056,4 +1062,4 @@ async function _startBotInner() {
     return sock;
 }
 
-module.exports = { startBot, normalizeBotNumber };
+export default { startBot, normalizeBotNumber };

@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'backup',
     category: 'owner',
     commands: ['backup', 'kelola-cadangkan', 'ow-backup'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, quoted, isCreator, Reply, example, fs, path, exec } = ctx;
+        const { masdo, m, args, text, quoted, isCreator, Reply, example, fs, path, exec } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
@@ -18,7 +18,7 @@ module.exports = {
         }
 
         Reply(global.mess.wait);
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
         const botCleanName = (global.botname || 'Lincyung_Tech').replace(/[^a-zA-Z0-9]/g, '_');
         const backupName = `Backup_${botCleanName}_${Date.now()}.zip`;
@@ -40,13 +40,13 @@ module.exports = {
             try {
                 const buf = fs.readFileSync(backupPath);
                 const sizeMb = (buf.length / (1024 * 1024)).toFixed(2);
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     document: buf,
                     mimetype: 'application/zip',
                     fileName: backupName,
                     caption: `\`⌜ Backup Selesai ⌟\`\n> ◦ File : *${backupName}*\n> ◦ Ukuran : *${sizeMb} MB*\n> ◦ Exclude : *session, .npm, .cache, node_modules, bin, tmp*\n> ◦ Status : *Berhasil*`
                 }, { quoted: m });
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             } catch (e) {
                 Reply(`❌ Gagal mengirim file backup: ${e.message}`);
             } finally {

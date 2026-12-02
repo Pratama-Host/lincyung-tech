@@ -9,7 +9,7 @@ function unavailable() {
     return { ok: false, disabled: true, message: DISABLED_MESSAGE };
 }
 
-module.exports = {
+export default {
     getRunningJadibotSockets: () => [],
     resumeAllJadibot: async () => ({ ok: true, disabled: true, resumed: 0 }),
     getJadibotOwners: () => [],

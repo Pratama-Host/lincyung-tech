@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'aio',
     category: 'downloader',
     commands: ['aio', 'unduh-aio', 'dl-aio'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
         let targetUrl = text || m.quoted?.text || m.quoted?.conversation || '';
@@ -12,11 +12,11 @@ module.exports = {
             return Reply(`\`⌜ All In One Downloader ⌟\`\n> ◦ *Format :* ${command} url`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/download/aio?apikey=${apiKey}&url=${encodeURIComponent(targetUrl.trim())}`, { timeout: 90000 });
@@ -29,28 +29,28 @@ module.exports = {
 
             const firstMedia = data.medias[0];
             if (firstMedia.type === 'video' || (firstMedia.url && firstMedia.url.includes('.mp4'))) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     video: { url: firstMedia.url },
                     caption: captionTxt,
                     mimetype: 'video/mp4'
                 }, { quoted: m });
             } else if (firstMedia.type === 'audio' || (firstMedia.url && firstMedia.url.includes('.mp3'))) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     audio: { url: firstMedia.url },
                     mimetype: 'audio/mpeg',
                     fileName: `${data.title || 'audio'}.mp3`
                 }, { quoted: m });
             } else {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     image: { url: firstMedia.url },
                     caption: captionTxt
                 }, { quoted: m });
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             Reply(`❌ Gagal mengunduh AIO: ${e.response?.data?.error || e.message}`);
         }
         return true;

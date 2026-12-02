@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'tiktok',
     category: 'downloader',
     commands: ['tiktok', 'tt', 'dl-tiktok', 'tiktokmp3', 'unduh-tiktokmp3', 'dl-tikomp3'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, isCreator, Reply, example, axios, checkLimit,
+            masdo, m, command, text, quoted, isCreator, Reply, example, axios, checkLimit,
             addLimit
         } = ctx;
 
@@ -17,13 +17,13 @@ module.exports = {
             return Reply(example("https://vt.tiktok.com/xxxx/"));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
             let result = null;
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
 
             try {
                 const apiUrl = `${baseUrl}/download/tiktok?apikey=${apiKey}&url=${encodeURIComponent(targetUrl)}`;
@@ -32,7 +32,7 @@ module.exports = {
                     result = response.data.result;
                 }
             } catch (e) {
-                console.error('Dinz API error, mencoba fallback TikWM:', e?.message);
+                console.error('masdo API error, mencoba fallback TikWM:', e?.message);
             }
 
             if (!result || !result.data) {
@@ -87,7 +87,7 @@ module.exports = {
             }
 
             if (!result || !result.data || result.data.length === 0) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply("❌ Konten TikTok tidak ditemukan. Pastikan tautan masih aktif, video bukan privat, dan link benar.");
             }
 
@@ -133,7 +133,7 @@ module.exports = {
             if (isAudioOnly) {
                 const audioBuf = await getAudioBuffer();
                 if (audioBuf) {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         audio: audioBuf,
                         mimetype: 'audio/mpeg',
                         ptt: false,
@@ -141,10 +141,10 @@ module.exports = {
                     }, { quoted: m });
                     addLimit(m.sender, isCreator);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                     return;
                 } else {
-                    await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                     return Reply("❌ Audio tidak ditemukan untuk konten ini.");
                 }
             }
@@ -167,16 +167,16 @@ module.exports = {
                         image: { url: p.url },
                         ...(idx === 0 ? { caption: captionText } : {})
                     }));
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         albumMessage: albumItems
                     }, { quoted: m });
                 } else if (photos.length === 1) {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         image: { url: photos[0].url },
                         caption: captionText
                     }, { quoted: m });
                 } else {
-                    await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                     return Reply("❌ Tidak ada media foto yang dapat diunduh.");
                 }
             } else {
@@ -185,12 +185,12 @@ module.exports = {
                                  (result.data || []).find(e => e.type === "watermark") ||
                                  result.data?.[0];
                 if (videoObj && videoObj.url) {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         video: { url: videoObj.url },
                         caption: captionText
                     }, { quoted: m });
                 } else {
-                    await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                     return Reply("❌ Gagal menemukan URL video TikTok.");
                 }
             }
@@ -198,7 +198,7 @@ module.exports = {
             try {
                 const audioBuf = await getAudioBuffer();
                 if (audioBuf) {
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         audio: audioBuf,
                         mimetype: 'audio/mpeg',
                         ptt: false,
@@ -209,10 +209,10 @@ module.exports = {
                 console.error("Gagal kirim audio tiktok:", audioErr?.message);
             }
 
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('tiktok dl error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Terjadi kesalahan saat mengunduh TikTok: ${err?.response?.data?.error || err.message}`);
         }
         return true;

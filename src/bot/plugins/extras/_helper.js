@@ -1,6 +1,11 @@
-const path = require('path');
-const { pathToFileURL } = require('url');
-const { toBoldSans, toMono, toSmallCaps, formatNumber, trimText, formatDurationSec, formatCard } = require('../../../utils/formatter');
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
+import path from 'path';
+import __imp0 from 'url';
+const { pathToFileURL } = __imp0;
+import __imp1 from '../../../utils/formatter.js';
+const { toBoldSans, toMono, toSmallCaps, formatNumber, trimText, formatDurationSec, formatCard } = __imp1;
 
 const nativeImport = new Function('specifier', 'return import(specifier)');
 
@@ -37,7 +42,7 @@ async function fetchImageBufferSafe(url) {
     }
 }
 
-module.exports = {
+export default {
     toBoldSans,
     toMono,
     toSmallCaps,

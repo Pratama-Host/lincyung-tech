@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'bananaai',
     category: 'ai',
     commands: ['bananaai', 'info-bananaai', 'ai-bannaai'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, isCreator, isPrem, Reply, uploadToCDN, axios,
+            masdo, m, command, text, quoted, isCreator, isPrem, Reply, uploadToCDN, axios,
             checkLimit, addLimit
         } = ctx;
 
@@ -24,7 +24,7 @@ module.exports = {
             return Reply(`📌 Masukkan instruksi edit foto!\n> *Contoh:* ${command} ubah jadi hd 4k`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🎨', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎨', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -34,8 +34,8 @@ module.exports = {
             const userImageUrl = await uploadToCDN(userImageBuffer, mime);
             if (!userImageUrl) throw new Error("Gagal mengunggah gambar ke server CDN.");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const apiUrl = `${baseUrl}/imagecreator/bananaai?apikey=${apiKey}&url=${encodeURIComponent(userImageUrl)}&prompt=${encodeURIComponent(promptTeks)}`;
 
             const response = await axios.get(apiUrl, {
@@ -46,16 +46,16 @@ module.exports = {
 
             const hasilBuffer = Buffer.from(response.data);
 
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: hasilBuffer,
                 caption: `\`⌜ Banana AI Edit Foto ⌟\`\n> ◦ *Prompt :* ${promptTeks}\n> ◦ *Status :* Sukses diedit`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('Banana AI error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Terjadi kesalahan saat mengedit foto dengan AI: ${err?.message}`);
         }
         return true;

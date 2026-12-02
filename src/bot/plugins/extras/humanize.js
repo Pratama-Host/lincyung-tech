@@ -1,19 +1,20 @@
-const { trimText, formatCard, loadScraper, getQuotedText } = require('./_helper');
+import __imp0 from './_helper.js';
+const { trimText, formatCard, loadScraper, getQuotedText } = __imp0;
 
-module.exports = {
+export default {
     name: 'humanize',
     category: 'extras',
     commands: ['humanize', 'info-humanize', 'ex-humnize'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, example } = ctx;
+        const { masdo, m, text, body, Reply, example } = ctx;
 
         const input = text.trim() || getQuotedText(m);
         if (!input || input.length < 15) {
             return Reply(example('<teks buatan AI yang mau diperhalus>\n> Atau reply pesan teks.'));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '✍️', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✍️', key: m.key } }).catch(() => {});
         try {
             const dc = await loadScraper('deepchat.mjs');
             const res = await dc.humanize(input);

@@ -1,4 +1,4 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 let sharp = null;
 try { sharp = require('sharp'); } catch (_) {}
@@ -144,13 +144,13 @@ const COMMAND_LIST = [
     'buatquotes', 'commentquote', 'codesnap', 'kwitansi', 'nokia', 'pakustad'
 ];
 
-module.exports = {
+export default {
     name: 'elsyaa-canvas-suite',
     category: 'maker',
     commands: ['ektp', 'buat-ektp', 'mk-ektp', 'fakedana', 'buat-fakedana', 'mk-fakdana', 'fakebankjago', 'buat-fakebankjago', 'mk-faknago', 'fakeatm', 'buat-fakeatm', 'mk-fakeatm', 'boardingpass', 'buat-boardingpass', 'mk-boanass', 'fakecall', 'buat-fakecall', 'mk-fakcall', 'fakestory', 'buat-fakestory', 'mk-faksory', 'faketweet', 'buat-faketweet', 'mk-fakteet', 'fakesertifikat', 'buat-fakesertifikat', 'mk-faktkat', 'iqcpink', 'buat-iqcpink', 'mk-iqcpink', 'iqcmerah', 'buat-iqcmerah', 'mk-iqcerah', 'iqcwindows', 'buat-iqcwindows', 'mk-iqcnows', 'buatquotes', 'buat-buatquotes', 'mk-buautes', 'commentquote', 'buat-commentquote', 'mk-comtote', 'codesnap', 'buat-codesnap', 'mk-codsnap', 'kwitansi', 'buat-kwitansi', 'mk-kwiansi', 'nokia', 'buat-nokia', 'mk-nokia', 'pakustad', 'buat-pakustad', 'mk-pakstad'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, usedPrefix, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, usedPrefix, checkLimit, addLimit } = ctx;
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
         const pfx = usedPrefix || '.';
@@ -345,10 +345,10 @@ module.exports = {
 
         if (!spec) return false;
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🎨', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🎨', key: m.key } }).catch(() => {});
         const png = await renderCardBuffer(spec);
         if (png && Buffer.isBuffer(png)) {
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: png,
                 caption: `🎨 *${spec.badge}*`
             }, { quoted: m });

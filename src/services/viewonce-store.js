@@ -1,6 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const { downloadContentFromMessage, normalizeMessageContent } = require('@whiskeysockets/baileys');
+import fs from 'fs';
+import path from 'path';
+import __imp0 from '@whiskeysockets/baileys';
+const { downloadContentFromMessage, normalizeMessageContent } = __imp0;
 
 const CACHE_PATH = path.join(process.cwd(), 'data', 'viewonce-cache.json');
 const META_TTL_MS = 72 * 60 * 60 * 1000; // 72 jam
@@ -331,7 +332,7 @@ function normalizeDownloadableNode(node) {
     };
 }
 
-async function tryDownloadMedia(Dinz, candidate, rawWebMsg = null, quotedObj = null) {
+async function tryDownloadMedia(masdo, candidate, rawWebMsg = null, quotedObj = null) {
     if (candidate.mediaType === 'text') {
         return { buffer: null, isText: true };
     }
@@ -362,9 +363,9 @@ async function tryDownloadMedia(Dinz, candidate, rawWebMsg = null, quotedObj = n
     }
 
     // Metode 3: minta WhatsApp re-upload media jika link CDN 404/410 expired (updateMediaMessage)
-    if (rawWebMsg && Dinz && typeof Dinz.updateMediaMessage === 'function') {
+    if (rawWebMsg && masdo && typeof masdo.updateMediaMessage === 'function') {
         try {
-            const refreshed = await Dinz.updateMediaMessage(rawWebMsg);
+            const refreshed = await masdo.updateMediaMessage(rawWebMsg);
             const refreshedExt = deepExtractMedia(refreshed?.message || rawWebMsg.message);
             const refreshedNode = normalizeDownloadableNode(refreshedExt?.node);
             if (refreshedNode) {
@@ -383,11 +384,11 @@ async function tryDownloadMedia(Dinz, candidate, rawWebMsg = null, quotedObj = n
         } catch (_) {}
     }
 
-    // Metode 5: fallback Dinz.downloadMediaMessage
-    if (Dinz && typeof Dinz.downloadMediaMessage === 'function') {
+    // Metode 5: fallback masdo.downloadMediaMessage
+    if (masdo && typeof masdo.downloadMediaMessage === 'function') {
         for (const target of [rawWebMsg, quotedObj].filter(Boolean)) {
             try {
-                const buf = await Dinz.downloadMediaMessage(target, 'buffer');
+                const buf = await masdo.downloadMediaMessage(target, 'buffer');
                 if (Buffer.isBuffer(buf) && buf.length > 0) return { buffer: buf, method: 'sock-download' };
             } catch (_) {}
         }
@@ -404,7 +405,7 @@ async function tryDownloadMedia(Dinz, candidate, rawWebMsg = null, quotedObj = n
  * Layer 3: Baileys store.loadMessage(chat / altJid, quoted.id)
  * Layer 4: Multi-method downloader (direct -> directPath CDN -> updateMediaMessage reupload -> quoted.download -> downloadMediaMessage)
  */
-async function extractAndDownloadViewOnce(Dinz, m, store = null) {
+async function extractAndDownloadViewOnce(masdo, m, store = null) {
     loadCacheOnce();
     const quoted = m?.quoted;
     const quotedId = quoted?.id || quoted?.key?.id || '';
@@ -480,7 +481,7 @@ async function extractAndDownloadViewOnce(Dinz, m, store = null) {
     let lastErr = null;
     for (const c of candidates) {
         try {
-            const res = await tryDownloadMedia(Dinz, c.ext, c.rawWebMsg, quoted);
+            const res = await tryDownloadMedia(masdo, c.ext, c.rawWebMsg, quoted);
             if (res && (res.isText || (Buffer.isBuffer(res.buffer) && res.buffer.length > 0))) {
                 const result = {
                     buffer: res.buffer,
@@ -513,7 +514,7 @@ async function extractAndDownloadViewOnce(Dinz, m, store = null) {
     return null;
 }
 
-module.exports = {
+export default {
     deepExtractMedia,
     recordViewOnceMessage,
     extractAndDownloadViewOnce

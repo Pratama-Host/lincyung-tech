@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'emojigif',
     category: 'sticker',
     commands: ['emojigif', 'buatstiker-emojigif', 'sk-emoigif'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -23,11 +23,11 @@ module.exports = {
             return Reply(`❌ Masukkan emoji yang ingin diubah menjadi stiker animasi!\nContoh: *emojigif 😂*`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/tools/emojigif?apikey=${apiKey}&emoji=${encodeURIComponent(targetEmoji)}`, {
@@ -40,12 +40,12 @@ module.exports = {
                 throw new Error("Gagal mengambil stiker animasi emoji");
             }
 
-            await Dinz.sendAsSticker(m.chat, webpBuffer, m, { packname: global.packname, author: global.namaOwner });
+            await masdo.sendAsSticker(m.chat, webpBuffer, m, { packname: global.packname, author: global.namaOwner });
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('emojigif error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal membuat animasi emoji: Emoji *${targetEmoji}* tidak tersedia dalam format animasi Google Noto.`);
         }
         return true;

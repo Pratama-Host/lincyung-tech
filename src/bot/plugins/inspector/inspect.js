@@ -1,12 +1,13 @@
-const { formatCard, cleanDigits } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, cleanDigits } = __imp0;
 
-module.exports = {
+export default {
     name: 'inspect',
     category: 'inspector',
     commands: ['inspect', 'periksa-periksa', 'in-inspect'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, quoted, Reply, moment, usedPrefix } = ctx;
+        const { masdo, m, text, body, quoted, Reply, moment, usedPrefix } = ctx;
 
         const input = (text || m.quoted?.body || '').trim();
         if (!input) {
@@ -20,10 +21,10 @@ module.exports = {
         const gcMatch = input.match(/chat\.whatsapp\.com\/([0-9A-Za-z]{10,})/);
         const chMatch = input.match(/whatsapp\.com\/channel\/([0-9A-Za-z]{10,})/);
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔍', key: m.key } }).catch(() => {});
         try {
             if (gcMatch) {
-                const info = await Dinz.groupGetInviteInfo(gcMatch[1]);
+                const info = await masdo.groupGetInviteInfo(gcMatch[1]);
                 const created = info.creation
                     ? moment(info.creation * 1000).tz('Asia/Jakarta').format('DD MMM YYYY HH:mm [WIB]')
                     : '-';
@@ -41,17 +42,17 @@ module.exports = {
                 const body = info.desc ? `*Deskripsi:*\n${String(info.desc).slice(0, 600)}` : '';
                 const card = formatCard({ icon: '👥', title: 'GROUP INSPECTOR', rows, body });
                 const mentions = info.owner ? [info.owner] : [];
-                await Dinz.sendMessage(m.chat, { text: card, mentions }, { quoted: m });
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { text: card, mentions }, { quoted: m });
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             } else if (chMatch || input.endsWith('@newsletter')) {
                 const code = chMatch ? chMatch[1] : input;
-                const fn = Dinz.newsletterMetadata || Dinz.newsletterMsg;
+                const fn = masdo.newsletterMetadata || masdo.newsletterMsg;
                 if (typeof fn !== 'function') {
                     return Reply('❌ Versi Baileys saat ini tidak mendukung lookup metadata saluran.');
                 }
                 const ch = chMatch
-                    ? await fn.call(Dinz, 'invite', code).catch(() => fn.call(Dinz, code))
-                    : await fn.call(Dinz, 'jid', code).catch(() => fn.call(Dinz, code));
+                    ? await fn.call(masdo, 'invite', code).catch(() => fn.call(masdo, code))
+                    : await fn.call(masdo, 'jid', code).catch(() => fn.call(masdo, code));
                 const tm = ch?.thread_metadata || ch || {};
                 const created = tm.creation_time
                     ? moment(Number(tm.creation_time) * 1000).tz('Asia/Jakarta').format('DD MMM YYYY HH:mm [WIB]')
@@ -72,12 +73,12 @@ module.exports = {
                     body: desc ? `*Deskripsi:*\n${String(desc).slice(0, 600)}` : ''
                 });
                 await Reply(card);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             } else {
                 return Reply('❌ Masukkan tautan grup (`chat.whatsapp.com/...`) atau saluran (`whatsapp.com/channel/...`) yang valid.');
             }
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal inspect link: ${err.message}`);
         }
         return true;

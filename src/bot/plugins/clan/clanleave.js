@@ -1,14 +1,15 @@
-const { cleanNum, getUser } = require('./_helper');
+import __imp0 from './_helper.js';
+const { cleanNum, getUser } = __imp0;
 
-module.exports = {
+export default {
     name: 'clanleave',
     category: 'clan',
     commands: ['clanleave', 'kelolaklan-clanleave', 'cl-clalave'],
 
     async execute(ctx) {
-        const { Dinz, m, Reply, botCtx } = ctx;
-        const clans = botCtx.getSection('clans', Dinz) || {};
-        const saveClans = () => botCtx.setSection('clans', clans, Dinz);
+        const { masdo, m, Reply, botCtx } = ctx;
+        const clans = botCtx.getSection('clans', masdo) || {};
+        const saveClans = () => botCtx.setSection('clans', clans, masdo);
         const user = getUser(m.sender);
 
         if (!user.clanId || !clans[user.clanId]) return Reply('❌ Kamu tidak sedang berada di clan.');

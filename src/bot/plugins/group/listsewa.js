@@ -1,14 +1,14 @@
-module.exports = {
+export default {
     name: 'listsewa',
     category: 'group',
     commands: ['listsewa', 'kelolagrup-listsewa', 'gr-lissewa'],
 
     async execute(ctx) {
-        const { Dinz, isCreator, Reply, botCtx } = ctx;
+        const { masdo, isCreator, Reply, botCtx } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
-        let sewagrup = Array.isArray(botCtx.getSection('sewagrup', Dinz)) ? [...botCtx.getSection('sewagrup', Dinz)] : [];
+        let sewagrup = Array.isArray(botCtx.getSection('sewagrup', masdo)) ? [...botCtx.getSection('sewagrup', masdo)] : [];
         const now = Date.now();
 
         const activeSewa = sewagrup.filter(v => now <= v.expired);
@@ -23,7 +23,7 @@ module.exports = {
             const data = activeSewa[i];
             let groupName = data.jid;
             try {
-                const meta = await Dinz.groupMetadata(data.jid);
+                const meta = await masdo.groupMetadata(data.jid);
                 groupName = meta.subject || data.jid;
             } catch (e) {}
 

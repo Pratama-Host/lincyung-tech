@@ -1,15 +1,15 @@
-const amEngine = require('../../../services/am-engine');
+import amEngine from '../../../services/am-engine.js';
 
-module.exports = {
+export default {
     name: 'bulkam',
     category: 'am',
     commands: ['bulkam', 'kelolaam-bulkam', 'am-bulkam'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, isCreator, isPrem, Reply, getSenderNumber, amRoles, usedPrefix } = ctx;
+        const { masdo, m, command, args, isCreator, isPrem, Reply, getSenderNumber, amRoles, usedPrefix } = ctx;
 
         const senderNum = getSenderNumber(m);
-        const access = amEngine.checkAmAccess({ Dinz, feature: 'bulkam', senderNum, isCreator, isPrem, amRoles });
+        const access = amEngine.checkAmAccess({ masdo, feature: 'bulkam', senderNum, isCreator, isPrem, amRoles });
         if (!access.allowed) return Reply(access.reason);
 
         const qty = parseInt((args[0] || '').trim(), 10);
@@ -26,9 +26,9 @@ module.exports = {
             amRoles.useQuota(senderNum);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         const job = amEngine.startBulkAmJob({
-            Dinz,
+            masdo,
             chatId: m.chat,
             quoted: m,
             qty,

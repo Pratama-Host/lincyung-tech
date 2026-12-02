@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'on',
     category: 'group',
     commands: ['on', 'kelolagrup-aktif', 'gr-on', 'off', 'kelolagrup-nonaktif', 'gr-off'],

@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'qc',
     category: 'sticker',
     commands: ['qc', 'buatstiker-qc', 'sk-qc', 'qcpink', 'buatstiker-qcpink', 'sk-qcpink', 'qchitam', 'buatstiker-qchitam', 'sk-qchitam', 'qcputih', 'buatstiker-qcputih', 'sk-qcputih'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, command, text, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -13,7 +13,7 @@ module.exports = {
             return Reply(`\`⌜ Quoted Chat ⌟\`\n> ◦ *Format :* ${command} teks`);
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         let bgColor = "%23292232";
         if (command === 'qcpink') bgColor = "%23ffb6c1";
@@ -37,23 +37,23 @@ module.exports = {
         try {
             let avatarUrl = '';
             try {
-                avatarUrl = await Dinz.profilePictureUrl(avatarTarget, 'image');
+                avatarUrl = await masdo.profilePictureUrl(avatarTarget, 'image');
             } catch (e) {
                 avatarUrl = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde';
             }
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const apiUrl = `${baseUrl}/imagecreator/quoted?apikey=${apiKey}&username=${encodeURIComponent(uName)}&profile=${encodeURIComponent(avatarUrl)}&text=${encodeURIComponent(qText)}&bg=${bgColor}`;
 
             const res = await axios.get(apiUrl, { responseType: 'arraybuffer', timeout: 30000 });
-            await Dinz.sendAsSticker(m.chat, Buffer.from(res.data), m, { packname: global.packname, author: global.namaOwner });
+            await masdo.sendAsSticker(m.chat, Buffer.from(res.data), m, { packname: global.packname, author: global.namaOwner });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
             console.error('[QC ERROR]', e);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal membuat quoted sticker: ${e.response?.data?.error || e.message}`);
         }
         return true;

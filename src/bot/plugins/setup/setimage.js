@@ -7,14 +7,14 @@ const {
     saveMainLocalMenuImage
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'setimage',
     category: 'setup',
     commands: ['setimage', 'setglobalimage', 'st-setmage'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;
-        const { Dinz, m, args, Reply, axios, uploadToCDN, usedPrefix } = ctx;
+        const { masdo, m, args, Reply, axios, uploadToCDN, usedPrefix } = ctx;
 
         const targetKey = (args[0] || '').toLowerCase().trim();
         const urlArg = args.slice(1).join(' ').trim();
@@ -43,7 +43,7 @@ module.exports = {
         let imgBuffer = null;
 
         if (isImg) {
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             Reply(global.mess.wait);
             try {
                 imgBuffer = await qMsg.download();
@@ -66,7 +66,7 @@ module.exports = {
             updateSettingsPayment({ qris: finalUrl });
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         return Reply(formatCard({
             icon: '🖼️',
             title: `GLOBAL IMAGE (${normalizedKey.toUpperCase()}) DIUBAH`,

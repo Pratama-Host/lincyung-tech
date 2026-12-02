@@ -1,18 +1,18 @@
-module.exports = {
+export default {
     name: 'addowner',
     category: 'owner',
     commands: ['addowner', 'tambahowner', 'ow-addwner'],
 
     async execute(ctx) {
-        const { Dinz, m, text, isCreator, Reply, example, getTargetNumber, botCtx, jadibotMgr } = ctx;
+        const { masdo, m, text, isCreator, Reply, example, getTargetNumber, botCtx, jadibotMgr } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
         const newNum = getTargetNumber(m, text);
         if (!newNum || newNum.length < 5) return Reply(example("@tag / reply / nomor"));
 
-        if (Dinz.isJadibot) {
-            const res = jadibotMgr.addJadibotOwner(Dinz.jadibotNumber, newNum);
+        if (masdo.isJadibot) {
+            const res = jadibotMgr.addJadibotOwner(masdo.jadibotNumber, newNum);
             if (!res.ok) return Reply(`❌ ${res.message}`);
             return Reply(`\`⌜ Add Owner ⌟\`\n> ◦ Nomor : *${newNum}*\n> ◦ Status : *Berhasil Ditambahkan ke owner jadibot*`, [newNum + '@s.whatsapp.net']);
         }

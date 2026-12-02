@@ -36,4 +36,4 @@ function renderMessage(type, data = {}) {
     return renderer(data);
 }
 
-module.exports = { DEFAULT_MESSAGES, renderMessage };
+export default { DEFAULT_MESSAGES, renderMessage };

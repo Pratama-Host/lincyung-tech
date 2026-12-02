@@ -1,10 +1,11 @@
-const fs = require('fs');
-const path = require('path');
-const zlib = require('zlib');
-const crypto = require('crypto');
-const { execFile } = require('child_process');
-const axios = require('axios');
-const baileys = require('@whiskeysockets/baileys');
+import fs from 'fs';
+import path from 'path';
+import zlib from 'zlib';
+import crypto from 'crypto';
+import __imp0 from 'child_process';
+const { execFile } = __imp0;
+import axios from 'axios';
+import baileys from '@whiskeysockets/baileys';
 const {
     writeExif,
     createStickerExifBuffer,
@@ -179,18 +180,18 @@ function formatCompactNum(n) {
     return String(num);
 }
 
-function makeSessionKey(Dinz, chatId, sender) {
-    const botKey = Dinz?.isJadibot && Dinz?.jadibotNumber ? Dinz.jadibotNumber : 'main';
+function makeSessionKey(masdo, chatId, sender) {
+    const botKey = masdo?.isJadibot && masdo?.jadibotNumber ? masdo.jadibotNumber : 'main';
     const cleanSender = String(sender || '').split('@')[0].split(':')[0];
     return `${botKey}_${chatId}_${cleanSender}`;
 }
 
-function saveSearchSession(Dinz, chatId, sender, query, items, lastMsgId = '') {
+function saveSearchSession(masdo, chatId, sender, query, items, lastMsgId = '') {
     const now = Date.now();
     for (const [k, v] of sessions.entries()) {
         if (now > v.expiresAt) sessions.delete(k);
     }
-    const key = makeSessionKey(Dinz, chatId, sender);
+    const key = makeSessionKey(masdo, chatId, sender);
     const entry = {
         query,
         items,
@@ -202,8 +203,8 @@ function saveSearchSession(Dinz, chatId, sender, query, items, lastMsgId = '') {
     return entry;
 }
 
-function getSearchSession(Dinz, chatId, sender) {
-    const key = makeSessionKey(Dinz, chatId, sender);
+function getSearchSession(masdo, chatId, sender) {
+    const key = makeSessionKey(masdo, chatId, sender);
     const entry = sessions.get(key);
     if (!entry) return null;
     if (Date.now() > entry.expiresAt) {
@@ -213,8 +214,8 @@ function getSearchSession(Dinz, chatId, sender) {
     return entry;
 }
 
-function clearSearchSession(Dinz, chatId, sender) {
-    sessions.delete(makeSessionKey(Dinz, chatId, sender));
+function clearSearchSession(masdo, chatId, sender) {
+    sessions.delete(makeSessionKey(masdo, chatId, sender));
 }
 
 async function searchStickerlyDirect(query, limit = 8) {
@@ -709,7 +710,7 @@ async function preparePackIcons(firstRawBuf) {
     return { trayIconPng, coverPng };
 }
 
-async function uploadEncryptedBuffer(Dinz, encBuf, fileEncSha256, mediaType) {
+async function uploadEncryptedBuffer(masdo, encBuf, fileEncSha256, mediaType) {
     const buf = Buffer.isBuffer(encBuf) ? encBuf : Buffer.from(encBuf);
     const opts = {
         mediaType,
@@ -717,7 +718,7 @@ async function uploadEncryptedBuffer(Dinz, encBuf, fileEncSha256, mediaType) {
     };
 
     try {
-        return await Dinz.waUploadToServer(buf, opts);
+        return await masdo.waUploadToServer(buf, opts);
     } catch (bufErr) {
         // Fallback jika fork Baileys tertentu mengharapkan file path string bukan Buffer/Stream
         const msg = String(bufErr?.message || '');
@@ -726,7 +727,7 @@ async function uploadEncryptedBuffer(Dinz, encBuf, fileEncSha256, mediaType) {
             const tmpPath = path.join(TMP_DIR, `spack_${Date.now()}_${crypto.randomBytes(4).toString('hex')}.enc`);
             fs.writeFileSync(tmpPath, buf);
             try {
-                return await Dinz.waUploadToServer(tmpPath, opts);
+                return await masdo.waUploadToServer(tmpPath, opts);
             } finally {
                 try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch (_) {}
             }
@@ -735,7 +736,7 @@ async function uploadEncryptedBuffer(Dinz, encBuf, fileEncSha256, mediaType) {
     }
 }
 
-async function sendNativeStickerPack(Dinz, jid, packData, quoted, { packname, author } = {}) {
+async function sendNativeStickerPack(masdo, jid, packData, quoted, { packname, author } = {}) {
     patchBaileysStickerPackDefaults();
 
     const urls = (packData.stickers || []).slice(0, MAX_PACK_STICKERS);
@@ -804,22 +805,22 @@ async function sendNativeStickerPack(Dinz, jid, packData, quoted, { packname, au
     const encThumb = encryptWhatsAppMedia(coverPng, mediaKey, 'WhatsApp Sticker Pack Keys');
     const imageDataHash = crypto.createHash('sha256').update(coverPng).digest('base64');
 
-    if (typeof Dinz.waUploadToServer !== 'function') {
+    if (typeof masdo.waUploadToServer !== 'function') {
         throw new Error('Socket tidak mendukung waUploadToServer untuk Sticker Pack.');
     }
 
-    const packUpload = await uploadEncryptedBuffer(Dinz, encPack.encryptedBuffer, encPack.fileEncSha256, 'sticker-pack');
+    const packUpload = await uploadEncryptedBuffer(masdo, encPack.encryptedBuffer, encPack.fileEncSha256, 'sticker-pack');
     if (!packUpload || !packUpload.directPath) {
         throw new Error('Upload paket ZIP ke server WhatsApp gagal.');
     }
 
     let thumbDirectPath = '';
     try {
-        const thumbUpload = await uploadEncryptedBuffer(Dinz, encThumb.encryptedBuffer, encThumb.fileEncSha256, 'thumbnail-sticker-pack');
+        const thumbUpload = await uploadEncryptedBuffer(masdo, encThumb.encryptedBuffer, encThumb.fileEncSha256, 'thumbnail-sticker-pack');
         thumbDirectPath = thumbUpload?.directPath || '';
     } catch (_) {
         try {
-            const thumbFallback = await uploadEncryptedBuffer(Dinz, encThumb.encryptedBuffer, encThumb.fileEncSha256, 'image');
+            const thumbFallback = await uploadEncryptedBuffer(masdo, encThumb.encryptedBuffer, encThumb.fileEncSha256, 'image');
             thumbDirectPath = thumbFallback?.directPath || '';
         } catch (_) {}
     }
@@ -858,7 +859,7 @@ async function sendNativeStickerPack(Dinz, jid, packData, quoted, { packname, au
         const built = baileys.generateWAMessageFromContent(jid, rawMsgObj, {
             quoted,
             messageId: msgId,
-            userJid: Dinz.user?.id
+            userJid: masdo.user?.id
         });
         if (built?.message) {
             msgToRelay = built.message;
@@ -866,7 +867,7 @@ async function sendNativeStickerPack(Dinz, jid, packData, quoted, { packname, au
         }
     }
 
-    await Dinz.relayMessage(jid, msgToRelay, {
+    await masdo.relayMessage(jid, msgToRelay, {
         messageId: msgId,
         AI: false,
         additionalAttributes: { type: 'media' }
@@ -883,7 +884,7 @@ async function sendNativeStickerPack(Dinz, jid, packData, quoted, { packname, au
     };
 }
 
-module.exports = {
+export default {
     MAX_PACK_STICKERS,
     crc32,
     buildZipBuffer,

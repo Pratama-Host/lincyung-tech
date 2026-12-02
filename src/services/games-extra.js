@@ -1,5 +1,7 @@
-const { formatCard, formatNumber } = require('../utils/formatter');
-const { addBonusLimit } = require('./limit');
+import __imp0 from '../utils/formatter.js';
+const { formatCard, formatNumber } = __imp0;
+import __imp1 from './limit.js';
+const { addBonusLimit } = __imp1;
 
 global.tttGames = global.tttGames || {};
 global.suitGames = global.suitGames || {};
@@ -54,13 +56,13 @@ function checkTttWinner(board) {
     return null;
 }
 
-async function handleTicTacToeCmd(Dinz, m, text, usedPrefix) {
-    if (!m.isGroup) return Dinz.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
+async function handleTicTacToeCmd(masdo, m, text, usedPrefix) {
+    if (!m.isGroup) return masdo.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
     const existing = Object.values(global.tttGames).find(
         (r) => r.chat === m.chat && (r.playerX === m.sender || r.playerO === m.sender)
     );
     if (existing) {
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: `❌ Kamu masih berada di room Tic-Tac-Toe!\nKetik *nyerah* untuk keluar dari permainan.`
         }, { quoted: m });
     }
@@ -79,7 +81,7 @@ async function handleTicTacToeCmd(Dinz, m, text, usedPrefix) {
             title: 'TIC-TAC-TOE DIMULAI',
             body: `❌ @${cleanNum(waiting.playerX)}  vs  ⭕ @${cleanNum(waiting.playerO)}\n\n${renderTttBoard(waiting.board)}\n\n🎯 Giliran: @${cleanNum(waiting.turn)}\nKetik angka *1-9* langsung di chat, atau *nyerah* untuk menyerah.`
         });
-        return Dinz.sendMessage(m.chat, { text: msg, mentions: [waiting.playerX, waiting.playerO] }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: msg, mentions: [waiting.playerX, waiting.playerO] }, { quoted: m });
     }
 
     const id = `ttt_${Date.now()}`;
@@ -103,10 +105,10 @@ async function handleTicTacToeCmd(Dinz, m, text, usedPrefix) {
         title: 'ROOM TIC-TAC-TOE',
         body: `Host: @${cleanNum(m.sender)}\nStatus: Menunggu lawan...\n\nKetik \`${usedPrefix}tictactoe${roomName ? ' ' + roomName : ''}\` untuk bergabung!`
     });
-    return Dinz.sendMessage(m.chat, { text: msg, mentions: [m.sender] }, { quoted: m });
+    return masdo.sendMessage(m.chat, { text: msg, mentions: [m.sender] }, { quoted: m });
 }
 
-async function handleTicTacToeMove(Dinz, m, rawText) {
+async function handleTicTacToeMove(masdo, m, rawText) {
     const room = Object.values(global.tttGames).find(
         (r) => r.chat === m.chat && (r.playerX === m.sender || r.playerO === m.sender)
     );
@@ -116,12 +118,12 @@ async function handleTicTacToeMove(Dinz, m, rawText) {
     if (lower === 'nyerah' || lower === 'surrender') {
         delete global.tttGames[room.id];
         if (room.state === 'WAITING') {
-            await Dinz.sendMessage(m.chat, { text: '🏳️ Room Tic-Tac-Toe dibatalkan.' }, { quoted: m });
+            await masdo.sendMessage(m.chat, { text: '🏳️ Room Tic-Tac-Toe dibatalkan.' }, { quoted: m });
             return true;
         }
         const winner = m.sender === room.playerX ? room.playerO : room.playerX;
         addReward(winner, { money: 1000, exp: 150, limit: 1 });
-        await Dinz.sendMessage(m.chat, {
+        await masdo.sendMessage(m.chat, {
             text: `🏳️ @${cleanNum(m.sender)} menyerah!\n🏆 @${cleanNum(winner)} menang (+Rp 1.000, +150 EXP, +1 Limit)`,
             mentions: [m.sender, winner]
         }, { quoted: m });
@@ -132,13 +134,13 @@ async function handleTicTacToeMove(Dinz, m, rawText) {
     if (!/^[1-9]$/.test(lower)) return false;
 
     if (room.turn !== m.sender) {
-        await Dinz.sendMessage(m.chat, { text: '⏳ Bukan giliranmu!' }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: '⏳ Bukan giliranmu!' }, { quoted: m });
         return true;
     }
 
     const idx = parseInt(lower, 10) - 1;
     if (room.board[idx]) {
-        await Dinz.sendMessage(m.chat, { text: '❌ Kotak tersebut sudah terisi!' }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: '❌ Kotak tersebut sudah terisi!' }, { quoted: m });
         return true;
     }
 
@@ -155,7 +157,7 @@ async function handleTicTacToeMove(Dinz, m, rawText) {
             title: 'TIC-TAC-TOE SELESAI',
             body: `${renderTttBoard(room.board)}\n\n🎉 Pemenang: @${cleanNum(winner)} (${TTT_CELLS[winSym]})\n🎁 Hadiah: +Rp 2.000 | +300 EXP | +2 Limit`
         });
-        await Dinz.sendMessage(m.chat, { text: msg, mentions: [room.playerX, room.playerO] }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: msg, mentions: [room.playerX, room.playerO] }, { quoted: m });
         return true;
     }
 
@@ -166,7 +168,7 @@ async function handleTicTacToeMove(Dinz, m, rawText) {
             title: 'TIC-TAC-TOE SERI',
             body: `${renderTttBoard(room.board)}\n\nPermainan berakhir seri!`
         });
-        await Dinz.sendMessage(m.chat, { text: msg, mentions: [room.playerX, room.playerO] }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: msg, mentions: [room.playerX, room.playerO] }, { quoted: m });
         return true;
     }
 
@@ -176,20 +178,20 @@ async function handleTicTacToeMove(Dinz, m, rawText) {
         title: 'TIC-TAC-TOE',
         body: `${renderTttBoard(room.board)}\n\n🎯 Giliran: @${cleanNum(room.turn)}`
     });
-    await Dinz.sendMessage(m.chat, { text: msg, mentions: [room.turn] }, { quoted: m });
+    await masdo.sendMessage(m.chat, { text: msg, mentions: [room.turn] }, { quoted: m });
     return true;
 }
 
 const SUIT_EMOJI = { batu: '✊', gunting: '✌️', kertas: '✋' };
 
-async function handleSuitPvpCmd(Dinz, m, usedPrefix) {
-    if (!m.isGroup) return Dinz.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
+async function handleSuitPvpCmd(masdo, m, usedPrefix) {
+    if (!m.isGroup) return masdo.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
     const active = Object.values(global.suitGames).find((r) => r.p1 === m.sender || r.p2 === m.sender);
-    if (active) return Dinz.sendMessage(m.chat, { text: '❌ Kamu masih dalam sesi Suit PvP!' }, { quoted: m });
+    if (active) return masdo.sendMessage(m.chat, { text: '❌ Kamu masih dalam sesi Suit PvP!' }, { quoted: m });
 
     const target = m.mentionedJid?.[0] || m.quoted?.sender;
     if (!target) {
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '✊',
                 title: 'SUIT PVP',
@@ -197,9 +199,9 @@ async function handleSuitPvpCmd(Dinz, m, usedPrefix) {
             })
         }, { quoted: m });
     }
-    if (target === m.sender) return Dinz.sendMessage(m.chat, { text: '❌ Tidak bisa menantang diri sendiri!' }, { quoted: m });
+    if (target === m.sender) return masdo.sendMessage(m.chat, { text: '❌ Tidak bisa menantang diri sendiri!' }, { quoted: m });
     if (Object.values(global.suitGames).some((r) => r.p1 === target || r.p2 === target)) {
-        return Dinz.sendMessage(m.chat, { text: '❌ Lawan sedang bermain Suit dengan orang lain.' }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: '❌ Lawan sedang bermain Suit dengan orang lain.' }, { quoted: m });
     }
 
     const id = `suit_${Date.now()}`;
@@ -214,7 +216,7 @@ async function handleSuitPvpCmd(Dinz, m, usedPrefix) {
         timeout: setTimeout(() => {
             if (global.suitGames[id]) {
                 delete global.suitGames[id];
-                Dinz.sendMessage(m.chat, {
+                masdo.sendMessage(m.chat, {
                     text: `⏱️ Tantangan Suit untuk @${cleanNum(target)} kedaluwarsa.`,
                     mentions: [target]
                 }).catch(() => {});
@@ -229,10 +231,10 @@ async function handleSuitPvpCmd(Dinz, m, usedPrefix) {
         title: 'TANTANGAN SUIT PVP',
         body: `@${cleanNum(m.sender)} menantang @${cleanNum(target)} adu Suit!\n\n✅ Ketik *terima* / *gas* untuk menerima\n❌ Ketik *tolak* untuk menolak\n⏱️ Batas waktu: 90 detik`
     });
-    return Dinz.sendMessage(m.chat, { text: msg, mentions: [m.sender, target] }, { quoted: m });
+    return masdo.sendMessage(m.chat, { text: msg, mentions: [m.sender, target] }, { quoted: m });
 }
 
-async function handleSuitAnswer(Dinz, m, rawText) {
+async function handleSuitAnswer(masdo, m, rawText) {
     const lower = rawText.trim().toLowerCase();
     const room = Object.values(global.suitGames).find(
         (r) => (r.chat === m.chat || !m.isGroup) && (r.p1 === m.sender || r.p2 === m.sender)
@@ -243,19 +245,19 @@ async function handleSuitAnswer(Dinz, m, rawText) {
         if (/^(terima|acc|accept|gas|ok|oke|iya|yoi)$/.test(lower)) {
             clearTimeout(room.timeout);
             room.status = 'playing';
-            await Dinz.sendMessage(room.chat, {
+            await masdo.sendMessage(room.chat, {
                 text: `✊✌️✋ *SUIT DIMULAI!*\n@${cleanNum(room.p1)} vs @${cleanNum(room.p2)}\n\n📩 Cek *Private Chat* bot lalu ketik *batu*, *gunting*, atau *kertas*!`,
                 mentions: [room.p1, room.p2]
             }, { quoted: m });
 
             const pmText = `✊✌️✋ *SUIT PVP - PILIH JAWABAN*\nKetik salah satu:\n◦ *batu* ✊\n◦ *gunting* ✌️\n◦ *kertas* ✋`;
-            await Dinz.sendMessage(room.p1, { text: pmText }).catch(() => {});
-            await Dinz.sendMessage(room.p2, { text: pmText }).catch(() => {});
+            await masdo.sendMessage(room.p1, { text: pmText }).catch(() => {});
+            await masdo.sendMessage(room.p2, { text: pmText }).catch(() => {});
 
             room.timeout = setTimeout(() => {
                 if (!global.suitGames[room.id]) return;
                 delete global.suitGames[room.id];
-                Dinz.sendMessage(room.chat, { text: '⏱️ Waktu memilih Suit habis, permainan dibatalkan.' }).catch(() => {});
+                masdo.sendMessage(room.chat, { text: '⏱️ Waktu memilih Suit habis, permainan dibatalkan.' }).catch(() => {});
             }, 90000);
             if (room.timeout.unref) room.timeout.unref();
             return true;
@@ -263,7 +265,7 @@ async function handleSuitAnswer(Dinz, m, rawText) {
         if (/^(tolak|gamau|no|tidak|gabisa)$/.test(lower)) {
             clearTimeout(room.timeout);
             delete global.suitGames[room.id];
-            await Dinz.sendMessage(room.chat, {
+            await masdo.sendMessage(room.chat, {
                 text: `❌ @${cleanNum(room.p2)} menolak tantangan Suit.`,
                 mentions: [room.p2]
             }, { quoted: m });
@@ -274,10 +276,10 @@ async function handleSuitAnswer(Dinz, m, rawText) {
     if (room.status === 'playing' && !m.isGroup && /^(batu|gunting|kertas)$/.test(lower)) {
         if (m.sender === room.p1 && !room.c1) {
             room.c1 = lower;
-            await Dinz.sendMessage(m.chat, { text: `✅ Kamu memilih *${lower}* ${SUIT_EMOJI[lower]}. Menunggu lawan...` }, { quoted: m });
+            await masdo.sendMessage(m.chat, { text: `✅ Kamu memilih *${lower}* ${SUIT_EMOJI[lower]}. Menunggu lawan...` }, { quoted: m });
         } else if (m.sender === room.p2 && !room.c2) {
             room.c2 = lower;
-            await Dinz.sendMessage(m.chat, { text: `✅ Kamu memilih *${lower}* ${SUIT_EMOJI[lower]}. Menunggu lawan...` }, { quoted: m });
+            await masdo.sendMessage(m.chat, { text: `✅ Kamu memilih *${lower}* ${SUIT_EMOJI[lower]}. Menunggu lawan...` }, { quoted: m });
         } else {
             return false;
         }
@@ -297,7 +299,7 @@ async function handleSuitAnswer(Dinz, m, rawText) {
 
             const resultBody = `@${cleanNum(room.p1)} : ${SUIT_EMOJI[room.c1]} *${room.c1}*\n@${cleanNum(room.p2)} : ${SUIT_EMOJI[room.c2]} *${room.c2}*\n\n`
                 + (winner ? `🏆 Pemenang: @${cleanNum(winner)}\n🎁 Hadiah: +Rp 1.500 | +200 EXP | +1 Limit` : '🤝 Hasil: *SERI!*');
-            await Dinz.sendMessage(room.chat, {
+            await masdo.sendMessage(room.chat, {
                 text: formatCard({ icon: '✊', title: 'HASIL SUIT PVP', body: resultBody }),
                 mentions: [room.p1, room.p2]
             });
@@ -396,7 +398,7 @@ async function finishBj(game) {
     const txt = `${bjTableText(game, true)}\n\n${dealerNat ? '🃏 Dealer Blackjack!' : dBust ? '🃏 Dealer Bust!' : `🃏 Dealer berhenti di ${dv}`}\n${lines.join('\n')}`;
     const mentions = game.players.map((p) => p.jid);
     dropBj(game);
-    return game.Dinz.sendMessage(game.jid, { text: txt, mentions }).catch(() => {});
+    return game.masdo.sendMessage(game.jid, { text: txt, mentions }).catch(() => {});
 }
 
 async function nextBjTurn(game) {
@@ -409,7 +411,7 @@ async function nextBjTurn(game) {
     const canDouble = p.cards.length === 2 && !p.doubled;
     const opts = canDouble ? '`bj hit`, `bj stand`, `bj double`' : '`bj hit`, `bj stand`';
 
-    await game.Dinz.sendMessage(game.jid, {
+    await game.masdo.sendMessage(game.jid, {
         text: `${bjTableText(game)}\n\n👉 Giliran @${cleanNum(p.jid)} | Ketik: ${opts} (60 dtk)`,
         mentions: game.players.map((x) => x.jid)
     }).catch(() => {});
@@ -422,8 +424,8 @@ async function nextBjTurn(game) {
     if (game.timer.unref) game.timer.unref();
 }
 
-async function handleBlackjackCmd(Dinz, m, command, args, usedPrefix, isCreator) {
-    if (!m.isGroup) return Dinz.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
+async function handleBlackjackCmd(masdo, m, command, args, usedPrefix, isCreator) {
+    if (!m.isGroup) return masdo.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
     let sub = (args[0] || '').toLowerCase();
     if (command.startsWith('bj-')) sub = command.slice(3);
 
@@ -431,7 +433,7 @@ async function handleBlackjackCmd(Dinz, m, command, args, usedPrefix, isCreator)
     const canManage = (g) => m.isAdmin || isCreator || g.host === m.sender;
 
     if (!sub || sub === 'help') {
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '🃏',
                 title: 'BLACKJACK MULTIPLAYER',
@@ -442,22 +444,22 @@ async function handleBlackjackCmd(Dinz, m, command, args, usedPrefix, isCreator)
 
     if (!['join', 'start', 'hit', 'stand', 'double', 'stop'].includes(sub)) {
         if (game) {
-            return Dinz.sendMessage(m.chat, {
+            return masdo.sendMessage(m.chat, {
                 text: `🃏 Meja Blackjack sudah aktif (${game.status.toUpperCase()}).\nKetik \`${usedPrefix}bj join\` atau \`${usedPrefix}bj start\`.`
             }, { quoted: m });
         }
         const bet = parseInt(sub.replace(/[^0-9]/g, ''), 10);
         if (!bet || bet < 100 || bet > 500000) {
-            return Dinz.sendMessage(m.chat, { text: `❌ Taruhan harus antara Rp 100 sampai Rp 500.000. Contoh: \`${usedPrefix}bj 1000\`` }, { quoted: m });
+            return masdo.sendMessage(m.chat, { text: `❌ Taruhan harus antara Rp 100 sampai Rp 500.000. Contoh: \`${usedPrefix}bj 1000\`` }, { quoted: m });
         }
         const u = getUserRecord(m.sender);
         if (u.money < bet) {
-            return Dinz.sendMessage(m.chat, { text: `❌ Saldo RPG tidak cukup! Saldomu: Rp ${formatNumber(u.money)}` }, { quoted: m });
+            return masdo.sendMessage(m.chat, { text: `❌ Saldo RPG tidak cukup! Saldomu: Rp ${formatNumber(u.money)}` }, { quoted: m });
         }
 
         const g = {
             jid: m.chat,
-            Dinz,
+            masdo,
             bet,
             host: m.sender,
             status: 'lobby',
@@ -469,13 +471,13 @@ async function handleBlackjackCmd(Dinz, m, command, args, usedPrefix, isCreator)
         g.lobbyTimer = setTimeout(() => {
             if (global.bjGames.get(m.chat) === g && g.status === 'lobby') {
                 dropBj(g);
-                Dinz.sendMessage(m.chat, { text: '⏰ Meja Blackjack ditutup otomatis (timeout 5 menit).' }).catch(() => {});
+                masdo.sendMessage(m.chat, { text: '⏰ Meja Blackjack ditutup otomatis (timeout 5 menit).' }).catch(() => {});
             }
         }, 5 * 60000);
         if (g.lobbyTimer.unref) g.lobbyTimer.unref();
         global.bjGames.set(m.chat, g);
 
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '🃏',
                 title: 'MEJA BLACKJACK DIBUKA',
@@ -489,30 +491,30 @@ async function handleBlackjackCmd(Dinz, m, command, args, usedPrefix, isCreator)
         }, { quoted: m });
     }
 
-    if (!game) return Dinz.sendMessage(m.chat, { text: `❌ Belum ada meja Blackjack. Ketik \`${usedPrefix}bj 1000\` untuk membuka.` }, { quoted: m });
+    if (!game) return masdo.sendMessage(m.chat, { text: `❌ Belum ada meja Blackjack. Ketik \`${usedPrefix}bj 1000\` untuk membuka.` }, { quoted: m });
 
     if (sub === 'stop') {
-        if (!canManage(game)) return Dinz.sendMessage(m.chat, { text: '❌ Hanya host atau admin yang bisa menutup meja.' }, { quoted: m });
+        if (!canManage(game)) return masdo.sendMessage(m.chat, { text: '❌ Hanya host atau admin yang bisa menutup meja.' }, { quoted: m });
         dropBj(game);
-        return Dinz.sendMessage(m.chat, { text: '🛑 Meja Blackjack dibatalkan.' }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: '🛑 Meja Blackjack dibatalkan.' }, { quoted: m });
     }
 
     if (sub === 'join') {
-        if (game.status !== 'lobby') return Dinz.sendMessage(m.chat, { text: '❌ Ronde sedang berjalan.' }, { quoted: m });
-        if (game.players.some((p) => p.jid === m.sender)) return Dinz.sendMessage(m.chat, { text: '❌ Kamu sudah bergabung.' }, { quoted: m });
-        if (game.players.length >= 6) return Dinz.sendMessage(m.chat, { text: '❌ Meja penuh (maks 6 pemain).' }, { quoted: m });
+        if (game.status !== 'lobby') return masdo.sendMessage(m.chat, { text: '❌ Ronde sedang berjalan.' }, { quoted: m });
+        if (game.players.some((p) => p.jid === m.sender)) return masdo.sendMessage(m.chat, { text: '❌ Kamu sudah bergabung.' }, { quoted: m });
+        if (game.players.length >= 6) return masdo.sendMessage(m.chat, { text: '❌ Meja penuh (maks 6 pemain).' }, { quoted: m });
         const u = getUserRecord(m.sender);
-        if (u.money < game.bet) return Dinz.sendMessage(m.chat, { text: `❌ Saldo kurang! Butuh Rp ${formatNumber(game.bet)}.` }, { quoted: m });
+        if (u.money < game.bet) return masdo.sendMessage(m.chat, { text: `❌ Saldo kurang! Butuh Rp ${formatNumber(game.bet)}.` }, { quoted: m });
         game.players.push({ jid: m.sender, cards: [], bet: game.bet, state: 'play', doubled: false });
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: `✅ @${cleanNum(m.sender)} bergabung ke meja Blackjack (${game.players.length}/6).`,
             mentions: [m.sender]
         }, { quoted: m });
     }
 
     if (sub === 'start') {
-        if (game.status !== 'lobby') return Dinz.sendMessage(m.chat, { text: '❌ Ronde sudah dimulai.' }, { quoted: m });
-        if (!canManage(game)) return Dinz.sendMessage(m.chat, { text: '❌ Hanya host atau admin yang bisa memulai.' }, { quoted: m });
+        if (game.status !== 'lobby') return masdo.sendMessage(m.chat, { text: '❌ Ronde sudah dimulai.' }, { quoted: m });
+        if (!canManage(game)) return masdo.sendMessage(m.chat, { text: '❌ Hanya host atau admin yang bisa memulai.' }, { quoted: m });
         if (game.lobbyTimer) clearTimeout(game.lobbyTimer);
         game.status = 'play';
         game.shoe = newBjShoe();
@@ -529,13 +531,13 @@ async function handleBlackjackCmd(Dinz, m, command, args, usedPrefix, isCreator)
     }
 
     if (['hit', 'stand', 'double'].includes(sub)) {
-        if (game.status !== 'play') return Dinz.sendMessage(m.chat, { text: '❌ Ronde belum dimulai.' }, { quoted: m });
+        if (game.status !== 'play') return masdo.sendMessage(m.chat, { text: '❌ Ronde belum dimulai.' }, { quoted: m });
         const cur = game.players[game.turn];
-        if (!cur || cur.jid !== m.sender) return Dinz.sendMessage(m.chat, { text: '⏳ Belum giliranmu!' }, { quoted: m });
+        if (!cur || cur.jid !== m.sender) return masdo.sendMessage(m.chat, { text: '⏳ Belum giliranmu!' }, { quoted: m });
 
         if (sub === 'double') {
-            if (cur.cards.length !== 2 || cur.doubled) return Dinz.sendMessage(m.chat, { text: '❌ Double hanya bisa di 2 kartu pertama.' }, { quoted: m });
-            if (getUserRecord(m.sender).money < cur.bet * 2) return Dinz.sendMessage(m.chat, { text: '❌ Saldo tidak cukup untuk Double!' }, { quoted: m });
+            if (cur.cards.length !== 2 || cur.doubled) return masdo.sendMessage(m.chat, { text: '❌ Double hanya bisa di 2 kartu pertama.' }, { quoted: m });
+            if (getUserRecord(m.sender).money < cur.bet * 2) return masdo.sendMessage(m.chat, { text: '❌ Saldo tidak cukup untuk Double!' }, { quoted: m });
             cur.bet *= 2;
             cur.doubled = true;
         }
@@ -591,7 +593,7 @@ async function endWwGame(game, winTeam) {
         .join('\n');
 
     const title = winTeam === 'village' ? 'WARGA DESA MENANG!' : 'WEREWOLF MENANG!';
-    await game.Dinz.sendMessage(game.chat, {
+    await game.masdo.sendMessage(game.chat, {
         text: formatCard({
             icon: winTeam === 'village' ? '🎉' : '🐺',
             title,
@@ -610,7 +612,7 @@ async function startWwNight(game) {
         .map((p, i) => `${i + 1}. @${cleanNum(p.jid)} ${p.alive ? '💚' : '💀'}`)
         .join('\n');
 
-    await game.Dinz.sendMessage(game.chat, {
+    await game.masdo.sendMessage(game.chat, {
         text: formatCard({
             icon: '🌙',
             title: `MALAM KE-${game.round} TIBA`,
@@ -627,7 +629,7 @@ async function startWwNight(game) {
             .map((x, i) => (x.alive ? `${i + 1}. @${cleanNum(x.jid)}` : null))
             .filter(Boolean)
             .join('\n');
-        await game.Dinz.sendMessage(p.jid, {
+        await game.masdo.sendMessage(p.jid, {
             text: `🌙 *MALAM KE-${game.round} (${r.emoji} ${r.name})*\nKetik \`${game.prefix}${r.cmd} <nomor>\` di sini!\n\n${targets}`,
             mentions: game.players.map((x) => x.jid)
         }).catch(() => {});
@@ -659,7 +661,7 @@ async function resolveWwNight(game) {
 
     const winner = checkWwWinner(game);
     if (winner) {
-        await game.Dinz.sendMessage(game.chat, { text: morningReport, mentions }).catch(() => {});
+        await game.masdo.sendMessage(game.chat, { text: morningReport, mentions }).catch(() => {});
         return endWwGame(game, winner);
     }
 
@@ -669,7 +671,7 @@ async function resolveWwNight(game) {
         .map((p, i) => (p.alive ? `${i + 1}. @${cleanNum(p.jid)}` : `${i + 1}. ~@${cleanNum(p.jid)}~ 💀`))
         .join('\n');
 
-    await game.Dinz.sendMessage(game.chat, {
+    await game.masdo.sendMessage(game.chat, {
         text: formatCard({
             icon: '☀️',
             title: `PAGI KE-${game.round} - DISKUSI & VOTE`,
@@ -703,19 +705,19 @@ async function resolveWwVote(game) {
         }
     }
 
-    await game.Dinz.sendMessage(game.chat, { text: report, mentions }).catch(() => {});
+    await game.masdo.sendMessage(game.chat, { text: report, mentions }).catch(() => {});
     const winner = checkWwWinner(game);
     if (winner) return endWwGame(game, winner);
     return startWwNight(game);
 }
 
-async function handleWerewolfCmd(Dinz, m, args, usedPrefix, isCreator) {
-    if (!m.isGroup) return Dinz.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
+async function handleWerewolfCmd(masdo, m, args, usedPrefix, isCreator) {
+    if (!m.isGroup) return masdo.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
     const sub = (args[0] || '').toLowerCase();
     const game = global.wwGames[m.chat];
 
     if (!sub || sub === 'help') {
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '🐺',
                 title: 'WEREWOLF GAME',
@@ -725,10 +727,10 @@ async function handleWerewolfCmd(Dinz, m, args, usedPrefix, isCreator) {
     }
 
     if (sub === 'create') {
-        if (game) return Dinz.sendMessage(m.chat, { text: '❌ Sudah ada room Werewolf di grup ini.' }, { quoted: m });
+        if (game) return masdo.sendMessage(m.chat, { text: '❌ Sudah ada room Werewolf di grup ini.' }, { quoted: m });
         global.wwGames[m.chat] = {
             chat: m.chat,
-            Dinz,
+            masdo,
             prefix: usedPrefix,
             host: m.sender,
             phase: 'waiting',
@@ -738,7 +740,7 @@ async function handleWerewolfCmd(Dinz, m, args, usedPrefix, isCreator) {
             nightActions: {},
             timer: null
         };
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '🐺',
                 title: 'ROOM WEREWOLF DIBUAT',
@@ -752,57 +754,57 @@ async function handleWerewolfCmd(Dinz, m, args, usedPrefix, isCreator) {
         }, { quoted: m });
     }
 
-    if (!game) return Dinz.sendMessage(m.chat, { text: `❌ Belum ada room Werewolf. Ketik \`${usedPrefix}ww create\`.` }, { quoted: m });
+    if (!game) return masdo.sendMessage(m.chat, { text: `❌ Belum ada room Werewolf. Ketik \`${usedPrefix}ww create\`.` }, { quoted: m });
 
     if (sub === 'join') {
-        if (game.phase !== 'waiting') return Dinz.sendMessage(m.chat, { text: '❌ Game sudah berjalan!' }, { quoted: m });
-        if (game.players.some((p) => p.jid === m.sender)) return Dinz.sendMessage(m.chat, { text: '❌ Kamu sudah bergabung.' }, { quoted: m });
-        if (game.players.length >= 15) return Dinz.sendMessage(m.chat, { text: '❌ Room penuh (maks 15 pemain).' }, { quoted: m });
+        if (game.phase !== 'waiting') return masdo.sendMessage(m.chat, { text: '❌ Game sudah berjalan!' }, { quoted: m });
+        if (game.players.some((p) => p.jid === m.sender)) return masdo.sendMessage(m.chat, { text: '❌ Kamu sudah bergabung.' }, { quoted: m });
+        if (game.players.length >= 15) return masdo.sendMessage(m.chat, { text: '❌ Room penuh (maks 15 pemain).' }, { quoted: m });
         game.players.push({ jid: m.sender, role: null, alive: true });
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: `✅ @${cleanNum(m.sender)} bergabung! Total pemain: *${game.players.length}/15*${game.players.length >= 4 ? ` (Siap mulai: \`${usedPrefix}ww start\`)` : ''}`,
             mentions: [m.sender]
         }, { quoted: m });
     }
 
     if (sub === 'exit') {
-        if (game.phase !== 'waiting') return Dinz.sendMessage(m.chat, { text: '❌ Tidak bisa keluar saat game sudah dimulai.' }, { quoted: m });
+        if (game.phase !== 'waiting') return masdo.sendMessage(m.chat, { text: '❌ Tidak bisa keluar saat game sudah dimulai.' }, { quoted: m });
         const idx = game.players.findIndex((p) => p.jid === m.sender);
-        if (idx === -1) return Dinz.sendMessage(m.chat, { text: '❌ Kamu tidak terdaftar di room.' }, { quoted: m });
+        if (idx === -1) return masdo.sendMessage(m.chat, { text: '❌ Kamu tidak terdaftar di room.' }, { quoted: m });
         game.players.splice(idx, 1);
         if (game.players.length === 0) delete global.wwGames[m.chat];
         else if (game.host === m.sender) game.host = game.players[0].jid;
-        return Dinz.sendMessage(m.chat, { text: `🚪 @${cleanNum(m.sender)} keluar dari room Werewolf.`, mentions: [m.sender] }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: `🚪 @${cleanNum(m.sender)} keluar dari room Werewolf.`, mentions: [m.sender] }, { quoted: m });
     }
 
     if (sub === 'delete' || sub === 'stop') {
         if (game.host !== m.sender && !m.isAdmin && !isCreator) {
-            return Dinz.sendMessage(m.chat, { text: '❌ Hanya host atau admin yang dapat menghapus room.' }, { quoted: m });
+            return masdo.sendMessage(m.chat, { text: '❌ Hanya host atau admin yang dapat menghapus room.' }, { quoted: m });
         }
         if (game.timer) clearTimeout(game.timer);
         delete global.wwGames[m.chat];
-        return Dinz.sendMessage(m.chat, { text: '🛑 Room Werewolf dihapus.' }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: '🛑 Room Werewolf dihapus.' }, { quoted: m });
     }
 
     if (sub === 'player' || sub === 'players' || sub === 'list') {
         const list = game.players.map((p, i) => `${i + 1}. @${cleanNum(p.jid)} ${p.alive ? '💚' : '💀'}`).join('\n');
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({ icon: '👥', title: `PEMAIN WEREWOLF (${game.phase.toUpperCase()})`, body: list }),
             mentions: game.players.map((p) => p.jid)
         }, { quoted: m });
     }
 
     if (sub === 'start') {
-        if (game.phase !== 'waiting') return Dinz.sendMessage(m.chat, { text: '❌ Game sudah dimulai.' }, { quoted: m });
-        if (game.host !== m.sender && !m.isAdmin && !isCreator) return Dinz.sendMessage(m.chat, { text: '❌ Hanya host/admin yang bisa memulai.' }, { quoted: m });
-        if (game.players.length < 4) return Dinz.sendMessage(m.chat, { text: '❌ Minimal 4 pemain untuk memulai Werewolf!' }, { quoted: m });
+        if (game.phase !== 'waiting') return masdo.sendMessage(m.chat, { text: '❌ Game sudah dimulai.' }, { quoted: m });
+        if (game.host !== m.sender && !m.isAdmin && !isCreator) return masdo.sendMessage(m.chat, { text: '❌ Hanya host/admin yang bisa memulai.' }, { quoted: m });
+        if (game.players.length < 4) return masdo.sendMessage(m.chat, { text: '❌ Minimal 4 pemain untuk memulai Werewolf!' }, { quoted: m });
 
         const roles = assignWwRoles(game.players.length);
         game.players.forEach((p, i) => { p.role = roles[i]; });
 
         for (const p of game.players) {
             const r = WW_ROLES[p.role];
-            await Dinz.sendMessage(p.jid, {
+            await masdo.sendMessage(p.jid, {
                 text: `🎭 *PERAN WEREWOLF KAMU*\nPeran: *${r.emoji} ${r.name}*\nTim: *${r.team === 'wolf' ? 'Werewolf' : 'Warga Desa'}*${r.cmd ? `\nPerintah malam: \`${usedPrefix}${r.cmd} <nomor>\`` : '\nDiskusikan dan vote Werewolf saat siang hari!'}`
             }).catch(() => {});
         }
@@ -810,15 +812,15 @@ async function handleWerewolfCmd(Dinz, m, args, usedPrefix, isCreator) {
     }
 
     if (sub === 'vote') {
-        if (game.phase !== 'day') return Dinz.sendMessage(m.chat, { text: '❌ Voting hanya bisa dilakukan saat siang hari!' }, { quoted: m });
+        if (game.phase !== 'day') return masdo.sendMessage(m.chat, { text: '❌ Voting hanya bisa dilakukan saat siang hari!' }, { quoted: m });
         const voter = game.players.find((p) => p.jid === m.sender && p.alive);
-        if (!voter) return Dinz.sendMessage(m.chat, { text: '❌ Hanya pemain yang masih hidup yang bisa vote.' }, { quoted: m });
+        if (!voter) return masdo.sendMessage(m.chat, { text: '❌ Hanya pemain yang masih hidup yang bisa vote.' }, { quoted: m });
         const targetIdx = parseInt(args[1], 10) - 1;
         const target = game.players[targetIdx];
-        if (!target || !target.alive) return Dinz.sendMessage(m.chat, { text: '❌ Nomor target tidak valid atau sudah mati.' }, { quoted: m });
+        if (!target || !target.alive) return masdo.sendMessage(m.chat, { text: '❌ Nomor target tidak valid atau sudah mati.' }, { quoted: m });
 
         game.votes[m.sender] = targetIdx;
-        await Dinz.sendMessage(m.chat, {
+        await masdo.sendMessage(m.chat, {
             text: `🗳️ @${cleanNum(m.sender)} memilih @${cleanNum(target.jid)}!`,
             mentions: [m.sender, target.jid]
         }, { quoted: m });
@@ -830,39 +832,39 @@ async function handleWerewolfCmd(Dinz, m, args, usedPrefix, isCreator) {
     }
 }
 
-async function handleWerewolfNightAction(Dinz, m, command, args) {
+async function handleWerewolfNightAction(masdo, m, command, args) {
     const game = Object.values(global.wwGames).find(
         (g) => g.phase === 'night' && g.players.some((p) => p.jid === m.sender && p.alive)
     );
-    if (!game) return Dinz.sendMessage(m.chat, { text: '❌ Kamu tidak sedang dalam fase malam Werewolf.' }, { quoted: m });
+    if (!game) return masdo.sendMessage(m.chat, { text: '❌ Kamu tidak sedang dalam fase malam Werewolf.' }, { quoted: m });
     const player = game.players.find((p) => p.jid === m.sender);
     const targetIdx = parseInt(args[0], 10) - 1;
     const target = game.players[targetIdx];
-    if (!target || !target.alive) return Dinz.sendMessage(m.chat, { text: '❌ Nomor pemain tidak valid atau sudah gugur.' }, { quoted: m });
+    if (!target || !target.alive) return masdo.sendMessage(m.chat, { text: '❌ Nomor pemain tidak valid atau sudah gugur.' }, { quoted: m });
 
     if (command === 'wwkill') {
-        if (player.role !== 'werewolf') return Dinz.sendMessage(m.chat, { text: '❌ Hanya Werewolf yang bisa memakai wwkills.' }, { quoted: m });
+        if (player.role !== 'werewolf') return masdo.sendMessage(m.chat, { text: '❌ Hanya Werewolf yang bisa memakai wwkills.' }, { quoted: m });
         game.nightActions.kill = targetIdx;
-        return Dinz.sendMessage(m.chat, { text: `🐺 Target serangan malam ini ditetapkan ke #${targetIdx + 1} (@${cleanNum(target.jid)}).`, mentions: [target.jid] }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: `🐺 Target serangan malam ini ditetapkan ke #${targetIdx + 1} (@${cleanNum(target.jid)}).`, mentions: [target.jid] }, { quoted: m });
     }
     if (command === 'wwprotect') {
-        if (player.role !== 'guardian') return Dinz.sendMessage(m.chat, { text: '❌ Hanya Guardian yang bisa melindungi pemain.' }, { quoted: m });
+        if (player.role !== 'guardian') return masdo.sendMessage(m.chat, { text: '❌ Hanya Guardian yang bisa melindungi pemain.' }, { quoted: m });
         game.nightActions.protect = targetIdx;
-        return Dinz.sendMessage(m.chat, { text: `🛡️ Kamu melindungi #${targetIdx + 1} (@${cleanNum(target.jid)}) malam ini.`, mentions: [target.jid] }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: `🛡️ Kamu melindungi #${targetIdx + 1} (@${cleanNum(target.jid)}) malam ini.`, mentions: [target.jid] }, { quoted: m });
     }
     if (command === 'wwsee') {
-        if (player.role !== 'seer') return Dinz.sendMessage(m.chat, { text: '❌ Hanya Seer yang bisa menerawang peran.' }, { quoted: m });
-        if (game.nightActions.seerUsed) return Dinz.sendMessage(m.chat, { text: '❌ Kamu sudah menggunakan penerawangan malam ini.' }, { quoted: m });
+        if (player.role !== 'seer') return masdo.sendMessage(m.chat, { text: '❌ Hanya Seer yang bisa menerawang peran.' }, { quoted: m });
+        if (game.nightActions.seerUsed) return masdo.sendMessage(m.chat, { text: '❌ Kamu sudah menggunakan penerawangan malam ini.' }, { quoted: m });
         game.nightActions.seerUsed = true;
         const r = WW_ROLES[target.role];
-        return Dinz.sendMessage(m.chat, { text: `🔮 Hasil terawangan #${targetIdx + 1} (@${cleanNum(target.jid)}): *${r.emoji} ${r.name}*!`, mentions: [target.jid] }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: `🔮 Hasil terawangan #${targetIdx + 1} (@${cleanNum(target.jid)}): *${r.emoji} ${r.name}*!`, mentions: [target.jid] }, { quoted: m });
     }
     if (command === 'wwsorcerer') {
-        if (player.role !== 'sorcerer') return Dinz.sendMessage(m.chat, { text: '❌ Hanya Sorcerer yang bisa memakai skill ini.' }, { quoted: m });
-        if (game.nightActions.sorcererUsed) return Dinz.sendMessage(m.chat, { text: '❌ Kamu sudah memakai skill malam ini.' }, { quoted: m });
+        if (player.role !== 'sorcerer') return masdo.sendMessage(m.chat, { text: '❌ Hanya Sorcerer yang bisa memakai skill ini.' }, { quoted: m });
+        if (game.nightActions.sorcererUsed) return masdo.sendMessage(m.chat, { text: '❌ Kamu sudah memakai skill malam ini.' }, { quoted: m });
         game.nightActions.sorcererUsed = true;
         const isSeer = target.role === 'seer';
-        return Dinz.sendMessage(m.chat, { text: `🧙 Hasil ramalan #${targetIdx + 1}: ${isSeer ? '*Dia adalah SEER! 🔮*' : 'Bukan Seer.'}` }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: `🧙 Hasil ramalan #${targetIdx + 1}: ${isSeer ? '*Dia adalah SEER! 🔮*' : 'Bukan Seer.'}` }, { quoted: m });
     }
 }
 
@@ -942,13 +944,13 @@ function renderUlarTanggaBoard(players) {
     }
 }
 
-async function handleUlarTanggaCmd(Dinz, m, args, usedPrefix, isCreator) {
-    if (!m.isGroup) return Dinz.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
+async function handleUlarTanggaCmd(masdo, m, args, usedPrefix, isCreator) {
+    if (!m.isGroup) return masdo.sendMessage(m.chat, { text: global.mess.group }, { quoted: m });
     const sub = (args[0] || '').toLowerCase();
     const room = global.utGames[m.chat];
 
     if (!sub || sub === 'help') {
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '🎲',
                 title: 'ULAR TANGGA VISUAL',
@@ -958,7 +960,7 @@ async function handleUlarTanggaCmd(Dinz, m, args, usedPrefix, isCreator) {
     }
 
     if (sub === 'create') {
-        if (room) return Dinz.sendMessage(m.chat, { text: '❌ Sudah ada room Ular Tangga aktif di grup ini.' }, { quoted: m });
+        if (room) return masdo.sendMessage(m.chat, { text: '❌ Sudah ada room Ular Tangga aktif di grup ini.' }, { quoted: m });
         global.utGames[m.chat] = {
             chat: m.chat,
             host: m.sender,
@@ -966,7 +968,7 @@ async function handleUlarTanggaCmd(Dinz, m, args, usedPrefix, isCreator) {
             turn: 0,
             players: [{ jid: m.sender, pos: 1 }]
         };
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '🎲',
                 title: 'ROOM ULAR TANGGA',
@@ -976,24 +978,24 @@ async function handleUlarTanggaCmd(Dinz, m, args, usedPrefix, isCreator) {
         }, { quoted: m });
     }
 
-    if (!room) return Dinz.sendMessage(m.chat, { text: `❌ Belum ada room Ular Tangga. Ketik \`${usedPrefix}ut create\`.` }, { quoted: m });
+    if (!room) return masdo.sendMessage(m.chat, { text: `❌ Belum ada room Ular Tangga. Ketik \`${usedPrefix}ut create\`.` }, { quoted: m });
 
     if (sub === 'join') {
-        if (room.status !== 'WAITING') return Dinz.sendMessage(m.chat, { text: '❌ Game sudah berjalan!' }, { quoted: m });
-        if (room.players.some((p) => p.jid === m.sender)) return Dinz.sendMessage(m.chat, { text: '❌ Kamu sudah di room.' }, { quoted: m });
-        if (room.players.length >= 4) return Dinz.sendMessage(m.chat, { text: '❌ Room penuh (maks 4 pemain).' }, { quoted: m });
+        if (room.status !== 'WAITING') return masdo.sendMessage(m.chat, { text: '❌ Game sudah berjalan!' }, { quoted: m });
+        if (room.players.some((p) => p.jid === m.sender)) return masdo.sendMessage(m.chat, { text: '❌ Kamu sudah di room.' }, { quoted: m });
+        if (room.players.length >= 4) return masdo.sendMessage(m.chat, { text: '❌ Room penuh (maks 4 pemain).' }, { quoted: m });
         room.players.push({ jid: m.sender, pos: 1 });
         const list = room.players.map((p, i) => `${UT_EMOJIS[i]} @${cleanNum(p.jid)}`).join('\n');
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: `✅ @${cleanNum(m.sender)} bergabung!\n\n${list}\n\nKetik \`${usedPrefix}ut start\` untuk mulai.`,
             mentions: room.players.map((p) => p.jid)
         }, { quoted: m });
     }
 
     if (sub === 'start') {
-        if (room.status !== 'WAITING') return Dinz.sendMessage(m.chat, { text: '❌ Game sudah berjalan!' }, { quoted: m });
-        if (room.host !== m.sender && !m.isAdmin && !isCreator) return Dinz.sendMessage(m.chat, { text: '❌ Hanya host/admin yang bisa memulai.' }, { quoted: m });
-        if (room.players.length < 2) return Dinz.sendMessage(m.chat, { text: '❌ Minimal 2 pemain untuk mulai!' }, { quoted: m });
+        if (room.status !== 'WAITING') return masdo.sendMessage(m.chat, { text: '❌ Game sudah berjalan!' }, { quoted: m });
+        if (room.host !== m.sender && !m.isAdmin && !isCreator) return masdo.sendMessage(m.chat, { text: '❌ Hanya host/admin yang bisa memulai.' }, { quoted: m });
+        if (room.players.length < 2) return masdo.sendMessage(m.chat, { text: '❌ Minimal 2 pemain untuk mulai!' }, { quoted: m });
         room.status = 'PLAYING';
         room.turn = 0;
 
@@ -1005,17 +1007,17 @@ async function handleUlarTanggaCmd(Dinz, m, args, usedPrefix, isCreator) {
         });
         const img = renderUlarTanggaBoard(room.players);
         const mentions = room.players.map((p) => p.jid);
-        return Dinz.sendMessage(m.chat, img ? { image: img, caption, mentions } : { text: caption, mentions }, { quoted: m });
+        return masdo.sendMessage(m.chat, img ? { image: img, caption, mentions } : { text: caption, mentions }, { quoted: m });
     }
 
     if (sub === 'delete' || sub === 'stop') {
-        if (room.host !== m.sender && !m.isAdmin && !isCreator) return Dinz.sendMessage(m.chat, { text: '❌ Hanya host/admin yang bisa menghapus.' }, { quoted: m });
+        if (room.host !== m.sender && !m.isAdmin && !isCreator) return masdo.sendMessage(m.chat, { text: '❌ Hanya host/admin yang bisa menghapus.' }, { quoted: m });
         delete global.utGames[m.chat];
-        return Dinz.sendMessage(m.chat, { text: '🛑 Room Ular Tangga dihapus.' }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: '🛑 Room Ular Tangga dihapus.' }, { quoted: m });
     }
 }
 
-async function handleUlarTanggaRoll(Dinz, m, rawText) {
+async function handleUlarTanggaRoll(masdo, m, rawText) {
     const room = global.utGames[m.chat];
     if (!room || room.status !== 'PLAYING') return false;
     const lower = rawText.trim().toLowerCase();
@@ -1023,7 +1025,7 @@ async function handleUlarTanggaRoll(Dinz, m, rawText) {
 
     const cur = room.players[room.turn % room.players.length];
     if (cur.jid !== m.sender) {
-        await Dinz.sendMessage(m.chat, { text: `⏳ Sekarang giliran @${cleanNum(cur.jid)}!`, mentions: [cur.jid] }, { quoted: m });
+        await masdo.sendMessage(m.chat, { text: `⏳ Sekarang giliran @${cleanNum(cur.jid)}!`, mentions: [cur.jid] }, { quoted: m });
         return true;
     }
 
@@ -1053,7 +1055,7 @@ async function handleUlarTanggaRoll(Dinz, m, rawText) {
             title: 'ULAR TANGGA SELESAI',
             body: `🎲 Dadu: *${dice}*\n🎉 @${cleanNum(cur.jid)} mencapai petak 100 dan MENANG!\n🎁 Hadiah: +Rp 3.000 | +600 EXP | +2 Limit`
         });
-        await Dinz.sendMessage(m.chat, img ? { image: img, caption, mentions } : { text: caption, mentions }, { quoted: m });
+        await masdo.sendMessage(m.chat, img ? { image: img, caption, mentions } : { text: caption, mentions }, { quoted: m });
         return true;
     }
 
@@ -1065,7 +1067,7 @@ async function handleUlarTanggaRoll(Dinz, m, rawText) {
         title: `DADU: ${dice}`,
         body: `@${cleanNum(cur.jid)} maju *${oldPos} -> ${cur.pos}*${eventMsg}${dice === 6 ? '\n✨ Dapat angka 6! Lempar lagi!' : ''}\n\n${boardList}\n\n🎯 Giliran: @${cleanNum(nextPlayer.jid)} (ketik *kocok*)`
     });
-    await Dinz.sendMessage(m.chat, img ? { image: img, caption, mentions } : { text: caption, mentions }, { quoted: m });
+    await masdo.sendMessage(m.chat, img ? { image: img, caption, mentions } : { text: caption, mentions }, { quoted: m });
     return true;
 }
 
@@ -1075,11 +1077,11 @@ const DUNGEON_TIERS = {
     hard: { name: 'Dragon Lair', boss: 'Crimson Wyrm', hp: 480, atk: 55, money: [7500, 15000], exp: [1500, 2600] }
 };
 
-async function handleDungeonCmd(Dinz, m, args, usedPrefix) {
+async function handleDungeonCmd(masdo, m, args, usedPrefix) {
     const tierKey = (args[0] || 'easy').toLowerCase();
     const tier = DUNGEON_TIERS[tierKey];
     if (!tier) {
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '⚔️',
                 title: 'DUNGEON RAID',
@@ -1091,7 +1093,7 @@ async function handleDungeonCmd(Dinz, m, args, usedPrefix) {
     const lastRun = global.dungeonCooldowns[m.sender] || 0;
     const waitLeft = 180000 - (Date.now() - lastRun);
     if (waitLeft > 0) {
-        return Dinz.sendMessage(m.chat, { text: `⏳ Tunggu *${Math.ceil(waitLeft / 1000)} detik* sebelum masuk Dungeon lagi.` }, { quoted: m });
+        return masdo.sendMessage(m.chat, { text: `⏳ Tunggu *${Math.ceil(waitLeft / 1000)} detik* sebelum masuk Dungeon lagi.` }, { quoted: m });
     }
     global.dungeonCooldowns[m.sender] = Date.now();
 
@@ -1105,7 +1107,7 @@ async function handleDungeonCmd(Dinz, m, args, usedPrefix) {
         const rewardMoney = tier.money[0] + Math.floor(Math.random() * (tier.money[1] - tier.money[0]));
         const rewardExp = tier.exp[0] + Math.floor(Math.random() * (tier.exp[1] - tier.exp[0]));
         addReward(m.sender, { money: rewardMoney, exp: rewardExp, limit: tierKey === 'hard' ? 2 : 1 });
-        return Dinz.sendMessage(m.chat, {
+        return masdo.sendMessage(m.chat, {
             text: formatCard({
                 icon: '⚔️',
                 title: `DUNGEON CLEARED - ${tier.name.toUpperCase()}`,
@@ -1122,7 +1124,7 @@ async function handleDungeonCmd(Dinz, m, args, usedPrefix) {
 
     const consolationExp = Math.floor(tier.exp[0] * 0.25);
     addReward(m.sender, { exp: consolationExp });
-    return Dinz.sendMessage(m.chat, {
+    return masdo.sendMessage(m.chat, {
         text: formatCard({
             icon: '💀',
             title: `DUNGEON GAGAL - ${tier.name.toUpperCase()}`,
@@ -1137,15 +1139,15 @@ async function handleDungeonCmd(Dinz, m, args, usedPrefix) {
     }, { quoted: m });
 }
 
-async function handleExtraGameMessage(Dinz, m, bodyText) {
+async function handleExtraGameMessage(masdo, m, bodyText) {
     if (!bodyText || typeof bodyText !== 'string') return false;
-    if (await handleTicTacToeMove(Dinz, m, bodyText)) return true;
-    if (await handleSuitAnswer(Dinz, m, bodyText)) return true;
-    if (await handleUlarTanggaRoll(Dinz, m, bodyText)) return true;
+    if (await handleTicTacToeMove(masdo, m, bodyText)) return true;
+    if (await handleSuitAnswer(masdo, m, bodyText)) return true;
+    if (await handleUlarTanggaRoll(masdo, m, bodyText)) return true;
     return false;
 }
 
-module.exports = {
+export default {
     handleTicTacToeCmd,
     handleSuitPvpCmd,
     handleBlackjackCmd,

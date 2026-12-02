@@ -1,13 +1,14 @@
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'plugininfo',
     category: 'owner',
     commands: ['plugininfo', 'kelola-plugininfo', 'ow-plunnfo'],
 
     async execute(ctx) {
-        const { Dinz, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;
-        if (Dinz.isJadibot || !isMainOwner || !isCreator) return Reply(global.mess.owner);
+        const { masdo, args, isCreator, isMainOwner, Reply, pluginLoader, botCtx, usedPrefix } = ctx;
+        if (masdo.isJadibot || !isMainOwner || !isCreator) return Reply(global.mess.owner);
 
         try {
             const disabled = botCtx.getRootDb()?.settings?.disabledCommands || [];

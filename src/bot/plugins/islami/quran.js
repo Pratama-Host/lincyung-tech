@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'quran',
     category: 'islami',
     commands: ['quran', 'baca-alquran', 'is-quran'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, isCreator, Reply, axios, checkLimit, addLimit,
+            masdo, m, text, quoted, isCreator, Reply, axios, checkLimit, addLimit,
             ISLAMIC_ENGINE
         } = ctx;
 
@@ -13,7 +13,7 @@ module.exports = {
         let [surahNum, ayahNum] = (text || '1').trim().split(/[\s:]+/).map(s => parseInt(s, 10));
         if (isNaN(surahNum) || surahNum < 1 || surahNum > 114) surahNum = 1;
 
-        await Dinz.sendMessage(m.chat, { react: { text: "📖", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "📖", key: m.key } }).catch(() => {});
         const res = await ISLAMIC_ENGINE.getQuran(surahNum, ayahNum);
         if (!res.success) return Reply(res.message);
 
@@ -21,7 +21,7 @@ module.exports = {
         if (res.audioUrl) {
             try {
                 const aRes = await axios.get(res.audioUrl, { responseType: 'arraybuffer', timeout: 30000 });
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     audio: Buffer.from(aRes.data),
                     mimetype: 'audio/mp4',
                     ptt: true

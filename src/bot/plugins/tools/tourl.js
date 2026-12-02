@@ -1,13 +1,14 @@
-const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
+import __imp0 from './_helper.js';
+const { downloadToolMediaSafely, resolveToolMediaMeta } = __imp0;
 
-module.exports = {
+export default {
     name: 'tourl',
     category: 'tools',
     commands: ['tourl', 'olah-tourl', 'tl-tourl'],
 
     async execute(ctx) {
         const {
-            Dinz, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
+            masdo, m, text, quoted, mime, qmsg, isCreator, Reply, example, checkLimit, addLimit,
             uploadUniversalTourl, getMimeExt
         } = ctx;
 
@@ -15,10 +16,10 @@ module.exports = {
         const { hasMedia, mimeType, fileName } = resolveToolMediaMeta(m, qmsg, quoted, mime);
         if (!hasMedia) return Reply(example("gambar / video / audio / stiker / dokumen"));
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
         try {
-            const buffer = await downloadToolMediaSafely(Dinz, m, qmsg, quoted);
+            const buffer = await downloadToolMediaSafely(masdo, m, qmsg, quoted);
             if (!buffer) throw new Error("Gagal mengunduh media dari WhatsApp.");
             const res = await uploadUniversalTourl(buffer, mimeType, fileName);
 
@@ -27,9 +28,9 @@ module.exports = {
 
             await Reply(`\`⌜ Media To URL ⌟\`\n> ◦ *Host :* ${res.provider}\n> ◦ *Format :* ${String(res.ext || getMimeExt(mimeType, fileName, buffer)).toUpperCase()}\n> ◦ *File Size :* ${sizeStr}\n> ◦ *Direct URL :* ${res.url}`);
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal mengunggah media: ${e.message}`);
         }
         return true;

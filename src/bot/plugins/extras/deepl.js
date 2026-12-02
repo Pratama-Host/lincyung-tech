@@ -1,12 +1,13 @@
-const { formatCard, loadScraper, getQuotedText } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, loadScraper, getQuotedText } = __imp0;
 
-module.exports = {
+export default {
     name: 'deepl',
     category: 'extras',
     commands: ['deepl', 'info-deepl', 'ex-deepl'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, text, body, Reply, usedPrefix } = ctx;
+        const { masdo, m, command, args, text, body, Reply, usedPrefix } = ctx;
         const pref = usedPrefix || '';
 
         const targetLang = (args[0] || '').toLowerCase();
@@ -27,7 +28,7 @@ module.exports = {
             );
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🌐', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🌐', key: m.key } }).catch(() => {});
         try {
             const deepl = await loadScraper('deepl.mjs');
             const res = await deepl.translate(inputText, { to: targetLang });

@@ -1,5 +1,5 @@
-const axios = require('axios');
-const cheerio = require('cheerio');
+import axios from 'axios';
+import cheerio from 'cheerio';
 
 const UA_APP = 'HuTaoBot/1.5 (+https://github.com/dinzid04/HuTao-MD)';
 const UA_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
@@ -18,13 +18,13 @@ const CRYPTO_ALIASES = {
     matic: 'matic-network', pol: 'polygon-ecosystem-token'
 };
 
-module.exports = {
+export default {
     name: 'elsyaa-search',
     category: 'search',
     commands: ['wiki', 'cari-wiki', 'sr-wiki', 'kripto', 'cari-kripto', 'sr-kripto', 'nasa', 'cari-nasa', 'sr-nasa', 'detik', 'cari-detik', 'sr-detik', 'cookpad', 'cari-cookpad', 'sr-cookpad', 'mcpedl', 'cari-mcpedl', 'sr-mcpedl', 'hokchar', 'cari-hokchar', 'sr-hokchar'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, args, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;
+        const { masdo, m, command, text, args, isCreator, Reply, checkLimit, addLimit, usedPrefix } = ctx;
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
         const pfx = usedPrefix || '.';
@@ -35,7 +35,7 @@ module.exports = {
             if (cmd === 'wiki' || cmd === 'wikipedia') {
                 const q = String(text || '').trim();
                 if (!q) return Reply(`📚 Contoh: \`${pfx}wiki Majapahit\` atau \`${pfx}wiki en | Quantum computing\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
                 let lang = 'id';
                 let query = q;
@@ -68,18 +68,18 @@ module.exports = {
                     `${String(d.extract || '-').slice(0, 1100)}`;
 
                 if (d.thumbnail?.source) {
-                    await Dinz.sendMessage(m.chat, { image: { url: d.thumbnail.source }, caption: cap }, { quoted: m });
+                    await masdo.sendMessage(m.chat, { image: { url: d.thumbnail.source }, caption: cap }, { quoted: m });
                 } else {
                     await Reply(cap);
                 }
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             // 2. KRIPTO (CoinGecko live IDR + USD + 24h change — live-verified HTTP 200)
             if (cmd === 'kripto' || cmd === 'crypto') {
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const rawTokens = String(text || '').trim()
                     ? String(text).toLowerCase().split(/[\s,]+/).filter(Boolean).slice(0, 6)
                     : ['btc', 'eth', 'sol', 'bnb', 'ton', 'doge'];
@@ -105,14 +105,14 @@ module.exports = {
                 });
                 await Reply(`\`💹 HARGA KRIPTO LIVE (COINGECKO)\`\n\n${rows.join('\n\n')}`);
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             // 3. NASA MEDIA SEARCH (live-verified HTTP 200)
             if (cmd === 'nasa') {
                 const q = String(text || '').trim() || 'nebula';
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const res = await axios.get('https://images-api.nasa.gov/search', {
                     params: { q, media_type: 'image' },
                     headers: { 'User-Agent': UA_APP },
@@ -131,15 +131,15 @@ module.exports = {
                     `> ◦ *Center :* ${info.center || '-'}\n\n` +
                     `${String(info.description || '').replace(/<[^>]+>/g, '').slice(0, 500)}`;
 
-                await Dinz.sendMessage(m.chat, { image: { url: imgUrl }, caption: cap }, { quoted: m });
+                await masdo.sendMessage(m.chat, { image: { url: imgUrl }, caption: cap }, { quoted: m });
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
             // 4. DETIK NEWS (live-verified HTTP 200)
             if (cmd === 'detik') {
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const q = String(text || '').trim();
                 const url = q
                     ? `https://www.detik.com/search/searchall?query=${encodeURIComponent(q)}`
@@ -160,7 +160,7 @@ module.exports = {
                 const body = list.map((b, i) => `*${i + 1}.* ${b.title}\n   🔗 ${b.link}`).join('\n\n');
                 await Reply(`\`📰 DETIK NEWS${q ? ` — ${q.toUpperCase()}` : ' TERBARU'}\`\n\n${body}`);
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -168,7 +168,7 @@ module.exports = {
             if (cmd === 'cookpad') {
                 const q = String(text || '').trim();
                 if (!q) return Reply(`🍳 Cari resep masakan!\n> Contoh: \`${pfx}cookpad nasi goreng\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const { data: html } = await axios.get(`https://cookpad.com/id/cari/${encodeURIComponent(q)}`, {
                     headers: { 'User-Agent': UA_WEB, 'Accept-Language': 'id-ID,id;q=0.9' },
                     timeout: 15000
@@ -187,7 +187,7 @@ module.exports = {
                 const body = list.map((r, i) => `*${i + 1}.* ${r.title}\n   🔗 ${r.href}`).join('\n\n');
                 await Reply(`\`🍳 COOKPAD RESEP — ${q}\`\n\n${body}`);
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -195,7 +195,7 @@ module.exports = {
             if (cmd === 'mcpedl') {
                 const q = String(text || '').trim();
                 if (!q) return Reply(`⛏️ Cari mod/shader/map Minecraft PE!\n> Contoh: \`${pfx}mcpedl shader\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const res = await axios.get('https://api.mcpedl.com/api/search/advanced', {
                     params: { q, sort: 'relevance', page: 1 },
                     headers: { 'User-Agent': UA_APP },
@@ -211,7 +211,7 @@ module.exports = {
                 }).join('\n\n');
                 await Reply(`\`⛏️ MCPEDL SEARCH — ${q}\`\n\n${body}`);
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -219,7 +219,7 @@ module.exports = {
             if (cmd === 'hokchar') {
                 const q = String(text || '').trim();
                 if (!q) return Reply(`⚔️ Masukkan nama Hero Honor of Kings!\n> Contoh: \`${pfx}hokchar Arthur\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
                 const sr = await axios.get('https://honor-of-kings.fandom.com/api.php', {
                     params: { action: 'opensearch', search: q, limit: 3, format: 'json' },
@@ -242,16 +242,16 @@ module.exports = {
                     `${String(page.extract || 'Informasi detail tersedia di halaman wiki.').slice(0, 750)}`;
 
                 if (page.thumbnail?.source) {
-                    await Dinz.sendMessage(m.chat, { image: { url: page.thumbnail.source }, caption: cap }, { quoted: m });
+                    await masdo.sendMessage(m.chat, { image: { url: page.thumbnail.source }, caption: cap }, { quoted: m });
                 } else {
                     await Reply(cap);
                 }
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal memproses \`${pfx}${cmd}\`: ${err?.message || err}`);
         }
         return true;

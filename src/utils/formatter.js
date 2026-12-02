@@ -137,7 +137,7 @@ function beautifyLegacyCaption(input) {
     }).join('');
 }
 
-module.exports = {
+export default {
     MONO_MAP,
     BOLD_SANS_MAP,
     SMALL_CAPS_MAP,

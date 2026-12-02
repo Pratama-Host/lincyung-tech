@@ -1,18 +1,19 @@
-const { formatCard } = require('../../../utils/formatter');
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'cekphising',
     category: 'tools',
     commands: ['cekphising', 'phisingataubukan', 'tl-cekiing'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, Reply, axios, usedPrefix } = ctx;
+        const { masdo, m, args, text, Reply, axios, usedPrefix } = ctx;
 
         const url = (args[0] || '').trim();
         if (!/^https?:\/\//i.test(url)) {
             return Reply(`🛡️ Masukkan URL lengkap (diawali http/https).\nContoh: \`${usedPrefix}cekphising https://google.com\``);
         }
-        await Dinz.sendMessage(m.chat, { react: { text: '🛡️', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🛡️', key: m.key } }).catch(() => {});
         try {
             const { data } = await axios.get(`https://api.nexray.eu.cc/tools/webphishing?url=${encodeURIComponent(url)}`, { timeout: 15000 });
             const r = data?.result;
@@ -30,7 +31,7 @@ module.exports = {
                 ]
             });
             await Reply(card);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (e) {
             return Reply(`❌ Gagal scan URL: ${e.message}`);
         }

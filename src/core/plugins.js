@@ -1,11 +1,17 @@
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-const Module = require('module');
-const chalk = require('chalk');
-const { buildPluginRegistry } = require('../utils/plugin-registry');
-const { chunkCommands } = require('../utils/command-aliases');
-const { inspectPluginDefinition, validatePluginSet, shouldCommitPluginSnapshot } = require('../utils/plugin-inspector');
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+const __dirname = __filename.replace(/[\/][^\/]*$/, '');
+import fs from 'fs';
+import path from 'path';
+import vm from 'vm';
+import Module from 'module';
+import chalk from 'chalk';
+import __imp0 from '../utils/plugin-registry.js';
+const { buildPluginRegistry } = __imp0;
+import __imp1 from '../utils/command-aliases.js';
+const { chunkCommands } = __imp1;
+import __imp2 from '../utils/plugin-inspector.js';
+const { inspectPluginDefinition, validatePluginSet, shouldCommitPluginSnapshot } = __imp2;
 
 const PLUGINS_DIR = path.join(__dirname, '..', 'bot', 'plugins');
 const PACKAGE_JSON = (() => {
@@ -412,7 +418,7 @@ function getPluginDiagnostics() {
 
 loadAllPlugins(true);
 
-module.exports = {
+export default {
     PLUGINS_DIR,
     PLUGIN_PRIORITY,
     RESERVED_COMMANDS,

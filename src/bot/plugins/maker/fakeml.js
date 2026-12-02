@@ -1,11 +1,11 @@
-module.exports = {
+export default {
     name: 'fakeml',
     category: 'maker',
     commands: ['fakeml', 'buat-fakeml', 'mk-fakeml'],
 
     async execute(ctx) {
         const {
-            Dinz, m, command, text, quoted, isCreator, Reply, uploadToCDN, axios, checkLimit,
+            masdo, m, command, text, quoted, isCreator, Reply, uploadToCDN, axios, checkLimit,
             addLimit
         } = ctx;
 
@@ -36,7 +36,7 @@ module.exports = {
             username = text.trim();
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
@@ -46,21 +46,21 @@ module.exports = {
             const avatarUrl = await uploadToCDN(imgBuf, mimeType || 'image/jpeg');
             if (!avatarUrl) throw new Error("Gagal mengunggah foto ke server CDN.");
 
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
             const apiUrl = `${baseUrl}/imagecreator/fakeml?apikey=${apiKey}&username=${encodeURIComponent(username)}&avatar=${encodeURIComponent(avatarUrl)}&rank=${encodeURIComponent(rank)}&border=${encodeURIComponent(border)}`;
 
             const res = await axios.get(apiUrl, { responseType: 'arraybuffer', timeout: 45000 });
-            await Dinz.sendMessage(m.chat, {
+            await masdo.sendMessage(m.chat, {
                 image: Buffer.from(res.data),
                 caption: `\`⌜ Fake Lobby Mobile Legends ⌟\`\n> ◦ *Username :* ${username}\n> ◦ *Rank :* ${rank.toUpperCase()}\n> ◦ *Border :* ${border}`
             }, { quoted: m });
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
             console.error('[FAKEML ERROR]', e);
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal membuat fake ML: ${e.response?.data?.error || e.message}`);
         }
         return true;

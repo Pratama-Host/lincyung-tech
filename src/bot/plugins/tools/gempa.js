@@ -1,16 +1,16 @@
-module.exports = {
+export default {
     name: 'gempa',
     category: 'tools',
     commands: ['gempa', 'olah-gempa', 'tl-gempa'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, quoted, isCreator, Reply, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
-        await Dinz.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: "⏳", key: m.key } }).catch(() => {});
 
-        const baseUrl = global.apiDinz;
-        const apiKey = global.ApikeyDinz;
+        const baseUrl = global.apiMasdo;
+        const apiKey = global.ApikeyMasdo;
 
         try {
             const res = await axios.get(`${baseUrl}/tools/gempa-bmkg?apikey=${apiKey}`);
@@ -28,7 +28,7 @@ module.exports = {
             if (data.shakemap) {
                 try {
                     const imgRes = await axios.get(data.shakemap, { responseType: 'arraybuffer', timeout: 25000 });
-                    await Dinz.sendMessage(m.chat, {
+                    await masdo.sendMessage(m.chat, {
                         image: Buffer.from(imgRes.data),
                         caption: captionTxt
                     }, { quoted: m });
@@ -40,9 +40,9 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {});
         } catch (e) {
-            await Dinz.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: "❌", key: m.key } }).catch(() => {});
             Reply(`❌ Gagal mengambil info gempa: ${e.message}`);
         }
         return true;

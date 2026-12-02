@@ -1,7 +1,9 @@
-require('../../settings');
-const fs = require('fs');
-const chalk = require('chalk');
-const botCtx = require('./context');
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
+import '../../settings.js';
+import fs from 'fs';
+import chalk from 'chalk';
+import botCtx from './context.js';
 
 class DataBase {
     getFile = () => {
@@ -32,7 +34,7 @@ class DataBase {
     }
 }
 
-module.exports = DataBase;
+export default DataBase;
 
 let file = require.resolve(__filename);
 fs.unwatchFile(file);

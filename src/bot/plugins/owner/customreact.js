@@ -1,7 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const customReact = require('../../../services/custom-react');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import fs from 'fs';
+import path from 'path';
+import customReact from '../../../services/custom-react.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard, toMono, toBoldSans } = __imp0;
 
 function describeItem(item, idx) {
     if (!item) return `${idx + 1}. (kosong)`;
@@ -10,30 +11,30 @@ function describeItem(item, idx) {
     return `${idx + 1}. 🖼️ ${tag}${item.isAnimated ? ' (Animasi)' : ''}`;
 }
 
-module.exports = {
+export default {
     name: 'customreact',
     category: 'owner',
     commands: ['customreact', 'kelola-customreact', 'ow-cusmact', 'addreact', 'tambahreact', 'ow-addeact', 'setreact', 'aturreact', 'ow-seteact', 'delreact', 'hapusreact', 'ow-deleact', 'listreact', 'kelola-listreact', 'ow-lisract', 'clearreact', 'kelola-clearreact', 'ow-cleract', 'reactcount', 'kelola-reactcount', 'ow-reacunt', 'savereact', 'kelola-savereact', 'ow-savract', 'delreactsticker', 'hapusreactsticker', 'ow-deltker', 'listreactsticker', 'kelola-listreactsticker', 'ow-listker'],
 
     async execute(ctx) {
-        const { Dinz, m, command, args, isCreator, Reply, usedPrefix } = ctx;
+        const { masdo, m, command, args, isCreator, Reply, usedPrefix } = ctx;
         if (!isCreator) return Reply(global.mess.owner);
 
         const pfx = usedPrefix || '.';
         const cmd = String(command || '').toLowerCase();
-        const cfg = customReact.getConfig(Dinz);
+        const cfg = customReact.getConfig(masdo);
 
         // Toggle ON / OFF atau Dashboard utama (.customreact / .creact)
         if (cmd === 'customreact' || cmd === 'creact' || cmd === 'autoreactcmd') {
             const sub = (args[0] || '').toLowerCase();
             if (sub === 'on' || sub === 'enable' || sub === 'aktif') {
                 cfg.enabled = true;
-                customReact.saveConfig(Dinz, cfg);
+                customReact.saveConfig(masdo, cfg);
                 return Reply(`✅ *Custom Auto-React diaktifkan!*\n> ◦ Total command diatur : *${Object.keys(cfg.rules).length}*\n> ◦ Ketik \`${pfx}listreact\` untuk melihat daftarnya.`);
             }
             if (sub === 'off' || sub === 'disable' || sub === 'mati') {
                 cfg.enabled = false;
-                customReact.saveConfig(Dinz, cfg);
+                customReact.saveConfig(masdo, cfg);
                 return Reply('🔴 *Custom Auto-React dinonaktifkan.* Pengaturan stiker & command tetap tersimpan.');
             }
 
@@ -67,18 +68,18 @@ module.exports = {
             if (!presetName) {
                 return Reply(`🖼️ Reply stiker/foto/video lalu ketik:\n> \`${pfx}savereact <nama>\`\n> Contoh: \`${pfx}savereact mascot\``);
             }
-            await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
             const captured = await customReact.captureStickerFromContext(ctx, `preset_${presetName}`);
             if (!captured) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply('❌ Reply *stiker*, *foto*, atau *video* yang mau disimpan sebagai stiker react!');
             }
             cfg.stickers[presetName] = {
                 ...captured,
                 addedAt: Date.now()
             };
-            customReact.saveConfig(Dinz, cfg);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            customReact.saveConfig(masdo, cfg);
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(
                 `✅ *Stiker React "${presetName}" disimpan!*\n` +
                 `> ◦ Gunakan ke command: \`${pfx}addreact menu ${presetName}\`\n` +
@@ -99,7 +100,7 @@ module.exports = {
                 } catch (_) {}
             }
             delete cfg.stickers[presetName];
-            customReact.saveConfig(Dinz, cfg);
+            customReact.saveConfig(masdo, cfg);
             return Reply(`🗑️ Preset stiker react *${presetName}* berhasil dihapus.`);
         }
 
@@ -190,7 +191,7 @@ module.exports = {
 
             // Otomatis aktifkan customreact saat owner menambah rule pertama
             cfg.enabled = true;
-            customReact.saveConfig(Dinz, cfg);
+            customReact.saveConfig(masdo, cfg);
 
             const rule = cfg.rules[targetKey];
             const targetLabel = targetKey === 'all' ? 'SEMUA COMMAND (all)' : `${pfx}${targetKey}`;
@@ -215,7 +216,7 @@ module.exports = {
                 return Reply(`❌ Command *${targetKey}* belum punya custom react. Tambah dulu pakai \`${pfx}addreact ${targetKey}\`.`);
             }
             cfg.rules[targetKey].count = num;
-            customReact.saveConfig(Dinz, cfg);
+            customReact.saveConfig(masdo, cfg);
             return Reply(`✅ Jumlah react untuk \`${targetKey === 'all' ? 'all' : pfx + targetKey}\` diatur menjadi *${num}x*!`);
         }
 
@@ -233,17 +234,17 @@ module.exports = {
                 } else if (cfg.rules[targetKey].count > customReact.MAX_REACT_COUNT) {
                     cfg.rules[targetKey].count = cfg.rules[targetKey].items.length;
                 }
-                customReact.saveConfig(Dinz, cfg);
+                customReact.saveConfig(masdo, cfg);
                 return Reply(`🗑️ React urutan ke-*${idxNum}* pada \`${targetKey}\` berhasil dihapus.`);
             }
             delete cfg.rules[targetKey];
-            customReact.saveConfig(Dinz, cfg);
+            customReact.saveConfig(masdo, cfg);
             return Reply(`🗑️ Semua custom react untuk \`${targetKey === 'all' ? 'all' : pfx + targetKey}\` berhasil dihapus.`);
         }
 
         if (cmd === 'clearreact') {
             cfg.rules = {};
-            customReact.saveConfig(Dinz, cfg);
+            customReact.saveConfig(masdo, cfg);
             return Reply('🗑️ Seluruh rule Custom Auto-React berhasil dikosongkan (preset stiker di library tetap aman).');
         }
 

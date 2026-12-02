@@ -1,12 +1,13 @@
-const { formatCard, sendRichTable } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, sendRichTable } = __imp0;
 
-module.exports = {
+export default {
     name: 'richtable',
     category: 'richgame',
     commands: ['richtable', 'main-richtable', 'rg-rictble'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, botCtx, usedPrefix } = ctx;
+        const { masdo, m, text, body, Reply, botCtx, usedPrefix } = ctx;
 
         if (!text || !text.includes('|')) {
             return Reply(formatCard({
@@ -30,12 +31,12 @@ module.exports = {
             return Reply('❌ Header dan minimal 1 baris data tidak boleh kosong.');
         }
 
-        await sendRichTable(Dinz, m, {
+        await sendRichTable(masdo, m, {
             title,
             intro: `📊 *${title}*`,
             headers,
             rows,
-            footer: `© ${botCtx.getBotIdentity(Dinz).botname}`
+            footer: `© ${botCtx.getBotIdentity(masdo).botname}`
         });
         return true;
     }

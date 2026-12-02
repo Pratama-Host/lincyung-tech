@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setlimitharian',
     category: 'owner',
     commands: ['setlimitharian', 'setlimitdefault', 'ow-settian'],

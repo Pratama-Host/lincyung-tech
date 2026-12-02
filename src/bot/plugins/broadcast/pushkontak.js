@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'pushkontak',
     category: 'broadcast',
     commands: ['pushkontak', 'siarkan-pushkontak', 'bc-pusotak'],
 
     async execute(ctx) {
-        const { Dinz, text, quoted, mime, qmsg, isCreator, Reply, example } = ctx;
+        const { masdo, text, quoted, mime, qmsg, isCreator, Reply, example } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
         if (!m.isGroup) return Reply(global.mess.group);
@@ -31,16 +31,16 @@ module.exports = {
         for (let jid of members) {
             if (!global._pushRunning) break;
             const jidOnly = jid.split('@')[0].split(':')[0];
-            if (jidOnly === (Dinz.user?.id || '').split('@')[0].split(':')[0]) continue;
+            if (jidOnly === (masdo.user?.id || '').split('@')[0].split(':')[0]) continue;
             try {
                 if (mediaBufPush) {
                     if (/image/.test(mime)) {
-                        await Dinz.sendMessage(jid, { image: mediaBufPush, caption: teks });
+                        await masdo.sendMessage(jid, { image: mediaBufPush, caption: teks });
                     } else if (/video/.test(mime)) {
-                        await Dinz.sendMessage(jid, { video: mediaBufPush, caption: teks, mimetype: mime });
+                        await masdo.sendMessage(jid, { video: mediaBufPush, caption: teks, mimetype: mime });
                     }
                 } else {
-                    await Dinz.sendMessage(jid, { text: teks });
+                    await masdo.sendMessage(jid, { text: teks });
                 }
                 count++;
             } catch (e) {
@@ -50,7 +50,7 @@ module.exports = {
         }
 
         global._pushRunning = false;
-        await Dinz.sendMessage(m.chat, {
+        await masdo.sendMessage(m.chat, {
             text: `\`⌜ Push Kontak Selesai ⌟\`\n> ◦ Berhasil : *${count} Member*\n> ◦ Gagal : *${members.length - count} Member*`
         }, { quoted: m });
         return true;

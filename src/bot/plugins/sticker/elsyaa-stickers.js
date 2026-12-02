@@ -1,15 +1,18 @@
-const fs = require('fs');
-const path = require('path');
-const axios = require('axios');
-const { randomBytes } = require('crypto');
-const { writeExifImg, writeExifVid } = require('../../../utils/exif');
-const { runFfmpegFile } = require('../audio/_helper');
+import fs from 'fs';
+import path from 'path';
+import axios from 'axios';
+import __imp0 from 'crypto';
+const { randomBytes } = __imp0;
+import __imp1 from '../../../utils/exif.js';
+const { writeExifImg, writeExifVid } = __imp1;
+import __imp2 from '../audio/_helper.js';
+const { runFfmpegFile } = __imp2;
 
 let createCanvas = null, loadImage = null;
 try { ({ createCanvas, loadImage } = require('canvas')); } catch (_) {}
 
-function getStickerMeta(Dinz, botCtx) {
-    const id = botCtx?.getBotIdentity ? botCtx.getBotIdentity(Dinz) : {};
+function getStickerMeta(masdo, botCtx) {
+    const id = botCtx?.getBotIdentity ? botCtx.getBotIdentity(masdo) : {};
     return {
         packname: id.packname || global.packname || 'Lincyung Tech',
         author: id.namaOwner || global.namaOwner || 'Alfredo Philia'
@@ -33,11 +36,11 @@ function wrapLines(ctx, text, maxW) {
     return lines;
 }
 
-async function sendAsSticker(Dinz, m, imgBuf, meta, isVid = false) {
+async function sendAsSticker(masdo, m, imgBuf, meta, isVid = false) {
     const outPath = isVid ? await writeExifVid(imgBuf, meta) : await writeExifImg(imgBuf, meta);
     const stBuf = fs.readFileSync(outPath);
     try { fs.unlinkSync(outPath); } catch (_) {}
-    await Dinz.sendMessage(m.chat, { sticker: stBuf }, { quoted: m });
+    await masdo.sendMessage(m.chat, { sticker: stBuf }, { quoted: m });
 }
 
 function renderTextCanvas(text, { bg = 'transparent', fg = '#FFFFFF', stroke = '#000000', fontSize = 72, align = 'center' } = {}) {
@@ -76,18 +79,18 @@ function renderTextCanvas(text, { bg = 'transparent', fg = '#FFFFFF', stroke = '
     return canvas.toBuffer('image/png');
 }
 
-module.exports = {
+export default {
     name: 'elsyaa-stickers',
     category: 'sticker',
     commands: ['smeme', 'buatstiker-smeme', 'sk-smeme', 'ttp', 'buatstiker-ttp', 'sk-ttp', 'attp', 'buatstiker-attp', 'sk-attp', 'bratgreen', 'buatstiker-bratgreen', 'sk-brageen'],
 
     async execute(ctx) {
-        const { Dinz, m, command, text, quoted, qmsg, mime, isCreator, Reply, botCtx, checkLimit, addLimit, usedPrefix } = ctx;
+        const { masdo, m, command, text, quoted, qmsg, mime, isCreator, Reply, botCtx, checkLimit, addLimit, usedPrefix } = ctx;
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
         const pfx = usedPrefix || '.';
         const cmd = String(command || '').toLowerCase();
-        const meta = getStickerMeta(Dinz, botCtx);
+        const meta = getStickerMeta(masdo, botCtx);
 
         try {
             // 1. SMEME — teks atas | teks bawah di atas gambar/stiker
@@ -100,9 +103,9 @@ module.exports = {
                 if (!createCanvas || !loadImage) {
                     return Reply('❌ Fitur `smeme` membutuhkan modul `canvas` (tidak tersedia di perangkat ini).');
                 }
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
-                let rawBuf = typeof qmsg?.download === 'function' ? await qmsg.download() : await Dinz.downloadMediaMessage(quoted || m);
+                let rawBuf = typeof qmsg?.download === 'function' ? await qmsg.download() : await masdo.downloadMediaMessage(quoted || m);
                 // Jika input webp/sticker, konversi dulu ke png via ffmpeg agar loadImage aman
                 if (/webp/i.test(mime || '') || m.quoted?.type === 'stickerMessage') {
                     const tmpDir = path.join(process.cwd(), 'tmp');
@@ -159,9 +162,9 @@ module.exports = {
                 drawImpact(rawTop, true);
                 drawImpact(rawBottom, false);
 
-                await sendAsSticker(Dinz, m, canvas.toBuffer('image/png'), meta, false);
+                await sendAsSticker(masdo, m, canvas.toBuffer('image/png'), meta, false);
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -169,7 +172,7 @@ module.exports = {
             if (cmd === 'ttp') {
                 const q = String(text || '').trim();
                 if (!q) return Reply(`🖼️ Masukkan teks!\n> Contoh: \`${pfx}ttp Halo Lincyung\``);
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
                 let pngBuf = null;
                 try {
@@ -187,9 +190,9 @@ module.exports = {
                 }
                 if (!pngBuf) return Reply('❌ Gagal membuat stiker TTP.');
 
-                await sendAsSticker(Dinz, m, pngBuf, meta, false);
+                await sendAsSticker(masdo, m, pngBuf, meta, false);
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
 
@@ -198,7 +201,7 @@ module.exports = {
                 const q = String(text || '').trim();
                 if (!q) return Reply(`🌈 Masukkan teks!\n> Contoh: \`${pfx}attp Lincyung Keren\``);
                 if (!createCanvas) return Reply('❌ Fitur `attp` membutuhkan modul `canvas`.');
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
 
                 const colors = ['#FF3B30', '#FF9500', '#FFCC00', '#34C759', '#00C7BE', '#007AFF', '#AF52DE', '#FF2D55'];
                 const tmpDir = path.join(process.cwd(), 'tmp', `attp_${Date.now()}_${randomBytes(3).toString('hex')}`);
@@ -218,9 +221,9 @@ module.exports = {
                         outMp4
                     ]);
                     const vidBuf = fs.readFileSync(outMp4);
-                    await sendAsSticker(Dinz, m, vidBuf, meta, true);
+                    await sendAsSticker(masdo, m, vidBuf, meta, true);
                     addLimit(m.sender, isCreator);
-                    await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                    await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 } finally {
                     try { fs.rmSync(tmpDir, { recursive: true, force: true }); } catch (_) {}
                 }
@@ -232,7 +235,7 @@ module.exports = {
                 const q = String(text || '').trim();
                 if (!q) return Reply(`💚 Masukkan teks!\n> Contoh: \`${pfx}bratgreen Lincyung Tech\``);
                 if (!createCanvas) return Reply('❌ Fitur `bratgreen` membutuhkan modul `canvas`.');
-                await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
                 const pngBuf = renderTextCanvas(q.toLowerCase(), {
                     bg: '#8ACE00',
                     fg: '#000000',
@@ -240,13 +243,13 @@ module.exports = {
                     fontSize: 82,
                     align: 'left'
                 });
-                await sendAsSticker(Dinz, m, pngBuf, meta, false);
+                await sendAsSticker(masdo, m, pngBuf, meta, false);
                 addLimit(m.sender, isCreator);
-                await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
                 return true;
             }
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal memproses \`${pfx}${cmd}\`: ${err?.message || err}`);
         }
         return true;

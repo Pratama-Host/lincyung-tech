@@ -1,15 +1,16 @@
-const { formatCard, cleanNum } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, cleanNum } = __imp0;
 
-module.exports = {
+export default {
     name: 'listadmin',
     category: 'group',
     commands: ['listadmin', 'kelolagrup-listadmin', 'gr-lisamin'],
 
     async execute(ctx) {
-        const { Dinz, m, Reply } = ctx;
+        const { masdo, m, Reply } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
-        const meta = await Dinz.groupMetadata(m.chat).catch(() => m.metadata);
+        const meta = await masdo.groupMetadata(m.chat).catch(() => m.metadata);
         const admins = (meta?.participants || []).filter((p) => p.admin);
         if (!admins.length) return Reply('❌ Tidak ada admin ditemukan.');
         const mentions = admins.map((a) => a.jid || a.id);

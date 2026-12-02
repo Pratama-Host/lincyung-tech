@@ -1,16 +1,19 @@
+import { fileURLToPath as __f2p } from 'url';
+const __filename = __f2p(import.meta.url);
 /*
  * Konfigurasi Utama Bot
  * Ubah nomor owner, nama bot, foto menu, payment, dan API di file ini.
  */
 
 process.env.FORCE_COLOR = '3';
-const fs = require('fs');
-const chalk = require('chalk');
+import fs from 'fs';
+import chalk from 'chalk';
 chalk.level = 3;
 
-const { version } = require('./package.json');
-const botCtx = require('./src/core/context');
-const lincyungIdentity = require('./src/config/identity');
+import __imp0 from './package.json';
+const { version } = __imp0;
+import botCtx from './src/core/context.js';
+import lincyungIdentity from './src/config/identity.js';
 botCtx.installGlobalContextProps();
 
 // Identitas publik tunggal; tidak mengubah mekanisme koneksi/session Baileys.
@@ -45,8 +48,8 @@ global.mongoSession = false;         // Session WA selalu lokal masing-masing (t
 // ===================================================
 // 3. INTEGRASI API
 // ===================================================
-global.apiDinz = 'https://docs.lamora.my.id';
-global.ApikeyDinz = 'alipaiapikeybaru';
+global.apiMasdo = 'https://docs.lamora.my.id';
+global.ApikeyMasdo = 'alipaiapikeybaru';
 
 // API Alight Motion Workers
 global.amApiBase = 'https://am.gadingkencana04.workers.dev';

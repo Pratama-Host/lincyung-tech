@@ -1,20 +1,21 @@
-const { callEngine, formatCard, toMono, toBoldSans } = require('./_helper');
+import __imp0 from './_helper.js';
+const { callEngine, formatCard, toMono, toBoldSans } = __imp0;
 
-module.exports = {
+export default {
     name: 'calllink',
     category: 'call',
     commands: ['calllink', 'panggil-calllink', 'ca-callink'],
 
     async execute(ctx) {
-        const { Dinz, m, args, text, body, Reply, prefixMgr, usedPrefix } = ctx;
+        const { masdo, m, args, text, body, Reply, prefixMgr, usedPrefix } = ctx;
         const pfx = prefixMgr ? prefixMgr.getDisplayPrefix(global.db?.settings) : (usedPrefix || '.');
 
         const mediaArg = (args[0] || '').toLowerCase();
         const media = ['audio', 'voice', 'suara'].includes(mediaArg) ? 'audio' : 'video';
-        await Dinz.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '⏳', key: m.key } }).catch(() => {});
         try {
-            const res = await callEngine.createBaileysCallLink(Dinz, media);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            const res = await callEngine.createBaileysCallLink(masdo, media);
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
             return Reply(formatCard({
                 icon: media === 'video' ? '📹' : '📞',
                 title: 'WHATSAPP CALL LINK',
@@ -26,7 +27,7 @@ module.exports = {
                 footer: `untuk streaming video yt di call, gunakan ${pfx}playcall video <judul>`
             }));
         } catch (err) {
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Gagal membuat call link via Baileys: ${err.message}`);
         }
         return true;

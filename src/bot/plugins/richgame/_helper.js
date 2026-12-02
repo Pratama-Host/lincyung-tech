@@ -1,5 +1,6 @@
-const os = require('os');
-const { formatCard } = require('../../../utils/formatter');
+import os from 'os';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 const {
     YOUHU_GAMES,
     sendYouhuRichGame,
@@ -31,19 +32,19 @@ function formatUptime(sec) {
 }
 
 async function runRichGame(ctx, gameKey) {
-    const { Dinz, m, Reply } = ctx;
-    await Dinz.sendMessage(m.chat, { react: { text: '🎮', key: m.key } }).catch(() => {});
+    const { masdo, m, Reply } = ctx;
+    await masdo.sendMessage(m.chat, { react: { text: '🎮', key: m.key } }).catch(() => {});
     try {
-        await sendYouhuRichGame(Dinz, m, gameKey);
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await sendYouhuRichGame(masdo, m, gameKey);
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
     } catch (err) {
-        await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
         return Reply(`❌ Gagal memuat Rich Game *${gameKey}*: ${err.message}`);
     }
     return true;
 }
 
-module.exports = {
+export default {
     os,
     formatCard,
     YOUHU_GAMES,

@@ -1,14 +1,15 @@
-const { formatCard, formatNumber, getUser, calcClanPower } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, formatNumber, getUser, calcClanPower } = __imp0;
 
-module.exports = {
+export default {
     name: 'clanwar',
     category: 'clan',
     commands: ['clanwar', 'kelolaklan-clanwar', 'cl-clanwar'],
 
     async execute(ctx) {
-        const { Dinz, m, text, body, Reply, botCtx, usedPrefix, addBonusLimit } = ctx;
-        const clans = botCtx.getSection('clans', Dinz) || {};
-        const saveClans = () => botCtx.setSection('clans', clans, Dinz);
+        const { masdo, m, text, body, Reply, botCtx, usedPrefix, addBonusLimit } = ctx;
+        const clans = botCtx.getSection('clans', masdo) || {};
+        const saveClans = () => botCtx.setSection('clans', clans, masdo);
         const user = getUser(m.sender);
 
         if (!user.clanId || !clans[user.clanId]) return Reply('❌ Kamu belum bergabung di clan.');

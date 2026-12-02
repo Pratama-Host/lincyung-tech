@@ -361,7 +361,7 @@ function installPersistentScheduler(options = {}) {
     };
 }
 
-module.exports = {
+export default {
     MAX_SCHEDULES,
     MAX_FUTURE_MS,
     MIN_LEAD_MS,

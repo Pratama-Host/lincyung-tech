@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'font-style',
     category: 'tools',
     commands: ['font1', 'olah-font1', 'tl-font1', 'font2', 'olah-font2', 'tl-font2', 'font3', 'olah-font3', 'tl-font3', 'font4', 'olah-font4', 'tl-font4', 'font5', 'olah-font5', 'tl-font5', 'font6', 'olah-font6', 'tl-font6', 'font7', 'olah-font7', 'tl-font7', 'font8', 'olah-font8', 'tl-font8', 'font9', 'olah-font9', 'tl-font9', 'font10', 'olah-font10', 'tl-font10'],

@@ -1,10 +1,10 @@
-module.exports = {
+export default {
     name: 'yts',
     category: 'search',
     commands: ['yts', 'cari-yts', 'sr-yts'],
 
     async execute(ctx) {
-        const { Dinz, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
+        const { masdo, m, text, quoted, isCreator, Reply, example, axios, checkLimit, addLimit } = ctx;
 
         if (checkLimit(m.sender, isCreator)) return Reply(global.mess.limit);
 
@@ -12,13 +12,13 @@ module.exports = {
             return Reply(example("La la lost you"));
         }
 
-        await Dinz.sendMessage(m.chat, { react: { text: '🔎', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '🔎', key: m.key } }).catch(() => {});
         Reply(global.mess.wait);
 
         try {
             let videos = [];
-            const baseUrl = global.apiDinz;
-            const apiKey = global.ApikeyDinz;
+            const baseUrl = global.apiMasdo;
+            const apiKey = global.ApikeyMasdo;
 
             try {
                 const ytRes = await axios.get(`${baseUrl}/search/youtube?apikey=${apiKey}&q=${encodeURIComponent(text.trim())}`, { timeout: 15000 });
@@ -26,7 +26,7 @@ module.exports = {
                     videos = ytRes.data.result.filter(e => e.type === 'video' || e.url).slice(0, 5);
                 }
             } catch (e) {
-                console.error('Dinz YT search error, fallback ke yt-search:', e?.message);
+                console.error('masdo YT search error, fallback ke yt-search:', e?.message);
             }
 
             if (videos.length === 0) {
@@ -40,7 +40,7 @@ module.exports = {
             }
 
             if (videos.length === 0) {
-                await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+                await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
                 return Reply(`❌ Tidak ditemukan hasil pencarian YouTube untuk "${text.trim()}".`);
             }
 
@@ -60,7 +60,7 @@ module.exports = {
 
             const topThumb = videos[0]?.thumbnail || videos[0]?.image;
             if (topThumb) {
-                await Dinz.sendMessage(m.chat, {
+                await masdo.sendMessage(m.chat, {
                     image: { url: topThumb },
                     caption: teks
                 }, { quoted: m });
@@ -69,10 +69,10 @@ module.exports = {
             }
 
             addLimit(m.sender, isCreator);
-            await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
         } catch (err) {
             console.error('yts error:', err?.message || err);
-            await Dinz.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
+            await masdo.sendMessage(m.chat, { react: { text: '❌', key: m.key } }).catch(() => {});
             return Reply(`❌ Terjadi kesalahan saat mencari di YouTube: ${err?.message}`);
         }
         return true;

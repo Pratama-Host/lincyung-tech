@@ -1,17 +1,18 @@
-const amEngine = require('../../../services/am-engine');
-const { formatCard } = require('../../../utils/formatter');
+import amEngine from '../../../services/am-engine.js';
+import __imp0 from '../../../utils/formatter.js';
+const { formatCard } = __imp0;
 
-module.exports = {
+export default {
     name: 'setam',
     category: 'am',
     commands: ['setam', 'setammode', 'am-setam'],
 
     async execute(ctx) {
-        const { Dinz, args, isCreator, Reply, botCtx, usedPrefix } = ctx;
+        const { masdo, args, isCreator, Reply, botCtx, usedPrefix } = ctx;
 
         if (!isCreator) return Reply(global.mess.owner);
 
-        const cur = amEngine.getAmAccessConfig(Dinz);
+        const cur = amEngine.getAmAccessConfig(masdo);
         const target = (args[0] || '').toLowerCase();
         const mode = (args[1] || '').toLowerCase();
 
@@ -36,7 +37,7 @@ module.exports = {
         }
 
         const normMode = mode === 'premium' ? 'prem' : mode;
-        const next = amEngine.setAmAccessConfig(Dinz, { [target]: normMode });
+        const next = amEngine.setAmAccessConfig(masdo, { [target]: normMode });
         const desc = normMode === 'free' ? 'FREE (Semua User)' : normMode === 'prem' ? 'PREMIUM / OWNER' : 'ROLE (Owner / PT AM / Reseller)';
         return Reply(`✅ Akses *${target}* diubah menjadi: *${desc}*\n> ◦ amprem: *${next.amprem.toUpperCase()}* | bulkam: *${next.bulkam.toUpperCase()}*`);
     }

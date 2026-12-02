@@ -1,13 +1,14 @@
-const { formatCard, requireMainSetupAccess, updateSettingsScalar } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, requireMainSetupAccess, updateSettingsScalar } = __imp0;
 
-module.exports = {
+export default {
     name: 'setnamaowner',
     category: 'setup',
     commands: ['setnamaowner', 'setownername', 'st-setaner'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;
-        const { Dinz, m, text, Reply, example } = ctx;
+        const { masdo, m, text, Reply, example } = ctx;
 
         const newName = (text || '').trim();
         if (!newName) {
@@ -19,7 +20,7 @@ module.exports = {
 
         const oldName = global._mainConfig?.namaOwner || global.namaOwner || '-';
         updateSettingsScalar('namaOwner', newName);
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
 
         return Reply(formatCard({
             icon: '🪪',

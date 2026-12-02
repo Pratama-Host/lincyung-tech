@@ -1,13 +1,14 @@
-const { formatCard, toMono, requireMainSetupAccess, updateSettingsScalar, normalizeWaNumber } = require('./_helper');
+import __imp0 from './_helper.js';
+const { formatCard, toMono, requireMainSetupAccess, updateSettingsScalar, normalizeWaNumber } = __imp0;
 
-module.exports = {
+export default {
     name: 'setowner',
     category: 'setup',
     commands: ['setowner', 'setnoowner', 'st-setwner'],
 
     async execute(ctx) {
         if (!requireMainSetupAccess(ctx)) return true;
-        const { Dinz, m, text, Reply, example, getTargetNumber } = ctx;
+        const { masdo, m, text, Reply, example, getTargetNumber } = ctx;
 
         const rawTarget = getTargetNumber(m, text);
         const newOwner = normalizeWaNumber(rawTarget || text);
@@ -17,7 +18,7 @@ module.exports = {
 
         const oldOwner = global._mainConfig?.owner || global.owner || '-';
         updateSettingsScalar('owner', newOwner);
-        await Dinz.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
+        await masdo.sendMessage(m.chat, { react: { text: '✅', key: m.key } }).catch(() => {});
 
         return Reply(formatCard({
             icon: '👑',

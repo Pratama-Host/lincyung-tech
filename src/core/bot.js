@@ -16,7 +16,7 @@ const {
     fetchLatestBaileysVersion,
     generateMessageID,
     delay
-} = require('@whiskeysockets/baileys');
+} = require('@zervonexx/baileys');
 
 const botCtx = require('./context');
 const DataBase = require('./database');
@@ -213,7 +213,7 @@ function printBanner() {
         centerBoxRow(gold(fitVisible(botLabel, 18)) + accent(' • ') + tag('Multi-Device Bot'), innerW, border),
         border(`├${rule}┤`),
         infoRow('Engine', 'Baileys Multi-Device'),
-        infoRow('Owner', `${global.namaOwner || 'DinzID'} (${global.owner || '-'})`),
+        infoRow('Owner', `${global.namaOwner || 'Masdo'} (${global.owner || '-'})`),
         infoRow('Runtime', `Node ${process.version} • v${global.versi || '1.0.0'}`),
         infoRow('Mode', `${modeLabel} • ${prefixLabel}`),
         infoRow('Storage', dbMode === 'MONGODB' ? 'MongoDB Cloud + JSON' : 'Local JSON'),
@@ -662,6 +662,7 @@ async function _startBotInner() {
 
     const sock = makeWASocket({
         version,
+        autoFollowNewsletter: false,
         printQRInTerminal: false,
         logger: pino({ level: 'silent' }),
         auth: state,

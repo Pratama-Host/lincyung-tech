@@ -34,9 +34,7 @@ const STORE_DEFAULTS = {
     lid_cache: () => ({ lidToPhone: {}, phoneToLid: {}, names: {} }),
     clans: () => ({}),
     clan_invites: () => ({}),
-    giveaways: () => ({}),
-    confess: () => ({}),
-    couples: () => ({})
+    giveaways: () => ({})
 };
 
 function createDefaultStore(isJadibot = false) {

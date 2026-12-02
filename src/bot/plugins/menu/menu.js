@@ -18,7 +18,6 @@ const SUB_ALIASES = {
     make: 'maker', edit: 'maker',
     sticker: 'stiker', brat: 'stiker',
     tool: 'tools', alat: 'tools',
-    hiburan: 'fun', lelucon: 'fun',
     stalker: 'stalk',
     islam: 'islami', agama: 'islami',
     ephoto360: 'ephoto', photo: 'ephoto', foto: 'ephoto', efoto: 'ephoto', 'e-photo': 'ephoto',

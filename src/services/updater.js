@@ -463,7 +463,7 @@ function pruneOldBackups(keep = 3) {
     } catch (_) {}
 }
 
-const REMOVED_PLUGIN_CATEGORIES = new Set(['anime', 'cpanel', 'jadibot', 'obfuscator', 'rpg', 'store', 'vercel', 'cloner']);
+const REMOVED_PLUGIN_CATEGORIES = new Set(['anime', 'cpanel', 'fun', 'jadibot', 'obfuscator', 'rpg', 'store', 'vercel', 'cloner']);
 const REMOVED_MENU_PLUGIN_FILES = new Set([
     'menu-anime.js', 'menu-cpanel.js', 'menu-cpanel-v1.js', 'menu-cpanel-v2.js', 'menu-cpanel-v3.js',
     'menu-enc.js', 'menu-jadibot.js', 'menu-list.js', 'menu-rpg.js', 'menu-vercel.js', 'menu-cloner.js'
@@ -472,7 +472,6 @@ const REMOVED_FEATURE_PLUGIN_PATHS = new Set([
     'src/plugins/search/anime.js',
     'src/plugins/search/waifu.js',
     'src/plugins/game/tebakanime.js',
-    'src/plugins/fun/cekwibu.js',
     'src/plugins/sticker/bratanime.js'
 ]);
 const REMOVED_SERVICE_FILES = new Set([
@@ -485,7 +484,7 @@ const LOCAL_LAYOUT_FILES = new Set([
     'src/core/plugins.js',
     'src/bot/handlers/command.js', 'src/bot/handlers/menu.js', 'src/bot/handlers/jadibot.js',
     'src/bot/plugins/menu/menu.js',
-    'src/plugins/fun/cek-radar-suite.js', 'src/plugins/sticker/brat.js',
+    'src/plugins/sticker/brat.js',
     'src/plugins/richgame/elsyaa-richgames.js',
     'src/services/brat.js', 'src/services/game.js', 'src/services/progression.js',
     'src/services/rich-message.js', 'src/services/menu-renderer.js'

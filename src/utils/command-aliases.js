@@ -8,7 +8,7 @@ const COMMAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 // authoring freedom (a handful of ad-hoc synonyms) with one canonical + two derived names.
 const NAMES_PER_ACTION = 3;
 const EXACT_ID = {
-  cuaca:'cuaca',ringkas:'ringkas',terjemah:'terjemah',buka:'buka',tutup:'tutup',grup:'grup',weton:'weton',jodoh:'jodoh',apakah:'apakah',bisakah:'bisakah',haruskah:'haruskah',akankah:'akankah',menfess:'pesanrahasia',balasmenfess:'balaspesanrahasia',menfessku:'pesanrahasiaaku',cekmenfess:'cekpesanrahasia',tarikmenfess:'tarikpesanrahasia',tolakmenfess:'tolakpesanrahasia',blokmenfess:'blokirpesanrahasia',unblokmenfess:'bukablokirpesanrahasia',lapormenfess:'laporkanpesanrahasia',samaranmenfess:'anonimkanpesanrahasia',banmenfess:'larangpesanrahasia',apulsator:'pulsasi',blown:'pecah',chorus:'paduansuara',distortion:'distorsi',earrape:'audioekstrem',echo:'gema',fast:'cepat',fat:'suaraberat',flanger:'efekflanger',pitch:'tinggikanpitch',slow:'lambat',smooth:'halus',tremolo:'getaran',tupai:'tupai',allmenu:'semuamenu',weather:'cuaca',news:'berita',lyrics:'lirik',summarize:'ringkas',summary:'ringkas',
+  cuaca:'cuaca',ringkas:'ringkas',terjemah:'terjemah',buka:'buka',tutup:'tutup',grup:'grup',weton:'weton',jodoh:'jodoh',apulsator:'pulsasi',blown:'pecah',chorus:'paduansuara',distortion:'distorsi',earrape:'audioekstrem',echo:'gema',fast:'cepat',fat:'suaraberat',flanger:'efekflanger',pitch:'tinggikanpitch',slow:'lambat',smooth:'halus',tremolo:'getaran',tupai:'tupai',allmenu:'semuamenu',weather:'cuaca',news:'berita',lyrics:'lirik',summarize:'ringkas',summary:'ringkas',
   download:'unduh',search:'cari',find:'cari',play:'putar',music:'musik',song:'lagu',sticker:'stiker',
   image:'gambar',photo:'foto',video:'video',audio:'audio',group:'grup',channel:'saluran',user:'pengguna',
   owner:'pemilik',help:'bantuan',menu:'menu',info:'info',status:'status',list:'daftar',add:'tambah',
@@ -32,7 +32,7 @@ const EXACT_ID = {
 };
 const CATEGORY_VERB = {
   downloader:'unduh',search:'cari',stalk:'lacak',maker:'buat',owner:'kelola',setup:'atur',
-  inspector:'periksa',primbon:'ramal',richgame:'main',game:'main',fun:'main',islami:'baca',
+  inspector:'periksa',primbon:'ramal',richgame:'main',game:'main',islami:'baca',
   sticker:'buatstiker',tools:'olah',extras:'info',ephoto:'buatfoto',audio:'olahaudio',
   group:'kelolagrup',clan:'kelolaklan',channel:'kelolasaluran',menu:'menu',
   broadcast:'siarkan',am:'kelolaam',call:'panggil'

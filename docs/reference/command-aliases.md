@@ -12,9 +12,9 @@
 
 ## Ringkasan
 
-- Berkas plugin: 539
-- Aksi logis: 840
-- Nama terdaftar (kanonis + alias + singkatan): 2520 (3 per aksi)
+- Berkas plugin: 501
+- Aksi logis: 729
+- Nama terdaftar (kanonis + alias + singkatan): 2187 (3 per aksi)
 - Deklarasi dinamis yang berhasil diekstrak: 0
 - Berkas tanpa deklarasi command: 4
 - Implementation commit: f82a2a66d2c7ce36d0220aa38fb49ef45dc6585d
@@ -241,117 +241,6 @@
 | extras | src/bot/plugins/extras/webtoon.js | webtoon | info-webtoon | ex-webtoon |
 | extras | src/bot/plugins/extras/webtoondetail.js | webtoondetail | info-webtoondetail | ex-webnail |
 | extras | src/bot/plugins/extras/yttranscript.js | yttranscript | info-yttranscript | ex-yttsipt |
-| fun | src/bot/plugins/fun/apakah.js | apakah | bisakah | fn-apakah |
-| fun | src/bot/plugins/fun/balasconfess.js | balasconfess | main-balasconfess | fn-baloess |
-| fun | src/bot/plugins/fun/bucin.js | bucin | main-bucin | fn-bucin |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | bagaimana | main-bagaimana | fn-bagiana |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | berapa | main-berapa | fn-berapa |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekalay | alaycek | fn-cekalay |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekbahagia | bahagiacek | fn-cekhgia |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekbijak | bijakcek | fn-cekijak |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekcerdas | cerdascek | fn-cekedas |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekcreative | creativecek | fn-cekeive |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekdermawan | dermawancek | fn-cekrwan |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekenergi | energicek | fn-ceknrgi |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekgacha | gachacek | fn-cekacha |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekgalak | galakcek | fn-cekalak |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekhumoris | humoriscek | fn-cekmris |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekintrovert | introvertcek | fn-cekrert |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekiq | iqcek | fn-cekiq |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekjago | jagocek | fn-cekjago |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekjenius | jeniuscek | fn-cekeius |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekjujur | jujurcek | fn-cekujur |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekjulid | julidcek | fn-cekulid |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkarismatik | karismatikcek | fn-cekitik |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkarma | karmacek | fn-cekarma |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkaya | kayacek | fn-cekkaya |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkece | kececek | fn-cekkece |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkepo | kepocek | fn-cekkepo |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkepribadian | kepribadiancek | fn-cekiian |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkeren | kerencek | fn-cekeren |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkocak | kocakcek | fn-cekocak |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkpopers | kpoperscek | fn-cekoers |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekkuat | kuatcek | fn-cekkuat |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceklapar | laparcek | fn-cekapar |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceklebay | lebaycek | fn-cekebay |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceklemot | lemotcek | fn-cekemot |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceklucu | lucucek | fn-ceklucu |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekmalas | malascek | fn-cekalas |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekmiskin | miskincek | fn-cekikin |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekngantuk | ngantukcek | fn-cekatuk |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceknoob | noobcek | fn-ceknoob |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekpemberani | pemberanicek | fn-cekbani |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekrajin | rajincek | fn-cekajin |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekramah | ramahcek | fn-cekamah |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekrezeki | rezekicek | fn-cekeeki |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekromantis | romantiscek | fn-cekmtis |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceksabar | sabarcek | fn-cekabar |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceksadboy | sadboycek | fn-cekaboy |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceksadgirl | sadgirlcek | fn-cekdirl |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceksopan | sopancek | fn-cekopan |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | ceksultan | sultancek | fn-cekutan |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cektampan | tampancek | fn-cekapan |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cektegas | tegascek | fn-cekegas |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cektinggi | tinggicek | fn-cekiggi |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cektoxic | toxiccek | fn-cekoxic |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cektsundere | tsunderecek | fn-cekuere |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cektulus | tuluscek | fn-cekulus |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | cekyandere | yanderecek | fn-ceknere |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | coba | main-coba | fn-coba |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | jodoh | main-jodoh | fn-jodoh |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | mengapa | main-mengapa | fn-mengapa |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | mimpi | main-mimpi | fn-mimpi |
-| fun | src/bot/plugins/fun/cek-radar-suite.js | sulap | main-sulap | fn-sulap |
-| fun | src/bot/plugins/fun/cekbaper.js | cekbaper | bapercek | fn-cekaper |
-| fun | src/bot/plugins/fun/cekbirahi.js | cekbirahi | birahicek | fn-cekiahi |
-| fun | src/bot/plugins/fun/cekbucin.js | cekbucin | bucincek | fn-cekucin |
-| fun | src/bot/plugins/fun/cekcantik.js | cekcantik | cantikcek | fn-cekatik |
-| fun | src/bot/plugins/fun/cekgabut.js | cekgabut | gabutcek | fn-cekabut |
-| fun | src/bot/plugins/fun/cekgamer.js | cekgamer | gamercek | fn-cekamer |
-| fun | src/bot/plugins/fun/cekganteng.js | cekganteng | gantengcek | fn-cekneng |
-| fun | src/bot/plugins/fun/cekhoki.js | cekhoki | hokicek | fn-cekhoki |
-| fun | src/bot/plugins/fun/cekimut.js | cekimut | imutcek | fn-cekimut |
-| fun | src/bot/plugins/fun/cekjodoh.js | cekjodoh | jodohcek | fn-cekodoh |
-| fun | src/bot/plugins/fun/cekjomblo.js | cekjomblo | jomblocek | fn-cekoblo |
-| fun | src/bot/plugins/fun/cekkhodam.js | cekkhodam | khodam | fn-cekhdam |
-| fun | src/bot/plugins/fun/ceknolep.js | ceknolep | nolepcek | fn-cekolep |
-| fun | src/bot/plugins/fun/cekpacar.js | cekpacar | pacarcek | fn-cekacar |
-| fun | src/bot/plugins/fun/cekpintar.js | cekpintar | pintarcek | fn-cekitar |
-| fun | src/bot/plugins/fun/ceksange.js | ceksange | sangecek | fn-cekange |
-| fun | src/bot/plugins/fun/ceksetia.js | ceksetia | setiacek | fn-ceketia |
-| fun | src/bot/plugins/fun/ceksigma.js | ceksigma | sigmacek | fn-cekigma |
-| fun | src/bot/plugins/fun/cektolol.js | cektolol | cekbego | fn-cekolol |
-| fun | src/bot/plugins/fun/confess.js | confess | main-confess | fn-confess |
-| fun | src/bot/plugins/fun/dimana.js | dimana | main-dimana | fn-dimana |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | birthday | main-ulangtahun | fn-birhday |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | birthdaylist | main-birthdaylist | fn-biraist |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | puisi | main-puisi | fn-puisi |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | renungan | main-renungan | fn-renngan |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | rules | main-aturan | fn-rules |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | setbirthday | aturbirthday | fn-setrday |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | setrules | aturrules | fn-setules |
-| fun | src/bot/plugins/fun/elsyaa-fun-user.js | top5 | main-top5 | fn-top5 |
-| fun | src/bot/plugins/fun/faktaunik.js | faktaunik | main-faktaunik | fn-fakanik |
-| fun | src/bot/plugins/fun/gombal.js | gombal | main-gombal | fn-gombal |
-| fun | src/bot/plugins/fun/kapan.js | kapan | main-kapan | fn-kapan |
-| fun | src/bot/plugins/fun/menfess-suite.js | balasmenfess | balaspesanrahasia | fn-baleess |
-| fun | src/bot/plugins/fun/menfess-suite.js | banmenfess | larangpesanrahasia | fn-banness |
-| fun | src/bot/plugins/fun/menfess-suite.js | blokmenfess | blokirpesanrahasia | fn-bloeess |
-| fun | src/bot/plugins/fun/menfess-suite.js | lapormenfess | laporkanpesanrahasia | fn-lapeess |
-| fun | src/bot/plugins/fun/menfess-suite.js | menfess | pesanrahasia | fn-menfess |
-| fun | src/bot/plugins/fun/menfess-suite.js | menfessku | pesanrahasiaaku | fn-menesku |
-| fun | src/bot/plugins/fun/menfess-suite.js | samaranmenfess | anonimkanpesanrahasia | fn-sammess |
-| fun | src/bot/plugins/fun/menfess-suite.js | tarikmenfess | tarikpesanrahasia | fn-tareess |
-| fun | src/bot/plugins/fun/menfess-suite.js | tolakmenfess | tolakpesanrahasia | fn-toleess |
-| fun | src/bot/plugins/fun/menfess-suite.js | unblokmenfess | bukablokirpesanrahasia | fn-unbmess |
-| fun | src/bot/plugins/fun/putus.js | putus | main-putus | fn-putus |
-| fun | src/bot/plugins/fun/rate.js | rate | main-rate | fn-rate |
-| fun | src/bot/plugins/fun/senja.js | senja | main-senja | fn-senja |
-| fun | src/bot/plugins/fun/siapa.js | siapa | main-siapa | fn-siapa |
-| fun | src/bot/plugins/fun/soulmatch.js | soulmatch | main-soulmatch | fn-soumtch |
-| fun | src/bot/plugins/fun/tembak.js | tembak | main-tembak | fn-tembak |
-| fun | src/bot/plugins/fun/terima.js | terima | main-terima | fn-terima |
-| fun | src/bot/plugins/fun/tolak.js | tolak | main-tolak | fn-tolak |
 | game | src/bot/plugins/game/asahotak.js | asahotak | main-asahotak | gm-asaotak |
 | game | src/bot/plugins/game/blackjack.js | bj | main-bj | gm-bj |
 | game | src/bot/plugins/game/blackjack.js | bj-double | main-bj-double | gm-bjduble |

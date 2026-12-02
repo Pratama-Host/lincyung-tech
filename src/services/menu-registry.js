@@ -41,7 +41,6 @@ const MENU_DEFS = [
     { cmd: 'menu-game', globalKey: 'menugame', folder: 'game', title: 'Menu Game', emoji: '🎯', desc: 'Mini Games & Tebak-tebakan', group: 'feature' },
     { cmd: 'menu-tools', globalKey: 'menutools', folder: 'tools', title: 'Menu Tools', emoji: '🛠️', desc: 'Tourl, Converter, TTS, OCR, dll', group: 'feature' },
     { cmd: 'menu-extra', globalKey: 'menuextra', folder: 'extras', title: 'Menu Extra', emoji: '🌟', desc: 'Cuaca, TempMail, JOOX, DramaBox', group: 'feature' },
-    { cmd: 'menu-fun', globalKey: 'menufun', folder: 'fun', title: 'Menu Fun', emoji: '🎲', desc: 'Confess, Couple, Cek Khodam, dll', group: 'feature' },
     { cmd: 'menu-primbon', globalKey: 'menuprimbon', folder: 'primbon', title: 'Menu Primbon', emoji: '🔮', desc: 'Weton, Zodiak, Ramalan, Tarot', group: 'feature' },
     { cmd: 'menu-stalk', globalKey: 'menustalk', folder: 'stalk', title: 'Menu Stalk', emoji: '🕵️', desc: 'MLBB, FF, Roblox, IG, TikTok', group: 'feature' },
     { cmd: 'menu-islami', globalKey: 'menuislami', folder: 'islami', title: 'Menu Islami', emoji: '🕌', desc: 'Al-Quran, Jadwal Sholat, Doa', group: 'feature' },

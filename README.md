@@ -57,7 +57,7 @@ proses Node.js persisten dengan koneksi WhatsApp berbasis Baileys Multi-Device.
 - **Sticker, maker, ephoto:** pembuat sticker, image/text maker, dan efek Ephoto.
 - **Audio tools:** efek audio (bass boost, 8D, nightcore, slowed, robot, dan lain-lain).
 - **Game & Rich Game:** bank tebak-tebakan serta 31 game HTML interaktif di `src/games/richgames/`.
-- **Primbon, fun, stalker, islami:** kumpulan utilitas hiburan, informasi, dan referensi.
+- **Primbon, stalker, islami:** kumpulan utilitas informasi dan referensi.
 - **Owner tools & premium:** pengelolaan limit, premium, plugin, backup, database, dan diagnostik.
 - **WhatsApp Channel, Clan, Inspector, Call.** 
 - **Communication Center, Campaign Manager, Persistent Scheduler** (non-AI).

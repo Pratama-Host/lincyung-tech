@@ -100,7 +100,6 @@ const FALLBACK_MENU_CATEGORIES = [
     { group: 'feature', title: 'Menu Game', emoji: '🎯', cmd: 'menu-game', desc: 'Mini Games & Tebak-tebakan' },
     { group: 'feature', title: 'Menu Tools', emoji: '🛠️', cmd: 'menu-tools', desc: 'Tourl, Converter, TTS, OCR, dll' },
     { group: 'feature', title: 'Menu Extra', emoji: '🌟', cmd: 'menu-extra', desc: 'Cuaca, TempMail, JOOX, DramaBox' },
-    { group: 'feature', title: 'Menu Fun', emoji: '🎲', cmd: 'menu-fun', desc: 'Confess, Couple, Cek Khodam, dll' },
     { group: 'feature', title: 'Menu Primbon', emoji: '🔮', cmd: 'menu-primbon', desc: 'Weton, Zodiak, Ramalan, Tarot' },
     { group: 'feature', title: 'Menu Stalk', emoji: '🕵️', cmd: 'menu-stalk', desc: 'MLBB, FF, Roblox, IG, TikTok' },
     { group: 'feature', title: 'Menu Islami', emoji: '🕌', cmd: 'menu-islami', desc: 'Al-Quran, Jadwal Sholat, Doa' },

@@ -24,7 +24,6 @@ const PLUGIN_PRIORITY = [
     'ephoto',
     'audio',
     'tools',
-    'fun',
     'stalk',
     'islami',
     'sticker',

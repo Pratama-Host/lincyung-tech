@@ -1,19 +1,15 @@
-'use strict';
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const { spawnSync } = require('node:child_process');
-
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const dependencies = Object.keys(packageJson.dependencies || {});
 const missing = dependencies.filter((name) => {
-    try {
-        require.resolve(name, { paths: [root] });
-        return false;
-    } catch (_) {
-        return true;
-    }
+    const packagePath = path.join(root, 'node_modules', name, 'package.json');
+    return !fs.existsSync(packagePath);
 });
 
 if (missing.length === 0) process.exit(0);

@@ -6,9 +6,10 @@ module.exports = {
     commands: ['linkgc', 'kelolagrup-linkgc', 'gr-linkgc'],
 
     async execute(ctx) {
-        const { Dinz, m, Reply } = ctx;
+        const { Dinz, m, isCreator, Reply } = ctx;
 
         if (!m.isGroup) return Reply(global.mess.group);
+        if (!m.isAdmin && !isCreator) return Reply(global.mess.admin);
         if (!m.isBotAdmin) return Reply(global.mess.botAdmin);
         const code = await Dinz.groupInviteCode(m.chat);
         return Reply(formatCard({

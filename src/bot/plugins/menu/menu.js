@@ -54,7 +54,7 @@ module.exports = {
             const block = def ? menuRegistry.getCategoryText(key) : '';
 
             if (block) {
-                await menureply(block, def.all ? { isAllMenu: true } : {});
+                await menureply(block, def.all ? { isAllMenu: true } : { focus: def.folder || def.cmd });
                 if (def.all) await sendMenuAudio();
             } else {
                 await menureply('', { isMainMenu: true });

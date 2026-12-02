@@ -784,6 +784,33 @@ async function sendStyledMenu({
     const imageUrl = identity.image?.menu || global.image?.menu || '';
     const stats = getUserStats(m, isCreator, isPrem, getUserLimitInfo);
     const isAllMenu = Boolean(options.isAllMenu);
+
+    // PRIMARY PATH — RICH HTML comic menu (identical transport to richgame): one single display
+    // containing every category, with a live search box. The legacy image/interactive styles
+    // below remain only as an automatic fallback if the rich send ever fails.
+    try {
+        const menuRegistry = require('./menu-registry');
+        const richBlocks = menuRegistry.getMenuBlocks();
+        if (Array.isArray(richBlocks) && richBlocks.length) {
+            const focusKey = String(options.focus || '').toLowerCase();
+            const richTitle = `${botname} • Menu & Fitur`;
+            const richHtml = menuRegistry.buildMenuHtml({
+                prefix: activePrefix,
+                botName: botname,
+                title: richTitle,
+                total: totalFitur,
+                styleId,
+                focus: focusKey,
+                blocks: richBlocks
+            });
+            if (richHtml && await menuRegistry.sendMenuHtml(Dinz, m, richHtml, { title: richTitle })) {
+                return;
+            }
+        }
+    } catch (richErr) {
+        console.error('[MenuRenderer] rich html error:', richErr?.message || richErr);
+    }
+
     const imageBuffer = await resolveMenuImageBuffer(Dinz, botCtx, imageUrl);
 
     const menuPages = buildCleanHutaoMenuPages({
@@ -957,7 +984,7 @@ async function sendStyledMenu({
                                     rows: [
                                         { title: `📚 ${toSmallCaps('All Menu')}`, description: toSmallCaps('Lihat seluruh command bot'), id: prefixCmd('allmenu', activePrefix) },
                                         { title: `🎮 ${toSmallCaps('Rich Game')}`, description: toSmallCaps('Dino • Chess • Flappy • 2048 • Wordle'), id: prefixCmd('richgame', activePrefix) },
-                                        { title: `🎨 ${toSmallCaps('Ganti Style')}`, description: toSmallCaps('Atur tampilan menu (Owner)'), id: prefixCmd('setmenu', activePrefix) },
+                                        { title: `🗂️ ${toSmallCaps('Menu Utama')}`, description: toSmallCaps('Buka papan menu utama'), id: prefixCmd('menu', activePrefix) },
                                         { title: `👑 ${toSmallCaps('Owner')}`, description: toSmallCaps('Informasi owner bot'), id: prefixCmd('owner', activePrefix) }
                                     ]
                                 }
@@ -1101,7 +1128,7 @@ async function sendStyledMenu({
                                     { title: 'Contact Owner', description: 'Chat langsung dengan pengembang bot', id: prefixCmd('owner', activePrefix) },
                                     { title: 'Cek ON/OFF Bot', description: 'Status setting global bot & grup', id: prefixCmd('cekonoff', activePrefix) },
                                     { title: 'Custom Auto-React', description: 'Atur stiker/emoji react per command', id: prefixCmd('customreact', activePrefix) },
-                                    { title: 'Ganti Style Menu', description: 'Ubah tema tampilan menu (Owner)', id: prefixCmd('setmenu', activePrefix) }
+                                    { title: 'Menu Utama', description: 'Buka papan menu utama bot', id: prefixCmd('menu', activePrefix) }
                                 ]
                             }
                         ],

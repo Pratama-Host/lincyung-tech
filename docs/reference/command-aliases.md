@@ -12,12 +12,12 @@
 
 ## Ringkasan
 
-- Berkas plugin: 570
-- Aksi logis: 872
-- Nama terdaftar (kanonis + alias + singkatan): 2616 (3 per aksi)
+- Berkas plugin: 539
+- Aksi logis: 840
+- Nama terdaftar (kanonis + alias + singkatan): 2520 (3 per aksi)
 - Deklarasi dinamis yang berhasil diekstrak: 0
 - Berkas tanpa deklarasi command: 4
-- Implementation commit: 64c7c7d63e33624b9e9d9e42029d553006dca2f1
+- Implementation commit: e29ad62b4ef44fd858aa32cf7181150545145b29
 
 ## Pemetaan lengkap
 
@@ -568,39 +568,7 @@
 | maker | src/bot/plugins/maker/tofigure.js | tofigure | buat-tofigure | mk-tofgure |
 | maker | src/bot/plugins/maker/tohitam.js | tohitam | buat-tohitam | mk-tohitam |
 | menu | src/bot/plugins/menu/allmenu.js | allmenu | menu-semuamenu | mn-allmenu |
-| menu | src/bot/plugins/menu/menu-ai.js | menu-ai | menuai | mn-menuai |
-| menu | src/bot/plugins/menu/menu-am.js | menu-am | menuam | mn-menuam |
-| menu | src/bot/plugins/menu/menu-audio.js | menu-audio | menuaudio | mn-menadio |
-| menu | src/bot/plugins/menu/menu-call.js | menu-call | menucall | mn-mencall |
-| menu | src/bot/plugins/menu/menu-channel.js | menu-channel | menuchannel | mn-menhnel |
-| menu | src/bot/plugins/menu/menu-clan.js | menu-clan | menuclan | mn-menclan |
-| menu | src/bot/plugins/menu/menu-download.js | menu-download | menudownload | mn-menwoad |
-| menu | src/bot/plugins/menu/menu-ephoto.js | menu-ephoto | menuephoto | mn-menpoto |
-| menu | src/bot/plugins/menu/menu-extra.js | menu-extra | menuextra | mn-menetra |
-| menu | src/bot/plugins/menu/menu-fun.js | menu-fun | menufun | mn-menufun |
-| menu | src/bot/plugins/menu/menu-game.js | menu-game | menugame | mn-mengame |
-| menu | src/bot/plugins/menu/menu-gc.js | menu-gc | menugc | mn-menugc |
-| menu | src/bot/plugins/menu/menu-group.js | menu-group | menugroup | mn-mengoup |
-| menu | src/bot/plugins/menu/menu-islami.js | menu-islami | menuislami | mn-mensami |
-| menu | src/bot/plugins/menu/menu-jagagrup.js | menu-jagagrup | menujagagrup | mn-mengrup |
-| menu | src/bot/plugins/menu/menu-join.js | menu-join | menujoin | mn-menjoin |
-| menu | src/bot/plugins/menu/menu-jpm.js | menu-jpm | menujpm | mn-menujpm |
-| menu | src/bot/plugins/menu/menu-lid.js | menu-lid | menulid | mn-menulid |
-| menu | src/bot/plugins/menu/menu-maker.js | menu-maker | menumaker | mn-menmker |
-| menu | src/bot/plugins/menu/menu-owner.js | menu-owner | menuowner | mn-menoner |
-| menu | src/bot/plugins/menu/menu-prem.js | menu-prem | menuprem | mn-menprem |
-| menu | src/bot/plugins/menu/menu-primbon.js | menu-primbon | menuprimbon | mn-menrbon |
-| menu | src/bot/plugins/menu/menu-rich.js | menu-rich | menurich | mn-menrich |
-| menu | src/bot/plugins/menu/menu-search.js | menu-search | menusearch | mn-menerch |
-| menu | src/bot/plugins/menu/menu-setup.js | menu-setup | menusetup | mn-menstup |
-| menu | src/bot/plugins/menu/menu-sewa.js | menu-sewa | menusewa | mn-mensewa |
-| menu | src/bot/plugins/menu/menu-stalk.js | menu-stalk | menustalk | mn-mensalk |
-| menu | src/bot/plugins/menu/menu-stiker.js | menu-stiker | menustiker | mn-mentker |
-| menu | src/bot/plugins/menu/menu-tools.js | menu-tools | menutools | mn-mentols |
 | menu | src/bot/plugins/menu/menu.js | menu | listmenu | mn-menu |
-| menu | src/bot/plugins/menu/setmenu.js | cekmenu | menucek | mn-cekmenu |
-| menu | src/bot/plugins/menu/setmenu.js | setmenu | setmenutype | mn-setmenu |
-| menu | src/bot/plugins/menu/totalfitur.js | totalfitur | menu-totalfitur | mn-totftur |
 | owner | src/bot/plugins/owner/addlimit.js | addlimit | tambahlimit | ow-addimit |
 | owner | src/bot/plugins/owner/addowner.js | addowner | tambahowner | ow-addwner |
 | owner | src/bot/plugins/owner/addplugin.js | contoh | kelola-contoh | ow-contoh |

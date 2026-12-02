@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  %BOTNAME% — COMIC MENU BOARD
+  ----------------------------------------------------------------------------
+  Sebuah "papan menu" bergaya komik buku (comic book) yang dirender sebagai
+  pesan RICH HTML WhatsApp, persis seperti mekanisme richgame.
+
+  Kontrak template (diisi oleh src/services/menu-registry.js → buildMenuHtml):
+    %BOTNAME%  → nama bot
+    %TITLE%    → judul menu
+    %TOTAL%    → total fitur
+    %PREFIX%   → prefix aktif (mis. ".")
+    %ACCENT%   → warna aksen sesuai style
+    /*__MENU_DATA__*/  → diganti objek JSON window.__MENU__
+
+  window.__MENU__ = {
+      botName, prefix, title, total, styleId, focus,
+      blocks: [ { title, emoji, group, desc, cmd, items: [ { c, p } ] } ]
+  }
+
+  Seluruh tampilan self-contained: tanpa font/gambar eksternal, memakai
+  inline SVG + CSS murni supaya aman di dalam webview pesan.
+  ============================================================================
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#14110f">
+<title>%TITLE%</title>
+<style>
+/* ==========================================================================
+   0. RESET & NORMALISASI
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #fdf3d9;
+    color: #14110f;
+    font-family: "Bangers", "Comic Sans MS", "Comic Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.35;
+    letter-spacing: 0.2px;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 3px dashed #14110f;
+    outline-offset: 3px;
+}
+
+input {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+mark {
+    background: #ffe14d;
+    color: #14110f;
+    padding: 0 2px;
+    border-radius: 3px;
+    box-shadow: inset 0 -2px 0 rgba(20, 17, 15, 0.18);
+}
+
+::selection {
+    background: #ffd23f;
+    color: #14110f;
+}
+
+/* ==========================================================================
+   1. VARIABEL TEMA KOMIK
+   ========================================================================== */
+:root {
+    --ink: #14110f;
+    --ink-soft: #3a332c;
+    --paper: #fdf6e3;
+    --paper-2: #fffaf0;
+    --card: #fffdf7;
+    --accent: %ACCENT%;
+    --accent-ink: #14110f;
+    --pow: #ff5d5d;
+    --zap: #3fa9f5;
+    --boom: #39d353;
+    --kaboom: #a855f7;
+    --sun: #ffd23f;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-sm: 4px 4px 0 var(--ink);
+    --shadow-lg: 9px 9px 0 var(--ink);
+    --radius: 16px;
+    --gap: 14px;
+    --outline: 3px solid var(--ink);
+    --outline-thick: 4px solid var(--ink);
+}
+
+/* ==========================================================================
+   2. LATAR BELAKANG: HALFTONE + SINAR + GRID
+   ========================================================================== */
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-halftone {
+    background-color: #fdf3d9;
+    background-image:
+        radial-gradient(rgba(20, 17, 15, 0.14) 1.4px, transparent 1.5px),
+        radial-gradient(rgba(20, 17, 15, 0.08) 1.4px, transparent 1.5px);
+    background-size: 16px 16px, 16px 16px;
+    background-position: 0 0, 8px 8px;
+}
+
+.bg-rays {
+    background: repeating-conic-gradient(
+        from 0deg at 50% -10%,
+        rgba(255, 210, 63, 0.28) 0deg 8deg,
+        rgba(255, 210, 63, 0) 8deg 16deg
+    );
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 62%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 62%);
+}
+
+.bg-vignette {
+    background: radial-gradient(120% 80% at 50% 0%, rgba(0, 0, 0, 0) 55%, rgba(20, 17, 15, 0.08) 100%);
+}
+
+/* ==========================================================================
+   3. SHELL / LAYOUT UTAMA
+   ========================================================================== */
+.shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 14px 40px;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+/* ==========================================================================
+   4. MASTHEAD KOMIK
+   ========================================================================== */
+.masthead {
+    position: relative;
+    background: var(--paper-2);
+    border: var(--outline-thick);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 18px 16px 20px;
+    transform: rotate(-0.6deg);
+    overflow: hidden;
+}
+
+.masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 210, 63, 0.35) 0 10px,
+        rgba(255, 210, 63, 0.35) 10px 20px,
+        rgba(255, 210, 63, 0) 20px 40px
+    );
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.masthead-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.masthead-burst {
+    flex: 0 0 auto;
+    width: 78px;
+    height: 78px;
+    filter: drop-shadow(3px 3px 0 var(--ink));
+}
+
+.burst-star {
+    animation: pop-in 520ms cubic-bezier(0.2, 1.5, 0.5, 1) both;
+}
+
+.masthead-copy {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.issue-tag {
+    display: inline-block;
+    background: var(--pow);
+    color: #fff;
+    border: var(--outline);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-2deg);
+}
+
+.brand {
+    font-size: clamp(26px, 8vw, 40px);
+    line-height: 1.02;
+    margin: 8px 0 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink);
+    text-shadow:
+        2px 2px 0 var(--accent),
+        4px 4px 0 var(--ink);
+    word-break: break-word;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+}
+
+/* ==========================================================================
+   5. BADGE STATISTIK
+   ========================================================================== */
+.stat-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: var(--outline);
+    border-radius: 12px;
+    padding: 6px 10px;
+    box-shadow: var(--shadow-sm);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+.stat b {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.stat .dot {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.stat.paper .dot { background: var(--sun); }
+.stat.zap .dot { background: var(--zap); }
+.stat.boom .dot { background: var(--boom); }
+.stat.pow .dot { background: var(--pow); }
+
+/* ==========================================================================
+   6. KOLOM PENCARIAN (SPEECH BUBBLE)
+   ========================================================================== */
+.searchwrap {
+    position: relative;
+}
+
+.bubble {
+    position: relative;
+    background: #fff;
+    border: var(--outline-thick);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 12px 12px 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bubble::after {
+    content: "";
+    position: absolute;
+    left: 34px;
+    bottom: -16px;
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    border-right: var(--outline-thick);
+    border-bottom: var(--outline-thick);
+    transform: rotate(45deg);
+    border-bottom-right-radius: 4px;
+}
+
+.bubble-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    border: var(--outline);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+}
+
+.search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 17px;
+    letter-spacing: 0.4px;
+    padding: 4px 2px;
+}
+
+.search-input::placeholder {
+    color: #a49a8a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.clear-btn {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    display: none;
+    place-items: center;
+    background: var(--pow);
+    color: #fff;
+    border: var(--outline);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.clear-btn.show {
+    display: grid;
+}
+
+.search-hint {
+    margin: 22px 4px 0;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.kbd {
+    display: inline-block;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: 11px;
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ==========================================================================
+   7. CHIP KATEGORI
+   ========================================================================== */
+.chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: var(--outline);
+    border-radius: 999px;
+    padding: 7px 12px;
+    box-shadow: var(--shadow-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: transform 120ms ease, background 120ms ease;
+}
+
+.chip:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.chip .count {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 0 7px;
+    font-size: 11px;
+    line-height: 17px;
+    min-width: 17px;
+    text-align: center;
+}
+
+.chip.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: rotate(-1deg);
+}
+
+.chip.active .count {
+    background: var(--card);
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   8. META HASIL
+   ========================================================================== */
+.meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+}
+
+.meta .result-count {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+}
+
+.sort-btn {
+    background: var(--card);
+    border: var(--outline);
+    border-radius: 999px;
+    padding: 5px 12px;
+    box-shadow: var(--shadow-sm);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* ==========================================================================
+   9. PANEL KATEGORI (KOTAK KOMIK)
+   ========================================================================== */
+.panels {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.panel {
+    position: relative;
+    background: var(--card);
+    border: var(--outline-thick);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 14px 14px;
+    transform: rotate(-0.5deg);
+    animation: slam-in 380ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.panel:nth-child(even) {
+    transform: rotate(0.6deg);
+}
+
+.panel:hover {
+    transform: rotate(0deg);
+}
+
+.panel.spotlight {
+    background: #fffceb;
+    box-shadow: var(--shadow-lg), 0 0 0 4px var(--accent) inset;
+}
+
+.panel-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 3px dashed rgba(20, 17, 15, 0.35);
+    margin-bottom: 12px;
+}
+
+.panel-emoji {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    background: var(--accent);
+    border: var(--outline);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+}
+
+.panel-titles {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.panel-title {
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    line-height: 1.05;
+    word-break: break-word;
+}
+
+.panel-desc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+}
+
+.panel-badge {
+    flex: 0 0 auto;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-sm);
+    align-self: flex-start;
+}
+
+.panel-badge.empty {
+    background: var(--pow);
+    color: #fff;
+}
+
+/* ==========================================================================
+   10. DAFTAR PERINTAH
+   ========================================================================== */
+.cmds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cmd {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    background: var(--paper-2);
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    padding: 6px 9px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: 13px;
+    letter-spacing: 0.2px;
+    transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease;
+    word-break: break-word;
+}
+
+.cmd:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.cmd .pfx {
+    color: var(--pow);
+    font-weight: 700;
+}
+
+.cmd .name {
+    color: var(--ink);
+}
+
+.cmd .pro {
+    background: var(--kaboom);
+    color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    font-size: 9px;
+    padding: 0 4px;
+    line-height: 14px;
+    letter-spacing: 0.5px;
+    font-family: "Bangers", "Comic Sans MS", sans-serif;
+}
+
+.cmd.copied {
+    background: var(--boom);
+}
+
+.cmd.dim {
+    display: none;
+}
+
+/* ==========================================================================
+   11. STATE KOSONG ("BLANK!")
+   ========================================================================== */
+.blank {
+    display: none;
+    text-align: center;
+    padding: 40px 16px;
+    background: var(--card);
+    border: var(--outline-thick);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.blank.show {
+    display: block;
+    animation: slam-in 300ms ease both;
+}
+
+.blank-word {
+    font-size: 52px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--pow);
+    text-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-3deg);
+    display: inline-block;
+}
+
+.blank-msg {
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.blank-q {
+    font-family: ui-monospace, "Courier New", monospace;
+    color: var(--ink);
+    background: var(--sun);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    padding: 0 6px;
+}
+
+/* ==========================================================================
+   12. FOOTER
+   ========================================================================== */
+.footer {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+.footer .strip {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-1deg);
+}
+
+.footer .tiny {
+    display: block;
+    margin-top: 10px;
+    font-size: 10px;
+    opacity: 0.75;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   13. TOAST
+   ========================================================================== */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translate(-50%, 24px);
+    background: var(--ink);
+    color: var(--paper);
+    border: 3px solid var(--paper);
+    box-shadow: 4px 4px 0 var(--accent);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   14. STICKER KATA AKSI (POW / ZAP / BAM)
+   ========================================================================== */
+.stickers {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: -2px 0;
+}
+
+.stick {
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 12px;
+    border: var(--outline);
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-4deg);
+}
+
+.stick.red { background: var(--pow); color: #fff; }
+.stick.blue { background: var(--zap); color: #fff; transform: rotate(3deg); }
+.stick.yellow { background: var(--sun); color: var(--ink); transform: rotate(-2deg); }
+.stick.green { background: var(--boom); color: var(--ink); transform: rotate(4deg); }
+
+/* ==========================================================================
+   15. ANIMASI
+   ========================================================================== */
+@keyframes pop-in {
+    0% { transform: scale(0.2) rotate(-30deg); opacity: 0; }
+    70% { transform: scale(1.12) rotate(6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes slam-in {
+    0% { transform: translateY(14px) rotate(-1.5deg); opacity: 0; }
+    100% { transform: translateY(0) rotate(-0.5deg); opacity: 1; }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================================================
+   15b. LEGENDA / KETERANGAN
+   ========================================================================== */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--paper-2);
+    border: var(--outline);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    padding: 10px 12px;
+    transform: rotate(0.4deg);
+}
+
+.legend .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.legend .swatch {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.legend .swatch.pro {
+    background: var(--kaboom);
+}
+
+.legend .swatch.free {
+    background: var(--paper-2);
+}
+
+.legend .swatch.copy {
+    background: var(--boom);
+}
+
+/* ==========================================================================
+   15c. TAPE / SELOTIP PANEL
+   ========================================================================== */
+.panel .tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 74px;
+    height: 20px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(255, 210, 63, 0.85);
+    border: 2px solid rgba(20, 17, 15, 0.55);
+    border-radius: 3px;
+    box-shadow: 0 2px 0 rgba(20, 17, 15, 0.2);
+    pointer-events: none;
+}
+
+.panel .tape::before,
+.panel .tape::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(20, 17, 15, 0.18) 0 3px,
+        rgba(20, 17, 15, 0) 3px 6px
+    );
+}
+
+.panel .tape::before { left: -6px; }
+.panel .tape::after { right: -6px; }
+
+/* ==========================================================================
+   15d. TOMBOL KEMBALI KE ATAS
+   ========================================================================== */
+.backtotop {
+    position: fixed;
+    right: 16px;
+    bottom: 18px;
+    z-index: 40;
+    width: 52px;
+    height: 52px;
+    display: none;
+    place-items: center;
+    background: var(--accent);
+    border: var(--outline);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    font-size: 22px;
+    line-height: 1;
+    transform: rotate(-6deg);
+}
+
+.backtotop.show {
+    display: grid;
+    animation: pop-in 320ms ease both;
+}
+
+.backtotop:active {
+    transform: translate(2px, 2px) rotate(-6deg);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ==========================================================================
+   15e. BAR PROGRES HASIL
+   ========================================================================== */
+.progress {
+    height: 12px;
+    background: var(--paper-2);
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.progress > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--accent) 0 8px,
+        var(--pow) 8px 16px
+    );
+    transition: width 220ms ease;
+}
+
+/* ==========================================================================
+   16. RESPONSIF
+   ========================================================================== */
+@media (max-width: 460px) {
+    .masthead-inner {
+        gap: 10px;
+    }
+    .masthead-burst {
+        width: 62px;
+        height: 62px;
+    }
+    .panel {
+        padding: 14px 12px 12px;
+    }
+    .cmd {
+        font-size: 12.5px;
+    }
+}
+
+@media (min-width: 620px) {
+    .panels {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+    .panels > .panel {
+        margin-bottom: 0;
+    }
+}
+
+/* ==========================================================================
+   17. UTILITAS
+   ========================================================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.wiggle {
+    animation: wiggle 1.6s ease-in-out infinite;
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+</style>
+</head>
+<body>
+<!-- Lapisan latar komik -->
+<div class="bg-layer bg-halftone" aria-hidden="true"></div>
+<div class="bg-layer bg-rays" aria-hidden="true"></div>
+<div class="bg-layer bg-vignette" aria-hidden="true"></div>
+
+<div class="shell">
+    <div class="stack">
+
+        <!-- ============================ MASTHEAD ============================ -->
+        <header class="masthead">
+            <div class="masthead-inner">
+                <svg class="masthead-burst burst-star" viewBox="0 0 100 100" aria-hidden="true">
+                    <polygon
+                        points="50,2 61,26 87,20 76,44 98,58 72,63 80,90 55,74 40,98 33,71 6,78 20,53 2,38 29,36 30,8"
+                        fill="%ACCENT%"
+                        stroke="#14110f"
+                        stroke-width="3"
+                        stroke-linejoin="round"
+                    />
+                    <text
+                        x="50"
+                        y="58"
+                        text-anchor="middle"
+                        font-family="Bangers, Comic Sans MS, sans-serif"
+                        font-size="26"
+                        fill="#14110f"
+                    >MENU</text>
+                </svg>
+                <div class="masthead-copy">
+                    <span class="issue-tag">Edisi Fitur</span>
+                    <h1 class="brand">%TITLE%</h1>
+                    <p class="subtitle">%BOTNAME% &middot; Papan Menu &amp; Fitur</p>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <span class="stat paper"><i class="dot"></i>Fitur <b id="statTotal">%TOTAL%</b></span>
+                <span class="stat zap"><i class="dot"></i>Kategori <b id="statCats">0</b></span>
+                <span class="stat boom"><i class="dot"></i>Prefix <b id="statPrefix">%PREFIX%</b></span>
+                <span class="stat pow"><i class="dot"></i>Hasil <b id="statShown">0</b></span>
+            </div>
+        </header>
+
+        <!-- ============================ STIKER KATA ============================ -->
+        <div class="stickers" aria-hidden="true">
+            <span class="stick red">Pow!</span>
+            <span class="stick blue">Zap!</span>
+            <span class="stick yellow">Bam!</span>
+            <span class="stick green">Boom!</span>
+        </div>
+
+        <!-- ============================ PENCARIAN ============================ -->
+        <section class="searchwrap" aria-label="Pencarian fitur">
+            <div class="bubble">
+                <span class="bubble-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#14110f" stroke-width="2.4" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="6.5"></circle>
+                        <line x1="16" y1="16" x2="21" y2="21"></line>
+                    </svg>
+                </span>
+                <input
+                    id="q"
+                    class="search-input"
+                    type="search"
+                    inputmode="search"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    enterkeyhint="search"
+                    placeholder="Cari fitur…"
+                    aria-label="Cari fitur bot"
+                >
+                <button id="clearBtn" class="clear-btn" type="button" aria-label="Bersihkan pencarian">&times;</button>
+            </div>
+            <p class="search-hint">
+                Tekan <span class="kbd">/</span> untuk mencari &middot;
+                ketuk nama perintah untuk menyalin
+            </p>
+        </section>
+
+        <!-- ============================ CHIP KATEGORI ============================ -->
+        <nav class="chips" id="chips" aria-label="Filter kategori"></nav>
+
+        <!-- ============================ LEGENDA ============================ -->
+        <div class="legend" aria-label="Keterangan">
+            <span class="item"><i class="swatch pro"></i>PRO = fitur premium</span>
+            <span class="item"><i class="swatch free"></i>Perintah biasa</span>
+            <span class="item"><i class="swatch copy"></i>Ketuk untuk salin</span>
+        </div>
+
+        <!-- ============================ META ============================ -->
+        <div class="meta">
+            <span id="metaText">Memuat…</span>
+            <button id="sortBtn" class="sort-btn" type="button" aria-label="Ubah urutan">A → Z</button>
+        </div>
+
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+        <!-- ============================ PANEL ============================ -->
+        <main class="panels" id="panels" aria-live="polite"></main>
+
+        <!-- ============================ STATE KOSONG ============================ -->
+        <section id="empty" class="blank" role="status">
+            <span class="blank-word">Blank!</span>
+            <p class="blank-msg">
+                Tidak ada fitur untuk <span class="blank-q" id="emptyQ">…</span>
+            </p>
+            <p class="blank-msg">Coba kata kunci lain, ya.</p>
+        </section>
+
+        <!-- ============================ FOOTER ============================ -->
+        <footer class="footer">
+            <span class="strip" id="footerBot">%BOTNAME%</span>
+            <span class="tiny">Dibuat otomatis dari registry plugin &middot; Hot-reload aktif</span>
+        </footer>
+
+    </div>
+</div>
+
+<!-- Tombol kembali ke atas -->
+<button id="toTop" class="backtotop" type="button" aria-label="Kembali ke atas">↑</button>
+
+<!-- Toast -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================================
+   DATA — diinjeksi oleh menu-registry.buildMenuHtml()
+   ============================================================================ */
+window.__MENU__ = /*__MENU_DATA__*/;
+
+(function () {
+    "use strict";
+
+    // ------------------------------------------------------------------------
+    // 1. AMBIL & NORMALISASI DATA
+    // ------------------------------------------------------------------------
+    var DATA = window.__MENU__ || {};
+    var PREFIX = DATA.prefix || ".";
+    var BOTNAME = DATA.botName || "Bot";
+    var TOTAL = Number(DATA.total) || 0;
+    var FOCUS = String(DATA.focus || "").toLowerCase();
+    var RAW_BLOCKS = Array.isArray(DATA.blocks) ? DATA.blocks : [];
+
+    /**
+     * Ubah satu blok mentah menjadi struktur internal yang konsisten.
+     * items bisa berupa string ("cmd") atau objek ({ c, p }).
+     */
+    function normalizeBlock(block, index) {
+        var items = Array.isArray(block.items) ? block.items : [];
+        var commands = [];
+        for (var i = 0; i < items.length; i++) {
+            var raw = items[i];
+            var name = "";
+            var premium = false;
+            if (typeof raw === "string") {
+                name = raw;
+            } else if (raw && typeof raw === "object") {
+                name = raw.c || raw.command || "";
+                premium = Boolean(raw.p || raw.premium);
+            }
+            name = String(name || "").trim();
+            if (!name) continue;
+            commands.push({ name: name, premium: premium });
+        }
+        commands.sort(function (a, b) {
+            return a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" });
+        });
+        return {
+            id: "cat-" + index + "-" + slug(block.title || block.cmd || index),
+            key: String(block.cmd || block.folder || block.title || index).toLowerCase(),
+            title: block.title || "Menu",
+            emoji: block.emoji || "📁",
+            desc: block.desc || "",
+            group: block.group || "feature",
+            commands: commands
+        };
+    }
+
+    function slug(value) {
+        return String(value || "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+    }
+
+    var BLOCKS = [];
+    for (var b = 0; b < RAW_BLOCKS.length; b++) {
+        var nb = normalizeBlock(RAW_BLOCKS[b], b);
+        if (nb.commands.length > 0) BLOCKS.push(nb);
+    }
+
+    // ------------------------------------------------------------------------
+    // 2. REFERENSI ELEMEN
+    // ------------------------------------------------------------------------
+    var elQ = document.getElementById("q");
+    var elClear = document.getElementById("clearBtn");
+    var elChips = document.getElementById("chips");
+    var elPanels = document.getElementById("panels");
+    var elEmpty = document.getElementById("empty");
+    var elEmptyQ = document.getElementById("emptyQ");
+    var elMeta = document.getElementById("metaText");
+    var elSort = document.getElementById("sortBtn");
+    var elToast = document.getElementById("toast");
+    var elStatCats = document.getElementById("statCats");
+    var elStatShown = document.getElementById("statShown");
+    var elStatTotal = document.getElementById("statTotal");
+    var elStatPrefix = document.getElementById("statPrefix");
+    var elFooterBot = document.getElementById("footerBot");
+    var elToTop = document.getElementById("toTop");
+    var elProgress = document.getElementById("progressBar");
+
+    // ------------------------------------------------------------------------
+    // 3. STATE
+    // ------------------------------------------------------------------------
+    var state = {
+        query: "",
+        category: "all",
+        sortAsc: true
+    };
+
+    // ------------------------------------------------------------------------
+    // 4. UTILITAS
+    // ------------------------------------------------------------------------
+    function escapeHtml(value) {
+        return String(value == null ? "" : value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function escapeRegExp(value) {
+        return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlight(text, query) {
+        var safe = escapeHtml(text);
+        if (!query) return safe;
+        try {
+            var re = new RegExp("(" + escapeRegExp(escapeHtml(query)) + ")", "ig");
+            return safe.replace(re, "<mark>$1</mark>");
+        } catch (e) {
+            return safe;
+        }
+    }
+
+    var toastTimer = null;
+    function toast(message) {
+        if (!elToast) return;
+        elToast.textContent = message;
+        elToast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            elToast.classList.remove("show");
+        }, 1700);
+    }
+
+    function copyText(text) {
+        var value = String(text || "");
+        if (!value) return;
+        var done = function () { toast("Disalin: " + value); };
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(value).then(done).catch(function () {
+                    fallbackCopy(value, done);
+                });
+                return;
+            }
+        } catch (e) { /* lanjut ke fallback */ }
+        fallbackCopy(value, done);
+    }
+
+    function fallbackCopy(text, done) {
+        try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.top = "-1000px";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            toast(ok ? "Disalin: " + text : "Salin manual: " + text);
+        } catch (e) {
+            toast("Salin manual: " + text);
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. FILTER
+    // ------------------------------------------------------------------------
+    function blockMatchesQuery(block, query) {
+        if (!query) return true;
+        if (block.title.toLowerCase().indexOf(query) !== -1) return true;
+        if (block.desc && block.desc.toLowerCase().indexOf(query) !== -1) return true;
+        for (var i = 0; i < block.commands.length; i++) {
+            if (block.commands[i].name.toLowerCase().indexOf(query) !== -1) return true;
+        }
+        return false;
+    }
+
+    function commandMatchesQuery(cmd, query) {
+        if (!query) return true;
+        return cmd.name.toLowerCase().indexOf(query) !== -1;
+    }
+
+    function getVisible() {
+        var query = state.query.trim().toLowerCase();
+        var result = [];
+        for (var i = 0; i < BLOCKS.length; i++) {
+            var block = BLOCKS[i];
+            if (state.category !== "all" && block.id !== state.category && block.key !== state.category) {
+                continue;
+            }
+            if (!blockMatchesQuery(block, query)) continue;
+
+            var visible = [];
+            for (var j = 0; j < block.commands.length; j++) {
+                var cmd = block.commands[j];
+                if (commandMatchesQuery(cmd, query)) visible.push(cmd);
+            }
+            if (!visible.length) continue;
+            result.push({ block: block, commands: visible });
+        }
+        return result;
+    }
+
+    function sortBlocks(list) {
+        var dir = state.sortAsc ? 1 : -1;
+        return list.slice().sort(function (a, b) {
+            return dir * a.block.title.localeCompare(b.block.title, "en", { numeric: true, sensitivity: "base" });
+        });
+    }
+
+    function countCommands(list) {
+        var total = 0;
+        for (var i = 0; i < list.length; i++) total += list[i].commands.length;
+        return total;
+    }
+
+    // ------------------------------------------------------------------------
+    // 6. RENDER CHIP
+    // ------------------------------------------------------------------------
+    function renderChips() {
+        if (!elChips) return;
+        var html = "";
+        var grandTotal = countCommands(BLOCKS.map(function (b) {
+            return { block: b, commands: b.commands };
+        }));
+        html += chipHtml("all", "🌟 Semua", grandTotal, state.category === "all");
+        for (var i = 0; i < BLOCKS.length; i++) {
+            var block = BLOCKS[i];
+            html += chipHtml(block.id, block.emoji + " " + escapeHtml(block.title), block.commands.length, state.category === block.id);
+        }
+        elChips.innerHTML = html;
+    }
+
+    function chipHtml(id, label, count, active) {
+        return (
+            '<button class="chip' + (active ? " active" : "") + '" type="button" data-cat="' + escapeHtml(id) + '">' +
+                "<span>" + label + "</span>" +
+                '<span class="count">' + count + "</span>" +
+            "</button>"
+        );
+    }
+
+    // ------------------------------------------------------------------------
+    // 7. RENDER PANEL
+    // ------------------------------------------------------------------------
+    function renderPanels() {
+        if (!elPanels) return;
+        var list = sortBlocks(getVisible());
+        var query = state.query.trim().toLowerCase();
+
+        if (!list.length) {
+            elPanels.innerHTML = "";
+            showEmpty(query);
+            updateMeta(0, 0);
+            return;
+        }
+
+        hideEmpty();
+        var html = "";
+        for (var i = 0; i < list.length; i++) {
+            html += panelHtml(list[i], query);
+        }
+        elPanels.innerHTML = html;
+        updateMeta(list.length, countCommands(list));
+        applySpotlight();
+    }
+
+    function panelHtml(entry, query) {
+        var block = entry.block;
+        var commands = entry.commands;
+        var spotlight = FOCUS && (block.key === FOCUS || block.id === FOCUS || slug(block.title) === FOCUS);
+
+        var cmdsHtml = "";
+        for (var i = 0; i < commands.length; i++) {
+            var cmd = commands[i];
+            cmdsHtml +=
+                '<button class="cmd" type="button" data-copy="' + escapeHtml(cmd.name) + '" title="Ketuk untuk salin">' +
+                    '<span class="pfx">' + escapeHtml(PREFIX) + "</span>" +
+                    '<span class="name">' + highlight(cmd.name, query) + "</span>" +
+                    (cmd.premium ? '<span class="pro">PRO</span>' : "") +
+                "</button>";
+        }
+
+        return (
+            '<section class="panel' + (spotlight ? " spotlight" : "") + '" data-key="' + escapeHtml(block.key) + '">' +
+                '<span class="tape" aria-hidden="true"></span>' +
+                '<div class="panel-head">' +
+                    '<span class="panel-emoji" aria-hidden="true">' + escapeHtml(block.emoji) + "</span>" +
+                    '<div class="panel-titles">' +
+                        '<h2 class="panel-title">' + highlight(block.title, query) + "</h2>" +
+                        (block.desc ? '<p class="panel-desc">' + escapeHtml(block.desc) + "</p>" : "") +
+                    "</div>" +
+                    '<span class="panel-badge">' + commands.length + " fitur</span>" +
+                "</div>" +
+                '<div class="cmds">' + cmdsHtml + "</div>" +
+            "</section>"
+        );
+    }
+
+    function showEmpty(query) {
+        if (elEmpty) elEmpty.classList.add("show");
+        if (elEmptyQ) elEmptyQ.textContent = query ? '"' + query + '"' : "kata kunci";
+    }
+
+    function hideEmpty() {
+        if (elEmpty) elEmpty.classList.remove("show");
+    }
+
+    function updateMeta(shownCats, shownCmds) {
+        if (elMeta) {
+            if (!shownCats) {
+                elMeta.innerHTML = "Tidak ada hasil";
+            } else {
+                elMeta.innerHTML =
+                    '<span class="result-count">' + shownCmds + " fitur</span>" +
+                    " dalam " + shownCats + " kategori";
+            }
+        }
+        if (elStatShown) elStatShown.textContent = String(shownCmds || 0);
+        if (elProgress) {
+            var grand = TOTAL || countCommands(BLOCKS.map(function (b) {
+                return { block: b, commands: b.commands };
+            })) || 1;
+            var pct = Math.max(0, Math.min(100, Math.round((shownCmds / grand) * 100)));
+            elProgress.style.width = pct + "%";
+        }
+    }
+
+    function applySpotlight() {
+        if (!FOCUS) return;
+        var target = elPanels ? elPanels.querySelector('.panel[data-key="' + cssEscape(FOCUS) + '"]') : null;
+        if (target && target.scrollIntoView) {
+            try {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (e) { /* noop */ }
+        }
+    }
+
+    function cssEscape(value) {
+        return String(value || "").replace(/["\\]/g, "\\$&");
+    }
+
+    // ------------------------------------------------------------------------
+    // 8. EVENT
+    // ------------------------------------------------------------------------
+    var debounceTimer = null;
+    function onSearchInput() {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () {
+            state.query = elQ ? elQ.value : "";
+            toggleClear();
+            renderPanels();
+        }, 90);
+    }
+
+    function toggleClear() {
+        if (!elClear) return;
+        if (elQ && elQ.value.trim().length > 0) elClear.classList.add("show");
+        else elClear.classList.remove("show");
+    }
+
+    function bindEvents() {
+        if (elQ) {
+            elQ.addEventListener("input", onSearchInput);
+            elQ.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    elQ.value = "";
+                    state.query = "";
+                    toggleClear();
+                    renderPanels();
+                }
+            });
+        }
+
+        if (elClear) {
+            elClear.addEventListener("click", function () {
+                if (elQ) elQ.value = "";
+                state.query = "";
+                toggleClear();
+                renderPanels();
+                if (elQ) elQ.focus();
+            });
+        }
+
+        if (elChips) {
+            elChips.addEventListener("click", function (event) {
+                var target = event.target.closest(".chip");
+                if (!target) return;
+                state.category = target.getAttribute("data-cat") || "all";
+                renderChips();
+                renderPanels();
+            });
+        }
+
+        if (elPanels) {
+            elPanels.addEventListener("click", function (event) {
+                var target = event.target.closest(".cmd");
+                if (!target) return;
+                copyText(target.getAttribute("data-copy"));
+                target.classList.add("copied");
+                setTimeout(function () { target.classList.remove("copied"); }, 600);
+            });
+        }
+
+        if (elSort) {
+            elSort.addEventListener("click", function () {
+                state.sortAsc = !state.sortAsc;
+                elSort.textContent = state.sortAsc ? "A → Z" : "Z → A";
+                renderPanels();
+            });
+        }
+
+        document.addEventListener("keydown", function (event) {
+            var tag = (event.target && event.target.tagName) || "";
+            var typing = tag === "INPUT" || tag === "TEXTAREA";
+            if (event.key === "/" && !typing) {
+                event.preventDefault();
+                if (elQ) elQ.focus();
+            }
+        });
+
+        if (elToTop) {
+            elToTop.addEventListener("click", function () {
+                try {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } catch (e) {
+                    window.scrollTo(0, 0);
+                }
+            });
+        }
+
+        window.addEventListener("scroll", function () {
+            if (!elToTop) return;
+            if (window.scrollY > 320) elToTop.classList.add("show");
+            else elToTop.classList.remove("show");
+        }, { passive: true });
+    }
+
+    // ------------------------------------------------------------------------
+    // 9. INISIALISASI
+    // ------------------------------------------------------------------------
+    function initStats() {
+        if (elStatTotal) elStatTotal.textContent = String(TOTAL || countCommands(BLOCKS.map(function (b) {
+            return { block: b, commands: b.commands };
+        })));
+        if (elStatCats) elStatCats.textContent = String(BLOCKS.length);
+        if (elStatPrefix) elStatPrefix.textContent = PREFIX;
+        if (elFooterBot) elFooterBot.textContent = BOTNAME;
+    }
+
+    function init() {
+        // Terapkan fokus/kategori bila ada.
+        if (FOCUS && FOCUS !== "all") {
+            for (var i = 0; i < BLOCKS.length; i++) {
+                var block = BLOCKS[i];
+                if (block.key === FOCUS || block.id === FOCUS || slug(block.title) === FOCUS) {
+                    state.category = block.id;
+                    break;
+                }
+            }
+        }
+        initStats();
+        renderChips();
+        bindEvents();
+        toggleClear();
+        renderPanels();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();
+</script>
+</body>
+</html>

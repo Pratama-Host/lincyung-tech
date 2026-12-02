@@ -6,6 +6,8 @@
 // not part of the curated layout is auto-promoted into its own category. Because the source of
 // truth is the live registry, a hot-reload instantly flows through to the rendered menu.
 
+const fs = require('fs');
+const path = require('path');
 const { chunkCommands } = require('../utils/command-aliases');
 
 function getLoader() {
@@ -244,6 +246,111 @@ function searchFeatures(query) {
         });
 }
 
+// ---------------------------------------------------------------------------
+// RICH HTML MENU (comic board)
+// ---------------------------------------------------------------------------
+// The menu is rendered as a single RICH HTML message — the exact same transport
+// richgame uses (richResponseMessage via services/rich-message). One display, one
+// search box, every category inside. The template lives in src/games/richgames.
+const THEME_BY_STYLE = {
+    1: '#ffd23f',
+    2: '#3fa9f5',
+    3: '#ff5d5d',
+    4: '#a855f7',
+    5: '#39d353',
+    6: '#ff9f1c',
+    7: '#4f46e5',
+    8: '#dc2626'
+};
+
+const MENU_HTML_PATH = path.join(process.cwd(), 'src', 'games', 'richgames', 'menu.html');
+let menuTemplateCache = { mtime: 0, data: '' };
+
+function escapeHtml(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function loadMenuTemplate() {
+    const stat = fs.statSync(MENU_HTML_PATH);
+    if (menuTemplateCache.mtime === stat.mtimeMs && menuTemplateCache.data) return menuTemplateCache.data;
+    const data = fs.readFileSync(MENU_HTML_PATH, 'utf8');
+    menuTemplateCache = { mtime: stat.mtimeMs, data };
+    return data;
+}
+
+// Every category (curated + auto-promoted) as a render block. The aggregate "all menu" def is
+// skipped because the comic board already lists every category side by side.
+function getMenuBlocks() {
+    const { model } = buildModel();
+    const blocks = [];
+    for (const def of model) {
+        if (def.all) continue;
+        if (!def.commands.length) continue;
+        blocks.push({
+            title: def.title,
+            emoji: def.emoji,
+            group: def.group,
+            desc: def.desc,
+            cmd: def.folder || def.cmd,
+            items: def.commands.map((cmd) => ({ c: cmd, p: PREMIUM_COMMANDS.has(cmd) }))
+        });
+    }
+    return blocks;
+}
+
+// Fill the comic template. `focus` pre-selects a category (used by `.menu <sub>`), but the board
+// always carries the full catalogue so the live search box can reach everything.
+function buildMenuHtml({ prefix = '.', botName = 'Bot', title = 'Menu', total = 0, styleId = 1, focus = '', blocks = [] } = {}) {
+    const template = loadMenuTemplate();
+    const accent = THEME_BY_STYLE[Number(styleId)] || THEME_BY_STYLE[1];
+    const payload = {
+        botName: String(botName),
+        prefix: String(prefix),
+        title: String(title),
+        total: Number(total) || 0,
+        styleId: Number(styleId) || 1,
+        focus: String(focus || ''),
+        blocks: Array.isArray(blocks) ? blocks : []
+    };
+    const json = JSON.stringify(payload)
+        .replace(/</g, '\\u003c')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
+
+    let html = template;
+    html = html.split('%BOTNAME%').join(escapeHtml(payload.botName));
+    html = html.split('%TITLE%').join(escapeHtml(payload.title));
+    html = html.split('%TOTAL%').join(String(payload.total));
+    html = html.split('%PREFIX%').join(escapeHtml(payload.prefix));
+    html = html.split('%ACCENT%').join(accent);
+    html = html.replace(/\/\*__MENU_DATA__\*\//g, json);
+    return html;
+}
+
+// Deliver the RICH HTML menu through the shared rich-message engine. Returns true when the rich
+// message went out, false when the caller should fall back to the legacy renderer.
+async function sendMenuHtml(Dinz, m, html, { title = 'Menu' } = {}) {
+    if (!html) return false;
+    try {
+        const rich = require('./rich-message');
+        if (!rich || typeof rich.sendRichHtml !== 'function') return false;
+        await rich.sendRichHtml(Dinz, m, {
+            title,
+            htmlPayload: html,
+            trustedSources: ['nox.dev'],
+            bypassDownload: true
+        });
+        return true;
+    } catch (error) {
+        console.error('[MenuRegistry] sendMenuHtml gagal:', error?.message || error);
+        return false;
+    }
+}
+
 module.exports = {
     MENU_DEFS,
     installGlobalMenus,
@@ -252,5 +359,9 @@ module.exports = {
     getCategoryByInput,
     getCategoryText,
     getAllMenuText,
-    searchFeatures
+    searchFeatures,
+    getMenuBlocks,
+    buildMenuHtml,
+    sendMenuHtml,
+    THEME_BY_STYLE
 };

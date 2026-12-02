@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node index.js --pairing-code",
     "prestart": "node scripts/prestart.cjs",
-    "install-deps": "npm install --no-audit --no-fund --fetch-retries=5"
+    "install-deps": "npm install --no-audit --no-fund --fetch-retries=5",
+    "check:baileys": "node scripts/check-baileys-v7.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

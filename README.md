@@ -349,6 +349,6 @@ atau menggabungkan kontribusi eksternal.
 
 Root project memakai ESM dan Node.js 20+, dengan entrypoint `index.js`. Adapter `index.cjs` serta `src/package.json` mempertahankan CommonJS untuk runtime lama dan loader plugin yang masih mengandalkan `require()`. Karena itu, migrasi ini adalah ESM-first dengan batas kompatibilitas yang dinyatakan secara eksplisit, bukan konversi massal seluruh plugin.
 
-Baileys memakai rilis resmi `@whiskeysockets/baileys@7.0.0`. Adapter store, perubahan protobuf, dan event LID v7 berada di `src/core/`. Jalankan `npm install` setelah menarik perubahan untuk memperbarui `package-lock.json`.
+Baileys memakai rilis resmi `@whiskeysockets/baileys@7.0.0`. Adapter store, perubahan protobuf, dan event LID v7 berada di `src/core/`. Jalankan `npm install` setelah menarik perubahan untuk memperbarui `package-lock.json`, lalu `npm run check:baileys` untuk menguji ekspor ESM Baileys v7 yang benar-benar terpasang.
 
 URI MongoDB dibaca dari environment variable `MONGO_URI`; jangan menyimpan kredensial database di repository. Kredensial yang pernah ada di riwayat publik harus dirotasi secara terpisah.

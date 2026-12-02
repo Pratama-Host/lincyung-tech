@@ -5,7 +5,7 @@
 - Repository: Pratama-Host/lincyung-tech
 - Branch: main
 - Baseline commit (sebelum Stage 4): c1b70b48c8a45b356c594679d2dfd89646fd68ae
-- Implementation commit: 64c7c7d63e33624b9e9d9e42029d553006dca2f1
+- Implementation commit: f82a2a66d2c7ce36d0220aa38fb49ef45dc6585d
 - Kontrak: setiap aksi logis mendeklarasikan tepat tiga nama berurutan di `commands` — `[nama fitur (kanonis), alias bahasa Indonesia, singkatan]`.
 
 ## Ringkasan perubahan
@@ -48,12 +48,12 @@ Standarisasi ini **secara sadar mengubah perilaku pemanggilan nama lama**:
 
 | Metrik | Baseline (c1b70b4) | Hasil akhir |
 |---|---|---|
-| Berkas plugin | 570 | 570 |
-| Aksi logis | tidak dilacak | 872 |
-| Nama terdaftar (kanonis + alias + singkatan) | 2616 | 2616 |
+| Berkas plugin | 570 | 539 |
+| Aksi logis | tidak dilacak | 840 |
+| Nama terdaftar (kanonis + alias + singkatan) | 2520 | 2520 |
 | Benturan nama global | tidak diperiksa | 0 |
 
-> Catatan: kolom "Nama terdaftar" untuk baseline tidak dihitung ulang dari commit lama pada pipeline ini; angka 2616 adalah total nama yang kini didaftarkan. Perbandingan jumlah nama lama-vs-baru yang presisi dapat diturunkan dari riwayat git (`git show c1b70b4:src/bot/plugins/<berkas>`).
+> Catatan: kolom "Nama terdaftar" untuk baseline tidak dihitung ulang dari commit lama pada pipeline ini; angka 2520 adalah total nama yang kini didaftarkan. Perbandingan jumlah nama lama-vs-baru yang presisi dapat diturunkan dari riwayat git (`git show c1b70b4:src/bot/plugins/<berkas>`).
 
 ## Dispatch/command yang dipertahankan apa adanya
 
@@ -69,10 +69,10 @@ Catatan transparansi untuk berkas non-literal:
 
 ### Pemeriksaan statis (dijalankan)
 
-- JavaScript syntax check: PASS — SYNTAX CHECK: PASS (674 berkas; 661 JS/CJS, 13 ESM).
-- Command name conflict global (name↔name): PASS — OK: 872 logical actions; 2616 unique names; no name shared between actions.
+- JavaScript syntax check: PASS — SYNTAX CHECK: PASS (643 berkas; 630 JS/CJS, 13 ESM).
+- Command name conflict global (name↔name): PASS — OK: 840 logical actions; 2520 unique names; no name shared between actions.
 - Three-name standardization audit: PASS — OK: every logical action declares exactly three unique names, no legacy commandAliases block remains.
-- Plugin inventory: PASS — PLUGIN INVENTORY: 570 files, 25 categories, 566 literal-command files, 0 computed-command files, 4 without static command declaration, 0 syntax errors.
+- Plugin inventory: PASS — PLUGIN INVENTORY: 539 files, 25 categories, 535 literal-command files, 0 computed-command files, 4 without static command declaration, 0 syntax errors.
 - Connection invariants: PASS — CONNECTION INVARIANT CHECK: PASS
 
 ### Unit test (dijalankan)
@@ -87,6 +87,6 @@ Catatan transparansi untuk berkas non-literal:
 
 - Tidak ada klaim zero semantic drift yang hanya bersandar pada syntax check / unit test; hasil runtime penuh tidak diklaim. Khusus penghapusan nama lama, perubahannya dilaporkan eksplisit di atas.
 - Status di atas dihasilkan dengan menjalankan perintah check yang sama seperti pada workflow GitHub Actions; kegagalan salah satu check akan tampil sebagai FAIL dan membuat job CI gagal.
-- GitHub Actions run ID: 46731391469
+- GitHub Actions run ID: 46805804139
 - Full mapping is in docs/reference/command-aliases.md.
 - ZIP package is produced as a GitHub Actions artifact after all quality steps pass.

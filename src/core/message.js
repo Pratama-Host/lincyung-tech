@@ -1,4 +1,4 @@
-require('../../settings');
+require('../../settings.cjs');
 const fs = require('fs');
 const path = require('path');
 const axios = require('axios');

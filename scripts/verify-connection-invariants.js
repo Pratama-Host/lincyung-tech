@@ -16,7 +16,7 @@ expect(pkg.type === contract.runtime.moduleType, 'package.json harus menggunakan
 expect(pkg.engines?.node === contract.runtime.node, 'engines.node tidak sesuai persyaratan Baileys.');
 expect(pkg.dependencies?.[contract.baileys['package']] === contract.baileys.version, 'spesifikasi Baileys resmi v7 tidak sesuai.');
 expect(!pkg.dependencies?.['@zervonexx/baileys'], 'paket @zervonexx/baileys tidak boleh menjadi dependency.');
-expect(pkg.scripts?.prestart === 'node scripts/prestart.cjs', 'prestart harus memakai bootstrap CommonJS eksplisit.');
+expect(pkg.scripts?.prestart === 'node scripts/prestart.mjs', 'prestart harus memakai bootstrap ESM.');
 expect(pkg.scripts?.['check:baileys'] === 'node scripts/check-baileys-v7.mjs', 'npm check:baileys harus tersedia.');
 expect(fs.existsSync(path.join(root, 'scripts/check-baileys-v7.mjs')), 'Baileys v7 import smoke check harus tersedia.');
 

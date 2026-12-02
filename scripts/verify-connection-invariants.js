@@ -1,88 +1,54 @@
 #!/usr/bin/env node
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-
-const ROOT = path.resolve(__dirname, '..');
-const CONTRACT_PATH = path.join(ROOT, 'docs', 'connection-invariants.json');
-const contract = JSON.parse(fs.readFileSync(CONTRACT_PATH, 'utf8'));
-
-function stableHash(value) {
-    // Recursive stable serialization keeps object key order deterministic.
-    const stable = (input) => {
-        if (Array.isArray(input)) return input.map(stable);
-        if (input && typeof input === 'object') {
-            return Object.fromEntries(Object.keys(input).sort().map((key) => [key, stable(input[key])]));
-        }
-        return input;
-    };
-    return crypto.createHash('sha256').update(JSON.stringify(stable(value))).digest('hex');
-}
-
-function fileHash(relativePath) {
-    const bytes = fs.readFileSync(path.join(ROOT, relativePath));
-    return crypto.createHash('sha256').update(bytes).digest('hex');
-}
-
-function normalizedMessageHash() {
-    // The only approved post-baseline differences in core/message.js are:
-    // (1) the CPanel-only bootstrap block was removed; (2) the shared user
-    // progression initializer import moved from services/rpg.js to progression.js.
-    const file = path.join(ROOT, 'src/core/message.js');
-    let source = fs.readFileSync(file, 'utf8');
-    const nextPath = "require('../services/progression')";
-    const oldPath = "require('../services/rpg')";
-    if (!source.includes(nextPath) || source.includes(oldPath)) {
-        throw new Error('import progression pada core/message.js tidak sesuai pemetaan yang disetujui');
-    }
-    source = source.replace(nextPath, oldPath);
-    return crypto.createHash('sha256').update(source).digest('hex');
-}
-
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
+const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
+const contract = readJson('docs/connection-invariants.json');
+const pkg = readJson('package.json');
 const failures = [];
-for (const [file, expected] of Object.entries(contract.frozenFiles)) {
-    try {
-        const actual = file === 'src/core/message.js' ? normalizedMessageHash() : fileHash(file);
-        if (actual !== expected) failures.push(`${file}: SHA-256 berubah setelah normalisasi yang diizinkan (expected ${expected}, got ${actual})`);
-    } catch (error) {
-        failures.push(`${file}: tidak dapat dibaca (${error.message})`);
-    }
-}
+const warnings = [];
+const expect = (condition, message) => { if (!condition) failures.push(message); };
 
-const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
-for (const key of ['scripts', 'dependencies', 'optionalDependencies', 'overrides', 'engines']) {
-    const actual = stableHash(pkg[key]);
-    const expected = contract.packageContract[key];
-    if (actual !== expected) failures.push(`package.json ${key}: kontrak berubah`);
-}
+expect(pkg.type === contract.runtime.moduleType, 'package.json harus menggunakan ESM pada root.');
+expect(pkg.engines?.node === contract.runtime.node, 'engines.node tidak sesuai persyaratan Baileys.');
+expect(pkg.dependencies?.[contract.baileys['package']] === contract.baileys.version, 'spesifikasi Baileys resmi v7 tidak sesuai.');
+expect(!pkg.dependencies?.['@zervonexx/baileys'], 'paket @zervonexx/baileys tidak boleh menjadi dependency.');
+expect(pkg.scripts?.prestart === 'node scripts/prestart.cjs', 'prestart harus memakai bootstrap CommonJS eksplisit.');
 
-const lockRoot = lock.packages?.[''] || {};
-for (const [key, expected] of [['dependencies', contract.lockContract.rootDependencies], ['engines', contract.lockContract.rootEngines]]) {
-    if (stableHash(lockRoot[key]) !== expected) failures.push(`package-lock.json root ${key}: kontrak berubah`);
+const esmEntry = read('index.js');
+const cjsEntry = read('index.cjs');
+const settings = read('settings.cjs');
+const bot = read('src/core/bot.js');
+const message = read('src/core/message.js');
+const memoryStore = read('src/core/memory-store.js');
+expect(esmEntry.includes("from '@whiskeysockets/baileys'") && esmEntry.includes("await import('./index.cjs')"), 'index.js harus memuat Baileys melalui ESM sebelum adapter CJS.');
+expect(cjsEntry.includes("require('./settings.cjs')"), 'adapter startup harus memuat settings.cjs.');
+expect(cjsEntry.includes('Legacy v6 fork patches skipped'), 'patch internal fork v6 harus dilewati pada Baileys v7.');
+expect(settings.includes("process.env.MONGO_URI || ''"), 'URI database harus dibaca dari MONGO_URI environment variable.');
+expect(!/mongodb\\+srv:\\/\\//i.test(settings), 'kredensial MongoDB tidak boleh ditanam di source code.');
+expect(bot.includes('__LINCYUNG_BAILEYS__') && bot.includes("Browsers.ubuntu('Chrome')"), 'core socket harus memakai namespace ESM Baileys v7 dan browser preset.');
+expect(!bot.includes('makeInMemoryStore') && bot.includes('createInMemoryStore()'), 'core socket harus memakai in-memory store adapter kompatibel v7.');
+expect(bot.includes('lid-mapping.update'), 'core socket harus menyimpan event pemetaan LID/PN.');
+expect(message.includes('__LINCYUNG_BAILEYS__') && message.includes('WebMessageInfo.create('), 'message serializer harus memakai namespace ESM dan protobuf create().');
+expect(!message.includes('.fromObject(') && !message.includes('WebMessageInfo.toObject'), 'API protobuf lama fromObject/toObject harus dihapus.');
+expect(memoryStore.includes('messages.delete') && memoryStore.includes('messaging-history.set'), 'memory store harus menangani delete dan sinkronisasi riwayat.');
+for (const scope of ['src/package.json', 'scripts/package.json', 'test/package.json']) {
+    expect(readJson(scope).type === 'commonjs', `${scope} harus mendeklarasikan batas CommonJS secara eksplisit.`);
 }
-
-const baileysEntry = lock.packages?.['node_modules/@whiskeysockets/baileys'];
-if (stableHash(baileysEntry) !== contract.lockContract.baileysEntry) {
-    failures.push('package-lock.json: entri resolusi Baileys berubah');
-}
-if (pkg.dependencies?.['@whiskeysockets/baileys'] !== contract.lockContract.manifestBaileysSpec) {
-    failures.push('package.json: spesifikasi Baileys berubah');
-}
-if (baileysEntry?.resolved !== contract.lockContract.lockBaileysResolved) {
-    failures.push('package-lock.json: URL/commit Baileys berubah');
-}
+try {
+    const lock = readJson('package-lock.json');
+    const lockedSpec = lock.packages?.['']?.dependencies?.[contract.baileys['package']];
+    if (lockedSpec !== contract.baileys.version) warnings.push('package-lock.json belum diselaraskan; jalankan npm install sebelum npm ci/deploy.');
+} catch (error) { warnings.push(`package-lock.json belum dapat dibaca: ${error.message}`); }
 
 if (failures.length) {
-    process.stderr.write('CONNECTION INVARIANT CHECK: FAILED\n');
-    for (const failure of failures) process.stderr.write(`- ${failure}\n`);
-    process.exitCode = 1;
-} else {
-    process.stdout.write('CONNECTION INVARIANT CHECK: PASS\n');
-    process.stdout.write(`- ${Object.keys(contract.frozenFiles).length - 1} berkas runtime/panel identik dengan source ZIP.\n`);
-    process.stdout.write('- src/core/message.js cocok dengan baseline setelah blok inisialisasi CPanel dihapus dan import initializer progres dipetakan ke layanan baru.\n');
-    process.stdout.write('- package scripts, runtime dependency contract, dan resolusi Baileys tidak berubah.\n');
-    process.stdout.write('- Pemeriksaan ini statis; tidak membuka koneksi WhatsApp.\n');
+    process.stderr.write('CONNECTION / ESM INVARIANT CHECK: FAILED\\n');
+    failures.forEach((item) => process.stderr.write(`- ${item}\\n`));
+    process.exit(1);
 }
+process.stdout.write('CONNECTION / ESM INVARIANT CHECK: PASS\\n');
+process.stdout.write('- ESM bootstrap, Baileys v7, CJS scopes, store adapter, protobuf, LID, dan secret boundary tervalidasi.\\n');
+warnings.forEach((item) => process.stdout.write(`[WARN] ${item}\\n`));

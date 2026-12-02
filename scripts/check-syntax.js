@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-const { spawnSync } = require('child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const ignored = new Set(['node_modules', '.git', 'session', 'jadibot-session']);
@@ -22,32 +21,16 @@ function walk(dir) {
 
 walk(root);
 let failed = 0;
-let checkedInProcess = 0;
-let checkedEsm = 0;
-
 for (const file of files) {
     const relative = path.relative(root, file);
-    if (file.endsWith('.mjs')) {
-        const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
-        if (result.status !== 0) {
-            failed += 1;
-            process.stderr.write(`\n[SYNTAX ERROR] ${relative}\n${result.stderr || result.stdout}`);
-        }
-        checkedEsm += 1;
-        continue;
-    }
-
-    try {
-        new vm.Script(fs.readFileSync(file, 'utf8'), { filename: relative });
-        checkedInProcess += 1;
-    } catch (error) {
+    const result = spawnSync(process.execPath, ['--check', file], { cwd: root, encoding: 'utf8' });
+    if (result.error || result.status !== 0) {
         failed += 1;
-        process.stderr.write(`\n[SYNTAX ERROR] ${relative}\n${error.stack || error.message}\n`);
+        process.stderr.write(`\n[SYNTAX ERROR] ${relative}\n${result.stderr || result.stdout || result.error?.message || 'node --check failed'}`);
     }
 }
-
 if (failed) {
-    process.stderr.write(`\n${failed}/${files.length} berkas gagal pemeriksaan sintaks.\n`);
+    process.stderr.write(`\nSYNTAX CHECK: FAILED (${failed}/${files.length} files).\n`);
     process.exit(1);
 }
-process.stdout.write(`SYNTAX CHECK: PASS (${files.length} berkas; ${checkedInProcess} JS/CJS, ${checkedEsm} ESM).\n`);
+process.stdout.write(`SYNTAX CHECK: PASS (${files.length} JavaScript files; Node respects ESM and CommonJS package scopes).\n`);

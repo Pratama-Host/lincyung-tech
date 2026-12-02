@@ -1,50 +1,39 @@
-# Connection Invariance Contract
+# ESM, Baileys, and Connection Compatibility
 
-## Tujuan
+## Runtime target
 
-Mempertahankan perilaku koneksi yang telah dibuktikan maintainer berjalan 19 hari tanpa terputus. Rebrand tidak boleh mengubah urutan atau perilaku Pterodactyl → Node.js → Baileys → WhatsApp.
+The repository root is ESM (`package.json` uses `"type": "module"`) and requires Node.js 20 or newer. The root entrypoint `index.js` imports the official `@whiskeysockets/baileys` v7 namespace, then loads `index.cjs` as an explicit compatibility adapter.
 
-## Area yang dibekukan
+## CommonJS compatibility boundary
 
-Berkas berikut dipertahankan byte-for-byte dari ZIP sumber:
+This is an ESM-first bootstrap, not yet a blanket conversion of every module. The existing core runtime and dynamic plugin registry still depend on `require()`, `module.exports`, and CommonJS plugin loading. They are isolated through `src/package.json`; maintenance scripts and tests have their own CommonJS package scopes. This preserves the current plugin execution contract while the outer application entrypoint and Baileys integration use ESM.
 
-- `index.js` — bootstrap, pemeriksaan dependency, dan compatibility patch Baileys.
-- `src/core/bot.js` — auth state, pairing, socket, connection update, reconnect, shutdown, dan event lifecycle.
-- `railway.json` — manifest deploy/start.
-- `nixpacks.toml` — fase build/install/start.
-- `call-engine/main.go` dan `call-engine/go.mod` — mesin Go pendamping.
+## Baileys v7 changes
 
-`src/core/message.js` memiliki dua perubahan terlokalisasi yang disengaja: blok inisialisasi database CPanel yang hanya digunakan fitur CPanel dihapus, dan import initializer progres dipindahkan dari `services/rpg.js` ke `services/progression.js`. Selain dua perubahan tersebut, isi file harus identik dengan source ZIP. `scripts/verify-connection-invariants.js` menormalkan import baru ke path lama lalu memeriksa checksum terhadap baseline.
+- The dependency is the official `@whiskeysockets/baileys@7.0.0` package.
+- Node.js 20+ is required.
+- Socket and message modules receive Baileys exports through the ESM namespace initialized by `index.js`.
+- The old `makeInMemoryStore` export is replaced by `src/core/memory-store.js`, preserving the message buckets used by the bot and handling v7 history/delete events.
+- Protobuf `WebMessageInfo.fromObject()` and `toObject()` calls are replaced by `WebMessageInfo.create()`.
+- LID/phone-number pairs are read from v7 metadata and the `lid-mapping.update` event.
+- The large patch set in `index.cjs` was written for a v6 fork. It is guarded so it is skipped on v7 rather than applying regex mutations to incompatible internal files.
 
-Bagian dependency yang dipertahankan:
+## Secrets and database
 
-- `package.json` scripts, `optionalDependencies`, `overrides`, dan `engines` tidak berubah.
-- `package.json` dependencies dan root dependency lock tetap sama kecuali `js-confuser` yang dihapus karena hanya digunakan kategori Obfuscator.
-- Entri dan resolusi Baileys di `package-lock.json` tetap identik dengan source ZIP.
+The MongoDB URI is no longer embedded in source code. Set `MONGO_URI` in the runtime environment. An empty value keeps the local JSON database path. The old URI was already present in the public Git history, so it must be rotated separately; deleting it from the current file does not erase past commits.
 
-Perubahan metadata package (`name`, `description`, `author`, `keywords`) tidak mengubah script startup atau dependency koneksi.
+## Install and verify
 
-## Kontrak perilaku
-
-- Jangan mengganti fork/commit Baileys.
-- Jangan mengubah auth state path atau cara penyimpanan session.
-- Jangan mengubah metode pairing, environment variable pairing, socket options, reconnect counter/delay, disconnect handling, atau graceful shutdown.
-- Jangan mengubah startup command panel, versi runtime panel, restart policy, atau command instalasi dependency pada bagian ini.
-- Jangan memindahkan `index.js`, `src/core/bot.js`, atau file auth session.
-- Perubahan identitas tidak boleh memanggil `newsletterFollow()` otomatis; informasi channel resmi hanya dipakai oleh fitur tampilan/pengelolaan manual.
-
-## Verifikasi lokal
+After pulling `main`, run `npm install` to regenerate the stale lockfile for Baileys v7, then run:
 
 ```bash
+node scripts/check-syntax.js
 node scripts/verify-connection-invariants.js
+node --test test/*.test.js
 ```
 
-Script memeriksa SHA-256 file yang dibekukan, checksum `src/core/message.js` setelah penghapusan blok CPanel dan pemetaan import progres yang disetujui, serta fingerprint dependency/startup. Script ini statis, tidak membuat koneksi WhatsApp dan tidak memodifikasi file.
+Do not use `npm ci` until `package-lock.json` has been regenerated. Static checks do not establish that WhatsApp pairing, reconnect, media, group operations, or every plugin work at runtime; those still require a real bot session after installation.
 
-## Batas bukti
+## Scope of the contract
 
-Checksum membuktikan bahwa file tertentu sama dengan source ZIP, bukan membuktikan jaringan WhatsApp selalu tersedia. Uji runtime harus tetap dilakukan di panel yang sama. ZIP ini tidak memuat export Egg atau konfigurasi aktual Pterodactyl; oleh karena itu Startup Command, image Node, environment, dan restart policy panel harus dipertahankan dari instance yang sudah teruji.
-
-## Kondisi dependency yang diwarisi
-
-Source awal memiliki perbedaan URL Baileys di `package.json` dan `package-lock.json`. Perbedaan ini sengaja tidak diselaraskan dalam rebrand karena mengganti resolusi Baileys berpotensi mengubah perilaku koneksi. Perbaiki hanya dalam pekerjaan terpisah dengan baseline runtime, backup session, dan persetujuan maintainer.
+This file documents the current compatibility boundary and expected connection bootstrap. It does not claim that all 600+ JavaScript files have been converted to ESM or that the live WhatsApp flow has been runtime-tested.

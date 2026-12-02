@@ -14,7 +14,7 @@
   },
   "keywords": [
     "baileys",
-    "whiskeysockets/baileys",
+    "zervonexx/baileys",
     "lincyung-tech",
     "whatsapp-bot",
     "multi-device",
@@ -24,7 +24,6 @@
   "license": "MIT",
   "dependencies": {
     "@hapi/boom": "^10.0.0",
-    "@whiskeysockets/baileys": "https://github.com/dinzid04/hutao-baileys.git",
     "awesome-phonenumber": "^4.4.0",
     "axios": "^1.19.0",
     "big-integer": "^1.6.52",
@@ -41,7 +40,8 @@
     "node-webpmux": "^3.1.7",
     "pino": "^9.4.1",
     "typescript": "5.7.3",
-    "yt-search": "^2.13.1"
+    "yt-search": "^2.13.1",
+    "@zervonexx/baileys": "^5.0.7"
   },
   "optionalDependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",

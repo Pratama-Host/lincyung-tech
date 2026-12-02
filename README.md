@@ -35,8 +35,8 @@ proses Node.js persisten dengan koneksi WhatsApp berbasis Baileys Multi-Device.
 
 ## Ringkasan
 
-- **Runtime:** Node.js (CommonJS), `engines.node >= 18`.
-- **WhatsApp:** Baileys Multi-Device melalui paket `@whiskeysockets/baileys` (fork dari source asal).
+- **Runtime:** Node.js 20+ dengan entrypoint ESM. Modul runtime lama dan dynamic plugin loader dipertahankan dalam batas kompatibilitas CommonJS.
+- **WhatsApp:** Baileys Multi-Device melalui paket resmi `@whiskeysockets/baileys` v7 (ESM-only).
 - **Model plugin:** setiap fitur adalah file mandiri di `src/bot/plugins/<kategori>/` yang dieksekusi
   dalam proses Node.js saat dimuat. Loader memindai direktori, memvalidasi kontrak plugin, lalu
   mendaftarkan command ke command map.
@@ -105,8 +105,7 @@ Prinsip desain:
 - Opsional native: `sharp`, `canvas`, `@ffmpeg-installer/ffmpeg`.
 
 > Jangan mengganti dependency Baileys, fork, commit lockfile, versi Node, startup command, atau
-> pengaturan restart panel hanya untuk merapikan struktur. `package-lock.json` mempertahankan
-> resolusi Baileys dari source asal.
+> pengaturan restart panel hanya untuk merapikan struktur. `package-lock.json` perlu diperbarui setelah dependency resmi v7 diterapkan dengan menjalankan `npm install`.
 
 ---
 
@@ -116,7 +115,7 @@ Proyek diasumsikan sudah diekstrak pada filesystem panel (egg Node.js). Contoh a
 
 ```bash
 # 1. Pasang dependency runtime
-npm install --allow-git=all --no-audit --no-fund
+npm install --no-audit --no-fund
 
 # 2. (Opsional) Bangun Call Engine Go jika fitur panggilan dipakai
 bash scripts/setup-caller.sh
@@ -129,8 +128,7 @@ Pengaturan panel yang perlu dijaga:
 - **Environment:** pertahankan variabel environment yang sudah ada (lihat [Konfigurasi](#konfigurasi)).
 - **Restart policy:** biarkan seperti konfigurasi instance yang sudah berjalan.
 
-Script `prestart` akan memeriksa kelengkapan modul dan menjalankan `npm install` otomatis bila ada
-dependency yang belum terpasang.
+Script `prestart` (`scripts/prestart.cjs`) memeriksa kelengkapan modul dan menjalankan `npm install` otomatis bila ada dependency yang belum terpasang.
 
 ---
 

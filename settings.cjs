@@ -38,7 +38,7 @@ global.tempatDB = 'database.json';  // Nama file database tunggal di folder data
 // MongoDB Cloud (REKOMENDASI agar progres database user/grup tidak hilang saat restart/pindah panel)
 // - Kosongkan ('') jika cuma mau pakai file lokal data/database.json
 // - Session login WA TIDAK disimpan ke MongoDB (tetap 100% lokal di folder ./session masing-masing)
-global.mongoUri = 'mongodb+srv://dinzidam_db_user:YkCxB0hSYRFWjI7u@dinzid.qefopdl.mongodb.net/?retryWrites=true&w=majority';
+global.mongoUri = process.env.MONGO_URI || '';
 global.mongoDbName = 'shiki_ai';
 global.mongoSession = false;         // Session WA selalu lokal masing-masing (tidak disimpan ke MongoDB)
 

@@ -10,7 +10,11 @@ const { parseCommand } = require('./prefix');
 
 const { imageToWebp, videoToWebp, writeExif } = require('../utils/exif');
 const { isUrl, getGroupAdmins, generateMessageTag, getBuffer, getSizeMedia } = require('../utils/helpers');
-const { jidNormalizedUser, proto, getBinaryNodeChildren, getBinaryNodeChild, generateWAMessageContent, generateForwardMessageContent, prepareWAMessageMedia, delay, areJidsSameUser, extractMessageContent, generateMessageID, downloadContentFromMessage, generateWAMessageFromContent, jidDecode, generateWAMessage, toBuffer, getContentType, getDevice } = require('@zervonexx/baileys');
+const baileys = globalThis.__LINCYUNG_BAILEYS__;
+if (!baileys) {
+    throw new Error('Baileys v7 ESM namespace was not initialized by the ESM entrypoint.');
+}
+const { jidNormalizedUser, proto, getBinaryNodeChildren, getBinaryNodeChild, generateWAMessageContent, generateForwardMessageContent, prepareWAMessageMedia, delay, areJidsSameUser, extractMessageContent, generateMessageID, downloadContentFromMessage, generateWAMessageFromContent, jidDecode, generateWAMessage, toBuffer, getContentType, getDevice } = baileys;
 const { getAfk, removeAfk, formatDuration: formatAfkDuration } = require('../services/afk');
 
 const getOwnerNumbers = (Dinz) => {
@@ -138,15 +142,17 @@ const ensureMetadataIndex = (metadata, Dinz = null) => {
     const phoneToLid = new Map();
     const lidToPhone = new Map();
 
-    if (metadata.owner && metadata.ownerLid) {
-        recordLidPair(metadata.ownerLid, metadata.owner, '', Dinz);
-    }
-    if (metadata.subjectOwner && metadata.subjectOwnerLid) {
-        recordLidPair(metadata.subjectOwnerLid, metadata.subjectOwner, '', Dinz);
-    }
-    if (metadata.descOwner && metadata.descOwnerLid) {
-        recordLidPair(metadata.descOwnerLid, metadata.descOwner, '', Dinz);
-    }
+    const ownerLid = metadata.ownerLid || metadata.owner;
+    const ownerPn = metadata.ownerPn || (metadata.ownerLid ? metadata.owner : '');
+    if (ownerLid && ownerPn) recordLidPair(ownerLid, ownerPn, '', Dinz);
+
+    const subjectOwnerLid = metadata.subjectOwnerLid || metadata.subjectOwner;
+    const subjectOwnerPn = metadata.subjectOwnerPn || (metadata.subjectOwnerLid ? metadata.subjectOwner : '');
+    if (subjectOwnerLid && subjectOwnerPn) recordLidPair(subjectOwnerLid, subjectOwnerPn, '', Dinz);
+
+    const descOwnerLid = metadata.descOwnerLid || metadata.descOwner;
+    const descOwnerPn = metadata.descOwnerPn || (metadata.descOwnerLid ? metadata.descOwner : '');
+    if (descOwnerLid && descOwnerPn) recordLidPair(descOwnerLid, descOwnerPn, '', Dinz);
 
     const participants = metadata.participants;
     if (Array.isArray(participants)) {
@@ -848,7 +854,7 @@ async function processSingleUpsert(Dinz, message, msg, store) {
 
           let pbr = {
             ...msg,
-            messages: [proto.WebMessageInfo.fromObject(apb)],
+            messages: [proto.WebMessageInfo.create(apb)],
             type: 'append'
           };
 
@@ -1112,7 +1118,7 @@ Dinz.sendMessage(jid, { contacts: { displayName: `${list.length} Kontak`, contac
 		if (m.isGroup) apb.participant = m.sender;
 		Dinz.ev.emit('messages.upsert', {
 			...m,
-			messages: [proto.WebMessageInfo.fromObject(apb)],
+			messages: [proto.WebMessageInfo.create(apb)],
 			type: 'append'
 		});
 	}
@@ -1387,7 +1393,7 @@ async function Serialize(Dinz, msg, store) {
                 }
             }
 
-            m.quoted.fakeObj = proto.WebMessageInfo.fromObject({
+            m.quoted.fakeObj = proto.WebMessageInfo.create({
                 key: {
                     remoteJid: m.quoted.chat,
                     fromMe: m.quoted.fromMe,
@@ -1413,7 +1419,7 @@ async function Serialize(Dinz, msg, store) {
 
     m.download = () => Dinz.downloadMediaMessage(m)
 
-    m.copy = () => Serialize(Dinz, proto.WebMessageInfo.fromObject(proto.WebMessageInfo.toObject(m)))
+    m.copy = () => Serialize(Dinz, proto.WebMessageInfo.create(m))
 
     m.react = (u) => Dinz.sendMessage(m.chat, { react: { text: u, key: m.key }})
 

@@ -8,15 +8,20 @@ const figlet = require('figlet');
 const moment = require('moment-timezone');
 const { Boom } = require('@hapi/boom');
 const NodeCache = require('node-cache');
+const baileys = globalThis.__LINCYUNG_BAILEYS__;
+if (!baileys || typeof baileys.default !== 'function') {
+    throw new Error('Baileys v7 ESM namespace was not initialized by the ESM entrypoint.');
+}
 const {
     default: makeWASocket,
     useMultiFileAuthState,
     DisconnectReason,
-    makeInMemoryStore,
     fetchLatestBaileysVersion,
     generateMessageID,
-    delay
-} = require('@zervonexx/baileys');
+    delay,
+    Browsers
+} = baileys;
+const { createInMemoryStore } = require('./memory-store');
 
 const botCtx = require('./context');
 const DataBase = require('./database');
@@ -652,9 +657,7 @@ async function _startBotInner() {
         currentBotNumber = sessionNumber;
     }
 
-    const store = await makeInMemoryStore({
-        logger: pino().child({ level: 'silent', stream: 'store' })
-    });
+    const store = createInMemoryStore();
     const sentMessageCache = new NodeCache({ stdTTL: 3600, checkperiod: 180, maxKeys: 800, useClones: false });
     const msgRetryCounterCache = new NodeCache({ stdTTL: 1800, checkperiod: 180, useClones: false });
     const userDevicesCache = new NodeCache({ stdTTL: 600, checkperiod: 120, maxKeys: 1500, useClones: false });
@@ -662,11 +665,10 @@ async function _startBotInner() {
 
     const sock = makeWASocket({
         version,
-        autoFollowNewsletter: false,
         printQRInTerminal: false,
         logger: pino({ level: 'silent' }),
         auth: state,
-        browser: ['Ubuntu', 'Chrome', '22.04.2'],
+        browser: Browsers.ubuntu('Chrome'),
         generateHighQualityLinkPreview: false,
         markOnlineOnConnect: false,
         syncFullHistory: false,
@@ -945,6 +947,11 @@ async function _startBotInner() {
     });
 
     await store.bind(sock.ev);
+
+    // Baileys v7 emits resolved PN/LID pairs as a dedicated mapping event.
+    sock.ev.on('lid-mapping.update', ({ lid, pn } = {}) => {
+        if (lid && pn) recordLidPair(lid, pn, '', sock);
+    });
     // Optimasi RAM: Prune store.messages, cache relay, & file tmp setiap 5 menit agar RAM tetap hemat & stabil 24/7
     if (global._mainStorePruneTimer) clearInterval(global._mainStorePruneTimer);
     global._mainStorePruneTimer = setInterval(() => {

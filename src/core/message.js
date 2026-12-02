@@ -10,7 +10,7 @@ const { parseCommand } = require('./prefix');
 
 const { imageToWebp, videoToWebp, writeExif } = require('../utils/exif');
 const { isUrl, getGroupAdmins, generateMessageTag, getBuffer, getSizeMedia } = require('../utils/helpers');
-const { jidNormalizedUser, proto, getBinaryNodeChildren, getBinaryNodeChild, generateWAMessageContent, generateForwardMessageContent, prepareWAMessageMedia, delay, areJidsSameUser, extractMessageContent, generateMessageID, downloadContentFromMessage, generateWAMessageFromContent, jidDecode, generateWAMessage, toBuffer, getContentType, getDevice } = require('@whiskeysockets/baileys');
+const { jidNormalizedUser, proto, getBinaryNodeChildren, getBinaryNodeChild, generateWAMessageContent, generateForwardMessageContent, prepareWAMessageMedia, delay, areJidsSameUser, extractMessageContent, generateMessageID, downloadContentFromMessage, generateWAMessageFromContent, jidDecode, generateWAMessage, toBuffer, getContentType, getDevice } = require('@zervonexx/baileys');
 const { getAfk, removeAfk, formatDuration: formatAfkDuration } = require('../services/afk');
 
 const getOwnerNumbers = (Dinz) => {

@@ -1,9 +1,9 @@
-const fs = require('fs');
-const path = require('path');
-const axios = require('axios');
-const { randomBytes } = require('crypto');
-const { writeExifImg, writeExifVid } = require('../../../utils/exif');
-const { runFfmpegFile } = require('../audio/_helper');
+import fs from 'fs';
+import path from 'path';
+import axios from 'axios';
+import { randomBytes } from 'crypto';
+import { writeExifImg, writeExifVid } from '../../../utils/exif.js';
+import { runFfmpegFile } from '../audio/_helper.js';
 
 let createCanvas = null, loadImage = null;
 try { ({ createCanvas, loadImage } = require('canvas')); } catch (_) {}
@@ -76,7 +76,7 @@ function renderTextCanvas(text, { bg = 'transparent', fg = '#FFFFFF', stroke = '
     return canvas.toBuffer('image/png');
 }
 
-module.exports = {
+export default {
     name: 'elsyaa-stickers',
     category: 'sticker',
     commands: ['smeme', 'buatstiker-smeme', 'sk-smeme', 'ttp', 'buatstiker-ttp', 'sk-ttp', 'attp', 'buatstiker-attp', 'sk-attp', 'bratgreen', 'buatstiker-bratgreen', 'sk-brageen'],

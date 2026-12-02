@@ -1,6 +1,6 @@
-const { runEphotoEffect } = require('./_helper');
+import { runEphotoEffect } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'underwatertext',
     category: 'ephoto',
     commands: ['underwatertext', 'buatfoto-underwatertext', 'ep-undtext'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'jpmto',
     category: 'broadcast',
     commands: ['jpmto', 'siarkan-jpmto', 'bc-jpmto'],

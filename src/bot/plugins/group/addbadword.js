@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'addbadword',
     category: 'group',
     commands: ['addbadword', 'tambahbadword', 'gr-adddord'],

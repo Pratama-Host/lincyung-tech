@@ -1,7 +1,7 @@
-const youtubeGist = require('../../../services/youtube');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import youtubeGist from '../../../services/youtube.js';
+import { formatCard, toMono, toBoldSans } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'ytmusic',
     category: 'downloader',
     commands: ['ytmusic', 'unduh-ytmusic', 'dl-ytmusic'],

@@ -1,6 +1,6 @@
-const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
+import { downloadToolMediaSafely, resolveToolMediaMeta } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'pixhost',
     category: 'tools',
     commands: ['pixhost', 'olah-pixhost', 'tl-pixhost'],

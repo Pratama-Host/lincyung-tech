@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'delete',
     category: 'group',
     commands: ['delete', 'hapus', 'gr-delete'],

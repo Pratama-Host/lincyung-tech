@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'dbstatus',
     category: 'owner',
     commands: ['dbstatus', 'kelola-dbstatus', 'ow-dbsatus'],

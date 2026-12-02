@@ -1,5 +1,3 @@
-'use strict';
-
 const formatBytes = (bytes) => {
     if (!Number.isFinite(bytes) || bytes < 0) return '-';
     const units = ['B', 'KB', 'MB', 'GB'];
@@ -9,7 +7,7 @@ const formatBytes = (bytes) => {
     return `${value.toFixed(index === 0 ? 0 : 1)} ${units[index]}`;
 };
 
-module.exports = {
+export default {
     name: 'systemstatus',
     category: 'owner',
     commands: ['systemstatus', 'kelola-systemstatus', 'ow-sysstus'],

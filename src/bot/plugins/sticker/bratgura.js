@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'bratgura',
     category: 'sticker',
     commands: ['bratgura', 'buatstiker-bratgura', 'sk-bragura'],

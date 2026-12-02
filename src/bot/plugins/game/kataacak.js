@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'kataacak',
     category: 'game',
     commands: ['kataacak', 'main-kataacak', 'gm-katacak'],

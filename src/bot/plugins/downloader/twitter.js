@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'twitter',
     category: 'downloader',
     commands: ['twitter', 'twdl', 'dl-twitter'],

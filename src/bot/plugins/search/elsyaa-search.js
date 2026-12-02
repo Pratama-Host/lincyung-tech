@@ -1,5 +1,5 @@
-const axios = require('axios');
-const cheerio = require('cheerio');
+import axios from 'axios';
+import cheerio from 'cheerio';
 
 const UA_APP = 'HuTaoBot/1.5 (+https://github.com/dinzid04/HuTao-MD)';
 const UA_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
@@ -18,7 +18,7 @@ const CRYPTO_ALIASES = {
     matic: 'matic-network', pol: 'polygon-ecosystem-token'
 };
 
-module.exports = {
+export default {
     name: 'elsyaa-search',
     category: 'search',
     commands: ['wiki', 'cari-wiki', 'sr-wiki', 'kripto', 'cari-kripto', 'sr-kripto', 'nasa', 'cari-nasa', 'sr-nasa', 'detik', 'cari-detik', 'sr-detik', 'cookpad', 'cari-cookpad', 'sr-cookpad', 'mcpedl', 'cari-mcpedl', 'sr-mcpedl', 'hokchar', 'cari-hokchar', 'sr-hokchar'],

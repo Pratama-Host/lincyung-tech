@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'gadelete',
     category: 'group',
     commands: ['gadelete', 'kelolagrup-gadelete', 'gr-gadlete'],

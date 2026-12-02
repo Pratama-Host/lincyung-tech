@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'totag',
     category: 'group',
     commands: ['totag', 'kelolagrup-totag', 'gr-totag'],

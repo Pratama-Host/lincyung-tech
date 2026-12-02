@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 async function downloadSpotify(url) {
     if (!url || typeof url !== 'string') {
@@ -70,6 +70,5 @@ async function downloadSpotify(url) {
     throw new Error("Gagal mengunduh musik Spotify. Pastikan link track lagu publik dan valid.");
 }
 
-module.exports = {
-    downloadSpotify
-};
+export { downloadSpotify };
+export default { downloadSpotify };

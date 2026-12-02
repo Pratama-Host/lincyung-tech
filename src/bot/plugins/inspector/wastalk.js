@@ -1,6 +1,6 @@
-const { formatCard, resolveFullIdentity } = require('./_helper');
+import { formatCard, resolveFullIdentity } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'wastalk',
     category: 'inspector',
     commands: ['wastalk', 'periksa-wastalk', 'in-wastalk'],

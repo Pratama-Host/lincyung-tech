@@ -1,6 +1,6 @@
-const { formatCard, cleanDigits } = require('./_helper');
+import { formatCard, cleanDigits } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'inspect',
     category: 'inspector',
     commands: ['inspect', 'periksa-periksa', 'in-inspect'],

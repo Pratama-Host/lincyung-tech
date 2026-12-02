@@ -1,6 +1,6 @@
-const { runRichGame } = require('./_helper');
+import { runRichGame } from './_helper.js';
 
-module.exports = {
+export default {
     name: '2048',
     category: 'richgame',
     commands: ['2048', 'main-2048', 'rg-2048'],

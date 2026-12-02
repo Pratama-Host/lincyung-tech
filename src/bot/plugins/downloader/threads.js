@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'threads',
     category: 'downloader',
     commands: ['threads', 'unduh-threads', 'dl-threads'],

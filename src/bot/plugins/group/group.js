@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'group',
     category: 'group',
     commands: ['group', 'kelolagrup-grup', 'gr-group'],

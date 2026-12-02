@@ -1,10 +1,8 @@
-'use strict';
-
 const lastAnnouncementAt = new Map();
 const CHAT_COOLDOWN_MS = 30 * 1000;
 const MAX_LENGTH = 1500;
 
-module.exports = {
+export default {
     name: 'group-announcement',
     category: 'group',
     commands: ['announce', 'kelolagrup-announce', 'gr-annunce'],

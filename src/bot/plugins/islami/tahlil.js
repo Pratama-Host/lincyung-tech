@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tahlil',
     category: 'islami',
     commands: ['tahlil', 'baca-tahlil', 'is-tahlil'],

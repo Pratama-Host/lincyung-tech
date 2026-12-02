@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'autojoin',
     category: 'broadcast',
     commands: ['autojoin', 'siarkan-autojoin', 'bc-autjoin'],

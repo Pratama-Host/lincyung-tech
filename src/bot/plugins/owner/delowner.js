@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'delowner',
     category: 'owner',
     commands: ['delowner', 'hapusowner', 'ow-delwner'],

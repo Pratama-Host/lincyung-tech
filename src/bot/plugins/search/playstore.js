@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'playstore',
     category: 'search',
     commands: ['playstore', 'cari-playstore', 'sr-plasore'],

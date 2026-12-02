@@ -1,10 +1,10 @@
-const { generateWAMessageFromContent, proto } = require('@whiskeysockets/baileys');
-const limitSvc = require('../../../services/limit');
-const scheduler = require('../../../core/scheduler');
-const jagaGrup = require('../group/jagagrup');
-const customReactSvc = require('../../../services/custom-react');
+import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
+import limitSvc from '../../../services/limit.js';
+import scheduler from '../../../core/scheduler.js';
+import jagaGrup from '../group/jagagrup.js';
+import customReactSvc from '../../../services/custom-react.js';
 
-module.exports = {
+export default {
     name: 'cekonoff',
     category: 'owner',
     commands: ['cekonoff', 'statusonoff', 'ow-ceknoff'],

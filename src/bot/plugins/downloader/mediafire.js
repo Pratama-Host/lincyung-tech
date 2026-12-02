@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'mediafire',
     category: 'downloader',
     commands: ['mediafire', 'unduh-mediafire', 'dl-medaire'],

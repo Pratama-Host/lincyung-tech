@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tarot',
     category: 'primbon',
     commands: ['tarot', 'ramal-tarot', 'pr-tarot'],

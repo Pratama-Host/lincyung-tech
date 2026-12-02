@@ -1,5 +1,3 @@
-'use strict';
-
 const {
     ensureCommunicationCenter,
     normalizeJid,
@@ -219,7 +217,7 @@ installPersistentScheduler({
     onDue: (campaignId, socket, database) => runCampaign(socket, database, campaignId)
 });
 
-module.exports = {
+export default {
     name: 'communication-center',
     category: 'owner',
     commands: ['commsubscribe', 'kelola-commsubscribe', 'ow-combibe', 'commsunsubscribe', 'kelola-commsunsubscribe', 'ow-comuibe', 'commstatus', 'kelola-commstatus', 'ow-comttus', 'comtemplate', 'kelola-comtemplate', 'ow-commate', 'campaign', 'kelola-campaign', 'ow-camaign'],

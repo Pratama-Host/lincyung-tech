@@ -1,6 +1,6 @@
-const { callEngine, formatCard, toMono, toBoldSans } = require('./_helper');
+import { callEngine, formatCard, toMono, toBoldSans } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'calllink',
     category: 'call',
     commands: ['calllink', 'panggil-calllink', 'ca-callink'],

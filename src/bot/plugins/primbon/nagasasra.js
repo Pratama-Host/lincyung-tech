@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'nagasasra',
     category: 'primbon',
     commands: ['nagasasra', 'ramal-nagasasra', 'pr-nagssra'],

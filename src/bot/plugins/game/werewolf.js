@@ -1,6 +1,6 @@
-const { handleWerewolfCmd } = require('../../../services/games-extra');
+import { handleWerewolfCmd } from '../../../services/games-extra.js';
 
-module.exports = {
+export default {
     name: 'werewolf',
     category: 'game',
     commands: ['werewolf', 'main-werewolf', 'gm-werwolf'],

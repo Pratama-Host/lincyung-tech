@@ -1,8 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const axios = require('axios');
-const { randomBytes } = require('crypto');
-const { runFfmpegFile } = require('../audio/_helper');
+import fs from 'fs';
+import path from 'path';
+import axios from 'axios';
+import { randomBytes } from 'crypto';
+import { runFfmpegFile } from '../audio/_helper.js';
 
 let sharp = null;
 try { sharp = require('sharp'); } catch (_) {}
@@ -140,7 +140,7 @@ function buildSingleJpegPdf(jpegBuf) {
     return Buffer.concat(parts);
 }
 
-module.exports = {
+export default {
     name: 'elsyaa-tools',
     category: 'tools',
     commands: ['calc', 'hitung', 'tl-calc', 'base64', 'olah-base64', 'tl-base64', 'text2biner', 'olah-text2biner', 'tl-texbner', 'biner2text', 'olah-biner2text', 'tl-bin2ext', 'barcode', 'olah-barcode', 'tl-barcode', 'kurs', 'olah-kurs', 'tl-kurs', 'jarak', 'olah-jarak', 'tl-jarak', 'cekoperator', 'operatorcek', 'tl-ceketor', 'cekplat', 'platcek', 'tl-cekplat', 'kodebahasa', 'olah-kodebahasa', 'tl-kodaasa', 'kodewilayah', 'olah-kodewilayah', 'tl-kodiyah', 'cekwa', 'wacek', 'tl-cekwa', 'cekbio', 'biocek', 'tl-cekbio', 'getpp', 'olah-getpp', 'tl-getpp', 'toptv', 'olah-toptv', 'tl-toptv', 'tofile', 'olah-tofile', 'tl-tofile', 'compress', 'olah-compress', 'tl-comress', 'compressvid', 'olah-compressvid', 'tl-comevid', 'img2pdf', 'olah-img2pdf', 'tl-img2pdf', 'speedtest', 'olah-speedtest', 'tl-spedest', 'clonesite', 'olah-clonesite', 'tl-cloeite', 'cariloker', 'olah-cariloker', 'tl-carlker'],

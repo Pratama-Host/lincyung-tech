@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 async function uploadToCDN(buffer, mimeType = 'image/png') {
     try {
@@ -54,7 +54,5 @@ async function removeBackground(imageBuffer) {
     }
 }
 
-module.exports = {
-    upscaleImage,
-    removeBackground
-};
+export { upscaleImage, removeBackground };
+export default { upscaleImage, removeBackground };

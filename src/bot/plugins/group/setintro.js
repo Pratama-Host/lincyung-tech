@@ -1,6 +1,6 @@
-const { getGroupObj } = require('./_helper');
+import { getGroupObj } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'setintro',
     category: 'group',
     commands: ['setintro', 'aturintro', 'gr-setntro'],

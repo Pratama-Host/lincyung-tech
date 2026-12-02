@@ -5,7 +5,7 @@ const {
     clearMediaCaches
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'setaudiomenu',
     category: 'setup',
     commands: ['setaudiomenu', 'setaudio', 'st-setienu'],

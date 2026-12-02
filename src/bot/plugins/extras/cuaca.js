@@ -1,6 +1,6 @@
-const { toBoldSans, toMono, toSmallCaps, formatCard, loadScraper } = require('./_helper');
+import { toBoldSans, toMono, toSmallCaps, formatCard, loadScraper } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'cuaca',
     category: 'extras',
     commands: ['cuaca', 'weather', 'ex-cuaca'],

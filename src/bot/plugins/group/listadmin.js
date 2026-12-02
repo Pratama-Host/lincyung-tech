@@ -1,6 +1,6 @@
-const { formatCard, cleanNum } = require('./_helper');
+import { formatCard, cleanNum } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'listadmin',
     category: 'group',
     commands: ['listadmin', 'kelolagrup-listadmin', 'gr-lisamin'],

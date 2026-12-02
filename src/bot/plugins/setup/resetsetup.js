@@ -8,7 +8,7 @@ const {
     clearMediaCaches
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'resetsetup',
     category: 'setup',
     commands: ['resetsetup', 'atur-resetsetup', 'st-resstup'],

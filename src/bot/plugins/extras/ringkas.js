@@ -1,6 +1,6 @@
-const { formatCard, loadScraper, getQuotedText } = require('./_helper');
+import { formatCard, loadScraper, getQuotedText } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'ringkas',
     category: 'extras',
     commands: ['ringkas', 'summarize', 'ex-ringkas'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'snackvideo',
     category: 'downloader',
     commands: ['snackvideo', 'unduh-snackvideo', 'dl-snavdeo'],

@@ -1,4 +1,4 @@
-const { formatCard } = require('../../../utils/formatter');
+import { formatCard } from '../../../utils/formatter.js';
 
 const PROTECTED_COMMANDS = new Set([
     'togglefitur', 'offfitur', 'onfitur', 'disablefitur', 'enablefitur', 'listoff',
@@ -23,7 +23,7 @@ function saveDisabledSet(botCtx, set) {
     botCtx.saveRootDb();
 }
 
-module.exports = {
+export default {
     name: 'togglefitur',
     category: 'owner',
     commands: ['togglefitur', 'kelola-togglefitur', 'ow-togetur', 'offfitur', 'kelola-offfitur', 'ow-offitur', 'onfitur', 'kelola-onfitur', 'ow-onfitur', 'listoff', 'kelola-listoff', 'ow-listoff'],

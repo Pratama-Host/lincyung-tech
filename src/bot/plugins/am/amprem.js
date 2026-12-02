@@ -1,7 +1,7 @@
-const amEngine = require('../../../services/am-engine');
-const { formatCard } = require('../../../utils/formatter');
+import amEngine from '../../../services/am-engine.js';
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'amprem',
     category: 'am',
     commands: ['amprem', 'kelolaam-amprem', 'am-amprem'],

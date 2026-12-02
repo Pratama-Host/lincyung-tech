@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tebakkata',
     category: 'game',
     commands: ['tebakkata', 'main-tebakkata', 'gm-tebkata'],

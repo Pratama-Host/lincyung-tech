@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tebakhewan',
     category: 'game',
     commands: ['tebakhewan', 'main-tebakhewan', 'gm-tebhwan'],

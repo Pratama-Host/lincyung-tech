@@ -1,7 +1,7 @@
-const axios = require('axios');
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
+import axios from 'axios';
+import fs from 'fs';
+import path from 'path';
+import os from 'os';
 let createCanvas, loadImage;
 try { ({ createCanvas, loadImage } = require('canvas')); } catch (e) {}
 
@@ -257,10 +257,5 @@ async function renderBratGura(text) {
 
 
 
-module.exports = {
-    getBratBuffer,
-    getBratVidBuffer,
-    renderBratCanvas,
-    renderBratHD,
-    renderBratGura,
-};
+export { getBratBuffer, getBratVidBuffer, renderBratCanvas, renderBratHD, renderBratGura };
+export default { getBratBuffer, getBratVidBuffer, renderBratCanvas, renderBratHD, renderBratGura };

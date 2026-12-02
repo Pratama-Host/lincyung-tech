@@ -1,6 +1,6 @@
-const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
+import { downloadToolMediaSafely, resolveToolMediaMeta } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'top4top',
     category: 'tools',
     commands: ['top4top', 'olah-top4top', 'tl-top4top'],

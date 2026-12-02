@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'mute',
     category: 'group',
     commands: ['mute', 'kelolagrup-mute', 'gr-mute'],

@@ -1,6 +1,6 @@
-const { cleanNum, getGroupObj, resolveTargetJid: _resolveTargetJid } = require('./_helper');
+import { cleanNum, getGroupObj, resolveTargetJid as _resolveTargetJid } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'unwarn',
     category: 'group',
     commands: ['unwarn', 'kelolagrup-unwarn', 'gr-unwarn'],

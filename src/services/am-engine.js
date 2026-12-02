@@ -1,6 +1,6 @@
-const axios = require('axios');
-const crypto = require('crypto');
-const botCtx = require('../core/context');
+import axios from 'axios';
+import crypto from 'crypto';
+import botCtx from '../core/context.js';
 
 const DEFAULT_AM_BASE = 'https://am.gadingkencana04.workers.dev';
 const GEN_EMAIL_BASE = 'https://generator.email';
@@ -342,19 +342,5 @@ function formatBulkJobTxt(job) {
     return lines.join('\n');
 }
 
-module.exports = {
-    DEFAULT_AM_BASE,
-    getAmBaseUrl,
-    getAmAccessConfig,
-    setAmAccessConfig,
-    checkAmAccess,
-    generateTempEmail,
-    extractAmVerifyLinkFromHtml,
-    pollVerificationLink,
-    sendAmVerification,
-    verifyAmLink,
-    createSingleAutoAmAccount,
-    startBulkAmJob,
-    getBulkJob,
-    formatBulkJobTxt
-};
+export { DEFAULT_AM_BASE, getAmBaseUrl, getAmAccessConfig, setAmAccessConfig, checkAmAccess, generateTempEmail, extractAmVerifyLinkFromHtml, pollVerificationLink, sendAmVerification, verifyAmLink, createSingleAutoAmAccount, startBulkAmJob, getBulkJob, formatBulkJobTxt };
+export default { DEFAULT_AM_BASE, getAmBaseUrl, getAmAccessConfig, setAmAccessConfig, checkAmAccess, generateTempEmail, extractAmVerifyLinkFromHtml, pollVerificationLink, sendAmVerification, verifyAmLink, createSingleAutoAmAccount, startBulkAmJob, getBulkJob, formatBulkJobTxt };

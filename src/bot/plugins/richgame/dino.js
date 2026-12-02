@@ -1,6 +1,6 @@
-const { runRichGame } = require('./_helper');
+import { runRichGame } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'dino',
     category: 'richgame',
     commands: ['dino', 'main-dino', 'rg-dino'],

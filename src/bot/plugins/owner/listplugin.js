@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'listplugin',
     category: 'owner',
     commands: ['listplugin', 'kelola-listplugin', 'ow-lislgin'],

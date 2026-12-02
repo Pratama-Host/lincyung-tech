@@ -1,6 +1,6 @@
-const { MAX_MEMBERS, cleanNum, getUser } = require('./_helper');
+import { MAX_MEMBERS, cleanNum, getUser } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'clanjoin',
     category: 'clan',
     commands: ['clanjoin', 'kelolaklan-clanjoin', 'cl-clajoin'],

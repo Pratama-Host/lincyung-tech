@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'autoswgc',
     category: 'broadcast',
     commands: ['autoswgc', 'siarkan-autoswgc', 'bc-autswgc'],

@@ -1,6 +1,6 @@
-const { formatCard, recordLidMapping, resolveLidToPhone, resolvePhoneToLid, isLikelyLidNumber, cleanDigits } = require('./_helper');
+import { formatCard, recordLidMapping, resolveLidToPhone, resolvePhoneToLid, isLikelyLidNumber, cleanDigits } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'listlid',
     category: 'inspector',
     commands: ['listlid', 'periksa-listlid', 'in-listlid'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'haditsarbain',
     category: 'islami',
     commands: ['haditsarbain', 'baca-haditsarbain', 'is-hadaain'],

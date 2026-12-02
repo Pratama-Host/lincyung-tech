@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'simbolmimpi',
     category: 'primbon',
     commands: ['simbolmimpi', 'ramal-simbolmimpi', 'pr-simlmpi'],

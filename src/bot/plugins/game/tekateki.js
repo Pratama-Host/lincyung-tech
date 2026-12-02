@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tekateki',
     category: 'game',
     commands: ['tekateki', 'main-tekateki', 'gm-tekteki'],

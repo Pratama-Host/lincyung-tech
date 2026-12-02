@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'outclosegc',
     category: 'broadcast',
     commands: ['outclosegc', 'siarkan-outclosegc', 'bc-outoegc'],

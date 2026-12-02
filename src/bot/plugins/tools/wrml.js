@@ -1,6 +1,6 @@
-const { formatCard, formatNumber } = require('../../../utils/formatter');
+import { formatCard, formatNumber } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'wrml',
     category: 'tools',
     commands: ['hitungwrmlbb', 'olah-hitungwrmlbb', 'tl-hitwlbb'],

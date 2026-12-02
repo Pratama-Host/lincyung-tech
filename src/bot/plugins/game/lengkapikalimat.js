@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'lengkapikalimat',
     category: 'game',
     commands: ['lengkapikalimat', 'main-lengkapikalimat', 'gm-lenimat'],

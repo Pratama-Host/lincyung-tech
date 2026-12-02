@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setprefix',
     category: 'owner',
     commands: ['setprefix', 'prefix', 'ow-setrfix'],

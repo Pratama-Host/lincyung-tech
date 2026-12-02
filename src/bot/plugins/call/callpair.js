@@ -1,6 +1,6 @@
-const { callEngine, formatCard, toMono, toBoldSans, normalizeDigits } = require('./_helper');
+import { callEngine, formatCard, toMono, toBoldSans, normalizeDigits } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'callpair',
     category: 'call',
     commands: ['callpair', 'panggil-callpair', 'ca-calpair'],

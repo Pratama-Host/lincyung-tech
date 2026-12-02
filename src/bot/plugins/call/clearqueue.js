@@ -1,6 +1,6 @@
-const { callEngine } = require('./_helper');
+import { callEngine } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'clearqueue',
     category: 'call',
     commands: ['clearqueue', 'panggil-clearqueue', 'ca-cleqeue'],

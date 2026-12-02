@@ -1,10 +1,10 @@
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
-const crypto = require('crypto');
-const axios = require('axios');
-const baileys = require('@whiskeysockets/baileys');
-const { formatCard } = require('../utils/formatter');
+import fs from 'fs';
+import path from 'path';
+import os from 'os';
+import crypto from 'crypto';
+import axios from 'axios';
+import baileys from '@whiskeysockets/baileys';
+import { formatCard } from '../utils/formatter.js';
 
 const RAW_BASE = 'https://raw.githubusercontent.com/noxXza/data/refs/heads/main';
 const CERT_URL = `${RAW_BASE}/certificate.json`;
@@ -743,13 +743,5 @@ async function sendRichHtml(Dinz, m, { title, htmlPayload, trustedSources = ['no
     return sendRichHtmlToJid(Dinz, m.chat, { title, htmlPayload, trustedSources, bypassDownload });
 }
 
-module.exports = {
-    YOUHU_GAMES,
-    sendYouhuRichGame,
-    sendRichPingDashboard,
-    sendRichHtml,
-    sendRichHtmlToJid,
-    sendRichTable,
-    sendRichCode,
-    sendRichCard
-};
+export { YOUHU_GAMES, sendYouhuRichGame, sendRichPingDashboard, sendRichHtml, sendRichHtmlToJid, sendRichTable, sendRichCode, sendRichCard };
+export default { YOUHU_GAMES, sendYouhuRichGame, sendRichPingDashboard, sendRichHtml, sendRichHtmlToJid, sendRichTable, sendRichCode, sendRichCard };

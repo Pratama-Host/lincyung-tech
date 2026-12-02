@@ -1,6 +1,6 @@
-const { formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import { formatCard, loadScraper, fetchImageBufferSafe } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'dramaboxtrend',
     category: 'extras',
     commands: ['dramaboxtrend', 'info-dramaboxtrend', 'ex-draoend'],

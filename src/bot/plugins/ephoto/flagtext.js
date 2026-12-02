@@ -1,6 +1,6 @@
-const { runEphotoEffect } = require('./_helper');
+import { runEphotoEffect } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'flagtext',
     category: 'ephoto',
     commands: ['flagtext', 'buatfoto-flagtext', 'ep-flatext'],

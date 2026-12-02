@@ -1,6 +1,6 @@
-const { formatCard, formatNumber, getUser, calcClanPower } = require('./_helper');
+import { formatCard, formatNumber, getUser, calcClanPower } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'clanwar',
     category: 'clan',
     commands: ['clanwar', 'kelolaklan-clanwar', 'cl-clanwar'],

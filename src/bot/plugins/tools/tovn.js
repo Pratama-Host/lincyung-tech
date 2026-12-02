@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tovn',
     category: 'tools',
     commands: ['tovn', 'olah-tovn', 'tl-tovn'],

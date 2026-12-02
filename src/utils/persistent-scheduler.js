@@ -1,5 +1,3 @@
-'use strict';
-
 const {
     ensureCommunicationCenter,
     findCampaign,
@@ -361,20 +359,5 @@ function installPersistentScheduler(options = {}) {
     };
 }
 
-module.exports = {
-    MAX_SCHEDULES,
-    MAX_FUTURE_MS,
-    MIN_LEAD_MS,
-    DEFAULT_TIME_ZONE,
-    parseLocalDateTime,
-    createScheduledCampaign,
-    getScheduleForCampaign,
-    cancelScheduledCampaign,
-    markScheduleStatus,
-    reconcileOrphanedSchedules,
-    markCampaignWorkerActive,
-    markCampaignWorkerFinished,
-    isCampaignWorkerActive,
-    processDueSchedules,
-    installPersistentScheduler
-};
+export { MAX_SCHEDULES, MAX_FUTURE_MS, MIN_LEAD_MS, DEFAULT_TIME_ZONE, parseLocalDateTime, createScheduledCampaign, getScheduleForCampaign, cancelScheduledCampaign, markScheduleStatus, reconcileOrphanedSchedules, markCampaignWorkerActive, markCampaignWorkerFinished, isCampaignWorkerActive, processDueSchedules, installPersistentScheduler };
+export default { MAX_SCHEDULES, MAX_FUTURE_MS, MIN_LEAD_MS, DEFAULT_TIME_ZONE, parseLocalDateTime, createScheduledCampaign, getScheduleForCampaign, cancelScheduledCampaign, markScheduleStatus, reconcileOrphanedSchedules, markCampaignWorkerActive, markCampaignWorkerFinished, isCampaignWorkerActive, processDueSchedules, installPersistentScheduler };

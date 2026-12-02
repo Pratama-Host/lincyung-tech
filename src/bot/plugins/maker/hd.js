@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'hd',
     category: 'maker',
     commands: ['hd', 'buat-hd', 'mk-hd'],

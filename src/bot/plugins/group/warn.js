@@ -1,6 +1,6 @@
-const { formatCard, cleanNum, getGroupObj, resolveTargetJid: _resolveTargetJid } = require('./_helper');
+import { formatCard, cleanNum, getGroupObj, resolveTargetJid as _resolveTargetJid } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'warn',
     category: 'group',
     commands: ['warn', 'kelolagrup-warn', 'gr-warn'],

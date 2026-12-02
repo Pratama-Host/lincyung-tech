@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setleft',
     category: 'group',
     commands: ['setleft', 'aturleft', 'gr-setleft'],

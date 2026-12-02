@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setdelaypushkontak',
     category: 'broadcast',
     commands: ['setdelaypushkontak', 'aturdelaypushkontak', 'bc-setutak'],

@@ -163,13 +163,5 @@ function attachChatThemeHelpers(sock) {
     return sock;
 }
 
-module.exports = {
-    CHAT_THEMES,
-    NAMED_COLORS,
-    resolveTheme,
-    parseArgbColor,
-    setChatTheme,
-    setChatThemeColor,
-    clearChatTheme,
-    attachChatThemeHelpers
-};
+export { CHAT_THEMES, NAMED_COLORS, resolveTheme, parseArgbColor, setChatTheme, setChatThemeColor, clearChatTheme, attachChatThemeHelpers };
+export default { CHAT_THEMES, NAMED_COLORS, resolveTheme, parseArgbColor, setChatTheme, setChatThemeColor, clearChatTheme, attachChatThemeHelpers };

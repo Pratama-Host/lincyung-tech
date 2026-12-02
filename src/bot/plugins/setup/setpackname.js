@@ -1,6 +1,6 @@
-const { formatCard, requireMainSetupAccess, updateSettingsScalar } = require('./_helper');
+import { formatCard, requireMainSetupAccess, updateSettingsScalar } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'setpackname',
     category: 'setup',
     commands: ['setpackname', 'setpack', 'st-setcame'],

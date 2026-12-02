@@ -1,4 +1,3 @@
-'use strict';
 const COMMAND_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 // `commands` in every feature file holds exactly three names per logical action:
 //   1. the canonical command (the handler's own dispatch name),
@@ -307,16 +306,5 @@ function chunkCommands(commands) {
   }
   return actions;
 }
-module.exports={
-  NAMES_PER_ACTION,
-  normalize,
-  extractDeclaredCommands,
-  commandGroups,
-  translatedPrimary,
-  abbreviationFor,
-  shortHash,
-  buildPluginAliasActions,
-  buildAliasPlan,
-  expandNames,
-  chunkCommands
-};
+export { NAMES_PER_ACTION, normalize, extractDeclaredCommands, commandGroups, translatedPrimary, abbreviationFor, shortHash, buildPluginAliasActions, buildAliasPlan, expandNames, chunkCommands };
+export default { NAMES_PER_ACTION, normalize, extractDeclaredCommands, commandGroups, translatedPrimary, abbreviationFor, shortHash, buildPluginAliasActions, buildAliasPlan, expandNames, chunkCommands };

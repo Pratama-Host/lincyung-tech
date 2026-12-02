@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'gimage',
     category: 'search',
     commands: ['gimage', 'cari-gimage', 'sr-gimage'],

@@ -1,6 +1,6 @@
-const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
+import { downloadToolMediaSafely, resolveToolMediaMeta } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'tourl',
     category: 'tools',
     commands: ['tourl', 'olah-tourl', 'tl-tourl'],

@@ -1,4 +1,4 @@
-const { generateWAMessageFromContent, proto } = require('@whiskeysockets/baileys');
+import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
 
 const GUARD_CATEGORIES = [
     {
@@ -159,7 +159,7 @@ async function sendGuardInteractivePanel({ Dinz, m, group, pfx, botname, Reply }
     }
 }
 
-module.exports = {
+export default {
     name: 'jagagrup',
     category: 'group',
     commands: ['jagagrup', 'kelolagrup-jagagrup', 'gr-jaggrup', 'antilink', 'kelolagrup-antilink', 'gr-antlink', 'antilink2', 'kelolagrup-antilink2', 'gr-antlnk2', 'antilinkwa', 'kelolagrup-antilinkwa', 'gr-antikwa', 'antilinkall', 'kelolagrup-antilinkall', 'gr-antiall', 'antihidetag', 'kelolagrup-antihidetag', 'gr-antitag', 'antibadword', 'kelolagrup-antibadword', 'gr-antaord', 'antitoxic', 'kelolagrup-antitoxic', 'gr-anttxic', 'antiswgc', 'kelolagrup-antiswgc', 'gr-antswgc', 'antiswgckick', 'kelolagrup-antiswgckick', 'gr-antgick', 'antitagsw', 'kelolagrup-antitagsw', 'gr-anttgsw', 'antitagswkick', 'kelolagrup-antitagswkick', 'cmd-antitagswkick-8us7', 'antisticker', 'kelolagrup-antisticker', 'gr-anttker', 'antidocument', 'kelolagrup-antidocument', 'gr-antcent', 'antivirtex', 'kelolagrup-antivirtex', 'gr-antitex', 'antispam', 'kelolagrup-antispam', 'gr-antspam', 'antijudol', 'kelolagrup-antijudol', 'gr-antjdol', 'antiphising', 'kelolagrup-antiphising', 'gr-anthing', 'welcome', 'kelolagrup-welcome', 'gr-welcome', 'left', 'kelolagrup-left', 'gr-left', 'levelupgrup', 'kelolagrup-levelupgrup', 'gr-levurup', 'mutegrup', 'kelolagrup-mutegrup', 'gr-mutgrup'],

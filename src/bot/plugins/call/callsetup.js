@@ -1,6 +1,6 @@
-const { callEngine, formatCard, toMono, toSmallCaps } = require('./_helper');
+import { callEngine, formatCard, toMono, toSmallCaps } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'callsetup',
     category: 'call',
     commands: ['callsetup', 'panggil-callsetup', 'ca-calstup'],

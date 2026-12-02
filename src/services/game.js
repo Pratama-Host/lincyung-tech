@@ -1,7 +1,7 @@
-const axios = require('axios');
-const { addBonusLimit } = require('./limit');
-const { getRandomQuizItem } = require('./quiz-bank');
-const { initRpgUser, HITORI_RPG } = require('./progression');
+import axios from 'axios';
+import { addBonusLimit } from './limit.js';
+import { getRandomQuizItem } from './quiz-bank.js';
+import { initRpgUser, HITORI_RPG } from './progression.js';
 
 function randInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -358,9 +358,5 @@ const handleGameAnswer = async (Dinz, m, bodyText, isCmd = false, command = '') 
     return false;
 };
 
-module.exports = {
-    gamesConfig,
-    startGame,
-    handleGameAnswer,
-    grantRandomGameReward
-};
+export { gamesConfig, startGame, handleGameAnswer, grantRandomGameReward };
+export default { gamesConfig, startGame, handleGameAnswer, grantRandomGameReward };

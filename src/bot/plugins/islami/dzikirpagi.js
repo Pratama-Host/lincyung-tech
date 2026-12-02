@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'dzikirpagi',
     category: 'islami',
     commands: ['dzikirpagi', 'baca-dzikirpagi', 'is-dziragi'],

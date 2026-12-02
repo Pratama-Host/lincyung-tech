@@ -1,2 +1,2 @@
-'use strict';
-module.exports = require('../bot/handlers/jadibot');
+export { default } from '../bot/handlers/jadibot.js';
+export * from '../bot/handlers/jadibot.js';

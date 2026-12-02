@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'fakewa',
     category: 'maker',
     commands: ['fakewa', 'buat-fakewa', 'mk-fakewa'],

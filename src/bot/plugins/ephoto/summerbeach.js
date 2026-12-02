@@ -1,6 +1,6 @@
-const { runEphotoEffect } = require('./_helper');
+import { runEphotoEffect } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'summerbeach',
     category: 'ephoto',
     commands: ['summerbeach', 'buatfoto-summerbeach', 'ep-sumrach'],

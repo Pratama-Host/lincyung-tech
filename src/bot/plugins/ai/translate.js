@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'translate',
     category: 'ai',
     commands: ['translate', 'terjemahkan', 'ai-trasate'],

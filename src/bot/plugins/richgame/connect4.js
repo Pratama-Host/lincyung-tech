@@ -1,6 +1,6 @@
-const { runRichGame } = require('./_helper');
+import { runRichGame } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'connect4',
     category: 'richgame',
     commands: ['connect4', 'main-connect4', 'rg-conect4'],

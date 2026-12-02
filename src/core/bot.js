@@ -1,13 +1,22 @@
-const fs = require('fs');
-const path = require('path');
-const { execSync } = require('child_process');
-const readline = require('readline');
-const pino = require('pino');
-const chalk = require('chalk');
-const figlet = require('figlet');
-const moment = require('moment-timezone');
-const { Boom } = require('@hapi/boom');
-const NodeCache = require('node-cache');
+import fs from 'fs';
+import path from 'path';
+import { execSync } from 'child_process';
+import readline from 'readline';
+import pino from 'pino';
+import chalk from 'chalk';
+import figlet from 'figlet';
+import moment from 'moment-timezone';
+import { Boom } from '@hapi/boom';
+import NodeCache from 'node-cache';
+import { createInMemoryStore } from './memory-store.js';
+import botCtx from './context.js';
+import DataBase from './database.js';
+import { MessagesUpsert, Solving, recordLidMapping, recordLidPair } from './message.js';
+import { startSchedulers } from './scheduler.js';
+import jadibotMgr from '../handlers/jadibot.js';
+import { beautifyLegacyCaption } from '../utils/formatter.js';
+import { attachChatThemeHelpers } from '../services/chat-theme.js';
+import antiDelCall from '../services/antidelete-anticall.js';
 const baileys = globalThis.__LINCYUNG_BAILEYS__;
 if (!baileys || typeof baileys.default !== 'function') {
     throw new Error('Baileys v7 ESM namespace was not initialized by the ESM entrypoint.');
@@ -21,16 +30,7 @@ const {
     delay,
     Browsers
 } = baileys;
-const { createInMemoryStore } = require('./memory-store');
 
-const botCtx = require('./context');
-const DataBase = require('./database');
-const { MessagesUpsert, Solving, recordLidMapping, recordLidPair } = require('./message');
-const { startSchedulers } = require('./scheduler');
-const jadibotMgr = require('../handlers/jadibot');
-const { beautifyLegacyCaption } = require('../utils/formatter');
-const { attachChatThemeHelpers } = require('../services/chat-theme');
-const antiDelCall = require('../services/antidelete-anticall');
 
 chalk.level = 3;
 
@@ -1064,4 +1064,5 @@ async function _startBotInner() {
     return sock;
 }
 
-module.exports = { startBot, normalizeBotNumber };
+export { startBot, normalizeBotNumber };
+export default { startBot, normalizeBotNumber };

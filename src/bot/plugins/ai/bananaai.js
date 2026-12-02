@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'bananaai',
     category: 'ai',
     commands: ['bananaai', 'info-bananaai', 'ai-bannaai'],

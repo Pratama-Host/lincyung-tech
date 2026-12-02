@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tiktoksearch',
     category: 'search',
     commands: ['tiktoksearch', 'cari-tiktoksearch', 'sr-tiksrch'],

@@ -1,7 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const customReact = require('../../../services/custom-react');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import fs from 'fs';
+import path from 'path';
+import customReact from '../../../services/custom-react.js';
+import { formatCard, toMono, toBoldSans } from '../../../utils/formatter.js';
 
 function describeItem(item, idx) {
     if (!item) return `${idx + 1}. (kosong)`;
@@ -10,7 +10,7 @@ function describeItem(item, idx) {
     return `${idx + 1}. 🖼️ ${tag}${item.isAnimated ? ' (Animasi)' : ''}`;
 }
 
-module.exports = {
+export default {
     name: 'customreact',
     category: 'owner',
     commands: ['customreact', 'kelola-customreact', 'ow-cusmact', 'addreact', 'tambahreact', 'ow-addeact', 'setreact', 'aturreact', 'ow-seteact', 'delreact', 'hapusreact', 'ow-deleact', 'listreact', 'kelola-listreact', 'ow-lisract', 'clearreact', 'kelola-clearreact', 'ow-cleract', 'reactcount', 'kelola-reactcount', 'ow-reacunt', 'savereact', 'kelola-savereact', 'ow-savract', 'delreactsticker', 'hapusreactsticker', 'ow-deltker', 'listreactsticker', 'kelola-listreactsticker', 'ow-listker'],

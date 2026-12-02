@@ -1,5 +1,5 @@
-const axios = require('axios');
-const moment = require('moment-timezone');
+import axios from 'axios';
+import moment from 'moment-timezone';
 
 let createCanvas = null, loadImage = null;
 try { ({ createCanvas, loadImage } = require('canvas')); } catch (_) {}
@@ -50,7 +50,7 @@ async function getAvatarBuffer(Dinz, jid) {
     }
 }
 
-module.exports = {
+export default {
     name: 'elsyaa-makers',
     category: 'maker',
     commands: ['musiccard', 'buat-musiccard', 'mk-muscard', 'mcard', 'buat-mcard', 'mk-mcard', 'fakespotify', 'buat-fakespotify', 'mk-fakpify', 'topixel', 'buat-topixel', 'mk-topixel', 'darkness', 'buat-darkness', 'mk-darness', 'kalender', 'buat-kalender', 'mk-kalnder', 'fakefbkomen', 'buat-fakefbkomen', 'mk-fakbmen'],

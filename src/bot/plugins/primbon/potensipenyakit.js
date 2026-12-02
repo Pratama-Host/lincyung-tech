@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'potensipenyakit',
     category: 'primbon',
     commands: ['potensipenyakit', 'ramal-potensipenyakit', 'pr-potpkit'],

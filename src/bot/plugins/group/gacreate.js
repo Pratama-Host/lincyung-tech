@@ -1,6 +1,6 @@
-const { formatCard, parseDurationMs, genGiveawayId } = require('./_helper');
+import { formatCard, parseDurationMs, genGiveawayId } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'gacreate',
     category: 'group',
     commands: ['gacreate', 'kelolagrup-gacreate', 'gr-gaceate'],

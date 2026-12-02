@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'ffstalk',
     category: 'stalk',
     commands: ['ffstalk', 'lacak-ffstalk', 'lk-ffstalk'],

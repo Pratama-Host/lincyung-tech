@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'githubstalk',
     category: 'stalk',
     commands: ['githubstalk', 'lacak-githubstalk', 'lk-gitbalk'],

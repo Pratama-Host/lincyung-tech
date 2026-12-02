@@ -1,6 +1,6 @@
-const { callEngine, youtubeService, formatCard, toMono, normalizeDigits, isLikelyPhoneArg, getSavedDefaultQuality, getSavedDefaultAudioQuality, buildNotReadyGuide } = require('./_helper');
+import { callEngine, youtubeService, formatCard, toMono, normalizeDigits, isLikelyPhoneArg, getSavedDefaultQuality, getSavedDefaultAudioQuality, buildNotReadyGuide } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'callvideo',
     category: 'call',
     commands: ['callvideo', 'panggil-callvideo', 'ca-calvdeo', 'callaudio', 'panggil-callaudio', 'ca-caladio'],

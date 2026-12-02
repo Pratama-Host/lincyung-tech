@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'sifatusaha',
     category: 'primbon',
     commands: ['sifatusaha', 'ramal-sifatusaha', 'pr-sifuaha'],

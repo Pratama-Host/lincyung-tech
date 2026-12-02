@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'pinterest',
     category: 'search',
     commands: ['pinterest', 'cari-pinterest', 'sr-pineest'],

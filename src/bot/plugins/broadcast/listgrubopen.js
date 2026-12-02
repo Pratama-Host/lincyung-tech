@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'listgrubopen',
     category: 'broadcast',
     commands: ['listgrubopen', 'siarkan-listgrubopen', 'bc-lisupen'],

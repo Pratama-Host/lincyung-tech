@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'bltoggle',
     category: 'broadcast',
     commands: ['bltoggle', 'siarkan-bltoggle', 'bc-bltggle'],

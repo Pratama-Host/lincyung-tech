@@ -1,6 +1,6 @@
-const fs = require('fs');
-const path = require('path');
-const { downloadContentFromMessage, normalizeMessageContent } = require('@whiskeysockets/baileys');
+import fs from 'fs';
+import path from 'path';
+import { downloadContentFromMessage, normalizeMessageContent } from '@whiskeysockets/baileys';
 
 const CACHE_PATH = path.join(process.cwd(), 'data', 'viewonce-cache.json');
 const META_TTL_MS = 72 * 60 * 60 * 1000; // 72 jam
@@ -513,8 +513,5 @@ async function extractAndDownloadViewOnce(Dinz, m, store = null) {
     return null;
 }
 
-module.exports = {
-    deepExtractMedia,
-    recordViewOnceMessage,
-    extractAndDownloadViewOnce
-};
+export { deepExtractMedia, recordViewOnceMessage, extractAndDownloadViewOnce };
+export default { deepExtractMedia, recordViewOnceMessage, extractAndDownloadViewOnce };

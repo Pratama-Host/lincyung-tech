@@ -1,8 +1,8 @@
-const moment = require('moment-timezone');
-const sessionSync = require('../../../services/session-sync');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import moment from 'moment-timezone';
+import sessionSync from '../../../services/session-sync.js';
+import { formatCard, toMono, toBoldSans } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'sessionsync',
     category: 'owner',
     commands: ['backupsesi', 'kelola-backupsesi', 'ow-bacpesi', 'restoresesi', 'kelola-restoresesi', 'ow-resresi', 'syncsesi', 'kelola-syncsesi', 'ow-synsesi'],

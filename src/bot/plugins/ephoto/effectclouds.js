@@ -1,6 +1,6 @@
-const { runEphotoEffect } = require('./_helper');
+import { runEphotoEffect } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'effectclouds',
     category: 'ephoto',
     commands: ['effectclouds', 'buatfoto-effectclouds', 'ep-effcuds'],

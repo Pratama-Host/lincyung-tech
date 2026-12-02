@@ -1,7 +1,7 @@
-const { formatCard } = require('./_helper');
-const presenceSvc = require('../../../services/presence');
+import { formatCard } from './_helper.js';
+import presenceSvc from '../../../services/presence.js';
 
-module.exports = {
+export default {
     name: 'cekonline',
     category: 'group',
     commands: ['cekonline', 'listonline', 'gr-ceknine'],

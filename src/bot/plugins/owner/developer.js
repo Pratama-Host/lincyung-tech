@@ -1,6 +1,6 @@
-const https = require('https');
-const { generateWAMessageFromContent, proto, prepareWAMessageMedia } = require('@whiskeysockets/baileys');
-const richMessage = require('../../../services/rich-message');
+import https from 'https';
+import { generateWAMessageFromContent, proto, prepareWAMessageMedia } from '@whiskeysockets/baileys';
+import richMessage from '../../../services/rich-message.js';
 
 function escapeHtml(s) {
     return String(s || '')
@@ -101,7 +101,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 </html>`;
 }
 
-module.exports = {
+export default {
     name: 'developer',
     category: 'owner',
     commands: ['developer', 'kelola-developer', 'ow-devlper'],

@@ -1,6 +1,6 @@
-const { runRichGame } = require('./_helper');
+import { runRichGame } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'plane',
     category: 'richgame',
     commands: ['plane', 'main-plane', 'rg-plane'],

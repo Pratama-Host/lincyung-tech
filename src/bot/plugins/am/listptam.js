@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'listptam',
     category: 'am',
     commands: ['listptam', 'kelolaam-listptam', 'am-lisptam'],

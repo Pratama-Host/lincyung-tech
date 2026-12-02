@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'toimg',
     category: 'tools',
     commands: ['toimg', 'olah-toimg', 'tl-toimg'],

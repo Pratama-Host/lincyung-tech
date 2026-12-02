@@ -1,7 +1,7 @@
-const identity = require('../../../config/identity');
-const { renderMessage } = require('../../../utils/message-catalog');
+import identity from '../../../config/identity.js';
+import { renderMessage } from '../../../utils/message-catalog.js';
 
-module.exports = {
+export default {
     name: 'official-channel',
     category: 'channel',
     commands: ['channel', 'kelolasaluran-saluran', 'ch-channel'],

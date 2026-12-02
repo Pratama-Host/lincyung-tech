@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'readmore',
     category: 'tools',
     commands: ['readmore', 'olah-readmore', 'tl-reamore'],

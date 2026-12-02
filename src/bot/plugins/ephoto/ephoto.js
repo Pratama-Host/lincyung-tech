@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'ephoto',
     category: 'ephoto',
     commands: ['ephoto', 'buatfoto-ephoto', 'ep-ephoto'],

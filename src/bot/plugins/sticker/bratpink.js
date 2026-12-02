@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'bratpink',
     category: 'sticker',
     commands: ['bratpink', 'buatstiker-bratpink', 'sk-brapink'],

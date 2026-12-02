@@ -233,7 +233,7 @@ async function handleElsyaaGameReply(Dinz, m, body, Reply) {
     return false;
 }
 
-module.exports = {
+export default {
     name: 'elsyaa-games',
     category: 'game',
     commands: ['bomb', 'main-bomb', 'gm-bomb', 'hangman', 'main-hangman', 'gm-hangman', 'mathquiz', 'main-mathquiz', 'gm-matquiz', 'tebakangka', 'main-tebakangka', 'gm-tebagka', 'tebakemoji', 'main-tebakemoji', 'gm-tebeoji', 'stopgame', 'main-stopgame', 'gm-stogame'],

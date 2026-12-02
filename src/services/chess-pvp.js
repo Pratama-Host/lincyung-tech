@@ -1,9 +1,9 @@
-const crypto = require('crypto');
-const https = require('https');
-const botCtx = require('../core/context');
-const { grantRandomGameReward } = require('./game');
-const { sendRichHtmlToJid } = require('./rich-message');
-const { formatCard } = require('../utils/formatter');
+import crypto from 'crypto';
+import https from 'https';
+import botCtx from '../core/context.js';
+import { grantRandomGameReward } from './game.js';
+import { sendRichHtmlToJid } from './rich-message.js';
+import { formatCard } from '../utils/formatter.js';
 
 const rooms = (global._chessPvpRooms = global._chessPvpRooms || new Map());
 const watchers = (global._chessPvpWatchers = global._chessPvpWatchers || new Map());
@@ -1189,24 +1189,5 @@ async function handleQuickChessMove(Dinz, m, body, botname = 'Lincyung Tech') {
     return true;
 }
 
-module.exports = {
-    rooms,
-    createChessRoom,
-    deleteChessRoom,
-    getRoomByCode,
-    findActiveRoomForPlayer,
-    findWaitingRoomInChat,
-    executeChessMove,
-    getAllLegalMoves,
-    sqToRC,
-    rcToSq,
-    buildRichChessHtml,
-    sendRichBoardToChat,
-    broadcastBoard,
-    publishRelayEvent,
-    startRoomRelayWatcher,
-    stopRoomRelayWatcher,
-    handleQuickChessMove,
-    cleanNum,
-    formatCard
-};
+export { rooms, createChessRoom, deleteChessRoom, getRoomByCode, findActiveRoomForPlayer, findWaitingRoomInChat, executeChessMove, getAllLegalMoves, sqToRC, rcToSq, buildRichChessHtml, sendRichBoardToChat, broadcastBoard, publishRelayEvent, startRoomRelayWatcher, stopRoomRelayWatcher, handleQuickChessMove, cleanNum, formatCard };
+export default { rooms, createChessRoom, deleteChessRoom, getRoomByCode, findActiveRoomForPlayer, findWaitingRoomInChat, executeChessMove, getAllLegalMoves, sqToRC, rcToSq, buildRichChessHtml, sendRichBoardToChat, broadcastBoard, publishRelayEvent, startRoomRelayWatcher, stopRoomRelayWatcher, handleQuickChessMove, cleanNum, formatCard };

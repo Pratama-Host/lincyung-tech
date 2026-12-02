@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'join',
     category: 'broadcast',
     commands: ['join', 'siarkan-gabung', 'bc-join'],

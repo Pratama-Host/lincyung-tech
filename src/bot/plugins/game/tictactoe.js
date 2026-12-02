@@ -1,6 +1,6 @@
-const { handleTicTacToeCmd } = require('../../../services/games-extra');
+import { handleTicTacToeCmd } from '../../../services/games-extra.js';
 
-module.exports = {
+export default {
     name: 'tictactoe',
     category: 'game',
     commands: ['tictactoe', 'main-tictactoe', 'gm-ticatoe'],

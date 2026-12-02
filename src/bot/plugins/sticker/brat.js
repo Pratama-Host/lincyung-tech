@@ -1,6 +1,6 @@
-const { formatCard } = require('../../../utils/formatter');
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'brat',
     category: 'sticker',
     commands: ['brat', 'buatstiker-brat', 'sk-brat'],

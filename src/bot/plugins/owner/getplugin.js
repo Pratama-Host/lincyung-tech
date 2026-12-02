@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'getplugin',
     category: 'owner',
     commands: ['getplugin', 'kelola-getplugin', 'ow-getlgin'],

@@ -1,6 +1,6 @@
-const { processAudioFilter } = require('./_helper');
+import { processAudioFilter } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'robot',
     category: 'audio',
     commands: ['robot', 'olahaudio-robot', 'au-robot', 'chipmunk', 'olahaudio-chipmunk', 'au-chimunk', 'deepvoice', 'olahaudio-deepvoice', 'au-deevice'],

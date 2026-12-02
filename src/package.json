@@ -1,5 +1,5 @@
 {
   "private": true,
-  "type": "commonjs",
-  "description": "CommonJS compatibility boundary for existing runtime modules and dynamic plugin loader."
+  "type": "module",
+  "description": "ESM module boundary for all runtime modules and dynamic plugin loader."
 }

@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 async function downloadCapcut(url) {
     if (!url || typeof url !== 'string') {
@@ -44,6 +44,5 @@ async function downloadCapcut(url) {
     }
 }
 
-module.exports = {
-    downloadCapcut
-};
+export { downloadCapcut };
+export default { downloadCapcut };

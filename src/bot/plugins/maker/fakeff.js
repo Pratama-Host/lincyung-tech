@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'fakeff',
     category: 'maker',
     commands: ['fakeff', 'buat-fakeff', 'mk-fakeff'],

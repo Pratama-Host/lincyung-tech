@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'lirik',
     category: 'search',
     commands: ['lirik', 'lyrics', 'sr-lirik'],

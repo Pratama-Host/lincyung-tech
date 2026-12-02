@@ -1,6 +1,6 @@
-const { handleWerewolfNightAction } = require('../../../services/games-extra');
+import { handleWerewolfNightAction } from '../../../services/games-extra.js';
 
-module.exports = {
+export default {
     name: 'werewolf-action',
     category: 'game',
     commands: ['wwkill', 'main-wwkill', 'gm-wwkill', 'wwsee', 'main-wwsee', 'gm-wwsee', 'wwprotect', 'main-wwprotect', 'gm-wwpoect', 'wwsorcerer', 'main-wwsorcerer', 'gm-wwscrer'],

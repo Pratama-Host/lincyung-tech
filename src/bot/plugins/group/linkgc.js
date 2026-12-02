@@ -1,6 +1,6 @@
-const { formatCard } = require('./_helper');
+import { formatCard } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'linkgc',
     category: 'group',
     commands: ['linkgc', 'kelolagrup-linkgc', 'gr-linkgc'],

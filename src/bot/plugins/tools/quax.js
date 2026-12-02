@@ -1,6 +1,6 @@
-const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
+import { downloadToolMediaSafely, resolveToolMediaMeta } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'quax',
     category: 'tools',
     commands: ['qu', 'olah-qu', 'tl-qu'],

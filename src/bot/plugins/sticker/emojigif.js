@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'emojigif',
     category: 'sticker',
     commands: ['emojigif', 'buatstiker-emojigif', 'sk-emoigif'],

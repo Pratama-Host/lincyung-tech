@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'gempa',
     category: 'tools',
     commands: ['gempa', 'olah-gempa', 'tl-gempa'],

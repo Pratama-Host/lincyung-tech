@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'caklontong',
     category: 'game',
     commands: ['caklontong', 'main-caklontong', 'gm-caknong'],

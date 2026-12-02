@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tempo',
     category: 'tools',
     commands: ['tempo', 'olah-tempo', 'tl-tempo'],

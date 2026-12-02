@@ -1,5 +1,3 @@
-'use strict';
-
 // Compatibility initializer used by the frozen message bootstrap.
 // It now initializes only the existing RPG economy/inventory data. Automatic
 // EXP, level, role progression and level-up rewards have been removed.
@@ -106,4 +104,5 @@ function initRpgUser(user) {
     return user;
 }
 
-module.exports = { initRpgUser };
+export { initRpgUser };
+export default { initRpgUser };

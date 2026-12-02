@@ -1,6 +1,6 @@
-const { callEngine, youtubeService, formatCard, toMono, toSmallCaps, normalizeDigits, getSavedDefaultQuality, getSavedDefaultAudioQuality, parsePlayCallFlags, extractGroupTargets, buildNotReadyGuide } = require('./_helper');
+import { callEngine, youtubeService, formatCard, toMono, toSmallCaps, normalizeDigits, getSavedDefaultQuality, getSavedDefaultAudioQuality, parsePlayCallFlags, extractGroupTargets, buildNotReadyGuide } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'playcall',
     category: 'call',
     commands: ['playcall', 'panggil-playcall', 'ca-placall', 'vcplay', 'panggil-vcplay', 'ca-vcplay'],

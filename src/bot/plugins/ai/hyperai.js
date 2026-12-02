@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'hyperai',
     category: 'ai',
     commands: ['hyperai', 'info-hyperai', 'ai-hyperai'],

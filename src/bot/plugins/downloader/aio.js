@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'aio',
     category: 'downloader',
     commands: ['aio', 'unduh-aio', 'dl-aio'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'shio',
     category: 'primbon',
     commands: ['shio', 'ramal-shio', 'pr-shio'],

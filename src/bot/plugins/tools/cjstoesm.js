@@ -1,6 +1,6 @@
-const { convertCjsToEsm } = require('./_helper');
+import { convertCjsToEsm } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'cjstoesm',
     category: 'tools',
     commands: ['cjstoesm', 'olah-cjstoesm', 'tl-cjsoesm'],

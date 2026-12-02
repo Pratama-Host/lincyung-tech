@@ -1,5 +1,3 @@
-'use strict';
-
 const DEFAULT_MESSAGES = Object.freeze({
     success: ({ title = 'BERHASIL', detail = '', hint = '' } = {}) => [
         `LINCYUNG TECH / ${String(title).toUpperCase()}`,
@@ -36,4 +34,5 @@ function renderMessage(type, data = {}) {
     return renderer(data);
 }
 
-module.exports = { DEFAULT_MESSAGES, renderMessage };
+export { DEFAULT_MESSAGES, renderMessage };
+export default { DEFAULT_MESSAGES, renderMessage };

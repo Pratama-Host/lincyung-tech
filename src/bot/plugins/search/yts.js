@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'yts',
     category: 'search',
     commands: ['yts', 'cari-yts', 'sr-yts'],

@@ -1,12 +1,12 @@
-require('../../settings');
-const fs = require('fs');
-const path = require('path');
-const { tmpdir } = require('os');
-const { execSync } = require('child_process');
-const Crypto = require('crypto');
-const ff = require('fluent-ffmpeg');
-const FileType = require('file-type');
-const webp = require('node-webpmux');
+import '../../settings.js';
+import fs from 'fs';
+import path from 'path';
+import { tmpdir } from 'os';
+import { execSync } from 'child_process';
+import Crypto from 'crypto';
+import ff from 'fluent-ffmpeg';
+import FileType from 'file-type';
+import webp from 'node-webpmux';
 
 try {
     execSync('ffmpeg -version', { stdio: 'ignore' });
@@ -262,12 +262,5 @@ async function writeExif(media, data) {
     }
 }
 
-module.exports = {
-    imageToWebp,
-    videoToWebp,
-    writeExif,
-    createStickerExifBuffer,
-    injectWebpExifBuffer,
-    parseWebpChunks,
-    readSimpleWebpDimensions
-};
+export { imageToWebp, videoToWebp, writeExif, createStickerExifBuffer, injectWebpExifBuffer, parseWebpChunks, readSimpleWebpDimensions };
+export default { imageToWebp, videoToWebp, writeExif, createStickerExifBuffer, injectWebpExifBuffer, parseWebpChunks, readSimpleWebpDimensions };

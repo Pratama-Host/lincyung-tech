@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'soundcloud',
     category: 'downloader',
     commands: ['soundcloud', 'unduh-soundcloud', 'dl-soucoud'],

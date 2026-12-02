@@ -1,6 +1,6 @@
-const { runEphotoEffect } = require('./_helper');
+import { runEphotoEffect } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'royaltext',
     category: 'ephoto',
     commands: ['royaltext', 'buatfoto-royaltext', 'ep-roylext'],

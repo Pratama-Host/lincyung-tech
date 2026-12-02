@@ -1,10 +1,10 @@
-const fs = require('fs');
-const path = require('path');
-const moment = require('moment-timezone');
-const chalk = require('chalk');
-const botCtx = require('./context');
-const { cleaningSession, cleaningAllJadibotSessions, cleanTempFiles } = require('./session');
-const jadibotMgr = require('../handlers/jadibot');
+import fs from 'fs';
+import path from 'path';
+import moment from 'moment-timezone';
+import chalk from 'chalk';
+import botCtx from './context.js';
+import { cleaningSession, cleaningAllJadibotSessions, cleanTempFiles } from './session.js';
+import jadibotMgr from '../handlers/jadibot.js';
 
 const BACKUP_DIR = path.join(botCtx.DATA_DIR || path.join(process.cwd(), 'data'), 'backups');
 const MIN_BACKUP_INTERVAL_MS = 10 * 60 * 1000;
@@ -475,16 +475,5 @@ function startSchedulers(database) {
     syncAutoBackupTimer();
 }
 
-module.exports = {
-    startSchedulers,
-    checkSewaGroup,
-    checkAutoOpenClose,
-    BACKUP_DIR,
-    getAutoBackupConfig,
-    saveAutoBackupConfig,
-    parseBackupInterval,
-    formatDurationLabel,
-    listLocalBackups,
-    executeDatabaseBackup,
-    syncAutoBackupTimer
-};
+export { startSchedulers, checkSewaGroup, checkAutoOpenClose, BACKUP_DIR, getAutoBackupConfig, saveAutoBackupConfig, parseBackupInterval, formatDurationLabel, listLocalBackups, executeDatabaseBackup, syncAutoBackupTimer };
+export default { startSchedulers, checkSewaGroup, checkAutoOpenClose, BACKUP_DIR, getAutoBackupConfig, saveAutoBackupConfig, parseBackupInterval, formatDurationLabel, listLocalBackups, executeDatabaseBackup, syncAutoBackupTimer };

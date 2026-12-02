@@ -1,6 +1,6 @@
-const { formatCard, formatNumber, MAX_MEMBERS, cleanNum, getUser, calcClanPower } = require('./_helper');
+import { formatCard, formatNumber, MAX_MEMBERS, cleanNum, getUser, calcClanPower } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'claninfo',
     category: 'clan',
     commands: ['claninfo', 'kelolaklan-claninfo', 'cl-clainfo'],

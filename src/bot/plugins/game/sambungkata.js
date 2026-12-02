@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'sambungkata',
     category: 'game',
     commands: ['sambungkata', 'main-sambungkata', 'gm-samnata'],

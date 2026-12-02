@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'garistangan',
     category: 'primbon',
     commands: ['garistangan', 'ramal-garistangan', 'pr-gartgan'],

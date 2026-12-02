@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'mlbbstalk',
     category: 'stalk',
     commands: ['mlbbstalk', 'lacak-mlbbstalk', 'lk-mlbsalk'],

@@ -1,6 +1,6 @@
-const { downloadToolMediaSafely, resolveToolMediaMeta } = require('./_helper');
+import { downloadToolMediaSafely, resolveToolMediaMeta } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'catbox',
     category: 'tools',
     commands: ['catbox', 'olah-catbox', 'tl-catbox'],

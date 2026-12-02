@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'fengshui',
     category: 'primbon',
     commands: ['fengshui', 'ramal-fengshui', 'pr-fenshui'],

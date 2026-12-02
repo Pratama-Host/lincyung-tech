@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'videy',
     category: 'downloader',
     commands: ['videy', 'unduh-videy', 'dl-videy'],

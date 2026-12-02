@@ -1,7 +1,7 @@
-const cheerio = require('cheerio');
-const { formatCard } = require('../../../utils/formatter');
+import cheerio from 'cheerio';
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'infotourney',
     category: 'tools',
     commands: ['infotourney', 'olah-infotourney', 'tl-infoney'],

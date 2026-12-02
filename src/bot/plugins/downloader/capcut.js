@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'capcut',
     category: 'downloader',
     commands: ['capcut', 'unduh-capcut', 'dl-capcut'],

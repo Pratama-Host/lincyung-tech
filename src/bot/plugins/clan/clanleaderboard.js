@@ -1,6 +1,6 @@
-const { formatCard, formatNumber, calcClanPower } = require('./_helper');
+import { formatCard, formatNumber, calcClanPower } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'clanleaderboard',
     category: 'clan',
     commands: ['clanleaderboard', 'kelolaklan-clanleaderboard', 'cl-cladard'],

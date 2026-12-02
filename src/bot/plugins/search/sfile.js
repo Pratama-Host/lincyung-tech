@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'sfile',
     category: 'search',
     commands: ['sfile', 'cari-sfile', 'sr-sfile'],

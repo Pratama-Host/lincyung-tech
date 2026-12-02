@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'delbl_action',
     category: 'broadcast',
     commands: ['delbl_action', 'hapusbl_action', 'bc-delaion'],

@@ -1,6 +1,6 @@
-const mongoStore = require('../../../core/mongo');
-const scheduler = require('../../../core/scheduler');
-const { formatCard } = require('../../../utils/formatter');
+import mongoStore from '../../../core/mongo.js';
+import scheduler from '../../../core/scheduler.js';
+import { formatCard } from '../../../utils/formatter.js';
 
 async function probeEndpoint(axios, url) {
     if (!url || !/^https?:\/\//i.test(url)) {
@@ -36,7 +36,7 @@ async function probeMongo() {
     }
 }
 
-module.exports = {
+export default {
     name: 'cekapi',
     category: 'owner',
     commands: ['cekapi', 'healthcheck', 'ow-cekapi'],

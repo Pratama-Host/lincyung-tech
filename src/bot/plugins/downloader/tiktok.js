@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tiktok',
     category: 'downloader',
     commands: ['tiktok', 'tt', 'dl-tiktok', 'tiktokmp3', 'unduh-tiktokmp3', 'dl-tikomp3'],

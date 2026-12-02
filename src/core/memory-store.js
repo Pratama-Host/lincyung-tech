@@ -1,5 +1,3 @@
-'use strict';
-
 function createInMemoryStore() {
     const store = {
         chats: Object.create(null),
@@ -80,4 +78,5 @@ function createInMemoryStore() {
     return store;
 }
 
-module.exports = { createInMemoryStore };
+export { createInMemoryStore };
+export default { createInMemoryStore };

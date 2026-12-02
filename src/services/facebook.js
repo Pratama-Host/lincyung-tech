@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 async function downloadFacebook(url) {
     if (!url || typeof url !== 'string') {
@@ -48,6 +48,5 @@ async function downloadFacebook(url) {
     }
 }
 
-module.exports = {
-    downloadFacebook
-};
+export { downloadFacebook };
+export default { downloadFacebook };

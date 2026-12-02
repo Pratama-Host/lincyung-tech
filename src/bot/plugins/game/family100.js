@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'family100',
     category: 'game',
     commands: ['family100', 'main-family100', 'gm-faml100'],

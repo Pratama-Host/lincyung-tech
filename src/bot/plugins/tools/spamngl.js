@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'spamngl',
     category: 'tools',
     commands: ['spamngl', 'olah-spamngl', 'tl-spamngl'],

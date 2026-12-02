@@ -1,7 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const { execFile } = require('child_process');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import { execFile } from 'child_process';
 
 const TMP_DIR = path.join(process.cwd(), 'tmp', 'kirimch');
 const DRAFT_TTL_MS = 10 * 60 * 1000;
@@ -216,15 +216,5 @@ async function sendMediaOrTextToChannel(Dinz, chId, {
     return sent;
 }
 
-module.exports = {
-    TMP_DIR,
-    ensureTmpDir,
-    saveDraft,
-    getDraft,
-    clearDraft,
-    extractChannelTarget,
-    resolveChannelMetadata,
-    convertToOpusVn,
-    sendAudioToChannel,
-    sendMediaOrTextToChannel
-};
+export { TMP_DIR, ensureTmpDir, saveDraft, getDraft, clearDraft, extractChannelTarget, resolveChannelMetadata, convertToOpusVn, sendAudioToChannel, sendMediaOrTextToChannel };
+export default { TMP_DIR, ensureTmpDir, saveDraft, getDraft, clearDraft, extractChannelTarget, resolveChannelMetadata, convertToOpusVn, sendAudioToChannel, sendMediaOrTextToChannel };

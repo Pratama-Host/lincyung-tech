@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tebakgenshin',
     category: 'game',
     commands: ['tebakgenshin', 'main-tebakgenshin', 'gm-tebehin'],

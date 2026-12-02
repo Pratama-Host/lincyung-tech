@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'facebook',
     category: 'downloader',
     commands: ['facebook', 'unduh-facebook', 'dl-facbook'],

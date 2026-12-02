@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tovideo',
     category: 'tools',
     commands: ['tovideo', 'olah-tovideo', 'tl-tovideo'],

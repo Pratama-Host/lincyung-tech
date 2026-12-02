@@ -1,6 +1,6 @@
-const { callEngine, toMono } = require('./_helper');
+import { callEngine, toMono } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'skipcall',
     category: 'call',
     commands: ['skipcall', 'panggil-skipcall', 'ca-skicall'],

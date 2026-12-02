@@ -1,6 +1,6 @@
-const { formatCard, sendRichCode } = require('./_helper');
+import { formatCard, sendRichCode } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'richcode',
     category: 'richgame',
     commands: ['richcode', 'main-richcode', 'rg-riccode'],

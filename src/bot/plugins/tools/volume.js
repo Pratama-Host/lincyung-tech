@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'volume',
     category: 'tools',
     commands: ['volume', 'vol', 'tl-volume'],

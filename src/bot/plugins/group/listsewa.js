@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'listsewa',
     category: 'group',
     commands: ['listsewa', 'kelolagrup-listsewa', 'gr-lissewa'],

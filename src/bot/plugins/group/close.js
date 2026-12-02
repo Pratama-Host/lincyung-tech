@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'close',
     category: 'group',
     commands: ['close', 'tutup', 'gr-close'],

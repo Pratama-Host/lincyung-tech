@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'savedb',
     category: 'owner',
     commands: ['savedb', 'kelola-savedb', 'ow-savedb'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tomp3',
     category: 'tools',
     commands: ['tomp3', 'olah-tomp3', 'tl-tomp3'],

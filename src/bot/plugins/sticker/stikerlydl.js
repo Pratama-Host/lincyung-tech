@@ -1,6 +1,6 @@
-const stickerly = require('../../../services/stickerly');
+import stickerly from '../../../services/stickerly.js';
 
-module.exports = {
+export default {
     name: 'stikerlydl',
     category: 'sticker',
     commands: ['stikerlydl', 'buatstiker-stikerlydl', 'sk-stirydl'],

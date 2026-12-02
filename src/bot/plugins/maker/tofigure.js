@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tofigure',
     category: 'maker',
     commands: ['tofigure', 'buat-tofigure', 'mk-tofgure'],

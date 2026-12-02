@@ -1,6 +1,6 @@
-const youtubeGist = require('../../../services/youtube');
+import youtubeGist from '../../../services/youtube.js';
 
-module.exports = {
+export default {
     name: 'ytmsearch',
     category: 'downloader',
     commands: ['ytmsearch', 'unduh-ytmsearch', 'dl-ytmerch'],

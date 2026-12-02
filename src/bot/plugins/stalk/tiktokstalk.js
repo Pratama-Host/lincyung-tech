@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tiktokstalk',
     category: 'stalk',
     commands: ['tiktokstalk', 'lacak-tiktokstalk', 'lk-tikkalk'],

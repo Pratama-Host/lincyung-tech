@@ -1,6 +1,6 @@
-const { formatCard, requireMainSetupAccess, updateSettingsScalar } = require('./_helper');
+import { formatCard, requireMainSetupAccess, updateSettingsScalar } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'setbotname',
     category: 'setup',
     commands: ['setbotname', 'setnamabot', 'st-settame'],

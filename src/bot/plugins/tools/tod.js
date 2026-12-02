@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tod',
     category: 'tools',
     commands: ['tod', 'olah-tod', 'tl-tod', 'truth', 'olah-jujur', 'tl-truth', 'dare', 'olah-tantangan', 'tl-dare'],

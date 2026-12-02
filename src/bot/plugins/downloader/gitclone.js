@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'gitclone',
     category: 'downloader',
     commands: ['gitclone', 'unduh-gitclone', 'dl-gitlone'],

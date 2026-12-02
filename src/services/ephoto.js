@@ -1,6 +1,6 @@
-const axios = require('axios');
-const cheerio = require('cheerio');
-const FormData = require('form-data');
+import axios from 'axios';
+import cheerio from 'cheerio';
+import FormData from 'form-data';
 
 const EPHOTO_EFFECTS = {
     glitchtext: { name: 'Digital Glitch', url: 'https://en.ephoto360.com/create-digital-glitch-text-effects-online-767.html' },
@@ -100,8 +100,5 @@ function getEphotoMenuList() {
     return txt.trim();
 }
 
-module.exports = {
-    EPHOTO_EFFECTS,
-    createEphoto,
-    getEphotoMenuList
-};
+export { EPHOTO_EFFECTS, createEphoto, getEphotoMenuList };
+export default { EPHOTO_EFFECTS, createEphoto, getEphotoMenuList };

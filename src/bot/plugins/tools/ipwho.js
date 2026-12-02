@@ -1,6 +1,6 @@
-const { formatCard } = require('../../../utils/formatter');
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'ipwho',
     category: 'tools',
     commands: ['ipwho', 'olah-ipwho', 'tl-ipwho'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'kbbi',
     category: 'tools',
     commands: ['kbbi', 'olah-kbbi', 'tl-kbbi'],

@@ -6,7 +6,7 @@ const {
     uploadImageToCdn
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'setpay',
     category: 'setup',
     commands: ['setpay', 'setpayment', 'st-setpay', 'setqris', 'aturqris', 'st-setqris'],

@@ -9,7 +9,7 @@ const PROTECTED_PLUGINS = new Set([
     'owner/pluginhealth.js'
 ]);
 
-module.exports = {
+export default {
     name: 'delplugin',
     category: 'owner',
     commands: ['delplugin', 'delfitur', 'ow-dellgin'],

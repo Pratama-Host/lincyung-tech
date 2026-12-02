@@ -137,19 +137,5 @@ function beautifyLegacyCaption(input) {
     }).join('');
 }
 
-module.exports = {
-    MONO_MAP,
-    BOLD_SANS_MAP,
-    SMALL_CAPS_MAP,
-    toMono,
-    toBoldSans,
-    toSmallCaps,
-    toSmallCapsSafe,
-    toSpacedBoldSans,
-    toSpacedSmallCaps,
-    formatNumber,
-    trimText,
-    formatDurationSec,
-    formatCard,
-    beautifyLegacyCaption
-};
+export { MONO_MAP, BOLD_SANS_MAP, SMALL_CAPS_MAP, toMono, toBoldSans, toSmallCaps, toSmallCapsSafe, toSpacedBoldSans, toSpacedSmallCaps, formatNumber, trimText, formatDurationSec, formatCard, beautifyLegacyCaption };
+export default { MONO_MAP, BOLD_SANS_MAP, SMALL_CAPS_MAP, toMono, toBoldSans, toSmallCaps, toSmallCapsSafe, toSpacedBoldSans, toSpacedSmallCaps, formatNumber, trimText, formatDurationSec, formatCard, beautifyLegacyCaption };

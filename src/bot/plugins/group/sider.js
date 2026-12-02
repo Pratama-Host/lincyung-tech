@@ -1,7 +1,7 @@
-const { formatCard, getGroupObj } = require('./_helper');
-const presenceSvc = require('../../../services/presence');
+import { formatCard, getGroupObj } from './_helper.js';
+import presenceSvc from '../../../services/presence.js';
 
-module.exports = {
+export default {
     name: 'sider',
     category: 'group',
     commands: ['sider', 'kelolagrup-sider', 'gr-sider', 'kicksider', 'kelolagrup-kicksider', 'gr-kicsder'],

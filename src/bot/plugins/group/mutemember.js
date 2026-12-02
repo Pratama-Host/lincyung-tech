@@ -1,6 +1,6 @@
-const { cleanNum, getGroupObj, parseDurationMs, resolveTargetJid: _resolveTargetJid } = require('./_helper');
+import { cleanNum, getGroupObj, parseDurationMs, resolveTargetJid as _resolveTargetJid } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'mutemember',
     category: 'group',
     commands: ['mutemember', 'kelolagrup-mutemember', 'gr-muteber'],

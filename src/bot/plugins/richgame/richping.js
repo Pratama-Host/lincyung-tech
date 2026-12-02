@@ -1,6 +1,6 @@
-const { os, formatCard, sendRichPingDashboard, formatBytes, formatUptime } = require('./_helper');
+import { os, formatCard, sendRichPingDashboard, formatBytes, formatUptime } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'richping',
     category: 'richgame',
     commands: ['richping', 'main-richping', 'rg-ricping'],

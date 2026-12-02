@@ -1,4 +1,4 @@
-const { formatCard, formatNumber, getUser } = require('./_helper');
+import { formatCard, formatNumber, getUser } from './_helper.js';
 
 function findUserClan(clans, jid) {
     const u = getUser(jid);
@@ -17,7 +17,7 @@ function isClanOfficer(clan, jid) {
     return r === 'Leader' || r === 'Co-Leader' || r === 'Elder';
 }
 
-module.exports = {
+export default {
     name: 'clan-expansion',
     category: 'clan',
     commands: ['clanbank', 'kelolaklan-clanbank', 'cl-clabank', 'clancheckin', 'kelolaklan-clancheckin', 'cl-clahkin', 'clanlevel', 'kelolaklan-clanlevel', 'cl-clalvel', 'clanupgrade', 'kelolaklan-clanupgrade', 'cl-clapade', 'clandesc', 'kelolaklan-clandesc', 'cl-cladesc', 'clanrename', 'kelolaklan-clanrename', 'cl-claeame', 'logoclan', 'kelolaklan-logoclan', 'cl-logclan', 'clanpromote', 'kelolaklan-clanpromote', 'cl-clarote', 'clandemote', 'kelolaklan-clandemote', 'cl-claeote', 'clanannounce', 'kelolaklan-clanannounce', 'cl-clannce', 'clanboss', 'kelolaklan-clanboss', 'cl-claboss', 'clanraid', 'kelolaklan-clanraid', 'cl-claraid', 'clanjoinraid', 'kelolaklan-clanjoinraid', 'cl-claiaid', 'clanrank', 'kelolaklan-clanrank', 'cl-clarank', 'clanraport', 'kelolaklan-clanraport', 'cl-claaort', 'clanwaraccept', 'kelolaklan-clanwaraccept', 'cl-clarept'],

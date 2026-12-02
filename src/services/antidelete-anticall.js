@@ -1,6 +1,6 @@
-const moment = require('moment-timezone');
-const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
-const botCtx = require('../core/context');
+import moment from 'moment-timezone';
+import { downloadContentFromMessage } from '@whiskeysockets/baileys';
+import botCtx from '../core/context.js';
 
 // Cache ringan khusus AntiDelete: hanya aktif jika antidelete ON, TIDAK menyimpan Buffer media di RAM!
 const MAX_CACHE_ITEMS = 350;
@@ -357,13 +357,5 @@ function clearAntiDeleteCache() {
     msgCache.clear();
 }
 
-module.exports = {
-    isAntiDeleteEnabled,
-    getAntiCallMode,
-    recordIncomingForAntiDelete,
-    checkProtocolRevokeOnUpsert,
-    handleMessagesUpdateForAntiDelete,
-    handleIncomingCalls,
-    getCacheStats,
-    clearAntiDeleteCache
-};
+export { isAntiDeleteEnabled, getAntiCallMode, recordIncomingForAntiDelete, checkProtocolRevokeOnUpsert, handleMessagesUpdateForAntiDelete, handleIncomingCalls, getCacheStats, clearAntiDeleteCache };
+export default { isAntiDeleteEnabled, getAntiCallMode, recordIncomingForAntiDelete, checkProtocolRevokeOnUpsert, handleMessagesUpdateForAntiDelete, handleIncomingCalls, getCacheStats, clearAntiDeleteCache };

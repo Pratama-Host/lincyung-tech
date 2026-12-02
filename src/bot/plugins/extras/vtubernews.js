@@ -1,6 +1,6 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import { trimText, formatCard, loadScraper } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'vtubernews',
     category: 'extras',
     commands: ['vtubernews', 'info-vtubernews', 'ex-vturews'],

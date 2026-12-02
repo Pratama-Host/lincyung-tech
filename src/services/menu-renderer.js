@@ -1,8 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const https = require('https');
-const axios = require('axios');
-const moment = require('moment-timezone');
+import fs from 'fs';
+import path from 'path';
+import https from 'https';
+import axios from 'axios';
+import moment from 'moment-timezone';
 const {
     toMono,
     toBoldSans,
@@ -1209,7 +1209,7 @@ async function sendStyledMenu({
     }
 }
 
-module.exports = {
+export default {
     MENU_STYLES,
     getMenuCategories,
     getMenuStyle,

@@ -1,6 +1,6 @@
-const viewonceStore = require('../../../services/viewonce-store');
+import viewonceStore from '../../../services/viewonce-store.js';
 
-module.exports = {
+export default {
     name: 'rvo',
     category: 'tools',
     commands: ['rvo', 'olah-rvo', 'tl-rvo'],

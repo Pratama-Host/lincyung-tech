@@ -1,14 +1,14 @@
-const fs = require('fs');
-const path = require('path');
-const { randomBytes, createHash } = require('crypto');
-const { spawn, execSync } = require('child_process');
+import fs from 'fs';
+import path from 'path';
+import { randomBytes, createHash } from 'crypto';
+import { spawn, execSync } from 'child_process';
+import exifUtil from '../utils/exif.js';
 const {
     proto,
     downloadContentFromMessage,
     prepareWAMessageMedia,
     normalizeMessageContent
 } = require('@whiskeysockets/baileys');
-const exifUtil = require('../utils/exif');
 
 let sharp = null;
 try { sharp = require('sharp'); } catch (_) {}
@@ -1036,23 +1036,5 @@ async function sendStickerAudio(Dinz, jid, audioBuf, visualBuf, opts = {}) {
     return sentRes;
 }
 
-module.exports = {
-    extractMediaFromRawMessage,
-    getQuotedRawMessage,
-    getSession,
-    setSession,
-    clearSession,
-    sendStickerAudio,
-    extractFromVideo,
-    videoToWebp,
-    parseWebp,
-    parseOggOpusDurationSec,
-    applyWatermarkToWebp,
-    recordIncomingAudioSticker,
-    findAudioForQuotedSticker,
-    extractAudioFromStickerContainer,
-    toOpus,
-    toWebp,
-    varint,
-    ld
-};
+export { extractMediaFromRawMessage, getQuotedRawMessage, getSession, setSession, clearSession, sendStickerAudio, extractFromVideo, videoToWebp, parseWebp, parseOggOpusDurationSec, applyWatermarkToWebp, recordIncomingAudioSticker, findAudioForQuotedSticker, extractAudioFromStickerContainer, toOpus, toWebp, varint, ld };
+export default { extractMediaFromRawMessage, getQuotedRawMessage, getSession, setSession, clearSession, sendStickerAudio, extractFromVideo, videoToWebp, parseWebp, parseOggOpusDurationSec, applyWatermarkToWebp, recordIncomingAudioSticker, findAudioForQuotedSticker, extractAudioFromStickerContainer, toOpus, toWebp, varint, ld };

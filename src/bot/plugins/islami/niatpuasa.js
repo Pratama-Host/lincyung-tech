@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'niatpuasa',
     category: 'islami',
     commands: ['niatpuasa', 'baca-niatpuasa', 'is-niapasa'],

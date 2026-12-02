@@ -1,7 +1,7 @@
-const chatTheme = require('../../../services/chat-theme');
-const { formatCard } = require('../../../utils/formatter');
+import chatTheme from '../../../services/chat-theme.js';
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'settheme',
     category: 'group',
     commands: ['settheme', 'chattheme', 'gr-setheme'],

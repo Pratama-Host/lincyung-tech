@@ -1,6 +1,6 @@
-const { trimText, formatCard, loadScraper, getQuotedText } = require('./_helper');
+import { trimText, formatCard, loadScraper, getQuotedText } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'deepchat',
     category: 'extras',
     commands: ['deepchat', 'info-deepchat', 'ex-deechat'],

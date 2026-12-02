@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'surah',
     category: 'islami',
     commands: ['surah', 'surat', 'is-surah'],

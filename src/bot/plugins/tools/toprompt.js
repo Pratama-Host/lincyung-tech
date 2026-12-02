@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'toprompt',
     category: 'tools',
     commands: ['toprompt', 'olah-toprompt', 'tl-topompt'],

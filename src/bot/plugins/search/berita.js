@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'berita',
     category: 'search',
     commands: ['berita', 'news', 'sr-berita'],

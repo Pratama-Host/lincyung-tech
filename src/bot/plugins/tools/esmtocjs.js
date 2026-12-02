@@ -1,6 +1,6 @@
-const { convertEsmToCjs } = require('./_helper');
+import { convertEsmToCjs } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'esmtocjs',
     category: 'tools',
     commands: ['esmtocjs', 'olah-esmtocjs', 'tl-esmocjs'],

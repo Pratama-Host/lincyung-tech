@@ -1,7 +1,7 @@
-const { formatCard } = require('../../../utils/formatter');
-const menuRegistry = require('../../../services/menu-registry');
+import { formatCard } from '../../../utils/formatter.js';
+import menuRegistry from '../../../services/menu-registry.js';
 
-module.exports = {
+export default {
     name: 'carifitur',
     category: 'tools',
     commands: ['carifitur', 'searchfitur', 'tl-carftur'],
@@ -53,3 +53,4 @@ module.exports = {
         }));
     }
 };
+;

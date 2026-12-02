@@ -1,4 +1,4 @@
-const { formatCard, formatNumber } = require('../../../utils/formatter');
+import { formatCard, formatNumber } from '../../../utils/formatter.js';
 
 const CREATE_COST = 50000;
 const MAX_MEMBERS = 50;
@@ -38,14 +38,5 @@ function calcClanPower(clan) {
     return Math.floor(power);
 }
 
-module.exports = {
-    formatCard,
-    formatNumber,
-    CREATE_COST,
-    MAX_MEMBERS,
-    EMBLEMS,
-    cleanNum,
-    getUser,
-    genClanId,
-    calcClanPower
-};
+export { formatCard, formatNumber, CREATE_COST, MAX_MEMBERS, EMBLEMS, cleanNum, getUser, genClanId, calcClanPower };
+export default { formatCard, formatNumber, CREATE_COST, MAX_MEMBERS, EMBLEMS, cleanNum, getUser, genClanId, calcClanPower };

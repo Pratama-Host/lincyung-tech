@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'quran',
     category: 'islami',
     commands: ['quran', 'baca-alquran', 'is-quran'],

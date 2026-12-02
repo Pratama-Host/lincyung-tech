@@ -1,7 +1,7 @@
-const moment = require('moment-timezone');
-const statusStore = require('../../../services/status-store');
+import moment from 'moment-timezone';
+import statusStore from '../../../services/status-store.js';
 
-module.exports = {
+export default {
     name: 'getsw',
     category: 'tools',
     commands: ['getsw', 'olah-getsw', 'tl-getsw', 'listsw', 'olah-listsw', 'tl-listsw'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'outpilih',
     category: 'broadcast',
     commands: ['outpilih', 'siarkan-outpilih', 'bc-outilih'],

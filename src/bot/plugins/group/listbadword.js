@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'listbadword',
     category: 'group',
     commands: ['listbadword', 'kelolagrup-listbadword', 'gr-lisaord'],

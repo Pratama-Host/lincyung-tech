@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'autojpm',
     category: 'broadcast',
     commands: ['autojpm', 'siarkan-autojpm', 'bc-autojpm'],

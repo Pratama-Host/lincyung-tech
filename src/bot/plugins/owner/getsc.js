@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'getsc',
     category: 'owner',
     commands: ['getsc', 'kelola-getsc', 'ow-getsc'],

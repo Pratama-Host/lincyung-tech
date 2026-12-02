@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'togif',
     category: 'tools',
     commands: ['togif', 'olah-togif', 'tl-togif'],

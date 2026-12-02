@@ -1,4 +1,4 @@
-const botCtx = require('../core/context');
+import botCtx from '../core/context.js';
 
 function getWIBTime() {
     const now = new Date();
@@ -227,20 +227,5 @@ function getUserLimitInfo(jid, isCreator) {
     };
 }
 
-module.exports = {
-    getWIBTime,
-    getLimitConfig,
-    isLimitEnabled,
-    setLimitEnabled,
-    setCommandLimitCost,
-    setLimitPrice,
-    getUserMaxLimit,
-    checkLimit,
-    addLimit,
-    claimLimit,
-    addBonusLimit,
-    setUserCustomLimit,
-    setDefaultDailyLimit,
-    resetAllLimitUsage,
-    getUserLimitInfo
-};
+export { getWIBTime, getLimitConfig, isLimitEnabled, setLimitEnabled, setCommandLimitCost, setLimitPrice, getUserMaxLimit, checkLimit, addLimit, claimLimit, addBonusLimit, setUserCustomLimit, setDefaultDailyLimit, resetAllLimitUsage, getUserLimitInfo };
+export default { getWIBTime, getLimitConfig, isLimitEnabled, setLimitEnabled, setCommandLimitCost, setLimitPrice, getUserMaxLimit, checkLimit, addLimit, claimLimit, addBonusLimit, setUserCustomLimit, setDefaultDailyLimit, resetAllLimitUsage, getUserLimitInfo };

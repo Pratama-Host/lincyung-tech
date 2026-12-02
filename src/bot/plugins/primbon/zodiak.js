@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'zodiak',
     category: 'primbon',
     commands: ['zodiak', 'ramalanzodiak', 'pr-zodiak'],

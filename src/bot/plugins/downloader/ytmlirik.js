@@ -1,6 +1,6 @@
-const youtubeGist = require('../../../services/youtube');
+import youtubeGist from '../../../services/youtube.js';
 
-module.exports = {
+export default {
     name: 'ytmlirik',
     category: 'downloader',
     commands: ['ytmlirik', 'unduh-ytmlirik', 'dl-ytmirik'],

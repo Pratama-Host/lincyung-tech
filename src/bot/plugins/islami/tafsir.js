@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tafsir',
     category: 'islami',
     commands: ['tafsir', 'baca-tafsir', 'is-tafsir'],

@@ -1,6 +1,6 @@
-const fs = require('fs');
-const path = require('path');
-const chalk = require('chalk');
+import fs from 'fs';
+import path from 'path';
+import chalk from 'chalk';
 
 const COLLECTION_NAME = 'bot_state';
 
@@ -175,14 +175,5 @@ async function close() {
     connectPromise = null;
 }
 
-module.exports = {
-    isConfigured,
-    isReadyForSync,
-    setActiveBotNumber,
-    getActiveBotNumber,
-    getMongoDocId,
-    getDb,
-    loadPayload,
-    savePayload,
-    close
-};
+export { isConfigured, isReadyForSync, setActiveBotNumber, getActiveBotNumber, getMongoDocId, getDb, loadPayload, savePayload, close };
+export default { isConfigured, isReadyForSync, setActiveBotNumber, getActiveBotNumber, getMongoDocId, getDb, loadPayload, savePayload, close };

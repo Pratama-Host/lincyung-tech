@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'gdrive',
     category: 'downloader',
     commands: ['gdrive', 'unduh-gdrive', 'dl-gdrive'],

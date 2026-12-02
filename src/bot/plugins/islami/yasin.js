@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'yasin',
     category: 'islami',
     commands: ['yasin', 'baca-yasin', 'is-yasin'],

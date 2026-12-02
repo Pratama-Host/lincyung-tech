@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'removebg',
     category: 'maker',
     commands: ['removebg', 'buat-removebg', 'mk-remvebg'],

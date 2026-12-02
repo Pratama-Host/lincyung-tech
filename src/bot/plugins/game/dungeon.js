@@ -1,6 +1,6 @@
-const { handleDungeonCmd } = require('../../../services/games-extra');
+import { handleDungeonCmd } from '../../../services/games-extra.js';
 
-module.exports = {
+export default {
     name: 'dungeon',
     category: 'game',
     commands: ['dungeon', 'main-dungeon', 'gm-dungeon'],

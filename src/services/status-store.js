@@ -1,6 +1,6 @@
-const fs = require('fs');
-const path = require('path');
-const { getContentType, downloadContentFromMessage } = require('@whiskeysockets/baileys');
+import fs from 'fs';
+import path from 'path';
+import { getContentType, downloadContentFromMessage } from '@whiskeysockets/baileys';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const CACHE_FILE = path.join(DATA_DIR, 'sw-cache.json');
@@ -323,10 +323,5 @@ async function downloadStatusMedia(entry) {
     return Buffer.concat(chunks);
 }
 
-module.exports = {
-    captureStatus,
-    getStatusesByNumber,
-    listAvailableSenders,
-    downloadStatusMedia,
-    normalizeDigits
-};
+export { captureStatus, getStatusesByNumber, listAvailableSenders, downloadStatusMedia, normalizeDigits };
+export default { captureStatus, getStatusesByNumber, listAvailableSenders, downloadStatusMedia, normalizeDigits };

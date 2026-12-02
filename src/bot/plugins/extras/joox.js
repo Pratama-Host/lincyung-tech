@@ -1,6 +1,6 @@
-const { formatDurationSec, formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import { formatDurationSec, formatCard, loadScraper, fetchImageBufferSafe } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'joox',
     category: 'extras',
     commands: ['joox', 'info-joox', 'ex-joox'],

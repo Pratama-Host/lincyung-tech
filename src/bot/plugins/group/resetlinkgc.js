@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'resetlinkgc',
     category: 'group',
     commands: ['resetlinkgc', 'kelolagrup-resetlinkgc', 'gr-reslkgc'],

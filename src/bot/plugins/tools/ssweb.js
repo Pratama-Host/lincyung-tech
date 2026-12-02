@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'ssweb',
     category: 'tools',
     commands: ['ssweb', 'olah-ssweb', 'tl-ssweb'],

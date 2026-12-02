@@ -1,6 +1,6 @@
-const { formatCard } = require('../../../utils/formatter');
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'harilibur',
     category: 'tools',
     commands: ['harilibur', 'olah-harilibur', 'tl-harlbur'],

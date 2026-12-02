@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'asupan',
     category: 'search',
     commands: ['asupan', 'cari-asupan', 'sr-asupan'],

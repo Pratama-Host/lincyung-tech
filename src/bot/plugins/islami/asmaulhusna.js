@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'asmaulhusna',
     category: 'islami',
     commands: ['asmaulhusna', 'baca-asmaulhusna', 'is-asmlsna'],

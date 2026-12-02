@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'public',
     category: 'owner',
     commands: ['public', 'kelola-public', 'ow-public'],

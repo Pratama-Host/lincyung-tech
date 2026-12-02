@@ -1,6 +1,6 @@
-const updater = require('../../../services/updater');
+import updater from '../../../services/updater.js';
 
-module.exports = {
+export default {
     name: 'updatesc',
     category: 'owner',
     commands: ['updatesc', 'kelola-updatesc', 'ow-updtesc', 'cekupdate', 'updatecek', 'ow-cekpate', 'notifupdate', 'kelola-notifupdate', 'ow-notuate'],

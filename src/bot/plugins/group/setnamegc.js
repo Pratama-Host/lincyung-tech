@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setnamegc',
     category: 'group',
     commands: ['setnamegc', 'aturnamegc', 'gr-setaegc'],

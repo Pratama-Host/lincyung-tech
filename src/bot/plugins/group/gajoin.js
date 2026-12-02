@@ -1,6 +1,6 @@
-const { cleanNum } = require('./_helper');
+import { cleanNum } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'gajoin',
     category: 'group',
     commands: ['gajoin', 'kelolagrup-gajoin', 'gr-gajoin'],

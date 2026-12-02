@@ -1,6 +1,6 @@
-const { toBoldSans, trimText, formatCard, loadScraper, getQuotedText } = require('./_helper');
+import { toBoldSans, trimText, formatCard, loadScraper, getQuotedText } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'bingai',
     category: 'extras',
     commands: ['bingai', 'info-bingai', 'ex-bingai'],

@@ -1,6 +1,6 @@
-const { handleSuitPvpCmd } = require('../../../services/games-extra');
+import { handleSuitPvpCmd } from '../../../services/games-extra.js';
 
-module.exports = {
+export default {
     name: 'suitpvp',
     category: 'game',
     commands: ['suitpvp', 'main-suitpvp', 'gm-suitpvp'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'sunora',
     category: 'ai',
     commands: ['sunora', 'info-sunora', 'ai-sunora'],

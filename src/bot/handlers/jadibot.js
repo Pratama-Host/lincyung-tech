@@ -1,5 +1,3 @@
-'use strict';
-
 // Compatibility facade retained for frozen connection bootstrap imports.
 // Cloner/Jadibot is intentionally disabled; no sockets, sessions or pairing
 // flows are created by this module.
@@ -9,7 +7,7 @@ function unavailable() {
     return { ok: false, disabled: true, message: DISABLED_MESSAGE };
 }
 
-module.exports = {
+export default {
     getRunningJadibotSockets: () => [],
     resumeAllJadibot: async () => ({ ok: true, disabled: true, resumed: 0 }),
     getJadibotOwners: () => [],

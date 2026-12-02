@@ -1,4 +1,4 @@
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 const remindersByUser = new Map();
 let seqId = 1;
@@ -14,7 +14,7 @@ function parseDurationMs(raw) {
     return 0;
 }
 
-module.exports = {
+export default {
     name: 'reminder',
     category: 'tools',
     commands: ['ingatkan', 'remind', 'tl-ingtkan', 'listingat', 'olah-listingat', 'tl-lisigat', 'delingat', 'hapusingat', 'tl-delngat'],

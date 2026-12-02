@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'nsfwcheck',
     category: 'ai',
     commands: ['nsfwcheck', 'info-nsfwcheck', 'ai-nsfceck'],

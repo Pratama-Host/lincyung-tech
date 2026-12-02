@@ -1,6 +1,6 @@
-const { runEphotoEffect } = require('./_helper');
+import { runEphotoEffect } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'pixelglitch',
     category: 'ephoto',
     commands: ['pixelglitch', 'buatfoto-pixelglitch', 'ep-pixgtch'],

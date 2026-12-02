@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'happymod',
     category: 'search',
     commands: ['happymod', 'cari-happymod', 'sr-hapymod'],

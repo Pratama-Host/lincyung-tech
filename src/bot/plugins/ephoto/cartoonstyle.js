@@ -1,6 +1,6 @@
-const { runEphotoEffect } = require('./_helper');
+import { runEphotoEffect } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'cartoonstyle',
     category: 'ephoto',
     commands: ['cartoonstyle', 'buatfoto-cartoonstyle', 'ep-carnyle'],

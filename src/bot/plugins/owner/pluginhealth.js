@@ -1,6 +1,6 @@
+import { formatCard } from '../../../utils/formatter.js';
 'use strict';
 
-const { formatCard } = require('../../../utils/formatter');
 
 const STATUS_LABELS = {
     ready: 'SIAP',
@@ -34,7 +34,7 @@ function renderPlugin(plugin) {
     ].join('\n');
 }
 
-module.exports = {
+export default {
     name: 'pluginhealth',
     category: 'owner',
     commands: ['pluginhealth', 'kelola-pluginhealth', 'ow-pluhlth'],

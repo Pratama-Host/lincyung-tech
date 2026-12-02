@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'venice',
     category: 'ai',
     commands: ['venice', 'info-venice', 'ai-venice'],

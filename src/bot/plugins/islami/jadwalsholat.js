@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'jadwalsholat',
     category: 'islami',
     commands: ['jadwalsholat', 'baca-jadwalsholat', 'is-jadslat'],

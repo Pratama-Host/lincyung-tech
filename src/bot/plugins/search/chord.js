@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'chord',
     category: 'search',
     commands: ['chord', 'cari-chord', 'sr-chord'],

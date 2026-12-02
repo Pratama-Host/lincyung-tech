@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'addowner',
     category: 'owner',
     commands: ['addowner', 'tambahowner', 'ow-addwner'],

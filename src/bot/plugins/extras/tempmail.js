@@ -1,6 +1,6 @@
-const { formatCard, loadScraper } = require('./_helper');
+import { formatCard, loadScraper } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'tempmail',
     category: 'extras',
     commands: ['tempmail', 'info-tempmail', 'ex-temmail'],

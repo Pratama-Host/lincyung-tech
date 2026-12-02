@@ -1,6 +1,6 @@
-const amEngine = require('../../../services/am-engine');
+import amEngine from '../../../services/am-engine.js';
 
-module.exports = {
+export default {
     name: 'statusbulkam',
     category: 'am',
     commands: ['statusbulkam', 'kelolaam-statusbulkam', 'am-stabkam'],

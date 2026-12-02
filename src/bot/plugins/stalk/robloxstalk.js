@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'robloxstalk',
     category: 'stalk',
     commands: ['robloxstalk', 'lacak-robloxstalk', 'lk-robxalk'],

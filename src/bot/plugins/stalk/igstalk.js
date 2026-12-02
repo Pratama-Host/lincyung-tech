@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'igstalk',
     category: 'stalk',
     commands: ['igstalk', 'lacak-igstalk', 'lk-igstalk'],

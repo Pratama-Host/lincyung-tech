@@ -1,4 +1,4 @@
-const botCtx = require('../core/context');
+import botCtx from '../core/context.js';
 
 function load() {
     try {
@@ -123,8 +123,5 @@ function canManageReseller(number, isOwner) {
     return isPt(number);
 }
 
-module.exports = {
-    addPt, delPt, isPt, listPt,
-    addReseller, delReseller, isReseller, getReseller, listReseller, useQuota,
-    getRole, canUseAm, canManageReseller
-};
+export { addPt, delPt, isPt, listPt, addReseller, delReseller, isReseller, getReseller, listReseller, useQuota, getRole, canUseAm, canManageReseller };
+export default { addPt, delPt, isPt, listPt, addReseller, delReseller, isReseller, getReseller, listReseller, useQuota, getRole, canUseAm, canManageReseller };

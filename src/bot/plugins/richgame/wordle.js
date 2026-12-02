@@ -1,6 +1,6 @@
-const { runRichGame } = require('./_helper');
+import { runRichGame } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'wordle',
     category: 'richgame',
     commands: ['wordle', 'main-wordle', 'rg-wordle'],

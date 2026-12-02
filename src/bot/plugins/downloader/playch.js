@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'playch',
     category: 'downloader',
     commands: ['playch', 'unduh-playch', 'dl-playch'],

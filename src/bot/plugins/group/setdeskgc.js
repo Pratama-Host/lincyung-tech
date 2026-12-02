@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setdeskgc',
     category: 'group',
     commands: ['setdeskgc', 'aturdeskgc', 'gr-setekgc'],

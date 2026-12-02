@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'fakeml',
     category: 'maker',
     commands: ['fakeml', 'buat-fakeml', 'mk-fakeml'],

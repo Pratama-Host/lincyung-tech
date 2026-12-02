@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'addbl',
     category: 'broadcast',
     commands: ['addbl', 'tambahbl', 'bc-addbl'],

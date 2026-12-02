@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'setwelcome',
     category: 'group',
     commands: ['setwelcome', 'aturwelcome', 'gr-setlome'],

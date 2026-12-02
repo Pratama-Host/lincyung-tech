@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'limit',
     category: 'owner',
     commands: ['limit', 'kelola-limit', 'ow-limit'],

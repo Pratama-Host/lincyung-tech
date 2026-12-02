@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tobotak',
     category: 'maker',
     commands: ['tobotak', 'buat-tobotak', 'mk-tobotak'],

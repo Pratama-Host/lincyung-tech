@@ -1,7 +1,7 @@
-const scheduler = require('../../../core/scheduler');
-const { formatCard } = require('../../../utils/formatter');
+import scheduler from '../../../core/scheduler.js';
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'autobackup',
     category: 'owner',
     commands: ['autobackup', 'kelola-autobackup', 'ow-autakup'],

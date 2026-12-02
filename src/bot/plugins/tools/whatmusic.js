@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'whatmusic',
     category: 'tools',
     commands: ['whatmusic', 'olah-whatmusic', 'tl-whamsic'],

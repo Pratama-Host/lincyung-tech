@@ -1,4 +1,4 @@
-const { createEphoto, getEphotoMenuList } = require('../../../services/ephoto');
+import { createEphoto, getEphotoMenuList } from '../../../services/ephoto.js';
 
 async function runEphotoEffect(ctx, effectKey) {
     const { Dinz, m, command, text, isCreator, Reply, checkLimit, addLimit } = ctx;
@@ -27,8 +27,5 @@ async function runEphotoEffect(ctx, effectKey) {
     return true;
 }
 
-module.exports = {
-    createEphoto,
-    getEphotoMenuList,
-    runEphotoEffect
-};
+export { createEphoto, getEphotoMenuList, runEphotoEffect };
+export default { createEphoto, getEphotoMenuList, runEphotoEffect };

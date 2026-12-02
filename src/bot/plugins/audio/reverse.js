@@ -1,6 +1,6 @@
-const { processAudioFilter } = require('./_helper');
+import { processAudioFilter } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'reverse',
     category: 'audio',
     commands: ['reverse', 'olahaudio-reverse', 'au-reverse'],

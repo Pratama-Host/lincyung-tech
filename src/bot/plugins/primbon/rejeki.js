@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'rejeki',
     category: 'primbon',
     commands: ['rejeki', 'ramal-rejeki', 'pr-rejeki'],

@@ -1,4 +1,4 @@
-const { prepareWAMessageMedia } = require('@whiskeysockets/baileys');
+import { prepareWAMessageMedia } from '@whiskeysockets/baileys';
 
 const DEFAULT_LOTTIE_STICKER = {
     url: 'https://mmg.whatsapp.net/v/t62.15575-24/818766779_1129097639778153_6590267083545743956_n.enc?ccb=11-4&oh=01_Q5Aa5gHNe2HdbLE-cWkJXND2kbQ-dPCK_OUE8yMZftwYLe7BsQ&oe=6ADAC196&_nc_sid=5e03e0&mms3=true',
@@ -52,7 +52,7 @@ function buildParentKey(m) {
     return m.key;
 }
 
-module.exports = {
+export default {
     name: 'sreact',
     category: 'sticker',
     commands: ['sreact', 'buatstiker-sreact', 'sk-sreact'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'qc',
     category: 'sticker',
     commands: ['qc', 'buatstiker-qc', 'sk-qc', 'qcpink', 'buatstiker-qcpink', 'sk-qcpink', 'qchitam', 'buatstiker-qchitam', 'sk-qchitam', 'qcputih', 'buatstiker-qcputih', 'sk-qcputih'],

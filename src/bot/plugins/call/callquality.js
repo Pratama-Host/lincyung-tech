@@ -1,6 +1,6 @@
-const { callEngine, formatCard, toMono, toBoldSans, toSmallCaps, getSavedDefaultQuality, getSavedDefaultAudioQuality } = require('./_helper');
+import { callEngine, formatCard, toMono, toBoldSans, toSmallCaps, getSavedDefaultQuality, getSavedDefaultAudioQuality } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'callquality',
     category: 'call',
     commands: ['callquality', 'panggil-callquality', 'ca-caluity', 'callaudioquality', 'panggil-callaudioquality', 'ca-caloity'],

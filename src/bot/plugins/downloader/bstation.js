@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'bstation',
     category: 'downloader',
     commands: ['bstation', 'unduh-bstation', 'dl-bsttion'],

@@ -1,6 +1,6 @@
-const { os, sendRichTable, formatBytes, formatUptime } = require('./_helper');
+import { os, sendRichTable, formatBytes, formatUptime } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'richstats',
     category: 'richgame',
     commands: ['richstats', 'main-richstats', 'rg-ricsats'],

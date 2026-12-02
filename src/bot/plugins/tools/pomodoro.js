@@ -1,6 +1,6 @@
-const { cleanNum } = require('./_helper');
+import { cleanNum } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'pomodoro',
     category: 'tools',
     commands: ['pomodoro', 'olah-pomodoro', 'tl-pomdoro'],

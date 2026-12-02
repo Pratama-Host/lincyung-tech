@@ -1,10 +1,10 @@
-const fs = require('fs');
-const path = require('path');
-const zlib = require('zlib');
-const crypto = require('crypto');
-const { execFile } = require('child_process');
-const axios = require('axios');
-const baileys = require('@whiskeysockets/baileys');
+import fs from 'fs';
+import path from 'path';
+import zlib from 'zlib';
+import crypto from 'crypto';
+import { execFile } from 'child_process';
+import axios from 'axios';
+import baileys from '@whiskeysockets/baileys';
 const {
     writeExif,
     createStickerExifBuffer,
@@ -883,19 +883,5 @@ async function sendNativeStickerPack(Dinz, jid, packData, quoted, { packname, au
     };
 }
 
-module.exports = {
-    MAX_PACK_STICKERS,
-    crc32,
-    buildZipBuffer,
-    patchBaileysStickerPackDefaults,
-    hkdfExpandMediaKey,
-    encryptWhatsAppMedia,
-    saveSearchSession,
-    getSearchSession,
-    clearSearchSession,
-    searchStickerly,
-    normalizeStickerlyUrl,
-    downloadStickerly,
-    buildStickerlyPreviewHtml,
-    sendNativeStickerPack
-};
+export { MAX_PACK_STICKERS, crc32, buildZipBuffer, patchBaileysStickerPackDefaults, hkdfExpandMediaKey, encryptWhatsAppMedia, saveSearchSession, getSearchSession, clearSearchSession, searchStickerly, normalizeStickerlyUrl, downloadStickerly, buildStickerlyPreviewHtml, sendNativeStickerPack };
+export default { MAX_PACK_STICKERS, crc32, buildZipBuffer, patchBaileysStickerPackDefaults, hkdfExpandMediaKey, encryptWhatsAppMedia, saveSearchSession, getSearchSession, clearSearchSession, searchStickerly, normalizeStickerlyUrl, downloadStickerly, buildStickerlyPreviewHtml, sendNativeStickerPack };

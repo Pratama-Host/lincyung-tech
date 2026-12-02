@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'angkatakdir',
     category: 'primbon',
     commands: ['angkatakdir', 'ramal-angkatakdir', 'pr-angtdir'],

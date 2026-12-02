@@ -1,6 +1,6 @@
-const { formatCard } = require('../../../utils/formatter');
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'livescore',
     category: 'tools',
     commands: ['livescore', 'olah-livescore', 'tl-livsore'],
@@ -56,3 +56,4 @@ module.exports = {
         return true;
     }
 };
+;

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'iqc',
     category: 'maker',
     commands: ['iqc', 'buat-iqc', 'mk-iqc'],

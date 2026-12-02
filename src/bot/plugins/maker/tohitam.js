@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tohitam',
     category: 'maker',
     commands: ['tohitam', 'buat-tohitam', 'mk-tohitam'],

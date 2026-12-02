@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'poll',
     category: 'group',
     commands: ['poll', 'kelolagrup-poll', 'gr-poll'],

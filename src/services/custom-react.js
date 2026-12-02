@@ -1,7 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const { prepareWAMessageMedia } = require('@whiskeysockets/baileys');
-const botCtx = require('../core/context');
+import fs from 'fs';
+import path from 'path';
+import { prepareWAMessageMedia } from '@whiskeysockets/baileys';
+import botCtx from '../core/context.js';
 
 const STICKER_DIR = path.join(process.cwd(), 'data', 'custom-react-stickers');
 const MAX_REACT_COUNT = 5;
@@ -256,13 +256,5 @@ function triggerCustomReact(Dinz, m, command) {
     return true;
 }
 
-module.exports = {
-    MAX_REACT_COUNT,
-    normalizeCmdKey,
-    extractStickerPayload,
-    getConfig,
-    saveConfig,
-    captureStickerFromContext,
-    hasCustomReactFor,
-    triggerCustomReact
-};
+export { MAX_REACT_COUNT, normalizeCmdKey, extractStickerPayload, getConfig, saveConfig, captureStickerFromContext, hasCustomReactFor, triggerCustomReact };
+export default { MAX_REACT_COUNT, normalizeCmdKey, extractStickerPayload, getConfig, saveConfig, captureStickerFromContext, hasCustomReactFor, triggerCustomReact };

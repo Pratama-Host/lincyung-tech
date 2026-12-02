@@ -1,6 +1,6 @@
-const { cleanNum, getUser } = require('./_helper');
+import { cleanNum, getUser } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'claninvite',
     category: 'clan',
     commands: ['claninvite', 'kelolaklan-claninvite', 'cl-clanite'],

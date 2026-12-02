@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'riddle',
     category: 'game',
     commands: ['riddle', 'main-riddle', 'gm-riddle'],

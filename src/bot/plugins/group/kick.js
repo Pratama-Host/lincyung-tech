@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'kick',
     category: 'group',
     commands: ['kick', 'keluarkan', 'gr-kick'],

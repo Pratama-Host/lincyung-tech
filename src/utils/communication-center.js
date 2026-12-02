@@ -1,5 +1,3 @@
-'use strict';
-
 const MAX_TEMPLATE_LENGTH = 3500;
 const MAX_CAMPAIGNS = 30;
 const MAX_AUDIT_LOGS = 300;
@@ -123,17 +121,5 @@ function addAuditLog(center, action, actor, details = {}, now = Date.now()) {
     if (center.auditLogs.length > MAX_AUDIT_LOGS) center.auditLogs.length = MAX_AUDIT_LOGS;
 }
 
-module.exports = {
-    MAX_TEMPLATE_LENGTH,
-    ensureCommunicationCenter,
-    normalizeJid,
-    getActiveSubscribers,
-    subscribe,
-    unsubscribe,
-    validateTemplateKey,
-    upsertTemplate,
-    deleteTemplate,
-    createCampaignDraft,
-    findCampaign,
-    addAuditLog
-};
+export { MAX_TEMPLATE_LENGTH, ensureCommunicationCenter, normalizeJid, getActiveSubscribers, subscribe, unsubscribe, validateTemplateKey, upsertTemplate, deleteTemplate, createCampaignDraft, findCampaign, addAuditLog };
+export default { MAX_TEMPLATE_LENGTH, ensureCommunicationCenter, normalizeJid, getActiveSubscribers, subscribe, unsubscribe, validateTemplateKey, upsertTemplate, deleteTemplate, createCampaignDraft, findCampaign, addAuditLog };

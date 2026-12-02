@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'asahotak',
     category: 'game',
     commands: ['asahotak', 'main-asahotak', 'gm-asaotak'],

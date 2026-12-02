@@ -1,6 +1,6 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import { trimText, formatCard, loadScraper } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'cekmail',
     category: 'extras',
     commands: ['cekmail', 'inboxmail', 'ex-cekmail'],

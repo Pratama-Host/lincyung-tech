@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'kalenderhijriah',
     category: 'islami',
     commands: ['kalenderhijriah', 'baca-kalenderhijriah', 'is-kalriah'],

@@ -1,6 +1,6 @@
-const { handleUlarTanggaCmd } = require('../../../services/games-extra');
+import { handleUlarTanggaCmd } from '../../../services/games-extra.js';
 
-module.exports = {
+export default {
     name: 'ulartangga',
     category: 'game',
     commands: ['ulartangga', 'main-ulartangga', 'gm-ulaagga'],

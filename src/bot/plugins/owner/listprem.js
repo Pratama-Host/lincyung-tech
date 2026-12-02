@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'listprem',
     category: 'owner',
     commands: ['listprem', 'kelola-listprem', 'ow-lisprem'],

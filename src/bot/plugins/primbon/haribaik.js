@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'haribaik',
     category: 'primbon',
     commands: ['haribaik', 'ramal-haribaik', 'pr-harbaik'],

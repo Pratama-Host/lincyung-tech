@@ -1,6 +1,6 @@
-const customReact = require('../../../services/custom-react');
+import customReact from '../../../services/custom-react.js';
 
-module.exports = {
+export default {
     name: 'allmenu',
     category: 'menu',
     commands: ['allmenu', 'menu-semuamenu', 'mn-allmenu'],

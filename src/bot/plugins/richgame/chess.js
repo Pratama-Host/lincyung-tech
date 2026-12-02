@@ -1,9 +1,9 @@
-const { runRichGame } = require('./_helper');
-const chessPvp = require('../../../services/chess-pvp');
-const { grantRandomGameReward } = require('../../../services/game');
-const { formatCard } = require('../../../utils/formatter');
+import { runRichGame } from './_helper.js';
+import chessPvp from '../../../services/chess-pvp.js';
+import { grantRandomGameReward } from '../../../services/game.js';
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'chess',
     category: 'richgame',
     commands: ['chess', 'main-catur', 'rg-chess'],

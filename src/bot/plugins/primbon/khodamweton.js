@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'khodamweton',
     category: 'primbon',
     commands: ['khodamweton', 'ramal-khodamweton', 'pr-khomton'],

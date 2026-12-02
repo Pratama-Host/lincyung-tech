@@ -1,7 +1,8 @@
-const dns = require('dns').promises;
-const { formatCard } = require('../../../utils/formatter');
+import * as __dns_ns from 'dns';
+import { formatCard } from '../../../utils/formatter.js';
+const dns = __dns_ns.promises;
 
-module.exports = {
+export default {
     name: 'dnslookup',
     category: 'tools',
     commands: ['dnslookup', 'olah-dnslookup', 'tl-dnsokup'],

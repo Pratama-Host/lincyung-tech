@@ -1,10 +1,10 @@
-const fs = require('fs');
-const path = require('path');
-const axios = require('axios');
-const cheerio = require('cheerio');
-const { randomBytes } = require('crypto');
-const { generateWAMessageFromContent, proto } = require('@whiskeysockets/baileys');
-const { runFfmpegFile } = require('../audio/_helper');
+import fs from 'fs';
+import path from 'path';
+import axios from 'axios';
+import cheerio from 'cheerio';
+import { randomBytes } from 'crypto';
+import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
+import { runFfmpegFile } from '../audio/_helper.js';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
 
@@ -59,7 +59,7 @@ async function scrapeChannelInfo(code) {
     return { name: name.trim(), followers, desc: desc.trim(), verified, image: og('image'), url };
 }
 
-module.exports = {
+export default {
     name: 'channel-tools',
     category: 'channel',
     commands: ['idch', 'kelolasaluran-idch', 'ch-idch', 'stalkch', 'kelolasaluran-stalkch', 'ch-stalkch', 'setch', 'aturch', 'ch-setch', 'chcreate', 'kelolasaluran-chcreate', 'ch-chceate', 'chname', 'kelolasaluran-chname', 'ch-chname', 'chdesc', 'kelolasaluran-chdesc', 'ch-chdesc', 'chpp', 'kelolasaluran-chpp', 'ch-chpp', 'chfollow', 'kelolasaluran-chfollow', 'ch-chfllow', 'chunfollow', 'kelolasaluran-chunfollow', 'ch-chuolow', 'chmute', 'kelolasaluran-chmute', 'ch-chmute', 'chunmute', 'kelolasaluran-chunmute', 'ch-chumute', 'chptv', 'kelolasaluran-chptv', 'ch-chptv', 'chvn', 'kelolasaluran-chvn', 'ch-chvn'],

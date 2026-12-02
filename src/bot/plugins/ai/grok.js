@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'grok',
     category: 'ai',
     commands: ['grok', 'info-grok', 'ai-grok'],

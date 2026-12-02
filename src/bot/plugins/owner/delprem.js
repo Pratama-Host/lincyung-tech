@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'delprem',
     category: 'owner',
     commands: ['delprem', 'hapusprem', 'ow-delprem'],

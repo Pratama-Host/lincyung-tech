@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'murottal',
     category: 'islami',
     commands: ['murottal', 'baca-murottal', 'is-murttal'],

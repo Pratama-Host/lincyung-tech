@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'ping',
     category: 'owner',
     commands: ['ping', 'kelola-ping', 'ow-ping'],

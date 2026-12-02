@@ -1,8 +1,8 @@
-const youtubeGist = require('../../../services/youtube');
-const ytdlp = require('../../../services/ytdlp');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import youtubeGist from '../../../services/youtube.js';
+import ytdlp from '../../../services/ytdlp.js';
+import { formatCard, toMono, toBoldSans } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'ytmp3',
     category: 'downloader',
     commands: ['ytmp3', 'unduh-ytmp3', 'dl-ytmp3'],

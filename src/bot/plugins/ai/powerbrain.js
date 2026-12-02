@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'powerbrain',
     category: 'ai',
     commands: ['powerbrain', 'info-powerbrain', 'ai-powbain'],

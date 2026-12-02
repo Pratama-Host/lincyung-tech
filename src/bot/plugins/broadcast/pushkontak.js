@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'pushkontak',
     category: 'broadcast',
     commands: ['pushkontak', 'siarkan-pushkontak', 'bc-pusotak'],

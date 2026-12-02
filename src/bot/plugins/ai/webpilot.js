@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'webpilot',
     category: 'ai',
     commands: ['webpilot', 'info-webpilot', 'ai-webilot'],

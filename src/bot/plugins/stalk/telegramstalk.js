@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'telegramstalk',
     category: 'stalk',
     commands: ['telegramstalk', 'lacak-telegramstalk', 'lk-telaalk'],

@@ -1,6 +1,6 @@
-const { processAudioFilter } = require('./_helper');
+import { processAudioFilter } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'slowed',
     category: 'audio',
     commands: ['slowed', 'olahaudio-slowed', 'au-slowed', 'reverb', 'olahaudio-reverb', 'au-reverb'],

@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 let createCanvas;
 try { ({ createCanvas } = require('canvas')); } catch (e) {}
 
@@ -521,31 +521,5 @@ async function ramalanCinta(nama = 'User') {
     return { text: `\`⌜ Ramalan Cinta & Asmara Hari Ini ⌟\`\n> ◦ *Nama :* ${nama}\n> ◦ *Indeks Asmara :* *${rate}%*\n\n*Prediksi :*\n${desc}`, card };
 }
 
-module.exports = {
-    renderPrimbonCard,
-    artiNama,
-    artiMimpi,
-    simbolMimpi,
-    kecocokanNama,
-    wetonJawa,
-    ramalanJodoh,
-    hariBaik,
-    rejekiWeton,
-    ramalanZodiak,
-    ramalanShio,
-    angkaTakdir,
-    tarotReading,
-    garisTangan,
-    arahRejeki,
-    tanggalLahir,
-    potensiPenyakit,
-    sifatUsaha,
-    hariSangar,
-    nagaHari,
-    peletWeton,
-    khodamWeton,
-    hariPernikahan,
-    primbonJawa,
-    fengShui,
-    ramalanCinta
-};
+export { renderPrimbonCard, artiNama, artiMimpi, simbolMimpi, kecocokanNama, wetonJawa, ramalanJodoh, hariBaik, rejekiWeton, ramalanZodiak, ramalanShio, angkaTakdir, tarotReading, garisTangan, arahRejeki, tanggalLahir, potensiPenyakit, sifatUsaha, hariSangar, nagaHari, peletWeton, khodamWeton, hariPernikahan, primbonJawa, fengShui, ramalanCinta };
+export default { renderPrimbonCard, artiNama, artiMimpi, simbolMimpi, kecocokanNama, wetonJawa, ramalanJodoh, hariBaik, rejekiWeton, ramalanZodiak, ramalanShio, angkaTakdir, tarotReading, garisTangan, arahRejeki, tanggalLahir, potensiPenyakit, sifatUsaha, hariSangar, nagaHari, peletWeton, khodamWeton, hariPernikahan, primbonJawa, fengShui, ramalanCinta };

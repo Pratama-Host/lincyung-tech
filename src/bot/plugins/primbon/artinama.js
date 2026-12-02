@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'artinama',
     category: 'primbon',
     commands: ['artinama', 'ramal-artinama', 'pr-artnama'],

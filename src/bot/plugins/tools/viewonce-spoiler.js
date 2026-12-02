@@ -1,6 +1,6 @@
-const { formatCard, toMono, toBoldSans, toSmallCaps } = require('../../../utils/formatter');
+import { formatCard, toMono, toBoldSans, toSmallCaps } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'viewonce-spoiler',
     category: 'tools',
     commands: ['viewonce', 'olah-viewonce', 'tl-vieonce', 'viewoncev2', 'olah-viewoncev2', 'tl-vienev2', 'viewoncev2ext', 'olah-viewoncev2ext', 'tl-viecext', 'blur', 'olah-blur', 'tl-blur'],

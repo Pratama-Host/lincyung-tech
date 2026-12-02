@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'npmstalk',
     category: 'stalk',
     commands: ['npmstalk', 'lacak-npmstalk', 'lk-npmtalk'],

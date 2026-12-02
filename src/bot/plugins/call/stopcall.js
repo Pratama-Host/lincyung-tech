@@ -1,6 +1,6 @@
-const { callEngine } = require('./_helper');
+import { callEngine } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'stopcall',
     category: 'call',
     commands: ['stopcall', 'panggil-stopcall', 'ca-stocall'],

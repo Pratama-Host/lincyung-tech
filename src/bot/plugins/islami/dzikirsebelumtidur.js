@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'dzikirsebelumtidur',
     category: 'islami',
     commands: ['dzikirsebelumtidur', 'baca-dzikirsebelumtidur', 'is-dziedur'],

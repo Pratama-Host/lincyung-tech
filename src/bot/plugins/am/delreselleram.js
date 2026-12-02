@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'delreselleram',
     category: 'am',
     commands: ['delreselleram', 'hapusreselleram', 'am-deleram'],

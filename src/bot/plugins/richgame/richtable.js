@@ -1,6 +1,6 @@
-const { formatCard, sendRichTable } = require('./_helper');
+import { formatCard, sendRichTable } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'richtable',
     category: 'richgame',
     commands: ['richtable', 'main-richtable', 'rg-rictble'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'listgrub',
     category: 'broadcast',
     commands: ['listgrub', 'siarkan-listgrub', 'bc-lisgrub'],

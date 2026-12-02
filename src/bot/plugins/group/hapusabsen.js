@@ -1,6 +1,6 @@
-const { getGroupObj } = require('./_helper');
+import { getGroupObj } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'hapusabsen',
     category: 'group',
     commands: ['hapusabsen', 'stopabsen', 'gr-hapasen'],

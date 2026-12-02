@@ -1,7 +1,7 @@
-const stickerAudio = require('../../../services/sticker-audio');
-const { formatCard, toMono, toBoldSans, toSmallCaps } = require('../../../utils/formatter');
+import stickerAudio from '../../../services/sticker-audio.js';
+import { formatCard, toMono, toBoldSans, toSmallCaps } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'saudio',
     category: 'sticker',
     commands: ['saudio', 'buatstiker-saudio', 'sk-saudio'],

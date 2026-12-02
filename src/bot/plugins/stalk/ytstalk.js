@@ -1,6 +1,6 @@
-const yts = require('yt-search');
+import yts from 'yt-search';
 
-module.exports = {
+export default {
     name: 'ytstalk',
     category: 'stalk',
     commands: ['ytstalk', 'lacak-ytstalk', 'lk-ytstalk'],

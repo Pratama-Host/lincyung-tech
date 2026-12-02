@@ -7,7 +7,7 @@ const {
     saveMainLocalMenuImage
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'setimage',
     category: 'setup',
     commands: ['setimage', 'setglobalimage', 'st-setmage'],

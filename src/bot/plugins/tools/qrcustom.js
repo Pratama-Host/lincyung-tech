@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'qrcustom',
     category: 'tools',
     commands: ['qrcustom', 'olah-qrcustom', 'tl-qrcstom'],

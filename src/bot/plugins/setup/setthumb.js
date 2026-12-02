@@ -6,7 +6,7 @@ const {
     saveMainLocalMenuImage
 } = require('./_helper');
 
-module.exports = {
+export default {
     name: 'setthumb',
     category: 'setup',
     commands: ['setthumb', 'setthumbnail', 'st-sethumb'],

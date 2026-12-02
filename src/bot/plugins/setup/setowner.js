@@ -1,6 +1,6 @@
-const { formatCard, toMono, requireMainSetupAccess, updateSettingsScalar, normalizeWaNumber } = require('./_helper');
+import { formatCard, toMono, requireMainSetupAccess, updateSettingsScalar, normalizeWaNumber } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'setowner',
     category: 'setup',
     commands: ['setowner', 'setnoowner', 'st-setwner'],

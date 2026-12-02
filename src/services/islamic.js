@@ -1,5 +1,5 @@
-const axios = require('axios');
-const moment = require('moment-timezone');
+import axios from 'axios';
+import moment from 'moment-timezone';
 
 const ASMAUL_HUSNA = [
     { no: 1, arab: "الرَّحْمَنُ", latin: "Ar-Rahman", arti: "Yang Maha Pengasih" },
@@ -663,8 +663,5 @@ Koleksi wirid dzikir pagi & petang perlindungan dari segala mara bahaya.`
     }
 };
 
-module.exports = {
-    ISLAMIC_ENGINE,
-    ASMAUL_HUSNA,
-    DOA_HARIAN
-};
+export { ISLAMIC_ENGINE, ASMAUL_HUSNA, DOA_HARIAN };
+export default { ISLAMIC_ENGINE, ASMAUL_HUSNA, DOA_HARIAN };

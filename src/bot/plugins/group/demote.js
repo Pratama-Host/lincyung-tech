@@ -1,6 +1,6 @@
-const { cleanNum, resolveTargetJid: _resolveTargetJid } = require('./_helper');
+import { cleanNum, resolveTargetJid as _resolveTargetJid } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'demote',
     category: 'group',
     commands: ['demote', 'turunkan', 'gr-demote'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tanggallahir',
     category: 'primbon',
     commands: ['tanggallahir', 'ramal-tanggallahir', 'pr-tanlhir'],

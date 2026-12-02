@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'fluxai',
     category: 'ai',
     commands: ['fluxai', 'info-fluxai', 'ai-fluxai'],

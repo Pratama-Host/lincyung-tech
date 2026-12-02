@@ -1,6 +1,6 @@
-const axios = require('axios');
-const FormData = require('form-data');
-const zlib = require('zlib');
+import axios from 'axios';
+import FormData from 'form-data';
+import zlib from 'zlib';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
 
@@ -362,17 +362,5 @@ async function uploadUniversalTourl(buffer, mime = '', filename = '') {
     throw new Error('Semua server uploader gagal (' + errors.slice(0, 3).join(' | ') + ')');
 }
 
-module.exports = {
-    getMimeExt,
-    detectExtFromBuffer,
-    uploadTop4Top,
-    uploadCatbox,
-    uploadCatboxPermanent,
-    uploadLitterbox,
-    uploadQuax,
-    uploadUguu,
-    uploadPomf,
-    uploadTmpfiles,
-    uploadPixhost,
-    uploadUniversalTourl
-};
+export { getMimeExt, detectExtFromBuffer, uploadTop4Top, uploadCatbox, uploadCatboxPermanent, uploadLitterbox, uploadQuax, uploadUguu, uploadPomf, uploadTmpfiles, uploadPixhost, uploadUniversalTourl };
+export default { getMimeExt, detectExtFromBuffer, uploadTop4Top, uploadCatbox, uploadCatboxPermanent, uploadLitterbox, uploadQuax, uploadUguu, uploadPomf, uploadTmpfiles, uploadPixhost, uploadUniversalTourl };

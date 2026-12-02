@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'stopswgc',
     category: 'broadcast',
     commands: ['stopswgc', 'siarkan-stopswgc', 'bc-stoswgc'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'chatgpt',
     category: 'ai',
     commands: ['chatgpt', 'info-chatgpt', 'ai-chatgpt'],

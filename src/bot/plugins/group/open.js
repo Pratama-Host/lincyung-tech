@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'open',
     category: 'group',
     commands: ['open', 'buka', 'gr-open'],

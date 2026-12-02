@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'ocr',
     category: 'tools',
     commands: ['ocr', 'olah-ocr', 'tl-ocr'],

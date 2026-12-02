@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+import { chunkCommands } from '../utils/command-aliases.js';
 'use strict';
 
 // Dynamic menu source. Instead of hand-maintaining every command list, the menu is derived
@@ -6,9 +9,6 @@
 // not part of the curated layout is auto-promoted into its own category. Because the source of
 // truth is the live registry, a hot-reload instantly flows through to the rendered menu.
 
-const fs = require('fs');
-const path = require('path');
-const { chunkCommands } = require('../utils/command-aliases');
 
 function getLoader() {
     // Lazy require: keeps this module importable from inside the plugin loader without a cycle.
@@ -350,17 +350,5 @@ async function sendMenuHtml(Dinz, m, html, { title = 'Menu' } = {}) {
     }
 }
 
-module.exports = {
-    MENU_DEFS,
-    installGlobalMenus,
-    refresh,
-    getCategories,
-    getCategoryByInput,
-    getCategoryText,
-    getAllMenuText,
-    searchFeatures,
-    getMenuBlocks,
-    buildMenuHtml,
-    sendMenuHtml,
-    THEME_BY_STYLE
-};
+export { MENU_DEFS, installGlobalMenus, refresh, getCategories, getCategoryByInput, getCategoryText, getAllMenuText, searchFeatures, getMenuBlocks, buildMenuHtml, sendMenuHtml, THEME_BY_STYLE };
+export default { MENU_DEFS, installGlobalMenus, refresh, getCategories, getCategoryByInput, getCategoryText, getAllMenuText, searchFeatures, getMenuBlocks, buildMenuHtml, sendMenuHtml, THEME_BY_STYLE };

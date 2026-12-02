@@ -1,6 +1,6 @@
-const { formatCard, loadScraper } = require('./_helper');
+import { formatCard, loadScraper } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'kahoot',
     category: 'extras',
     commands: ['kahoot', 'info-kahoot', 'ex-kahoot'],

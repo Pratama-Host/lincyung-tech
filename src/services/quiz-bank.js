@@ -6,4 +6,5 @@ function getRandomQuizItem(key) {
     return list[Math.floor(Math.random() * list.length)];
 }
 
-module.exports = { QUIZ_BANK, getRandomQuizItem };
+export { QUIZ_BANK, getRandomQuizItem };
+export default { QUIZ_BANK, getRandomQuizItem };

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'shortlink',
     category: 'tools',
     commands: ['shortlink', 'olah-shortlink', 'tl-shotink', 'tinyurl', 'olah-tinyurl', 'tl-tinyurl', 'isgd', 'olah-isgd', 'tl-isgd'],

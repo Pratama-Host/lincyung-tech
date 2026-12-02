@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tebakprofesi',
     category: 'game',
     commands: ['tebakprofesi', 'main-tebakprofesi', 'gm-tebresi'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'playtiktok',
     category: 'downloader',
     commands: ['playtiktok', 'unduh-playtiktok', 'dl-plaitok', 'ptv', 'unduh-ptv', 'dl-ptv'],

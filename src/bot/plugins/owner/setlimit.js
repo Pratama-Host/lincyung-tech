@@ -1,7 +1,7 @@
-const limitSvc = require('../../../services/limit');
-const { formatCard } = require('../../../utils/formatter');
+import limitSvc from '../../../services/limit.js';
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'setlimit',
     category: 'owner',
     commands: ['setlimit', 'limitmode', 'ow-setimit'],

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'tts',
     category: 'tools',
     commands: ['tts', 'olah-tts', 'tl-tts'],

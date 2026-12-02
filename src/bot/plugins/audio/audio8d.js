@@ -1,6 +1,6 @@
-const { processAudioFilter } = require('./_helper');
+import { processAudioFilter } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'audio8d',
     category: 'audio',
     commands: ['8d', 'olahaudio-8d', 'au-8d'],

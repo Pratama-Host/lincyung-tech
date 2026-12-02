@@ -1,6 +1,6 @@
-const stickerAudio = require('../../../services/sticker-audio');
+import stickerAudio from '../../../services/sticker-audio.js';
 
-module.exports = {
+export default {
     name: 'swm',
     category: 'sticker',
     commands: ['swm', 'buatstiker-swm', 'sk-swm'],

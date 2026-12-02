@@ -1,6 +1,6 @@
+import { normalizeCommand } from './plugin-inspector.js';
 'use strict';
 
-const { normalizeCommand } = require('./plugin-inspector');
 
 function normalizePlugin(plugin) {
     const commands = [...new Set((Array.isArray(plugin?.commands) ? plugin.commands : [])
@@ -121,4 +121,5 @@ function buildPluginRegistry(plugins, disabledCommands = []) {
     };
 }
 
-module.exports = { normalizePlugin, buildPluginRegistry };
+export { normalizePlugin, buildPluginRegistry };
+export default { normalizePlugin, buildPluginRegistry };

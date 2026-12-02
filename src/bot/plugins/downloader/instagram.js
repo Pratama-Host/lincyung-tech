@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'instagram',
     category: 'downloader',
     commands: ['ig', 'unduh-ig', 'dl-ig'],

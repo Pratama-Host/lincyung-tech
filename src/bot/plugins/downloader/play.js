@@ -1,8 +1,8 @@
-const youtubeGist = require('../../../services/youtube');
-const ytdlp = require('../../../services/ytdlp');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
+import youtubeGist from '../../../services/youtube.js';
+import ytdlp from '../../../services/ytdlp.js';
+import { formatCard, toMono, toBoldSans } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'play',
     category: 'downloader',
     commands: ['play', 'putar', 'dl-play'],

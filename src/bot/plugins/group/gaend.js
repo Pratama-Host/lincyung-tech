@@ -1,6 +1,6 @@
-const { finalizeGiveaway } = require('./_helper');
+import { finalizeGiveaway } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'gaend',
     category: 'group',
     commands: ['gaend', 'kelolagrup-gaend', 'gr-gaend'],

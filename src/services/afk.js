@@ -1,4 +1,4 @@
-const botCtx = require('../core/context');
+import botCtx from '../core/context.js';
 
 function loadAfkData() {
     try {
@@ -58,9 +58,5 @@ function formatDuration(ms) {
     return parts.join(' ');
 }
 
-module.exports = {
-    setAfk,
-    getAfk,
-    removeAfk,
-    formatDuration
-};
+export { setAfk, getAfk, removeAfk, formatDuration };
+export default { setAfk, getAfk, removeAfk, formatDuration };

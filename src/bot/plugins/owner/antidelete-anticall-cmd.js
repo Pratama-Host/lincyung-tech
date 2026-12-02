@@ -1,9 +1,9 @@
-const fs = require('fs');
-const path = require('path');
-const { formatCard, toMono, toBoldSans } = require('../../../utils/formatter');
-const antiDelCall = require('../../../services/antidelete-anticall');
+import fs from 'fs';
+import path from 'path';
+import { formatCard, toMono, toBoldSans } from '../../../utils/formatter.js';
+import antiDelCall from '../../../services/antidelete-anticall.js';
 
-module.exports = {
+export default {
     name: 'antidelete-anticall-cmd',
     category: 'owner',
     commands: ['antidelete', 'kelola-antidelete', 'ow-anteete', 'anticall', 'kelola-anticall', 'ow-antcall', 'autobio', 'kelola-autobio', 'ow-autobio', 'autoreactsw', 'kelola-autoreactsw', 'ow-autetsw', 'clearcache', 'kelola-clearcache', 'ow-clecche', 'clearsessions', 'kelola-clearsessions', 'ow-cleeons', 'buatgrup', 'creategc', 'ow-buagrup', 'ban', 'kelola-ban', 'ow-ban', 'unban', 'kelola-unban', 'ow-unban', 'listban', 'kelola-listban', 'ow-listban', 'bcpc', 'kelola-bcpc', 'ow-bcpc', 'bcgc', 'kelola-bcgc', 'ow-bcgc'],

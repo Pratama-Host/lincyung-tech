@@ -1,5 +1,5 @@
-const crypto = require('crypto');
-const { formatCard, toMono } = require('../../../utils/formatter');
+import crypto from 'crypto';
+import { formatCard, toMono } from '../../../utils/formatter.js';
 
 function getStickerHashFromMsg(msgObj) {
     if (!msgObj) return '';
@@ -53,7 +53,7 @@ async function handleGroupAutoReply(Dinz, m, body, botCtx) {
     }
 }
 
-module.exports = {
+export default {
     name: 'group-extra',
     category: 'group',
     commands: ['acc', 'kelolagrup-acc', 'gr-acc', 'approve', 'setujui', 'gr-approve', 'setppgc', 'aturppgc', 'gr-setppgc', 'delppgc', 'hapusppgc', 'gr-delppgc', 'getppgc', 'kelolagrup-getppgc', 'gr-getppgc', 'pinchat', 'kelolagrup-pinchat', 'gr-pinchat', 'unpinchat', 'kelolagrup-unpinchat', 'gr-unpnhat', 'autoreply', 'kelolagrup-autoreply', 'gr-autrply', 'addcmdsticker', 'tambahcmdsticker', 'gr-addsker', 'delcmdsticker', 'hapuscmdsticker', 'gr-delsker', 'listcmdsticker', 'kelolagrup-listcmdsticker', 'gr-lissker', 'cekidgc', 'idgccek', 'gr-cekidgc', 'selfthisgc', 'kelolagrup-selfthisgc', 'gr-selhsgc', 'publicthisgc', 'kelolagrup-publicthisgc', 'gr-pubtsgc'],

@@ -1,8 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const { generateWAMessageFromContent, proto } = require('@whiskeysockets/baileys');
-const chSender = require('../../../services/channel-sender');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
+import chSender from '../../../services/channel-sender.js';
 
 function buildHelpCard(pfx, savedCh) {
     const savedLine = savedCh?.id
@@ -90,7 +90,7 @@ async function sendAudioModePrompt({ Dinz, m, pfx, chInfo, botname, Reply }) {
     }
 }
 
-module.exports = {
+export default {
     name: 'kirimch',
     category: 'owner',
     commands: ['kirimch', 'kelola-kirimch', 'ow-kirimch', 'fwdch', 'kelola-fwdch', 'ow-fwdch'],

@@ -1,6 +1,6 @@
-const { formatCard, loadScraper, getQuotedText } = require('./_helper');
+import { formatCard, loadScraper, getQuotedText } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'deepl',
     category: 'extras',
     commands: ['deepl', 'info-deepl', 'ex-deepl'],

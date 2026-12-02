@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'afk',
     category: 'group',
     commands: ['afk', 'kelolagrup-afk', 'gr-afk'],

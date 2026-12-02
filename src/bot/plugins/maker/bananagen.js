@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'bananagen',
     category: 'maker',
     commands: ['bananagen', 'buat-bananagen', 'mk-banngen'],

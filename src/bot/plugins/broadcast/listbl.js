@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'listbl',
     category: 'broadcast',
     commands: ['listbl', 'siarkan-listbl', 'bc-listbl'],

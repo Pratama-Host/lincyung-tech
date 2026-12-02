@@ -1,6 +1,6 @@
-const { formatCard, cleanNum, getGroupObj } = require('./_helper');
+import { formatCard, cleanNum, getGroupObj } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'groupinfo',
     category: 'group',
     commands: ['groupinfo', 'kelolagrup-groupinfo', 'gr-gropnfo'],

@@ -1,6 +1,6 @@
-const { trimText, formatCard, loadScraper, fetchImageBufferSafe } = require('./_helper');
+import { trimText, formatCard, loadScraper, fetchImageBufferSafe } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'dramaboxdetail',
     category: 'extras',
     commands: ['dramaboxdetail', 'info-dramaboxdetail', 'ex-draxail'],

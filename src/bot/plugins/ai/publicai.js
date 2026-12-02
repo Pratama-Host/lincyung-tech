@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'publicai',
     category: 'ai',
     commands: ['publicai', 'info-publicai', 'ai-pubicai'],

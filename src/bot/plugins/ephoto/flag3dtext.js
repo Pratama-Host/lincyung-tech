@@ -1,6 +1,6 @@
-const { runEphotoEffect } = require('./_helper');
+import { runEphotoEffect } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'flag3dtext',
     category: 'ephoto',
     commands: ['flag3dtext', 'buatfoto-flag3dtext', 'ep-fladext'],

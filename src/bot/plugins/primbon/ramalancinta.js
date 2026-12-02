@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'ramalancinta',
     category: 'primbon',
     commands: ['ramalancinta', 'ramal-ramalancinta', 'pr-ramnnta'],

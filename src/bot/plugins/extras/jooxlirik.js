@@ -1,6 +1,6 @@
-const { trimText, formatCard, loadScraper } = require('./_helper');
+import { trimText, formatCard, loadScraper } from './_helper.js';
 
-module.exports = {
+export default {
     name: 'jooxlirik',
     category: 'extras',
     commands: ['jooxlirik', 'info-jooxlirik', 'ex-joolrik'],

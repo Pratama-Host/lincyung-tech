@@ -1,9 +1,9 @@
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const { spawn } = require('child_process');
-const axios = require('axios');
-const youtubeService = require('./youtube');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import { spawn } from 'child_process';
+import axios from 'axios';
+import youtubeService from './youtube.js';
 
 const ROOT_DIR = process.cwd();
 const BIN_NAME = process.platform === 'win32' ? 'meowcaller-bridge.exe' : 'meowcaller-bridge';
@@ -867,40 +867,5 @@ function startQueueWatcher(sock) {
     if (typeof queueWatcherTimer.unref === 'function') queueWatcherTimer.unref();
 }
 
-module.exports = {
-    BIN_PATH,
-    CALL_PORT,
-    DEFAULT_VIDEO_FPS,
-    DEFAULT_CALL_QUALITY,
-    DEFAULT_AUDIO_QUALITY,
-    CALL_QUALITY_PRESETS,
-    CALL_AUDIO_PRESETS,
-    resolveQualityPreset,
-    resolveAudioQualityPreset,
-    isQualityToken,
-    isVideoQualityToken,
-    isAudioQualityToken,
-    supportsGroupCall,
-    isBinaryInstalled,
-    ensureRunning,
-    stopBridgeProcess,
-    buildBridge,
-    getStatus,
-    getActiveCall,
-    isCallLaunching,
-    claimPrimarySlot,
-    releasePrimarySlot,
-    runSerializedCallOp,
-    startQueueWatcher,
-    requestPair,
-    logoutCaller,
-    stopCalls,
-    startPlayCall,
-    enqueueCallTrack,
-    skipCallTrack,
-    clearCallQueue,
-    inviteCallParticipants,
-    prepareCallMedia,
-    cleanupPaths,
-    createBaileysCallLink
-};
+export { BIN_PATH, CALL_PORT, DEFAULT_VIDEO_FPS, DEFAULT_CALL_QUALITY, DEFAULT_AUDIO_QUALITY, CALL_QUALITY_PRESETS, CALL_AUDIO_PRESETS, resolveQualityPreset, resolveAudioQualityPreset, isQualityToken, isVideoQualityToken, isAudioQualityToken, supportsGroupCall, isBinaryInstalled, ensureRunning, stopBridgeProcess, buildBridge, getStatus, getActiveCall, isCallLaunching, claimPrimarySlot, releasePrimarySlot, runSerializedCallOp, startQueueWatcher, requestPair, logoutCaller, stopCalls, startPlayCall, enqueueCallTrack, skipCallTrack, clearCallQueue, inviteCallParticipants, prepareCallMedia, cleanupPaths, createBaileysCallLink };
+export default { BIN_PATH, CALL_PORT, DEFAULT_VIDEO_FPS, DEFAULT_CALL_QUALITY, DEFAULT_AUDIO_QUALITY, CALL_QUALITY_PRESETS, CALL_AUDIO_PRESETS, resolveQualityPreset, resolveAudioQualityPreset, isQualityToken, isVideoQualityToken, isAudioQualityToken, supportsGroupCall, isBinaryInstalled, ensureRunning, stopBridgeProcess, buildBridge, getStatus, getActiveCall, isCallLaunching, claimPrimarySlot, releasePrimarySlot, runSerializedCallOp, startQueueWatcher, requestPair, logoutCaller, stopCalls, startPlayCall, enqueueCallTrack, skipCallTrack, clearCallQueue, inviteCallParticipants, prepareCallMedia, cleanupPaths, createBaileysCallLink };

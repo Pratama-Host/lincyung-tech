@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'sholatsunnah',
     category: 'islami',
     commands: ['sholatsunnah', 'baca-sholatsunnah', 'is-shosnah'],

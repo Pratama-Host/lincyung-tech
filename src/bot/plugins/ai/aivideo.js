@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'aivideo',
     category: 'ai',
     commands: ['aivideo', 'info-aivideo', 'ai-aivideo'],

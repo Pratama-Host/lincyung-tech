@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'ayat',
     category: 'islami',
     commands: ['ayat', 'baca-ayat', 'is-ayat'],

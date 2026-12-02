@@ -1,5 +1,5 @@
-const { formatCard, formatNumber } = require('../utils/formatter');
-const { addBonusLimit } = require('./limit');
+import { formatCard, formatNumber } from '../utils/formatter.js';
+import { addBonusLimit } from './limit.js';
 
 global.tttGames = global.tttGames || {};
 global.suitGames = global.suitGames || {};
@@ -1145,13 +1145,5 @@ async function handleExtraGameMessage(Dinz, m, bodyText) {
     return false;
 }
 
-module.exports = {
-    handleTicTacToeCmd,
-    handleSuitPvpCmd,
-    handleBlackjackCmd,
-    handleWerewolfCmd,
-    handleWerewolfNightAction,
-    handleUlarTanggaCmd,
-    handleDungeonCmd,
-    handleExtraGameMessage
-};
+export { handleTicTacToeCmd, handleSuitPvpCmd, handleBlackjackCmd, handleWerewolfCmd, handleWerewolfNightAction, handleUlarTanggaCmd, handleDungeonCmd, handleExtraGameMessage };
+export default { handleTicTacToeCmd, handleSuitPvpCmd, handleBlackjackCmd, handleWerewolfCmd, handleWerewolfNightAction, handleUlarTanggaCmd, handleDungeonCmd, handleExtraGameMessage };

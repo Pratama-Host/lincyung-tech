@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'deepseek',
     category: 'ai',
     commands: ['deepseek', 'info-deepseek', 'ai-deeseek'],

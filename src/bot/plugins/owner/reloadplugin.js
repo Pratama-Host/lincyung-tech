@@ -1,6 +1,6 @@
-const { formatCard } = require('../../../utils/formatter');
+import { formatCard } from '../../../utils/formatter.js';
 
-module.exports = {
+export default {
     name: 'reloadplugin',
     category: 'owner',
     commands: ['reloadplugin', 'kelola-reloadplugin', 'ow-relpgin'],

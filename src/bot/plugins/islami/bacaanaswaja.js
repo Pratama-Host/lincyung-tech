@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     name: 'bacaanaswaja',
     category: 'islami',
     commands: ['bacaanaswaja', 'qunut', 'is-bacaaja'],

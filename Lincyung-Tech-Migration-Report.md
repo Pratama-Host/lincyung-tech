@@ -5,7 +5,7 @@
 - Repository: Pratama-Host/lincyung-tech
 - Branch: main
 - Baseline commit (sebelum Stage 4): c1b70b48c8a45b356c594679d2dfd89646fd68ae
-- Implementation commit: ca1352d0db416702a9799f036131a78c1e89b325
+- Implementation commit: ebd41c9e1320ae2196e92f0c2edff4a09432fc30
 - Kontrak: setiap aksi logis mendeklarasikan tepat tiga nama berurutan di `commands` — `[nama fitur (kanonis), alias bahasa Indonesia, singkatan]`.
 
 ## Ringkasan perubahan
@@ -87,6 +87,6 @@ Catatan transparansi untuk berkas non-literal:
 
 - Tidak ada klaim zero semantic drift yang hanya bersandar pada syntax check / unit test; hasil runtime penuh tidak diklaim. Khusus penghapusan nama lama, perubahannya dilaporkan eksplisit di atas.
 - Status di atas dihasilkan dengan menjalankan perintah check yang sama seperti pada workflow GitHub Actions; kegagalan salah satu check akan tampil sebagai FAIL dan membuat job CI gagal.
-- GitHub Actions run ID: 46884641522
+- GitHub Actions run ID: 46884824163
 - Full mapping is in docs/reference/command-aliases.md.
 - ZIP package is produced as a GitHub Actions artifact after all quality steps pass.

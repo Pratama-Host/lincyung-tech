@@ -305,9 +305,10 @@ membangkitkan ulang peta alias, dan menghasilkan ZIP source sebagai artefak.
 │   ├── handlers/          # entry point kompatibilitas untuk pemanggil lama
 │   ├── services/          # layanan bersama (termasuk scrapers/*.mjs)
 │   └── utils/             # fungsi pembantu umum
-├── test/                  # unit test
-├── settings.js            # konfigurasi runtime
-└── index.js               # entry point
+├── test/                  # unit test (CommonJS scope)
+├── settings.cjs           # konfigurasi runtime (CommonJS)
+├── index.cjs              # adapter runtime CommonJS
+└── index.js               # entry point ESM
 ```
 
 `src/handlers/` menyediakan penghubung kompatibilitas untuk pemanggil lama; implementasi handler

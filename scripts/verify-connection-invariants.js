@@ -24,31 +24,39 @@ const settings = read('settings.cjs');
 const bot = read('src/core/bot.js');
 const message = read('src/core/message.js');
 const memoryStore = read('src/core/memory-store.js');
+
 expect(esmEntry.includes("from '@whiskeysockets/baileys'") && esmEntry.includes("await import('./index.cjs')"), 'index.js harus memuat Baileys melalui ESM sebelum adapter CJS.');
 expect(cjsEntry.includes("require('./settings.cjs')"), 'adapter startup harus memuat settings.cjs.');
 expect(cjsEntry.includes('Legacy v6 fork patches skipped'), 'patch internal fork v6 harus dilewati pada Baileys v7.');
 expect(settings.includes("process.env.MONGO_URI || ''"), 'URI database harus dibaca dari MONGO_URI environment variable.');
-expect(!/mongodb\\+srv:\\/\\//i.test(settings), 'kredensial MongoDB tidak boleh ditanam di source code.');
+expect(!settings.toLowerCase().includes('mongodb+srv://'), 'kredensial MongoDB tidak boleh ditanam di source code.');
 expect(bot.includes('__LINCYUNG_BAILEYS__') && bot.includes("Browsers.ubuntu('Chrome')"), 'core socket harus memakai namespace ESM Baileys v7 dan browser preset.');
 expect(!bot.includes('makeInMemoryStore') && bot.includes('createInMemoryStore()'), 'core socket harus memakai in-memory store adapter kompatibel v7.');
 expect(bot.includes('lid-mapping.update'), 'core socket harus menyimpan event pemetaan LID/PN.');
 expect(message.includes('__LINCYUNG_BAILEYS__') && message.includes('WebMessageInfo.create('), 'message serializer harus memakai namespace ESM dan protobuf create().');
 expect(!message.includes('.fromObject(') && !message.includes('WebMessageInfo.toObject'), 'API protobuf lama fromObject/toObject harus dihapus.');
 expect(memoryStore.includes('messages.delete') && memoryStore.includes('messaging-history.set'), 'memory store harus menangani delete dan sinkronisasi riwayat.');
+
 for (const scope of ['src/package.json', 'scripts/package.json', 'test/package.json']) {
-    expect(readJson(scope).type === 'commonjs', `${scope} harus mendeklarasikan batas CommonJS secara eksplisit.`);
+    expect(readJson(scope).type === 'commonjs', scope + ' harus mendeklarasikan batas CommonJS secara eksplisit.');
 }
+
 try {
     const lock = readJson('package-lock.json');
     const lockedSpec = lock.packages?.['']?.dependencies?.[contract.baileys['package']];
-    if (lockedSpec !== contract.baileys.version) warnings.push('package-lock.json belum diselaraskan; jalankan npm install sebelum npm ci/deploy.');
-} catch (error) { warnings.push(`package-lock.json belum dapat dibaca: ${error.message}`); }
+    if (lockedSpec !== contract.baileys.version) {
+        warnings.push('package-lock.json belum diselaraskan; jalankan npm install sebelum npm ci/deploy.');
+    }
+} catch (error) {
+    warnings.push('package-lock.json belum dapat dibaca: ' + error.message);
+}
 
 if (failures.length) {
-    process.stderr.write('CONNECTION / ESM INVARIANT CHECK: FAILED\\n');
-    failures.forEach((item) => process.stderr.write(`- ${item}\\n`));
+    process.stderr.write('CONNECTION / ESM INVARIANT CHECK: FAILED\n');
+    failures.forEach((item) => process.stderr.write('- ' + item + '\n'));
     process.exit(1);
 }
-process.stdout.write('CONNECTION / ESM INVARIANT CHECK: PASS\\n');
-process.stdout.write('- ESM bootstrap, Baileys v7, CJS scopes, store adapter, protobuf, LID, dan secret boundary tervalidasi.\\n');
-warnings.forEach((item) => process.stdout.write(`[WARN] ${item}\\n`));
+
+process.stdout.write('CONNECTION / ESM INVARIANT CHECK: PASS\n');
+process.stdout.write('- ESM bootstrap, Baileys v7, CJS scopes, store adapter, protobuf, LID, dan secret boundary tervalidasi.\n');
+warnings.forEach((item) => process.stdout.write('[WARN] ' + item + '\n'));

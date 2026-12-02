@@ -39,8 +39,9 @@ expect(message.includes('__LINCYUNG_BAILEYS__') && message.includes('WebMessageI
 expect(!message.includes('.fromObject(') && !message.includes('WebMessageInfo.toObject'), 'API protobuf lama fromObject/toObject harus dihapus.');
 expect(memoryStore.includes('messages.delete') && memoryStore.includes('messaging-history.set'), 'memory store harus menangani delete dan sinkronisasi riwayat.');
 
-for (const scope of ['src/package.json', 'scripts/package.json', 'test/package.json']) {
-    expect(readJson(scope).type === 'commonjs', scope + ' harus mendeklarasikan batas CommonJS secara eksplisit.');
+expect(readJson('src/package.json').type === 'module', 'src/ harus menggunakan native ESM.');
+for (const scope of ['scripts/package.json', 'test/package.json']) {
+    expect(readJson(scope).type === 'commonjs', scope + ' masih menunggu migrasi script/test ke ESM.');
 }
 
 try {

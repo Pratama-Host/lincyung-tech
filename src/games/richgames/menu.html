@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  %BOTNAME% — COMIC MENU DECK (4:3, klik untuk pindah slide)
+  %BOTNAME% — COMIC MENU DECK (3:4 potret, klik untuk pindah slide)
   ----------------------------------------------------------------------------
   Dirender sebagai pesan RICH HTML WhatsApp (mekanisme sama seperti richgame).
 
@@ -167,12 +167,12 @@ mark {
 }
 
 /* ==========================================================================
-   4. PAPAN 4:3 (DECK)
+   4. PAPAN 3:4 POTRET (DECK)
    ========================================================================== */
 .board {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 4;
     display: flex;
     flex-direction: column;
     background: var(--paper-2);
@@ -1082,7 +1082,7 @@ window.__MENU__ = /*__MENU_DATA__*/;
         if (h > 80) return h - 6;
         // Perkiraan cadangan bila layout belum siap.
         var w = elBoard ? elBoard.clientWidth : 360;
-        var boardH = w * 0.75;
+        var boardH = w * (4 / 3);
         return Math.max(120, Math.round(boardH - 96));
     }
 
@@ -1474,11 +1474,11 @@ window.__MENU__ = /*__MENU_DATA__*/;
     function ensureAspect() {
         if (!elBoard) return;
         try {
-            var supports = window.CSS && CSS.supports && CSS.supports("aspect-ratio", "4 / 3");
+            var supports = window.CSS && CSS.supports && CSS.supports("aspect-ratio", "3 / 4");
             if (!supports) {
                 elBoard.classList.add("no-aspect");
                 var w = elBoard.clientWidth || 360;
-                elBoard.style.height = Math.round(w * 0.75) + "px";
+                elBoard.style.height = Math.round(w * (4 / 3)) + "px";
             }
         } catch (e) { /* biarkan CSS yang bekerja */ }
     }
